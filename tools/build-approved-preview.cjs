@@ -2,7 +2,7 @@
 // Explicit local preview staging only; no publication and no write to repository.
 const {inventory}=require('./translation-review-report.cjs');
 const {sanitize,JSON_FILES}=require('./sanitize-preview-data.cjs');
-const FILES=['.nojekyll','index.html','content.js','content.json','data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json','data/store-fields.json','data/special-hours.json'];
+const FILES=['.nojekyll','index.html','content.js','data/ui-preview.json','content.json','data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json','data/store-fields.json','data/special-hours.json'];
 function plan(read){
  const cleaned=sanitize(read);
  const result=inventory(p=>Object.hasOwn(cleaned,p)?cleaned[p]:read(p)),entries=Object.create(null);

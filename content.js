@@ -1,5 +1,5 @@
 'use strict';
-// R47 event and special opening hours. No credentials, build server, or external runtime dependencies.
+// R48 event hours with conservative cross-date conflict handling. No credentials, build server, or external runtime dependencies.
 (()=>{
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 function validate(d){
@@ -131,25 +131,43 @@ function formatTimeRange(range,lang){
  return range.start+(range.end?l.range+(range.nextDay&&before?l.next:'')+range.end+(range.nextDay&&!before?l.next:''):'')+' ('+scheduleLabels[lang].time+')';
 }
 function validSpecialHours(data,now=new Date()){
- const warnings=[],items=[],today=tokyoDate(now),seen=new Map(),badDates=new Set();
- if(!data||typeof data!=='object'||Array.isArray(data)||data.items!=null&&!Array.isArray(data.items))return {items,warnings:['special hours unavailable']};
- const rows=data.items??[];
- if(rows.length>50)warnings.push('special hours limit');
- for(const x of rows.slice(0,50)){
+ const warnings=[],items=[],today=tokyoDate(now),byDate=new Map(),badDates=new Set(),conflicts=new Set();
+ const warn=k=>{if(!warnings.includes(k))warnings.push(k);};
+ if(!data||typeof data!=='object'||Array.isArray(data)||!Array.isArray(data.items))return {items,warnings:['special hours unavailable']};
+ if(data.items.length>50)return {items,warnings:['special hours limit']};
+ for(const x of data.items){
   if(x?.hidden===true)continue;
   const date=calendarDate(x?.date);
-  if(!date){warnings.push('special date');continue;}
-  // An overnight special remains visible through the following Japan calendar day.
-  const endDate=x?.kind==='特別営業'&&x.nextDay===true?followingDate(date):date;
-  if(endDate<today)continue;
-  if(seen.has(date)){badDates.add(date);warnings.push('duplicate special date');continue;}
-  seen.set(date,true);
-  if(!x||x.hidden!=null&&x.hidden!==false||!['臨時休業','特別営業'].includes(x.kind)){warnings.push('special type');badDates.add(date);continue;}
+  if(!date){warn('special date');continue;}
+  if(followingDate(date)<today)continue;
+  if(byDate.has(date)){badDates.add(date);warn('duplicate special date');continue;}
+  byDate.set(date,null);
+  if(!x||x.hidden!=null&&x.hidden!==false||!['臨時休業','特別営業'].includes(x.kind)){badDates.add(date);warn('special type');continue;}
   const range=x.kind==='特別営業'?timeRange(x,true):null;
-  if(x.kind==='特別営業'&&!range){warnings.push('special hours');badDates.add(date);continue;}
-  items.push({date,kind:x.kind==='臨時休業'?'closed':'special',range});
+  if(x.kind==='特別営業'&&!range){badDates.add(date);warn('special hours');continue;}
+  byDate.set(date,{date,kind:x.kind==='臨時休業'?'closed':'special',range});
  }
- return {items:items.filter(x=>!badDates.has(x.date)).sort((a,b)=>a.date.localeCompare(b.date)),warnings};
+ // Half-open intervals: midnight and exact next opening do not overlap.
+ for(const [date,row] of byDate){
+  if(!row?.range?.nextDay||row.range.end==='00:00')continue;
+  const next=followingDate(date);
+  if(next<today||!byDate.has(next))continue;
+  const other=byDate.get(next);
+  if(badDates.has(date)||badDates.has(next)||!other||other.kind==='closed'||other.range.start<row.range.end){
+   conflicts.add(date);conflicts.add(next);warn('overnight special conflict');
+  }
+ }
+ // Invalid or duplicate previous-day rows may have an unknown carryover.
+ for(const date of badDates){
+  const next=followingDate(date);
+  if(next>=today&&byDate.has(next)){conflicts.add(date);conflicts.add(next);warn('ambiguous adjacent special date');}
+ }
+ for(const [date,row] of byDate){
+  if(!row||badDates.has(date)||conflicts.has(date))continue;
+  const endDate=row.range?.nextDay&&row.range.end!=='00:00'?followingDate(date):date;
+  if(endDate>=today)items.push(row);
+ }
+ return {items:items.sort((a,b)=>a.date.localeCompare(b.date)),warnings};
 }
 function renderSpecialHours(special){
  const section=$('#special-hours'),list=$('#special-hours-list');list.replaceChildren();
@@ -258,6 +276,6 @@ async function loadTranslations(){
 async function start(){
  const [result,translation]=await Promise.allSettled([loadContent(),loadTranslations()]);
  try{if(result.status!=='fulfilled')throw result.reason;const value=result.value,d=validate(value.data);d.warnings.push(...value.warnings);if(translation.status!=='fulfilled'||!translation.value)d.warnings.push('translation catalog');apply(d);renderExtras(value.data.extras);renderSpecialHours(value.data.special);renderLanguage(activeLanguage);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}
- catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R47 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
+ catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R48 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
 }
 start();})();

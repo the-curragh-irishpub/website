@@ -1,6 +1,8 @@
 import {readFile,writeFile,rename,unlink} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+const CATALOG_LIMIT=150000;
+const PROBE_TEXT='12月20日は臨時休業です。翌日18時から営業します。';
 const TARGETS=['en','zh-Hans','ko','pt','fr','de'];
 const DATA_PATHS=['content.json','data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json'];
 const own=(o,k)=>o&&typeof o==='object'&&Object.hasOwn(o,k);
@@ -45,21 +47,39 @@ function cloudflareProvider(account,token,fetcher,timeout){
 }
 
 export {collectSources,planTranslations,translateMissing,cloudflareProvider};
+function encodeCatalog(catalog){
+ const raw=JSON.stringify(catalog,null,2)+'\n';
+ if(raw.length>CATALOG_LIMIT)throw Error('Catalog exceeds website limit; maintenance required');
+ return raw;
+}
+async function runProbe(provider){
+ const result=await translateMissing([PROBE_TEXT],{version:1,entries:{}},provider,6,12000);
+ if(result.done!==6||result.remaining!==0)throw Error('Incomplete qualification probe');
+ return {source:PROBE_TEXT,translations:result.catalog.entries[PROBE_TEXT],requests:result.done};
+}
+export {encodeCatalog,runProbe};
 async function main(){
  const root=fileURLToPath(new URL('../',import.meta.url));
- const argv=process.argv.slice(2);if(argv.length>1||argv.some(a=>!['--plan','--apply'].includes(a)))throw Error('Use --plan or --apply');
- const read=async p=>JSON.parse(await readFile(resolve(root,p),'utf8'));
- const data=Object.fromEntries(await Promise.all(DATA_PATHS.map(async p=>[p,await read(p)])));
+ const argv=process.argv.slice(2);if(argv.length>1||argv.some(a=>!['--plan','--probe','--apply'].includes(a)))throw Error('Use --plan, --probe or --apply');
+ const approvedProvider=()=>{
+  if(process.env.CURRAGH_TRANSLATION_APPROVED!=='free-plan-confirmed')throw Error('HOLD: separate approval and Free plan verification required');
+  return cloudflareProvider(process.env.CF_ACCOUNT_ID||'',process.env.CF_AI_TOKEN||'',fetch,()=>AbortSignal.timeout(30000));
+ };
+ if(argv[0]==='--probe'){console.log(JSON.stringify(await runProbe(approvedProvider())));return;}
+ const read=async p=>readFile(resolve(root,p),'utf8');
+ const snapshot=Object.fromEntries(await Promise.all(DATA_PATHS.map(async p=>[p,await read(p)])));
+ const data=Object.fromEntries(Object.entries(snapshot).map(([p,raw])=>[p,JSON.parse(raw)]));
  const path=resolve(root,'data/i18n.json'),raw=await readFile(path,'utf8'),catalog=JSON.parse(raw);
+ encodeCatalog(catalog);
  const sources=collectSources(data),plan=planTranslations(sources,catalog);
  console.log(JSON.stringify({sources:sources.length,pending:plan.length,maximumPerRun:60,mode:argv[0]==='--apply'?'apply':'plan'}));
  if(argv[0]!=='--apply'||!plan.length)return;
- if(process.env.CURRAGH_TRANSLATION_APPROVED!=='free-plan-confirmed')throw Error('HOLD: separate approval and Free plan verification required');
- const provider=cloudflareProvider(process.env.CF_ACCOUNT_ID||'',process.env.CF_AI_TOKEN||'',fetch,()=>AbortSignal.timeout(30000));
- const result=await translateMissing(sources,catalog,provider);
+ const result=await translateMissing(sources,catalog,approvedProvider());
+ const next=encodeCatalog(result.catalog);
+ for(const p of DATA_PATHS)if(await read(p)!==snapshot[p])throw Error('Concurrent source edit; abort');
  if(await readFile(path,'utf8')!==raw)throw Error('Concurrent translation edit; abort');
  const tmp=path+'.tmp-'+process.pid;
- try{await writeFile(tmp,JSON.stringify(result.catalog,null,2)+'\n',{flag:'wx'});await rename(tmp,path);}finally{await unlink(tmp).catch(()=>{});}
+ try{await writeFile(tmp,next,{flag:'wx'});await rename(tmp,path);}finally{await unlink(tmp).catch(()=>{});}
  console.log(JSON.stringify({translated:result.done,remaining:result.remaining,characters:result.chars}));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1;});

@@ -1,5 +1,5 @@
 'use strict';
-// R35 candidate. No credentials, build server, or external runtime dependencies.
+// R36 candidate. No credentials, build server, or external runtime dependencies.
 (()=>{
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 function validate(d){
@@ -21,6 +21,8 @@ function validate(d){
   if(!Array.isArray(d.menu)){if(d.menu!=null)warnings.push('menu');}else{
     if(d.menu.length>400)warnings.push('menu limit');
     for(const m of d.menu.slice(0,400)){
+      if(m?.hidden===true)continue;
+      if(m?.hidden!=null&&typeof m.hidden!=='boolean'){warnings.push('menu hidden flag');continue;}
       if(!m||!['food','drinks'].includes(m.category)||!Number.isInteger(m.price)||m.price<0||m.price>1000000){warnings.push('menu item');continue;}
       const name=pair(m.name,100,'menu name',true);if(name)x.menu.push({category:m.category,name,price:m.price});
     }
@@ -46,5 +48,5 @@ async function loadContent(){
   for(let i=2;i<7;i++){const v=get(i).items;if(v==null)continue;if(!Array.isArray(v)){warnings.push(paths[i]);continue;}if(v.length>80)warnings.push(paths[i]);for(const item of v.slice(0,80)){menu.push({...item,category:i===6?'food':'drinks'});}}
   return {data:{...base,notice,photos,menu,visit:get(7)},warnings};
 }
-async function start(){try{const result=await loadContent();const d=validate(result.data);d.warnings.push(...result.warnings);apply(d);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R35 content unavailable',e.message);}}
+async function start(){try{const result=await loadContent();const d=validate(result.data);d.warnings.push(...result.warnings);apply(d);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R36 content unavailable',e.message);}}
 start();})();

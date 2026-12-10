@@ -13,6 +13,45 @@
   },
   "content": [
     {
+      "name": "news",
+      "label": "お知らせ・臨時休業",
+      "type": "file",
+      "path": "data/news.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "notice",
+          "type": "object",
+          "label": "お知らせ（空欄で非表示）",
+          "fields": [
+            {
+              "name": "ja",
+              "type": "text",
+              "label": "日本語",
+              "required": false,
+              "options": {
+                "maxlength": 1000
+              }
+            },
+            {
+              "name": "en",
+              "type": "text",
+              "label": "英語",
+              "required": false,
+              "options": {
+                "maxlength": 1000
+              }
+            }
+          ],
+          "description": "臨時休業やイベントのご案内。終了したお知らせは両言語を空欄にして保存してください。"
+        }
+      ]
+    },
+    {
       "name": "store",
       "label": "営業時間・店舗情報",
       "type": "file",
@@ -39,13 +78,19 @@
               "name": "ja",
               "type": "string",
               "label": "日本語",
-              "required": false
+              "required": false,
+              "options": {
+                "maxlength": 160
+              }
             },
             {
               "name": "en",
               "type": "string",
               "label": "英語",
-              "required": false
+              "required": false,
+              "options": {
+                "maxlength": 160
+              }
             }
           ],
           "description": "例：月〜土 18:00〜翌3:00。日本語・英語の両方を更新してください。"
@@ -59,13 +104,19 @@
               "name": "ja",
               "type": "string",
               "label": "日本語",
-              "required": false
+              "required": false,
+              "options": {
+                "maxlength": 100
+              }
             },
             {
               "name": "en",
               "type": "string",
               "label": "英語",
-              "required": false
+              "required": false,
+              "options": {
+                "maxlength": 100
+              }
             }
           ],
           "description": "例：日曜日 / Sunday。臨時休業はお知らせ画面へ。"
@@ -74,7 +125,14 @@
           "name": "phone",
           "type": "string",
           "label": "電話番号",
-          "description": "半角数字とハイフンを使用してください。"
+          "description": "半角数字とハイフンを使用してください。",
+          "options": {
+            "maxlength": 30
+          },
+          "pattern": {
+            "regex": "^(?:[-+0-9() ]*[0-9][-+0-9() ]*)?$",
+            "message": "電話番号は半角数字・ハイフン等で入力してください。"
+          }
         },
         {
           "name": "address",
@@ -85,13 +143,381 @@
               "name": "ja",
               "type": "string",
               "label": "日本語",
-              "required": true
+              "required": true,
+              "options": {
+                "maxlength": 240
+              }
             },
             {
               "name": "en",
               "type": "string",
               "label": "英語",
-              "required": true
+              "required": true,
+              "options": {
+                "maxlength": 240
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "menus",
+      "label": "メニュー・価格変更",
+      "type": "group",
+      "items": [
+        {
+          "name": "beer",
+          "label": "樽生ビール・サイダー",
+          "type": "file",
+          "path": "data/menu-beer.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "items",
+              "type": "object",
+              "label": "商品一覧",
+              "description": "商品名の行を開いて編集し、保存してください。一時的な品切れは「一時非表示」をONにすると、削除せずに掲載を止められます。現在の価格は移転前の参考価格です。",
+              "list": {
+                "max": 80,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{index}. {fields.name.ja} / ¥{fields.price}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "object",
+                  "label": "品名",
+                  "fields": [
+                    {
+                      "name": "ja",
+                      "type": "string",
+                      "label": "商品名（日本語）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    },
+                    {
+                      "name": "en",
+                      "type": "string",
+                      "label": "商品名（英語）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "price",
+                  "type": "number",
+                  "label": "税込価格（円）",
+                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
+                  "required": true,
+                  "options": {
+                    "min": 0,
+                    "max": 1000000
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": "boolean",
+                  "label": "一時非表示（品切れ・提供休止）",
+                  "description": "ONにするとサイトに掲載しません。再開時はOFFに戻してください。",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "whiskey",
+          "label": "アイリッシュウイスキー",
+          "type": "file",
+          "path": "data/menu-whiskey.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "items",
+              "type": "object",
+              "label": "商品一覧",
+              "description": "商品名の行を開いて編集し、保存してください。一時的な品切れは「一時非表示」をONにすると、削除せずに掲載を止められます。現在の価格は移転前の参考価格です。",
+              "list": {
+                "max": 80,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{index}. {fields.name.ja} / ¥{fields.price}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "object",
+                  "label": "品名",
+                  "fields": [
+                    {
+                      "name": "ja",
+                      "type": "string",
+                      "label": "商品名（日本語）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    },
+                    {
+                      "name": "en",
+                      "type": "string",
+                      "label": "商品名（英語）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "price",
+                  "type": "number",
+                  "label": "税込価格（円）",
+                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
+                  "required": true,
+                  "options": {
+                    "min": 0,
+                    "max": 1000000
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": "boolean",
+                  "label": "一時非表示（品切れ・提供休止）",
+                  "description": "ONにするとサイトに掲載しません。再開時はOFFに戻してください。",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cocktails",
+          "label": "カクテル",
+          "type": "file",
+          "path": "data/menu-cocktails.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "items",
+              "type": "object",
+              "label": "商品一覧",
+              "description": "商品名の行を開いて編集し、保存してください。一時的な品切れは「一時非表示」をONにすると、削除せずに掲載を止められます。現在の価格は移転前の参考価格です。",
+              "list": {
+                "max": 80,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{index}. {fields.name.ja} / ¥{fields.price}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "object",
+                  "label": "品名",
+                  "fields": [
+                    {
+                      "name": "ja",
+                      "type": "string",
+                      "label": "商品名（日本語）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    },
+                    {
+                      "name": "en",
+                      "type": "string",
+                      "label": "商品名（英語）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "price",
+                  "type": "number",
+                  "label": "税込価格（円）",
+                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
+                  "required": true,
+                  "options": {
+                    "min": 0,
+                    "max": 1000000
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": "boolean",
+                  "label": "一時非表示（品切れ・提供休止）",
+                  "description": "ONにするとサイトに掲載しません。再開時はOFFに戻してください。",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "soft",
+          "label": "ソフトドリンク（ノンアルコール）",
+          "type": "file",
+          "path": "data/menu-soft.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "items",
+              "type": "object",
+              "label": "商品一覧",
+              "description": "商品名の行を開いて編集し、保存してください。一時的な品切れは「一時非表示」をONにすると、削除せずに掲載を止められます。現在の価格は移転前の参考価格です。",
+              "list": {
+                "max": 80,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{index}. {fields.name.ja} / ¥{fields.price}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "object",
+                  "label": "品名",
+                  "fields": [
+                    {
+                      "name": "ja",
+                      "type": "string",
+                      "label": "商品名（日本語）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    },
+                    {
+                      "name": "en",
+                      "type": "string",
+                      "label": "商品名（英語）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "price",
+                  "type": "number",
+                  "label": "税込価格（円）",
+                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
+                  "required": true,
+                  "options": {
+                    "min": 0,
+                    "max": 1000000
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": "boolean",
+                  "label": "一時非表示（品切れ・提供休止）",
+                  "description": "ONにするとサイトに掲載しません。再開時はOFFに戻してください。",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "food",
+          "label": "フード",
+          "type": "file",
+          "path": "data/menu-food.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "items",
+              "type": "object",
+              "label": "商品一覧",
+              "description": "商品名の行を開いて編集し、保存してください。一時的な品切れは「一時非表示」をONにすると、削除せずに掲載を止められます。現在の価格は移転前の参考価格です。",
+              "list": {
+                "max": 80,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{index}. {fields.name.ja} / ¥{fields.price}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "object",
+                  "label": "品名",
+                  "fields": [
+                    {
+                      "name": "ja",
+                      "type": "string",
+                      "label": "商品名（日本語）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    },
+                    {
+                      "name": "en",
+                      "type": "string",
+                      "label": "商品名（英語）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "price",
+                  "type": "number",
+                  "label": "税込価格（円）",
+                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
+                  "required": true,
+                  "options": {
+                    "min": 0,
+                    "max": 1000000
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": "boolean",
+                  "label": "一時非表示（品切れ・提供休止）",
+                  "description": "ONにするとサイトに掲載しません。再開時はOFFに戻してください。",
+                  "default": false
+                }
+              ]
             }
           ]
         }
@@ -231,336 +657,6 @@
       ]
     },
     {
-      "name": "news",
-      "label": "お知らせ・臨時休業",
-      "type": "file",
-      "path": "data/news.json",
-      "operations": {
-        "create": false,
-        "delete": false,
-        "rename": false
-      },
-      "fields": [
-        {
-          "name": "notice",
-          "type": "object",
-          "label": "お知らせ（空欄で非表示）",
-          "fields": [
-            {
-              "name": "ja",
-              "type": "text",
-              "label": "日本語",
-              "required": false
-            },
-            {
-              "name": "en",
-              "type": "text",
-              "label": "英語",
-              "required": false
-            }
-          ],
-          "description": "臨時休業やイベントのご案内。終了したお知らせは両言語を空欄にして保存してください。"
-        }
-      ]
-    },
-    {
-      "name": "menus",
-      "label": "メニュー・価格",
-      "type": "group",
-      "items": [
-        {
-          "name": "beer",
-          "label": "樽生ビール・サイダー",
-          "type": "file",
-          "path": "data/menu-beer.json",
-          "operations": {
-            "create": false,
-            "delete": false,
-            "rename": false
-          },
-          "fields": [
-            {
-              "name": "items",
-              "type": "object",
-              "label": "商品一覧",
-              "description": "変更したい商品だけ開いて編集。品名・価格を確認して保存してください（現在は移転前の仮価格）。",
-              "list": {
-                "max": 80,
-                "collapsible": {
-                  "collapsed": true,
-                  "summary": "{fields.name.ja} / ¥{fields.price}"
-                }
-              },
-              "fields": [
-                {
-                  "name": "name",
-                  "type": "object",
-                  "label": "品名",
-                  "fields": [
-                    {
-                      "name": "ja",
-                      "type": "string",
-                      "label": "日本語",
-                      "required": true
-                    },
-                    {
-                      "name": "en",
-                      "type": "string",
-                      "label": "英語",
-                      "required": true
-                    }
-                  ]
-                },
-                {
-                  "name": "price",
-                  "type": "number",
-                  "label": "税込価格（円）",
-                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
-                  "required": true,
-                  "options": {
-                    "min": 0,
-                    "max": 1000000
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "whiskey",
-          "label": "アイリッシュウイスキー",
-          "type": "file",
-          "path": "data/menu-whiskey.json",
-          "operations": {
-            "create": false,
-            "delete": false,
-            "rename": false
-          },
-          "fields": [
-            {
-              "name": "items",
-              "type": "object",
-              "label": "商品一覧",
-              "description": "変更したい商品だけ開いて編集。品名・価格を確認して保存してください（現在は移転前の仮価格）。",
-              "list": {
-                "max": 80,
-                "collapsible": {
-                  "collapsed": true,
-                  "summary": "{fields.name.ja} / ¥{fields.price}"
-                }
-              },
-              "fields": [
-                {
-                  "name": "name",
-                  "type": "object",
-                  "label": "品名",
-                  "fields": [
-                    {
-                      "name": "ja",
-                      "type": "string",
-                      "label": "日本語",
-                      "required": true
-                    },
-                    {
-                      "name": "en",
-                      "type": "string",
-                      "label": "英語",
-                      "required": true
-                    }
-                  ]
-                },
-                {
-                  "name": "price",
-                  "type": "number",
-                  "label": "税込価格（円）",
-                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
-                  "required": true,
-                  "options": {
-                    "min": 0,
-                    "max": 1000000
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "cocktails",
-          "label": "カクテル",
-          "type": "file",
-          "path": "data/menu-cocktails.json",
-          "operations": {
-            "create": false,
-            "delete": false,
-            "rename": false
-          },
-          "fields": [
-            {
-              "name": "items",
-              "type": "object",
-              "label": "商品一覧",
-              "description": "変更したい商品だけ開いて編集。品名・価格を確認して保存してください（現在は移転前の仮価格）。",
-              "list": {
-                "max": 80,
-                "collapsible": {
-                  "collapsed": true,
-                  "summary": "{fields.name.ja} / ¥{fields.price}"
-                }
-              },
-              "fields": [
-                {
-                  "name": "name",
-                  "type": "object",
-                  "label": "品名",
-                  "fields": [
-                    {
-                      "name": "ja",
-                      "type": "string",
-                      "label": "日本語",
-                      "required": true
-                    },
-                    {
-                      "name": "en",
-                      "type": "string",
-                      "label": "英語",
-                      "required": true
-                    }
-                  ]
-                },
-                {
-                  "name": "price",
-                  "type": "number",
-                  "label": "税込価格（円）",
-                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
-                  "required": true,
-                  "options": {
-                    "min": 0,
-                    "max": 1000000
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "soft",
-          "label": "ノンアルコール",
-          "type": "file",
-          "path": "data/menu-soft.json",
-          "operations": {
-            "create": false,
-            "delete": false,
-            "rename": false
-          },
-          "fields": [
-            {
-              "name": "items",
-              "type": "object",
-              "label": "商品一覧",
-              "description": "変更したい商品だけ開いて編集。品名・価格を確認して保存してください（現在は移転前の仮価格）。",
-              "list": {
-                "max": 80,
-                "collapsible": {
-                  "collapsed": true,
-                  "summary": "{fields.name.ja} / ¥{fields.price}"
-                }
-              },
-              "fields": [
-                {
-                  "name": "name",
-                  "type": "object",
-                  "label": "品名",
-                  "fields": [
-                    {
-                      "name": "ja",
-                      "type": "string",
-                      "label": "日本語",
-                      "required": true
-                    },
-                    {
-                      "name": "en",
-                      "type": "string",
-                      "label": "英語",
-                      "required": true
-                    }
-                  ]
-                },
-                {
-                  "name": "price",
-                  "type": "number",
-                  "label": "税込価格（円）",
-                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
-                  "required": true,
-                  "options": {
-                    "min": 0,
-                    "max": 1000000
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "food",
-          "label": "フード",
-          "type": "file",
-          "path": "data/menu-food.json",
-          "operations": {
-            "create": false,
-            "delete": false,
-            "rename": false
-          },
-          "fields": [
-            {
-              "name": "items",
-              "type": "object",
-              "label": "商品一覧",
-              "description": "変更したい商品だけ開いて編集。品名・価格を確認して保存してください（現在は移転前の仮価格）。",
-              "list": {
-                "max": 80,
-                "collapsible": {
-                  "collapsed": true,
-                  "summary": "{fields.name.ja} / ¥{fields.price}"
-                }
-              },
-              "fields": [
-                {
-                  "name": "name",
-                  "type": "object",
-                  "label": "品名",
-                  "fields": [
-                    {
-                      "name": "ja",
-                      "type": "string",
-                      "label": "日本語",
-                      "required": true
-                    },
-                    {
-                      "name": "en",
-                      "type": "string",
-                      "label": "英語",
-                      "required": true
-                    }
-                  ]
-                },
-                {
-                  "name": "price",
-                  "type": "number",
-                  "label": "税込価格（円）",
-                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
-                  "required": true,
-                  "options": {
-                    "min": 0,
-                    "max": 1000000
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "photos",
       "label": "店舗写真・掲載許可",
       "type": "file",
@@ -591,20 +687,29 @@
                   "name": "ja",
                   "type": "string",
                   "label": "日本語",
-                  "required": false
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  }
                 },
                 {
                   "name": "en",
                   "type": "string",
                   "label": "英語",
-                  "required": false
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  }
                 }
               ]
             },
             {
               "name": "credit",
               "type": "string",
-              "label": "撮影者・出典"
+              "label": "撮影者・出典",
+              "options": {
+                "maxlength": 160
+              }
             },
             {
               "name": "approved",
@@ -634,20 +739,29 @@
                   "name": "ja",
                   "type": "string",
                   "label": "日本語",
-                  "required": false
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  }
                 },
                 {
                   "name": "en",
                   "type": "string",
                   "label": "英語",
-                  "required": false
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  }
                 }
               ]
             },
             {
               "name": "credit",
               "type": "string",
-              "label": "撮影者・出典"
+              "label": "撮影者・出典",
+              "options": {
+                "maxlength": 160
+              }
             },
             {
               "name": "approved",
@@ -677,20 +791,29 @@
                   "name": "ja",
                   "type": "string",
                   "label": "日本語",
-                  "required": false
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  }
                 },
                 {
                   "name": "en",
                   "type": "string",
                   "label": "英語",
-                  "required": false
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  }
                 }
               ]
             },
             {
               "name": "credit",
               "type": "string",
-              "label": "撮影者・出典"
+              "label": "撮影者・出典",
+              "options": {
+                "maxlength": 160
+              }
             },
             {
               "name": "approved",

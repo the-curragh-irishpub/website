@@ -1,0 +1,191 @@
+media:
+  input: assets/photos
+  output: /assets/photos
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  maxsize: 2MB
+  rename: safe
+content:
+- name: store
+  label: 店舗情報・メニュー・写真
+  type: file
+  path: content.json
+  fields:
+  - name: schema
+    type: number
+    label: 形式バージョン
+    readonly: true
+  - name: address
+    type: object
+    label: 所在地
+    fields:
+    - name: ja
+      type: string
+      label: 日本語
+      required: true
+    - name: en
+      type: string
+      label: 英語
+      required: true
+  - name: hours
+    type: object
+    label: 営業時間
+    fields:
+    - name: ja
+      type: string
+      label: 日本語
+      required: false
+    - name: en
+      type: string
+      label: 英語
+      required: false
+  - name: holiday
+    type: object
+    label: 定休日
+    fields:
+    - name: ja
+      type: string
+      label: 日本語
+      required: false
+    - name: en
+      type: string
+      label: 英語
+      required: false
+  - name: phone
+    type: string
+    label: 電話番号
+  - name: notice
+    type: object
+    label: お知らせ（空欄で非表示）
+    fields:
+    - name: ja
+      type: text
+      label: 日本語
+      required: false
+    - name: en
+      type: text
+      label: 英語
+      required: false
+  - name: menu
+    type: object
+    label: メニュー
+    list:
+      max: 80
+    fields:
+    - name: category
+      type: select
+      label: 分類
+      required: true
+      options:
+        values:
+        - name: drinks
+          label: ドリンク
+        - name: food
+          label: フード
+    - name: name
+      type: object
+      label: 品名
+      fields:
+      - name: ja
+        type: string
+        label: 日本語
+        required: true
+      - name: en
+        type: string
+        label: 英語
+        required: true
+    - name: price
+      type: number
+      label: 税込価格（円）
+      required: true
+      options:
+        min: 0
+        max: 1000000
+  - name: photos
+    type: object
+    label: 写真（公開許可済みの素材だけアップロード）
+    fields:
+    - name: interior
+      type: object
+      label: 店内・カウンター
+      fields:
+      - name: path
+        type: image
+        label: 写真
+        description: アップロード時点で公開されます。店主の利用許可済み素材のみ。
+      - name: alt
+        type: object
+        label: 写真の説明
+        fields:
+        - name: ja
+          type: string
+          label: 日本語
+          required: false
+        - name: en
+          type: string
+          label: 英語
+          required: false
+      - name: credit
+        type: string
+        label: 撮影者・出典
+      - name: approved
+        type: boolean
+        label: 公開・加工許可確認済み
+        default: false
+    - name: drinks
+      type: object
+      label: ドリンク
+      fields:
+      - name: path
+        type: image
+        label: 写真
+        description: アップロード時点で公開されます。店主の利用許可済み素材のみ。
+      - name: alt
+        type: object
+        label: 写真の説明
+        fields:
+        - name: ja
+          type: string
+          label: 日本語
+          required: false
+        - name: en
+          type: string
+          label: 英語
+          required: false
+      - name: credit
+        type: string
+        label: 撮影者・出典
+      - name: approved
+        type: boolean
+        label: 公開・加工許可確認済み
+        default: false
+    - name: entrance
+      type: object
+      label: 入口・看板
+      fields:
+      - name: path
+        type: image
+        label: 写真
+        description: アップロード時点で公開されます。店主の利用許可済み素材のみ。
+      - name: alt
+        type: object
+        label: 写真の説明
+        fields:
+        - name: ja
+          type: string
+          label: 日本語
+          required: false
+        - name: en
+          type: string
+          label: 英語
+          required: false
+      - name: credit
+        type: string
+        label: 撮影者・出典
+      - name: approved
+        type: boolean
+        label: 公開・加工許可確認済み
+        default: false

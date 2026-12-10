@@ -58,8 +58,8 @@ if(require.main===module){
  const root=fs.realpathSync(path.resolve(__dirname,'..'));
  const [type,batchPath,out,...extra]=process.argv.slice(2);
  if(!['store','ui'].includes(type)||!batchPath||extra.length)throw Error('Usage: node tools/plan-pending-import.cjs store|ui INPUT_JSON [NEW_OUTPUT_DIRECTORY_OUTSIDE_REPO]');
- const hashes={};const read=p=>{const f=path.join(root,p);if(fs.realpathSync(f)!==f||!fs.lstatSync(f).isFile())throw Error('Unsafe input '+p);const b=fs.readFileSync(f);if(b.length>8000000)throw Error('Oversized input '+p);hashes[p]=crypto.createHash('sha256').update(b).digest('hex');return JSON.parse(b.toString('utf8'));};
- const raw=fs.readFileSync(batchPath);if(raw.length>8000000)throw Error('Oversized batch');
+ const hashes={},cache=new Map();const read=p=>{if(cache.has(p))return cache.get(p);const f=path.join(root,p);if(fs.realpathSync(f)!==f||!fs.lstatSync(f).isFile())throw Error('Unsafe input '+p);const b=fs.readFileSync(f);if(b.length>8000000)throw Error('Oversized input '+p);hashes[p]=crypto.createHash('sha256').update(b).digest('hex');const v=JSON.parse(b.toString('utf8'));cache.set(p,v);return v;};
+ if(!fs.statSync(batchPath).isFile())throw Error('Batch must be a file');const raw=fs.readFileSync(batchPath);if(raw.length>8000000)throw Error('Oversized batch');
  const batch=JSON.parse(raw.toString('utf8')),clean=sanitize(read);
  const rows=buildRows(p=>Object.hasOwn(clean,p)?clean[p]:read(p));
  const current=read(type==='ui'?'data/ui-approvals.json':'data/translation-reviews.json');

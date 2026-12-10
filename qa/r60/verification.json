@@ -1,0 +1,24 @@
+{
+  "scope": "V8 exact modules with R59 sanitized store data and current dictionaries; generated HTML readback; not browser",
+  "preflight": {
+    "passed": 15,
+    "total": 15
+  },
+  "readback": {
+    "passed": 12,
+    "total": 12
+  },
+  "counts": {
+    "store": 396,
+    "ui": 390,
+    "total": 786,
+    "approved": 0
+  },
+  "notes": [
+    "initial module stub undefined; corrected before generation",
+    "store rows reused from R55 and checked exact against recomputed R59 inventory",
+    "old full UI batch rejected atomically",
+    "no canonical write",
+    "new site runner unexecuted"
+  ]
+}

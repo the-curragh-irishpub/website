@@ -1,5 +1,5 @@
 'use strict';
-// R46 structured store fields. No credentials, build server, or external runtime dependencies.
+// R47 event and special opening hours. No credentials, build server, or external runtime dependencies.
 (()=>{
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 function validate(d){
@@ -93,6 +93,74 @@ function displayDate(iso,lang){
  return new Intl.DateTimeFormat(LOCALE_MAP[lang],{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(t);
 }
 
+// R47: local calendar dates and explicitly day-spanning times, no machine translation.
+const scheduleLabels={
+ ja:{heading:'臨時休業・特別営業',closed:'臨時休業',special:'特別営業',priority:'記載の日付は通常営業時間より優先します。',unknown:'臨時営業情報は店舗にご確認ください。',time:'日本時間'},
+ en:{heading:'Changes to opening hours',closed:'Closed',special:'Special opening hours',priority:'These dates take precedence over regular opening hours.',unknown:'Please contact the pub to confirm any changes to opening hours.',time:'JST'},
+ 'zh-Hans':{heading:'临时停业与特别营业',closed:'临时停业',special:'特别营业时间',priority:'所列日期以本公告为准。',unknown:'临时营业安排请向酒吧确认。',time:'日本时间'},
+ ko:{heading:'임시 휴무·특별 영업',closed:'임시 휴무',special:'특별 영업시간',priority:'기재된 날짜에는 이 안내가 정규 영업시간보다 우선합니다.',unknown:'임시 영업시간은 매장에 문의해 주세요.',time:'일본 시간'},
+ pt:{heading:'Alterações ao horário',closed:'Fechado',special:'Horário especial',priority:'Nestes dias, este aviso prevalece sobre o horário habitual.',unknown:'Confirme com o pub eventuais alterações ao horário.',time:'JST'},
+ fr:{heading:'Horaires exceptionnels',closed:'Fermeture exceptionnelle',special:'Horaires exceptionnels',priority:'Pour ces dates, cet avis prévaut sur les horaires habituels.',unknown:'Veuillez confirmer les horaires exceptionnels auprès du pub.',time:'JST'},
+ de:{heading:'Abweichende Öffnungszeiten',closed:'Geschlossen',special:'Besondere Öffnungszeiten',priority:'An diesen Tagen gelten diese Angaben statt der regulären Öffnungszeiten.',unknown:'Bitte erkundigen Sie sich beim Pub nach abweichenden Öffnungszeiten.',time:'JST'}
+};
+function calendarDate(x){
+ if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x)||x<'2000-01-01'||x>'2100-12-31')return null;
+ const t=new Date(x+'T00:00:00Z');return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===x?x:null;
+}
+function tokyoDate(now){
+ const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+ const get=k=>p.find(x=>x.type===k).value;return get('year')+'-'+get('month')+'-'+get('day');
+}
+function followingDate(iso){const t=new Date(iso+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+1);return t.toISOString().slice(0,10);}
+function timeRange(x,required=false){
+ const a=x.startTime,b=x.endTime,n=x.nextDay;
+ const empty=v=>v===undefined||v===null||v==='';
+ const time=v=>typeof v==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v);
+ const min=v=>Number(v.slice(0,2))*60+Number(v.slice(3));
+ if(!empty(n)&&typeof n!=='boolean')return null;
+ if(empty(a)&&empty(b))return required||n===true?null:{start:'',end:'',nextDay:false};
+ if(!time(a))return null;
+ if(empty(b))return required||n===true?null:{start:a,end:'',nextDay:false};
+ if(!time(b))return null;
+ const len=min(b)-min(a)+(n===true?1440:0);if(len<=0||len>1440)return null;
+ return {start:a,end:b,nextDay:n===true};
+}
+function formatTimeRange(range,lang){
+ if(!range?.start||!Object.hasOwn(STRUCT_LOCALES,lang))return '';
+ const l=STRUCT_LOCALES[lang],before=['ja','zh-Hans','ko'].includes(lang);
+ return range.start+(range.end?l.range+(range.nextDay&&before?l.next:'')+range.end+(range.nextDay&&!before?l.next:''):'')+' ('+scheduleLabels[lang].time+')';
+}
+function validSpecialHours(data,now=new Date()){
+ const warnings=[],items=[],today=tokyoDate(now),seen=new Map(),badDates=new Set();
+ if(!data||typeof data!=='object'||Array.isArray(data)||data.items!=null&&!Array.isArray(data.items))return {items,warnings:['special hours unavailable']};
+ const rows=data.items??[];
+ if(rows.length>50)warnings.push('special hours limit');
+ for(const x of rows.slice(0,50)){
+  if(x?.hidden===true)continue;
+  const date=calendarDate(x?.date);
+  if(!date){warnings.push('special date');continue;}
+  // An overnight special remains visible through the following Japan calendar day.
+  const endDate=x?.kind==='特別営業'&&x.nextDay===true?followingDate(date):date;
+  if(endDate<today)continue;
+  if(seen.has(date)){badDates.add(date);warnings.push('duplicate special date');continue;}
+  seen.set(date,true);
+  if(!x||x.hidden!=null&&x.hidden!==false||!['臨時休業','特別営業'].includes(x.kind)){warnings.push('special type');badDates.add(date);continue;}
+  const range=x.kind==='特別営業'?timeRange(x,true):null;
+  if(x.kind==='特別営業'&&!range){warnings.push('special hours');badDates.add(date);continue;}
+  items.push({date,kind:x.kind==='臨時休業'?'closed':'special',range});
+ }
+ return {items:items.filter(x=>!badDates.has(x.date)).sort((a,b)=>a.date.localeCompare(b.date)),warnings};
+}
+function renderSpecialHours(special){
+ const section=$('#special-hours'),list=$('#special-hours-list');list.replaceChildren();
+ const label=(tag,key)=>{const n=element(tag,scheduleLabels.ja[key]);n.dataset.scheduleLabel=key;return n;};
+ for(const x of special.items){const a=element('article');a.className='special-card';const t=element('time',x.date);t.dateTime=x.date;t.dataset.eventDate=x.date;a.append(t,label('h3',x.kind));
+  if(x.range){const time=element('p');time.dataset.scheduleRange=JSON.stringify(x.range);time.textContent=formatTimeRange(x.range,'ja');a.append(time);}list.append(a);}
+ if(special.items.length)list.append(label('p','priority'));
+ if(special.warnings.length)list.append(label('p','unknown'));
+ section.hidden=!special.items.length&&!special.warnings.length;
+}
+
 const localeCodes=['ja','en','zh-Hans','ko','pt','fr','de'];
 let activeLanguage='ja',translationCatalog={};
 function translated(catalog,source,lang){if(lang==="ja")return source;const v=Object.hasOwn(catalog,source)?catalog[source]?.[lang]:null;return typeof v==="string"&&v.trim()&&v.length<=5000?v:null;}
@@ -112,6 +180,8 @@ function renderLanguage(lang){
  for(const im of all('[data-alt-ja]')){const source=im.dataset.altJa,t=translated(translationCatalog,source,lang);im.alt=t??source;if(lang!=='ja'&&source&&!t&&!im.closest('[hidden]'))incomplete=true;}
  for(const e of all('[data-price-jpy]')){const n=Number(e.dataset.priceJpy);e.textContent=moneyJPY(n,lang)??'';e.title=STRUCT_LOCALES[lang].tax;}
  for(const e of all('time[data-event-date]'))e.textContent=displayDate(e.dataset.eventDate,lang)??e.dataset.eventDate;
+ for(const e of all('[data-schedule-label]'))e.textContent=scheduleLabels[lang][e.dataset.scheduleLabel];
+ for(const e of all('[data-schedule-range]'))e.textContent=formatTimeRange(JSON.parse(e.dataset.scheduleRange),lang);
  const note=$('#translation-note');if(note){note.textContent=missingNotes[lang];note.hidden=!incomplete||lang==='ja';}
  const selector=$('#language');if(selector)selector.value=lang;
 }
@@ -124,15 +194,16 @@ function validExtras(events,links){
  function date(x){if(!x)return "";if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x))return null;const t=new Date(x+"T00:00:00Z");return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===x?x:null;}
  const rows=x=>Array.isArray(x?.items)?x.items.slice(0,50):[];
  const visible=x=>x&&typeof x==="object"&&(x.hidden===undefined||x.hidden===false);
- const a=rows(events).filter(visible).flatMap(x=>{const title=str(x.title,120),d=date(x.date);if(!title||d===null)return [];return [{title,date:d,schedule:str(x.schedule,120),description:str(x.description,1000),url:https(x.url)}];});
+ const warnings=[];
+ const a=rows(events).filter(visible).flatMap(x=>{const title=str(x.title,120),d=date(x.date),range=timeRange(x);if(!title||d===null||!range){warnings.push('event date or time');return [];}return [{title,date:d,range,schedule:str(x.schedule,120),description:str(x.description,1000),url:https(x.url)}];});
  const b=rows(links).filter(visible).flatMap(x=>{const title=str(x.title,100),url=https(x.url);return title&&url?[{title,url,description:str(x.description,240)}]:[];});
- return {events:a,links:b};
+ return {events:a,links:b,warnings};
 }
 function renderExtras(extras){
  const pair=(tag,ja)=>{const node=element(tag),a=element("span",ja),b=element("span",ja);a.dataset.lang="ja";b.dataset.lang="en";a.dataset.dynamic="1";b.dataset.dynamic="1";node.append(a,b);return node;};
  const link=(url,label)=>{const a=pair("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.className="external-link";return a;};
  const eventBox=$("#event-list"),linkBox=$("#external-list");eventBox.replaceChildren();linkBox.replaceChildren();
- for(const e of extras.events){const a=element("article");a.className="event-card";a.append(pair("h3",e.title));if(e.date){const t=element("time",e.date);t.dateTime=e.date;t.dataset.eventDate=e.date;a.append(t);}if(e.schedule)a.append(pair("p",e.schedule));if(e.description)a.append(pair("p",e.description));if(e.url)a.append(link(e.url,"イベント詳細"));eventBox.append(a);}
+ for(const e of extras.events){const a=element("article");a.className="event-card";a.append(pair("h3",e.title));if(e.date){const t=element("time",e.date);t.dateTime=e.date;t.dataset.eventDate=e.date;a.append(t);}if(e.range.start){const t=element('p',formatTimeRange(e.range,'ja'));t.dataset.scheduleRange=JSON.stringify(e.range);a.append(t);}if(e.schedule)a.append(pair("p",e.schedule));if(e.description)a.append(pair("p",e.description));if(e.url)a.append(link(e.url,"イベント詳細"));eventBox.append(a);}
  for(const l of extras.links){const a=element("article");a.className="link-card";a.append(link(l.url,l.title));if(l.description)a.append(pair("p",l.description));linkBox.append(a);}
  $("#events").hidden=extras.events.length===0;$("#external-links").hidden=extras.links.length===0;const nav=$("#events-nav");if(nav)nav.hidden=extras.events.length===0;
 }
@@ -172,20 +243,21 @@ function resolveStoreFields(data,settings){
 async function loadContent(){
   async function read(path){const r=await fetch('./'+path,{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('content too large');const v=JSON.parse(raw);if(!v||typeof v!=='object'||Array.isArray(v))throw Error('invalid content object');return v;}
   const basePromise=read('content.json');
-  const paths=['data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json','data/store-fields.json'];
+  const paths=['data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json','data/store-fields.json','data/special-hours.json'];
   const [baseResult,...outcomes]=await Promise.allSettled([basePromise,...paths.map(read)]);if(baseResult.status!=='fulfilled')throw baseResult.reason;const base=baseResult.value;if(base.schema!==1)throw Error('invalid schema');const warnings=[];
   const get=i=>{if(outcomes[i].status==='fulfilled')return outcomes[i].value;warnings.push(paths[i]);return {};};
   const notice=get(0).notice??{},photos=get(1),menu=[];
   for(let i=2;i<7;i++){const v=get(i).items;if(v==null)continue;if(!Array.isArray(v)){warnings.push(paths[i]);continue;}if(v.length>80)warnings.push(paths[i]);for(const item of v.slice(0,80)){menu.push({...item,category:i===6?'food':'drinks'});}}
   const resolved=resolveStoreFields({...base,notice,photos,menu,visit:get(7),extras:validExtras(get(8),get(9))},get(10));
-  return {data:resolved.data,warnings:[...warnings,...resolved.warnings]};
+  const special=validSpecialHours(outcomes[11].status==='fulfilled'?outcomes[11].value:null);
+  return {data:{...resolved.data,special},warnings:[...warnings,...resolved.warnings,...resolved.data.extras.warnings,...special.warnings]};
 }
 async function loadTranslations(){
  try{const r=await fetch('./data/i18n-reviewed.json',{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('catalog too large');const v=JSON.parse(raw);if(v.version!==1||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid catalog');translationCatalog=v.entries;return true;}catch(e){console.warn('Translation catalog unavailable',e.message);return false;}
 }
 async function start(){
  const [result,translation]=await Promise.allSettled([loadContent(),loadTranslations()]);
- try{if(result.status!=='fulfilled')throw result.reason;const value=result.value,d=validate(value.data);d.warnings.push(...value.warnings);if(translation.status!=='fulfilled'||!translation.value)d.warnings.push('translation catalog');apply(d);renderExtras(value.data.extras);renderLanguage(activeLanguage);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}
- catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R46 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
+ try{if(result.status!=='fulfilled')throw result.reason;const value=result.value,d=validate(value.data);d.warnings.push(...value.warnings);if(translation.status!=='fulfilled'||!translation.value)d.warnings.push('translation catalog');apply(d);renderExtras(value.data.extras);renderSpecialHours(value.data.special);renderLanguage(activeLanguage);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}
+ catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R47 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
 }
 start();})();

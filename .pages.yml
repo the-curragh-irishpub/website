@@ -14,7 +14,7 @@
   "content": [
     {
       "name": "news",
-      "label": "お知らせ・臨時休業",
+      "label": "お知らせ・自由記述",
       "type": "file",
       "path": "data/news.json",
       "operations": {
@@ -50,6 +50,97 @@
             }
           ],
           "description": "臨時休業やイベントのご案内。終了したお知らせは日本語を空欄にして保存してください。 日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+        }
+      ]
+    },
+    {
+      "name": "special-hours",
+      "label": "臨時休業・特別営業",
+      "type": "file",
+      "path": "data/special-hours.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "items",
+          "type": "object",
+          "label": "臨時営業カレンダー",
+          "description": "同じ日付に1件だけ登録してください。過去日付はサイトから自動非表示（翌日終了の場合は翌日まで）。",
+          "list": {
+            "max": 50,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{fields.date} / {fields.kind}"
+            }
+          },
+          "fields": [
+            {
+              "name": "date",
+              "type": "date",
+              "label": "対象日（日本時間）",
+              "required": true,
+              "default": "",
+              "options": {
+                "format": "yyyy-MM-dd"
+              }
+            },
+            {
+              "name": "kind",
+              "type": "select",
+              "label": "営業区分",
+              "required": true,
+              "options": {
+                "values": [
+                  "臨時休業",
+                  "特別営業"
+                ]
+              }
+            },
+            {
+              "name": "startTime",
+              "type": "string",
+              "label": "開店時刻（特別営業のみ）",
+              "required": false,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記にしてください。"
+              },
+              "options": {
+                "maxlength": 5
+              },
+              "description": "未定の場合は空欄にしてください。"
+            },
+            {
+              "name": "endTime",
+              "type": "string",
+              "label": "閉店時刻（特別営業のみ）",
+              "required": false,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記にしてください。"
+              },
+              "options": {
+                "maxlength": 5
+              },
+              "description": "未定の場合は空欄にしてください。"
+            },
+            {
+              "name": "nextDay",
+              "type": "boolean",
+              "label": "終了は翌日",
+              "default": false,
+              "description": "深夜0時を過ぎる場合だけON。"
+            },
+            {
+              "name": "hidden",
+              "type": "boolean",
+              "label": "一時非表示",
+              "default": false
+            }
+          ]
         }
       ]
     },
@@ -95,13 +186,49 @@
               }
             },
             {
+              "name": "startTime",
+              "type": "string",
+              "label": "開始時刻（日本時間）",
+              "required": false,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記にしてください。"
+              },
+              "options": {
+                "maxlength": 5
+              },
+              "description": "未定の場合は空欄にしてください。"
+            },
+            {
+              "name": "endTime",
+              "type": "string",
+              "label": "終了時刻（日本時間）",
+              "required": false,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記にしてください。"
+              },
+              "options": {
+                "maxlength": 5
+              },
+              "description": "未定の場合は空欄にしてください。"
+            },
+            {
+              "name": "nextDay",
+              "type": "boolean",
+              "label": "終了は翌日",
+              "default": false,
+              "description": "深夜0時を過ぎる場合だけON。"
+            },
+            {
               "name": "schedule",
               "type": "string",
-              "label": "時刻・定例開催の説明（日本語）",
+              "label": "定例開催・補足（日本語）",
               "required": false,
               "options": {
                 "maxlength": 120
-              }
+              },
+              "description": "定例開催や補足だけ記入。時刻が決まっていれば上の専用欄に入力してください。"
             },
             {
               "name": "description",

@@ -1,5 +1,5 @@
 'use strict';
-// R48 event hours with conservative cross-date conflict handling. No credentials, build server, or external runtime dependencies.
+// R49 manual translation review and exact-source approval. No credentials, build server, or external runtime dependencies.
 (()=>{
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 function validate(d){
@@ -270,12 +270,44 @@ async function loadContent(){
   const special=validSpecialHours(outcomes[11].status==='fulfilled'?outcomes[11].value:null);
   return {data:{...resolved.data,special},warnings:[...warnings,...resolved.warnings,...resolved.data.extras.warnings,...special.warnings]};
 }
+// R49: exact source + individual language approval; pending/rejected/duplicate blocks draft fallback.
+function mergeTranslationReviews(base,review){
+ const langKeys=['en','zh-Hans','ko','pt','fr','de'];
+ const plain=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!plain(base)||base.version!==1||!plain(base.entries)||!plain(review)||review.version!==1||!Array.isArray(review.items)||review.items.length>2000)throw Error('invalid review catalog');
+ const entries=Object.create(null),seen=new Set(),warnings=[];
+ const validText=x=>typeof x==='string'&&x.trim().length>0&&x.length<=5000;
+ for(const [source,values] of Object.entries(base.entries)){
+  if(!validText(source)||!plain(values))continue;
+  const row=Object.create(null);for(const lang of langKeys)if(validText(values[lang]))row[lang]=values[lang];entries[source]=row;
+ }
+ for(const x of review.items){
+  if(!plain(x)||!validText(x.source)||x.source!==x.source.trim()||!langKeys.includes(x.language)){
+   warnings.push('invalid review key');continue;
+  }
+  const source=x.source,lang=x.language,key=JSON.stringify([source,lang]);
+  if(!Object.hasOwn(entries,source))entries[source]=Object.create(null);
+  delete entries[source][lang];
+  if(seen.has(key)){warnings.push('duplicate review key');continue;}
+  seen.add(key);
+  if(x.status==='承認済み'&&validText(x.translation))entries[source][lang]=x.translation.trim();
+  else if(!['確認待ち','差し戻し'].includes(x.status))warnings.push('invalid review status or translation');
+ }
+ return {entries,warnings};
+}
 async function loadTranslations(){
- try{const r=await fetch('./data/i18n-reviewed.json',{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('catalog too large');const v=JSON.parse(raw);if(v.version!==1||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid catalog');translationCatalog=v.entries;return true;}catch(e){console.warn('Translation catalog unavailable',e.message);return false;}
+ translationCatalog=Object.create(null);
+ try{
+  async function read(path){const r=await fetch('./'+path,{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>1500000)throw Error('catalog too large');return JSON.parse(raw);}
+  const [base,review]=await Promise.all([read('data/i18n-reviewed.json'),read('data/translation-reviews.json')]);
+  const merged=mergeTranslationReviews(base,review);translationCatalog=merged.entries;
+  if(merged.warnings.length)console.warn('Translation reviews need attention',merged.warnings);
+  return !merged.warnings.length;
+ }catch(e){console.warn('Translation catalog unavailable',e.message);return false;}
 }
 async function start(){
  const [result,translation]=await Promise.allSettled([loadContent(),loadTranslations()]);
  try{if(result.status!=='fulfilled')throw result.reason;const value=result.value,d=validate(value.data);d.warnings.push(...value.warnings);if(translation.status!=='fulfilled'||!translation.value)d.warnings.push('translation catalog');apply(d);renderExtras(value.data.extras);renderSpecialHours(value.data.special);renderLanguage(activeLanguage);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}
- catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R48 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
+ catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R49 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
 }
 start();})();

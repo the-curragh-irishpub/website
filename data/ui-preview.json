@@ -392,30 +392,6 @@
         "de": "Vorläufige Liste auf Grundlage der Karte am früheren Standort. Aktuelles Angebot und Preise sind noch nicht bestätigt. Die Aktualisierung erfolgt nach Bestätigung durch den Inhaber."
       }
     },
-    "ui-34": {
-      "source": "ドリンク",
-      "kind": "text",
-      "translations": {
-        "en": "Drinks",
-        "zh-Hans": "饮品",
-        "ko": "음료",
-        "pt": "Bebidas",
-        "fr": "Boissons",
-        "de": "Getränke"
-      }
-    },
-    "ui-35": {
-      "source": "ビール、ウイスキーなどの現行ラインナップを確認予定。",
-      "kind": "text",
-      "translations": {
-        "en": "Current beer, whiskey and other selections to be confirmed.",
-        "zh-Hans": "啤酒、威士忌等当前品种待确认。",
-        "ko": "맥주, 위스키 등의 현재 구색은 확인 예정입니다.",
-        "pt": "Seleção atual de cervejas, uísques e outras bebidas a confirmar.",
-        "fr": "Sélection actuelle de bières, whiskies et autres boissons à confirmer.",
-        "de": "Aktuelle Auswahl an Bier, Whiskey und weiteren Getränken noch zu bestätigen."
-      }
-    },
     "ui-36": {
       "source": "フード",
       "kind": "text",
@@ -750,6 +726,78 @@
         "pt": "Foto indisponível",
         "fr": "Photo indisponible",
         "de": "Foto nicht verfügbar"
+      }
+    },
+    "ui-70": {
+      "source": "樽生ビール・サイダー",
+      "kind": "text",
+      "translations": {
+        "en": "Draft beer & cider",
+        "zh-Hans": "生啤酒与苹果酒",
+        "ko": "생맥주·사이더",
+        "pt": "Chope e sidra",
+        "fr": "Bières pression et cidres",
+        "de": "Fassbier und Cider"
+      }
+    },
+    "ui-71": {
+      "source": "アイリッシュウイスキー",
+      "kind": "text",
+      "translations": {
+        "en": "Irish whiskey",
+        "zh-Hans": "爱尔兰威士忌",
+        "ko": "아이리시 위스키",
+        "pt": "Uísque irlandês",
+        "fr": "Whiskey irlandais",
+        "de": "Irischer Whiskey"
+      }
+    },
+    "ui-72": {
+      "source": "カクテル",
+      "kind": "text",
+      "translations": {
+        "en": "Cocktails",
+        "zh-Hans": "鸡尾酒",
+        "ko": "칵테일",
+        "pt": "Coquetéis",
+        "fr": "Cocktails",
+        "de": "Cocktails"
+      }
+    },
+    "ui-73": {
+      "source": "ノンアルコール・ソフトドリンク",
+      "kind": "text",
+      "translations": {
+        "en": "Alcohol-free & soft drinks",
+        "zh-Hans": "无酒精饮品与软饮",
+        "ko": "무알코올·소프트드링크",
+        "pt": "Bebidas sem álcool e refrigerantes",
+        "fr": "Boissons sans alcool",
+        "de": "Alkoholfreie Getränke"
+      }
+    },
+    "ui-74": {
+      "source": "現在の品揃えは店舗確認後にご案内します。",
+      "kind": "text",
+      "translations": {
+        "en": "The current selection will be listed after confirmation by the pub.",
+        "zh-Hans": "当前供应品项将在店方确认后公布。",
+        "ko": "현재 판매 품목은 매장 확인 후 안내합니다.",
+        "pt": "A seleção atual será divulgada após confirmação pelo pub.",
+        "fr": "L’offre actuelle sera annoncée après confirmation par le pub.",
+        "de": "Das aktuelle Angebot wird nach Bestätigung durch den Pub bekannt gegeben."
+      }
+    },
+    "ui-75": {
+      "source": "翌日閉店の時刻は営業開始日の翌朝を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "kind": "text",
+      "translations": {
+        "en": "A next-day closing time means the morning after opening. Please check with the pub about hours that extend into its regular closing day.",
+        "zh-Hans": "次日打烊指开门日之后的次日凌晨。若前一天的营业延续至固定休息日，请向酒吧确认。",
+        "ko": "다음 날 마감은 영업 시작일 다음 날 아침을 뜻합니다. 전날 영업이 정기 휴무일까지 이어지는 경우에는 매장에 확인해 주세요.",
+        "pt": "O fechamento no dia seguinte indica a manhã após a abertura. Confirme com o pub quando o horário se estender ao dia de fechamento habitual.",
+        "fr": "Une fermeture le lendemain indique le matin suivant l’ouverture. Si le service se prolonge sur le jour de fermeture habituel, veuillez vérifier auprès du pub.",
+        "de": "Eine Schließzeit am Folgetag bezeichnet den Morgen nach der Öffnung. Bitte erkundigen Sie sich beim Pub, wenn die Öffnungszeit in den regulären Ruhetag hineinreicht."
       }
     }
   }

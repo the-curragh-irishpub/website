@@ -1,0 +1,48 @@
+{
+  "name": "R43 limited translation probe",
+  "on": {
+    "push": {
+      "branches": [
+        "curragh-r43-probe-once"
+      ],
+      "paths": [
+        ".github/workflows/r43-translation-probe.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "curragh-r43-one-shot",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "probe": {
+      "if": "github.run_attempt == 1 && github.event.before == '31e4cb0921808346f1898d48fc5809014e7056ad' && github.event.deleted == false",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "steps": [
+        {
+          "name": "Checkout exact event commit",
+          "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "with": {
+            "persist-credentials": false,
+            "fetch-depth": 2
+          }
+        },
+        {
+          "name": "Verify scope and execute synthetic probe",
+          "shell": "bash",
+          "env": {
+            "CURRAGH_OFFLINE_PROBE_APPROVED": "yes",
+            "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+            "PYTHONUNBUFFERED": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1"
+          },
+          "run": "set -euo pipefail\ntest \"$(git rev-parse HEAD^)\" = '31e4cb0921808346f1898d48fc5809014e7056ad'\ntest \"$(git diff --name-only HEAD^ HEAD)\" = '.github/workflows/r43-translation-probe.yml'\ntest \"$(git hash-object tools/translation_probe.py)\" = '4f77fa2d967a8cea604a4f542517b0bbe3c2e1de'\ntest \"$(git hash-object tools/translation_measure.py)\" = '92718b9dc8d6258163ad209ae19f84a6bc588941'\nwork=\"$(mktemp -d \"$RUNNER_TEMP/curragh-r43.XXXXXX\")\"\npython3.12 -m venv \"$work/venv\"\nsource \"$work/venv/bin/activate\"\nSECONDS=0\npython -m pip install --no-cache-dir torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu\npython -m pip install --no-cache-dir transformers==4.55.4 sentencepiece==0.2.1 safetensors==0.6.2\necho \"R43_DEPENDENCY_SECONDS=$SECONDS\"\npython -m pip freeze\npython -m unittest discover -s tools -p 'test_translation*.py'\nmkdir \"$work/model\"\nSECONDS=0\nfor f in config.json generation_config.json model.safetensors sentencepiece.bpe.model special_tokens_map.json tokenizer_config.json vocab.json; do\n  curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 30 --max-time 600 --retry 0 \"https://huggingface.co/facebook/m2m100_418M/resolve/1fa802356610a66e78d152c9f4a16206f88315e5/$f\" -o \"$work/model/$f\"\ndone\necho \"R43_DOWNLOAD_SECONDS=$SECONDS\"\nexport HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1\npython tools/translation_measure.py --model-dir \"$work/model\"\ntest -z \"$(git status --porcelain --untracked-files=no)\"\necho R43_READONLY_OK\n"
+        }
+      ]
+    }
+  }
+}

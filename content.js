@@ -1,5 +1,5 @@
 'use strict';
-// R37 multilingual candidate. No credentials, build server, or external runtime dependencies.
+// R38 multilingual candidate. No credentials, build server, or external runtime dependencies.
 (()=>{
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 function validate(d){
@@ -8,12 +8,11 @@ function validate(d){
   const txt=(v,n)=>typeof v==='string'&&v.length<=n?v.trim():null;
   const fallback={ja:'所在地は店舗にご確認ください',en:'Please contact the pub for its address'};
   function pair(v,n,k,required=false){
-    if(v==null&&!required)return {ja:'',en:''};
-    let ja=txt(v?.ja??'',n),en=txt(v?.en??'',n);
-    if(ja===null||en===null){warnings.push(k);ja=ja??'';en=en??'';}
-    if(Boolean(ja)!==Boolean(en)){ja=ja||en;en=en||ja;}
-    if(required&&!ja){warnings.push(k);return null;}
-    return {ja,en};
+    const ja=txt(v?.ja??'',n);
+    if(ja===null||required&&!ja){warnings.push(k);return required?null:{ja:'',en:''};}
+    if(!ja)return {ja:'',en:''};
+    const en=txt(v?.en??'',n);
+    return {ja,en:en||ja};
   }
   const x={address:pair(d.address,240,'address',true)||fallback,hours:pair(d.hours,160,'hours'),holiday:pair(d.holiday,100,'holiday'),notice:pair(d.notice,1000,'notice'),phone:txt(d.phone??'',30),menu:[],photos:{},warnings};
   for(const k of ["station","seating","payment","admission","groups"])x[k]=pair(d.visit?.[k],240,'visit '+k);
@@ -53,7 +52,7 @@ function renderLanguage(lang){
    if(lang==='en'&&dynamic){const t=translated(translationCatalog,source,'en');en.textContent=t??source;en.lang=t?'en':'ja';if(source&&!t&&visible)incomplete=true;}
    if(lang!=='ja'&&lang!=='en'){const t=translated(translationCatalog,source,lang);const span=element('span',t??source);span.dataset.lang=lang;span.dataset.generatedLocale='1';span.lang=t?lang:'ja';en.after(span);if(source&&!t&&visible)incomplete=true;}
  }
- for(const im of all('[data-alt-ja]')){const source=im.dataset.altJa;im.alt=translated(translationCatalog,source,lang)??source;}
+ for(const im of all('[data-alt-ja]')){const source=im.dataset.altJa,t=translated(translationCatalog,source,lang);im.alt=t??source;if(lang!=='ja'&&source&&!t&&!im.closest('[hidden]'))incomplete=true;}
  const note=$('#translation-note');if(note){note.textContent=missingNotes[lang];note.hidden=!incomplete||lang==='ja';}
  const selector=$('#language');if(selector)selector.value=lang;
 }
@@ -81,12 +80,19 @@ function renderExtras(extras){
 async function loadContent(){
   async function read(path){const r=await fetch('./'+path,{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('content too large');const v=JSON.parse(raw);if(!v||typeof v!=='object'||Array.isArray(v))throw Error('invalid content object');return v;}
   const basePromise=read('content.json');
-  const paths=['data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json','data/i18n.json'];
+  const paths=['data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json'];
   const [baseResult,...outcomes]=await Promise.allSettled([basePromise,...paths.map(read)]);if(baseResult.status!=='fulfilled')throw baseResult.reason;const base=baseResult.value;if(base.schema!==1)throw Error('invalid schema');const warnings=[];
   const get=i=>{if(outcomes[i].status==='fulfilled')return outcomes[i].value;warnings.push(paths[i]);return {};};
   const notice=get(0).notice??{},photos=get(1),menu=[];
   for(let i=2;i<7;i++){const v=get(i).items;if(v==null)continue;if(!Array.isArray(v)){warnings.push(paths[i]);continue;}if(v.length>80)warnings.push(paths[i]);for(const item of v.slice(0,80)){menu.push({...item,category:i===6?'food':'drinks'});}}
-  return {data:{...base,notice,photos,menu,visit:get(7),extras:validExtras(get(8),get(9))},translations:get(10),warnings};
+  return {data:{...base,notice,photos,menu,visit:get(7),extras:validExtras(get(8),get(9))},warnings};
 }
-async function start(){try{const result=await loadContent();const d=validate(result.data);d.warnings.push(...result.warnings);translationCatalog=result.translations.version===1&&result.translations.entries&&typeof result.translations.entries==='object'?result.translations.entries:{};apply(d);renderExtras(result.data.extras);renderLanguage(activeLanguage);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R37 multilingual content unavailable',e.message);}}
+async function loadTranslations(){
+ try{const r=await fetch('./data/i18n.json',{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('catalog too large');const v=JSON.parse(raw);if(v.version!==1||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid catalog');translationCatalog=v.entries;return true;}catch(e){console.warn('Translation catalog unavailable',e.message);return false;}
+}
+async function start(){
+ const [result,translation]=await Promise.allSettled([loadContent(),loadTranslations()]);
+ try{if(result.status!=='fulfilled')throw result.reason;const value=result.value,d=validate(value.data);d.warnings.push(...value.warnings);if(translation.status!=='fulfilled'||!translation.value)d.warnings.push('translation catalog');apply(d);renderExtras(value.data.extras);renderLanguage(activeLanguage);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}
+ catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R38 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
+}
 start();})();

@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "run_id": 48492073471,
+  "job_id": 148965134515,
+  "head": "838c878fd71f2383ef119e6ede3b762fa7745218",
+  "source": "GitHub Actions job log",
+  "run_attempt": 1,
+  "run_conclusion": "success",
+  "started_at": "2026-12-10T07:01:07Z",
+  "ended_at": "2026-12-10T07:03:26Z",
+  "dependency_seconds": 26,
+  "download_seconds": 20,
+  "run_wall_seconds": 139,
+  "python_tests": 16,
+  "read_only_marker": true,
+  "model": "facebook/m2m100_418M",
+  "revision": "1fa802356610a66e78d152c9f4a16206f88315e5",
+  "synthetic_only": true,
+  "count": 24,
+  "quality_approved": false,
+  "results": [
+    {
+      "case": "hours",
+      "source": "12月20日は臨時休業です。翌日18時から営業します。",
+      "locale": "en",
+      "review": "閉店日・翌日・18時の意味",
+      "translation": "It is a temporary vacation on December 20th and will be open from the next day at 18 p.m.",
+      "flags": [
+        "numeric_review"
+      ],
+      "semantic_review": "required",
+      "inference_seconds": 4.428869,
+      "review_result": "review",
+      "review_reason": "temporary vacation・18 p.m.は不自然"
+    },
+    {
+      "case": "hours",
+      "source": "12月20日は臨時休業です。翌日18時から営業します。",
+      "locale": "zh-Hans",
+      "review": "閉店日・翌日・18時の意味",
+      "translation": "12月20日是临时休假,第二天从18点开始开放。",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 3.328346,
+      "review_result": "review",
+      "review_reason": "临时休假は店舗休業として不自然"
+    },
+    {
+      "case": "hours",
+      "source": "12月20日は臨時休業です。翌日18時から営業します。",
+      "locale": "ko",
+      "review": "閉店日・翌日・18時の意味",
+      "translation": "12월 20일은 임시 휴식이며 다음날 오후 18시부터 열립니다.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 3.571152,
+      "review_result": "review",
+      "review_reason": "임시 휴식・오후 18시は不自然"
+    },
+    {
+      "case": "hours",
+      "source": "12月20日は臨時休業です。翌日18時から営業します。",
+      "locale": "pt",
+      "review": "閉店日・翌日・18時の意味",
+      "translation": "O dia 20 de dezembro está fechado e estará aberto a partir das 18h do dia seguinte.",
+      "flags": [
+        "numeric_review"
+      ],
+      "semantic_review": "required",
+      "inference_seconds": 3.574057,
+      "review_result": "pass",
+      "review_reason": "休業日・翌日18時を保持"
+    },
+    {
+      "case": "hours",
+      "source": "12月20日は臨時休業です。翌日18時から営業します。",
+      "locale": "fr",
+      "review": "閉店日・翌日・18時の意味",
+      "translation": "Le 20 décembre, il y a une fermeture temporaire et il est ouvert à 18 heures le lendemain.",
+      "flags": [
+        "numeric_review"
+      ],
+      "semantic_review": "required",
+      "inference_seconds": 4.451172,
+      "review_result": "pass",
+      "review_reason": "休業日・翌日18時を保持"
+    },
+    {
+      "case": "hours",
+      "source": "12月20日は臨時休業です。翌日18時から営業します。",
+      "locale": "de",
+      "review": "閉店日・翌日・18時の意味",
+      "translation": "Am 20. Dezember ist es vorübergehend geschlossen und am nächsten Tag ab 18 Uhr geöffnet.",
+      "flags": [
+        "numeric_review"
+      ],
+      "semantic_review": "required",
+      "inference_seconds": 3.806695,
+      "review_result": "pass",
+      "review_reason": "休業日・翌日18時を保持"
+    },
+    {
+      "case": "overnight",
+      "source": "金曜日は18時から翌3時まで営業します。",
+      "locale": "en",
+      "review": "曜日・翌日・営業時間",
+      "translation": "It will be open on Friday from 18:00 to 3:00.",
+      "flags": [
+        "numeric_review"
+      ],
+      "semantic_review": "required",
+      "inference_seconds": 2.440485,
+      "review_result": "review",
+      "review_reason": "翌日明示なし"
+    },
+    {
+      "case": "overnight",
+      "source": "金曜日は18時から翌3時まで営業します。",
+      "locale": "zh-Hans",
+      "review": "曜日・翌日・営業時間",
+      "translation": "星期五从18点到3点开放。",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.656974,
+      "review_result": "review",
+      "review_reason": "翌日明示なし"
+    },
+    {
+      "case": "overnight",
+      "source": "金曜日は18時から翌3時まで営業します。",
+      "locale": "ko",
+      "review": "曜日・翌日・営業時間",
+      "translation": "금요일은 18시부터 3시까지 열립니다.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.640268,
+      "review_result": "review",
+      "review_reason": "翌日明示なし"
+    },
+    {
+      "case": "overnight",
+      "source": "金曜日は18時から翌3時まで営業します。",
+      "locale": "pt",
+      "review": "曜日・翌日・営業時間",
+      "translation": "O dia de sexta-feira está aberto de 18h a 3h.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.875515,
+      "review_result": "review",
+      "review_reason": "翌日明示なし・曜日の表現不自然"
+    },
+    {
+      "case": "overnight",
+      "source": "金曜日は18時から翌3時まで営業します。",
+      "locale": "fr",
+      "review": "曜日・翌日・営業時間",
+      "translation": "Vendredi, il est ouvert de 18h à 3h suivant.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 3.198549,
+      "review_result": "review",
+      "review_reason": "suivantの参照先が曖昧"
+    },
+    {
+      "case": "overnight",
+      "source": "金曜日は18時から翌3時まで営業します。",
+      "locale": "de",
+      "review": "曜日・翌日・営業時間",
+      "translation": "Am Freitag ist es von 18 Uhr bis 3 Uhr geöffnet.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.617045,
+      "review_result": "review",
+      "review_reason": "翌日明示なし"
+    },
+    {
+      "case": "admission",
+      "source": "20歳未満の方は入店できません。",
+      "locale": "en",
+      "review": "20歳未満・否定",
+      "translation": "People under 20 years of age cannot enter the store.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.266743,
+      "review_result": "review",
+      "review_reason": "条件保持・storeは店舗文脈に不適"
+    },
+    {
+      "case": "admission",
+      "source": "20歳未満の方は入店できません。",
+      "locale": "zh-Hans",
+      "review": "20歳未満・否定",
+      "translation": "20岁以下的人不能进入商店。",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.000906,
+      "review_result": "fail",
+      "review_reason": "20岁以下は20歳を含むと解され得る"
+    },
+    {
+      "case": "admission",
+      "source": "20歳未満の方は入店できません。",
+      "locale": "ko",
+      "review": "20歳未満・否定",
+      "translation": "20세 미만의 사람은 입장할 수 없습니다.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.580844,
+      "review_result": "pass",
+      "review_reason": "20歳未満と禁止を保持"
+    },
+    {
+      "case": "admission",
+      "source": "20歳未満の方は入店できません。",
+      "locale": "pt",
+      "review": "20歳未満・否定",
+      "translation": "Pessoas com menos de 20 anos não podem entrar na loja.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.608303,
+      "review_result": "review",
+      "review_reason": "条件保持・lojaは店舗文脈に不適"
+    },
+    {
+      "case": "admission",
+      "source": "20歳未満の方は入店できません。",
+      "locale": "fr",
+      "review": "20歳未満・否定",
+      "translation": "Les personnes de moins de 20 ans ne peuvent pas y entrer.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.911567,
+      "review_result": "pass",
+      "review_reason": "20歳未満と禁止を保持"
+    },
+    {
+      "case": "admission",
+      "source": "20歳未満の方は入店できません。",
+      "locale": "de",
+      "review": "20歳未満・否定",
+      "translation": "Kinder unter 20 Jahren dürfen nicht ins Geschäft gehen.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.28167,
+      "review_result": "fail",
+      "review_reason": "Kinderに限定するため対象範囲が異なる"
+    },
+    {
+      "case": "price",
+      "source": "フィッシュ＆チップスは税込950円です。",
+      "locale": "en",
+      "review": "品名・税込・950日本円",
+      "translation": "Fish and chips are taxed by 950 yen.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.127741,
+      "review_result": "fail",
+      "review_reason": "税込価格を税額に誤変換"
+    },
+    {
+      "case": "price",
+      "source": "フィッシュ＆チップスは税込950円です。",
+      "locale": "zh-Hans",
+      "review": "品名・税込・950日本円",
+      "translation": "鱼和芯片的税收为950円。",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.471713,
+      "review_result": "fail",
+      "review_reason": "魚とチップ（芯片）・税額誤訳"
+    },
+    {
+      "case": "price",
+      "source": "フィッシュ＆チップスは税込950円です。",
+      "locale": "ko",
+      "review": "品名・税込・950日本円",
+      "translation": "물고기와 칩스의 세금은 950유로입니다.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 3.111306,
+      "review_result": "fail",
+      "review_reason": "950ユーロ・税額誤訳"
+    },
+    {
+      "case": "price",
+      "source": "フィッシュ＆チップスは税込950円です。",
+      "locale": "pt",
+      "review": "品名・税込・950日本円",
+      "translation": "Os chips e peixes são de 950 euros.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.279986,
+      "review_result": "fail",
+      "review_reason": "950ユーロ・税込欠落"
+    },
+    {
+      "case": "price",
+      "source": "フィッシュ＆チップスは税込950円です。",
+      "locale": "fr",
+      "review": "品名・税込・950日本円",
+      "translation": "Les poissons et les chips coûtent 950 euros.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.733731,
+      "review_result": "fail",
+      "review_reason": "950ユーロ・税込欠落"
+    },
+    {
+      "case": "price",
+      "source": "フィッシュ＆チップスは税込950円です。",
+      "locale": "de",
+      "review": "品名・税込・950日本円",
+      "translation": "Fisch & Chips zahlen 950 Euro.",
+      "flags": [],
+      "semantic_review": "required",
+      "inference_seconds": 2.307767,
+      "review_result": "fail",
+      "review_reason": "950ユーロ・税込欠落・主語不自然"
+    }
+  ],
+  "probe_seconds": 69.275358,
+  "inference_sum_seconds": 69.271404,
+  "manifest": [
+    {
+      "file": "config.json",
+      "bytes": 908,
+      "sha256": "df0ae43e4e4b0d7e3c97b7f447857a70ef6b6a2aa1f145cedbcc730d95f67134",
+      "status": "observed_hash_only"
+    },
+    {
+      "file": "generation_config.json",
+      "bytes": 233,
+      "sha256": "aed76366507333ddbb8bd49960f23c82fe6446b3319a46a54befdb45324ccf61",
+      "status": "observed_hash_only"
+    },
+    {
+      "file": "model.safetensors",
+      "bytes": 1935681888,
+      "sha256": "c061a21eec15453944783ceb4a13a216477dd4765c98fac10811818adf994968",
+      "status": "expected_hash_verified"
+    },
+    {
+      "file": "sentencepiece.bpe.model",
+      "bytes": 2423393,
+      "sha256": "d8f7c76ed2a5e0822be39f0a4f95a55eb19c78f4593ce609e2edbc2aea4d380a",
+      "status": "expected_hash_verified"
+    },
+    {
+      "file": "special_tokens_map.json",
+      "bytes": 1140,
+      "sha256": "c1a4f86c3874d279ae1b2a05162858db5dd6c61665d84223ed886cbcff08fda6",
+      "status": "observed_hash_only"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 272,
+      "sha256": "ae54f15f0649bb05041cdadad8485ba1faf40bc33e6b4c2a74ae2d1ae5710fa2",
+      "status": "observed_hash_only"
+    },
+    {
+      "file": "vocab.json",
+      "bytes": 3708092,
+      "sha256": "b6e77e474aeea8f441363aca7614317c06381f3eacfe10fb9856d5081d1074cc",
+      "status": "observed_hash_only"
+    }
+  ],
+  "manifest_seconds": 1.295222,
+  "load_seconds": 3.818839,
+  "device": "cpu",
+  "threads": 2,
+  "model_inference": true,
+  "review_summary": {
+    "counts": {
+      "pass": 5,
+      "review": 11,
+      "fail": 8
+    },
+    "per_language_mean_seconds": {
+      "en": 2.816,
+      "zh-Hans": 2.614,
+      "ko": 2.976,
+      "pt": 2.834,
+      "fr": 3.324,
+      "de": 2.753
+    },
+    "method": "制作側の原文対照評価。pass=意味保持かつ実用的、review=意味・文体・曖昧さの修正要、fail=重大な意味・対象範囲・通貨等の誤り。母語話者校正なし。",
+    "decision": "reject unattended publication of free-text M2M100 results"
+  }
+}

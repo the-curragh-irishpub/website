@@ -222,6 +222,117 @@
       ]
     },
     {
+      "name": "ui-approvals",
+      "label": "固定UI翻訳の承認",
+      "type": "file",
+      "path": "data/ui-approvals.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "version",
+          "type": "number",
+          "hidden": true,
+          "readonly": true
+        },
+        {
+          "name": "items",
+          "label": "固定UIの確認記録",
+          "type": "object",
+          "description": "レビュー一覧のキー・原文・言語・種類・翻訳文をそのまま記録。ヒーロー文のみ2行目が必要。承認後の原文/訳文変更は再承認が必要。",
+          "list": {
+            "max": 3000,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{fields.key} / {fields.language} / {fields.status}"
+            }
+          },
+          "fields": [
+            {
+              "name": "key",
+              "label": "UIキー",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "kind",
+              "label": "文の種類",
+              "type": "select",
+              "required": true,
+              "options": {
+                "values": [
+                  "text",
+                  "hero"
+                ]
+              }
+            },
+            {
+              "name": "source",
+              "label": "日本語原文（完全一致）",
+              "type": "text",
+              "required": true,
+              "options": {
+                "maxlength": 5000
+              }
+            },
+            {
+              "name": "language",
+              "label": "対象言語",
+              "type": "select",
+              "required": true,
+              "options": {
+                "values": [
+                  "en",
+                  "zh-Hans",
+                  "ko",
+                  "pt",
+                  "fr",
+                  "de"
+                ]
+              },
+              "description": "en=英語、zh-Hans=簡体字中国語、ko=韓国語、pt=ポルトガル語、fr=フランス語、de=ドイツ語"
+            },
+            {
+              "name": "translation",
+              "label": "確認した翻訳文（確定文）",
+              "type": "text",
+              "required": true,
+              "options": {
+                "maxlength": 5000
+              }
+            },
+            {
+              "name": "secondary",
+              "label": "ヒーロー2行目（通常文は空欄）",
+              "type": "text",
+              "required": false,
+              "options": {
+                "maxlength": 500
+              }
+            },
+            {
+              "name": "status",
+              "label": "確認状態",
+              "type": "select",
+              "required": true,
+              "default": "確認待ち",
+              "options": {
+                "values": [
+                  "確認待ち",
+                  "承認済み",
+                  "取消"
+                ]
+              },
+              "description": "内容を確認した場合だけ承認済み。無効にするには取消。変更反映には配信用データの再ビルドが必要。"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "special-hours",
       "label": "臨時休業・特別営業",
       "type": "file",

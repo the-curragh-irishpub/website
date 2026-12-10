@@ -48,7 +48,7 @@
     "review-worklist.html": "d1576aaab6ea8b017620b189ff9505fba25ff10d",
     "import-review.html": "50eada185fd40dceb7bc243e4b8f097ee0346505"
   },
-  "ownerGuide": "8835ccfa29dd88a10c453f832c4e31691fe562bd",
+  "ownerGuide": "a52501589a3fee0a072d1557bb90e0c6f26918a8",
   "counts": {
     "store": 396,
     "ui": 390,
@@ -57,5 +57,7 @@
   },
   "privateOnly": true,
   "siteRunnerExecuted": false,
-  "liveCMSExecuted": false
+  "liveCMSExecuted": false,
+  "ownerGuidePath": "docs/owner-guide.md",
+  "siteRunner": "29e3920f90405f9c8ec1a9d09fc166d3a410cfc2"
 }

@@ -57,146 +57,6 @@ content:
   - name: phone
     type: string
     label: 電話番号
-    description: 半角数字・ハイフン・プラス・括弧・半角スペースで入力してください。
-    pattern:
-      regex: '^(?:[+0-9() -]*[0-9][+0-9() -]*)?  - name: notice
-    type: object
-    label: お知らせ（空欄で非表示）
-    description: 日本語と英語を入力してください。片方が空の場合は入力済みの原文が両言語に表示されます。
-    fields:
-    - name: ja
-      type: text
-      label: 日本語
-      required: false
-    - name: en
-      type: text
-      label: 英語
-      required: false
-  - name: menu
-    type: object
-    label: メニュー
-    list:
-      max: 80
-    fields:
-    - name: category
-      type: select
-      label: 分類
-      required: true
-      options:
-        values:
-        - name: drinks
-          label: ドリンク
-        - name: food
-          label: フード
-    - name: name
-      type: object
-      label: 品名
-      fields:
-      - name: ja
-        type: string
-        label: 日本語
-        required: true
-      - name: en
-        type: string
-        label: 英語
-        required: true
-    - name: price
-      type: number
-      label: 税込価格（円）
-      description: 円単位の整数で入力してください。小数の価格はサイトに表示されません。
-      required: true
-      options:
-        min: 0
-        max: 1000000
-  - name: photos
-    type: object
-    label: 写真（公開許可済みの素材だけアップロード）
-    fields:
-    - name: interior
-      type: object
-      label: 店内・カウンター
-      fields:
-      - name: path
-        type: image
-        label: 写真
-        description: 公開リポジトリではアップロード時点で閲覧可能になります。許可済み素材のみ登録し、差替時は許可欄を再確認してください。
-      - name: alt
-        type: object
-        label: 写真の説明
-        fields:
-        - name: ja
-          type: string
-          label: 日本語
-          required: false
-        - name: en
-          type: string
-          label: 英語
-          required: false
-      - name: credit
-        type: string
-        label: 撮影者・出典
-      - name: approved
-        type: boolean
-        label: 公開・加工許可確認済み
-        default: false
-    - name: drinks
-      type: object
-      label: ドリンク
-      fields:
-      - name: path
-        type: image
-        label: 写真
-        description: 公開リポジトリではアップロード時点で閲覧可能になります。許可済み素材のみ登録し、差替時は許可欄を再確認してください。
-      - name: alt
-        type: object
-        label: 写真の説明
-        fields:
-        - name: ja
-          type: string
-          label: 日本語
-          required: false
-        - name: en
-          type: string
-          label: 英語
-          required: false
-      - name: credit
-        type: string
-        label: 撮影者・出典
-      - name: approved
-        type: boolean
-        label: 公開・加工許可確認済み
-        default: false
-    - name: entrance
-      type: object
-      label: 入口・看板
-      fields:
-      - name: path
-        type: image
-        label: 写真
-        description: 公開リポジトリではアップロード時点で閲覧可能になります。許可済み素材のみ登録し、差替時は許可欄を再確認してください。
-      - name: alt
-        type: object
-        label: 写真の説明
-        fields:
-        - name: ja
-          type: string
-          label: 日本語
-          required: false
-        - name: en
-          type: string
-          label: 英語
-          required: false
-      - name: credit
-        type: string
-        label: 撮影者・出典
-      - name: approved
-        type: boolean
-        label: 公開・加工許可確認済み
-        default: false
-
-      message: 電話番号を半角で入力してください。
-    options:
-      maxlength: 30
   - name: notice
     type: object
     label: お知らせ（空欄で非表示）
@@ -255,7 +115,7 @@ content:
       - name: path
         type: image
         label: 写真
-        description: 公開リポジトリではアップロード時点で閲覧可能になります。許可済み素材のみ登録し、差替時は許可欄を再確認してください。
+        description: アップロード時点で公開されます。店主の利用許可済み素材のみ。
       - name: alt
         type: object
         label: 写真の説明
@@ -282,7 +142,7 @@ content:
       - name: path
         type: image
         label: 写真
-        description: 公開リポジトリではアップロード時点で閲覧可能になります。許可済み素材のみ登録し、差替時は許可欄を再確認してください。
+        description: アップロード時点で公開されます。店主の利用許可済み素材のみ。
       - name: alt
         type: object
         label: 写真の説明
@@ -309,7 +169,7 @@ content:
       - name: path
         type: image
         label: 写真
-        description: 公開リポジトリではアップロード時点で閲覧可能になります。許可済み素材のみ登録し、差替時は許可欄を再確認してください。
+        description: アップロード時点で公開されます。店主の利用許可済み素材のみ。
       - name: alt
         type: object
         label: 写真の説明

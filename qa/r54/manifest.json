@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "sourceHead": "08293900b519382aca44237bc2d57d135ef83e67",
+  "privateOnly": true,
+  "notPublished": true,
+  "execution": "GitHub connector V8; exact R53 stage.plan and dependencies; Git tree materialization (not native Node filesystem staging)",
+  "sourceBlobs": {
+    "tools/build-approved-preview.cjs": "99c7a1a133f1527994099bf4453b8351f756601b",
+    "tools/sanitize-preview-data.cjs": "e909c470c537d5c701db0a6d1023dda20ae5e35d",
+    "tools/translation-review-report.cjs": "60f611b44f27c4b81a48b85e9a95a72894f0cd90",
+    "tools/translation-approval.cjs": "45faa9c0d7e9556d0bcb8db0c3b5749136ed5a6d",
+    "tools/ui-approval.cjs": "6ff438b9069b498e78438e7a4744f5e8acfeaf01",
+    "data/ui-preview.json": "ef6da26d3f901e2392c8beeff763aa7e6c592aa0",
+    "data/i18n.json": "da859f6fcb921877bc5d39de9c1e651df84f30f8",
+    "content.json": "9298577fc1475e9aeca8e8b93931034d924e6acf",
+    "data/store-fields.json": "404974f7cd249835a6edae1142237f872ac830e5",
+    "data/news.json": "77803d25d8f8f0b5173264f3612c5bf5f1633412",
+    "data/photos.json": "5d14abfdabf57e2ec06b6c17fe123aff074208ab",
+    "data/menu-beer.json": "b72a60875caeed2cee4141ba150e4c63d26e6d43",
+    "data/menu-whiskey.json": "f94177ce307556006de51c3f37b82a28a40696cd",
+    "data/menu-cocktails.json": "6e7188bc5781bf00f9c66b7eed741b4fe1f0451b",
+    "data/menu-soft.json": "feac319bef91f7ce34d65b661fcae2e7276cd6d4",
+    "data/menu-food.json": "817d77096d778f1d4b27d5fcad61e12e67c7ec24",
+    "data/visit.json": "9593514fe151e00c6374d3c3942fabd421e02811",
+    "data/events.json": "be7d8d5c21d9f4d09160abbaf9aaf3abd4b1ba2d",
+    "data/links.json": "79431ac42cf34580b73817824a0f18a3804af558",
+    ".nojekyll": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "index.html": "618145c94d65436edb1c78df4791608a532678dc",
+    "content.js": "3c3cebe0e4442b339d1be55f4a3712f49c28f73b",
+    "data/i18n-reviewed.json": "da859f6fcb921877bc5d39de9c1e651df84f30f8",
+    "data/translation-reviews.json": "189020e18bc9acace96439ae7cb707449522be03",
+    "data/translation-approvals.json": "189020e18bc9acace96439ae7cb707449522be03",
+    "data/ui-approvals.json": "189020e18bc9acace96439ae7cb707449522be03",
+    "data/special-hours.json": "2feb21015d1cf419bfcead749b36612d224fac02"
+  },
+  "checks": {
+    "candidateFiles": true,
+    "strictFiles": true,
+    "candidateMode": true,
+    "strictMode": true,
+    "noIssues": true,
+    "menu": true,
+    "zeroApprovals": true,
+    "strictUIEmpty": true,
+    "storeReview": true,
+    "uiReview": true,
+    "private": true
+  },
+  "modes": {
+    "candidate": {
+      "files": 18,
+      "menu": 57,
+      "uiApproved": 0,
+      "storeApproved": 0
+    },
+    "strict": {
+      "files": 18,
+      "menu": 57,
+      "uiApproved": 0,
+      "storeApproved": 0
+    }
+  },
+  "review": {
+    "store": {
+      "既存試作訳・未正式承認": 396
+    },
+    "ui": {
+      "確認待ち": 366
+    }
+  },
+  "limitations": [
+    "not native staging",
+    "not full-page browser QA",
+    "no approval or publication",
+    "source HTML retains provisional wording and original English",
+    "do not deploy repository root or QA directory"
+  ]
+}

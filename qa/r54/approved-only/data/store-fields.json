@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "hours": {
+    "mode": "定型表示",
+    "first": "月",
+    "last": "土",
+    "open": "18:00",
+    "close": "03:00",
+    "nextDay": true
+  },
+  "holiday": {
+    "mode": "定型表示",
+    "day": "日"
+  },
+  "seating": {
+    "mode": "定型表示",
+    "seats": 28,
+    "budgetMin": 2001,
+    "budgetMax": 3000
+  },
+  "admission": {
+    "mode": "定型表示",
+    "minimumAge": 20,
+    "smoking": "全席喫煙可",
+    "provisional": true
+  }
+}

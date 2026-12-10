@@ -4,6 +4,19 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const MENU_CATEGORIES=['beer','whiskey','cocktails','soft','food'];
 const STRUCTURED_FIELDS=['hours','holiday','seating','admission'];
+// R64: bound the entire request, including body read; keep failures local.
+async function readText(path,max,timeoutMs=10000){
+ const controller=new AbortController();let timer;
+ const operation=async()=>{const r=await fetch(path,{cache:'no-cache',credentials:'same-origin',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>max)throw Error('response too large');return raw;};
+ const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error('request timeout'));controller.abort();},timeoutMs);});
+ try{return await Promise.race([operation(),deadline]);}finally{clearTimeout(timer);}
+}
+function setContentStatus(status){
+ document.documentElement.dataset.contentStatus=status;
+ const partial=$('#content-partial');if(partial)partial.hidden=status!=='partial';
+ const failure=$('#content-failure');if(failure)failure.hidden=status!=='fallback';
+}
+
 function validate(d){
   if(!d||d.schema!==1)throw Error('invalid schema');
   const warnings=[];
@@ -200,7 +213,7 @@ function setUI(node,value){
 }
 async function loadStaticUI(){
  uiCatalog=Object.create(null);uiMode='unavailable';
- try{const r=await fetch('./data/ui-preview.json',{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('UI catalog too large');const v=JSON.parse(raw);if(v.version!==1||!['preview-candidate','approved-only'].includes(v.status)||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid UI catalog');uiCatalog=v.entries;uiMode=v.status;return true;}catch(e){console.warn('Static UI candidate unavailable',e.message);return false;}
+ try{const raw=await readText('./data/ui-preview.json',150000);const v=JSON.parse(raw);if(v.version!==1||!['preview-candidate','approved-only'].includes(v.status)||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid UI catalog');uiCatalog=v.entries;uiMode=v.status;return true;}catch(e){console.warn('Static UI candidate unavailable',e.message);return false;}
 }
 // R61: never infer structured provenance from the wording of free text.
 function dynamicTranslation(field,source,lang,structured){
@@ -237,11 +250,11 @@ function validExtras(events,links){
  const str=(x,max)=>typeof x==="string"&&x.length<=max?x.trim():"";
  function https(x){if(typeof x!=="string"||x.length>1000||/[\s\\\u0000-\u001f\u007f]/.test(x))return "";return /^https:\/\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(?:[/?#][^\s\\]*)?$/i.test(x)?x:"";}
  function date(x){if(!x)return "";if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x))return null;const t=new Date(x+"T00:00:00Z");return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===x?x:null;}
- const rows=x=>Array.isArray(x?.items)?x.items.slice(0,50):[];
- const visible=x=>x&&typeof x==="object"&&(x.hidden===undefined||x.hidden===false);
  const warnings=[];
- const a=rows(events).filter(visible).flatMap(x=>{const title=str(x.title,120),d=date(x.date),range=timeRange(x);if(!title||d===null||!range){warnings.push('event date or time');return [];}return [{title,date:d,range,schedule:str(x.schedule,120),description:str(x.description,1000),url:https(x.url)}];});
- const b=rows(links).filter(visible).flatMap(x=>{const title=str(x.title,100),url=https(x.url);return title&&url?[{title,url,description:str(x.description,240)}]:[];});
+ const rows=(x,label)=>{if(!Array.isArray(x?.items)){warnings.push(label+' schema');return [];}if(x.items.length>50)warnings.push(label+' limit');return x.items.slice(0,50).filter(v=>{if(!v||typeof v!=='object'||Array.isArray(v)||v.hidden!==undefined&&typeof v.hidden!=='boolean'){warnings.push(label+' row');return false;}return true;});};
+ const visible=x=>x.hidden!==true;
+ const a=rows(events,'events').filter(visible).flatMap(x=>{const title=str(x.title,120),d=date(x.date),range=timeRange(x);if(!title||d===null||!range){warnings.push('event date or time');return [];}return [{title,date:d,range,schedule:str(x.schedule,120),description:str(x.description,1000),url:https(x.url)}];});
+ const b=rows(links,'links').filter(visible).flatMap(x=>{const title=str(x.title,100),url=https(x.url);if(!title||!url){warnings.push('link title or URL');return [];}return [{title,url,description:str(x.description,240)}];});
  return {events:a,links:b,warnings};
 }
 function renderExtras(extras){
@@ -296,24 +309,22 @@ function resolveStoreFields(data,settings){
 }
 
 async function loadContent(){
-  async function read(path){const r=await fetch('./'+path,{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('content too large');const v=JSON.parse(raw);if(!v||typeof v!=='object'||Array.isArray(v))throw Error('invalid content object');return v;}
+  async function read(path){const raw=await readText('./'+path,150000);const v=JSON.parse(raw);if(!v||typeof v!=='object'||Array.isArray(v))throw Error('invalid content object');return v;}
   const basePromise=read('content.json');
   const paths=['data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json','data/store-fields.json','data/special-hours.json'];
   const [baseResult,...outcomes]=await Promise.allSettled([basePromise,...paths.map(read)]);if(baseResult.status!=='fulfilled')throw baseResult.reason;const base=baseResult.value;if(base.schema!==1)throw Error('invalid schema');const warnings=[];
   const get=i=>{if(outcomes[i].status==='fulfilled')return outcomes[i].value;warnings.push(paths[i]);return {};};
   const notice=get(0).notice??{},photos=get(1),menu=[];
-  for(let i=2;i<7;i++){const v=get(i).items;if(v==null)continue;if(!Array.isArray(v)){warnings.push(paths[i]);continue;}if(v.length>80)warnings.push(paths[i]);for(const item of v.slice(0,80)){menu.push({...item,category:MENU_CATEGORIES[i-2]});}}
+  for(let i=2;i<7;i++){const v=get(i).items;if(!Array.isArray(v)){warnings.push(paths[i]);continue;}if(v.length>80)warnings.push(paths[i]);for(const item of v.slice(0,80)){menu.push({...item,category:MENU_CATEGORIES[i-2]});}}
   const resolved=resolveStoreFields({...base,notice,photos,menu,visit:get(7),extras:validExtras(get(8),get(9))},get(10));
   const special=validSpecialHours(outcomes[11].status==='fulfilled'?outcomes[11].value:null);
-  return {data:{...resolved.data,special},warnings:[...warnings,...resolved.warnings,...resolved.data.extras.warnings,...special.warnings]};
+  return {data:{...resolved.data,special},warnings:[...new Set([...warnings,...resolved.warnings,...resolved.data.extras.warnings,...special.warnings])]};
 }
 // R50: browser reads only the staged, approved catalog. No review or candidate files fetched.
 async function loadTranslations(){
  translationCatalog=Object.create(null);
  try{
-  const r=await fetch('./data/i18n-public.json',{cache:'no-cache',credentials:'same-origin'});
-  if(!r.ok)throw Error('HTTP '+r.status);
-  const raw=await r.text();if(raw.length>1500000)throw Error('catalog too large');
+  const raw=await readText('./data/i18n-public.json',1500000);
   const v=JSON.parse(raw);if(v.version!==1||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid public catalog');
   const entries=Object.create(null);
   for(const [source,row] of Object.entries(v.entries)){
@@ -342,7 +353,7 @@ function clearFailedContent(){
 }
 async function start(){
  const [result,translation,ui]=await Promise.allSettled([loadContent(),loadTranslations(),loadStaticUI()]);
- try{if(result.status!=='fulfilled')throw result.reason;const value=result.value,d=validate(value.data);d.warnings.push(...value.warnings);if(translation.status!=='fulfilled'||!translation.value)d.warnings.push('translation catalog');if(ui.status!=='fulfilled'||!ui.value)d.warnings.push('static UI catalog');apply(d);renderExtras(value.data.extras);renderSpecialHours(value.data.special);renderLanguage(activeLanguage);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}
- catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R61 multilingual content unavailable',e.message);clearFailedContent();renderLanguage(activeLanguage);}
+ try{if(result.status!=='fulfilled')throw result.reason;const value=result.value,d=validate(value.data);d.warnings.push(...value.warnings);if(translation.status!=='fulfilled'||!translation.value)d.warnings.push('translation catalog');if(ui.status!=='fulfilled'||!ui.value)d.warnings.push('static UI catalog');apply(d);renderExtras(value.data.extras);renderSpecialHours(value.data.special);renderLanguage(activeLanguage);setContentStatus(d.warnings.length?'partial':'loaded');if(d.warnings.length)console.warn('Content fields need review',d.warnings);}
+ catch(e){console.warn('R64 multilingual content unavailable',e.message);clearFailedContent();setContentStatus('fallback');renderLanguage(activeLanguage);}
 }
 start();})();

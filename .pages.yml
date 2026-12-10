@@ -52,6 +52,89 @@
       ]
     },
     {
+      "name": "events",
+      "label": "イベント・スポーツ放映",
+      "type": "file",
+      "path": "data/events.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "items",
+          "type": "object",
+          "label": "イベント一覧",
+          "list": {
+            "max": 50,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{index}. {fields.title}"
+            }
+          },
+          "fields": [
+            {
+              "name": "title",
+              "type": "string",
+              "label": "イベント名（日本語）",
+              "required": true,
+              "options": {
+                "maxlength": 120
+              }
+            },
+            {
+              "name": "date",
+              "type": "date",
+              "label": "開催日（定例・未定は空欄）",
+              "default": "",
+              "options": {
+                "format": "yyyy-MM-dd"
+              }
+            },
+            {
+              "name": "schedule",
+              "type": "string",
+              "label": "時刻・定例開催の説明（日本語）",
+              "required": false,
+              "options": {
+                "maxlength": 120
+              }
+            },
+            {
+              "name": "description",
+              "type": "text",
+              "label": "詳細（日本語）",
+              "options": {
+                "maxlength": 1000
+              }
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "label": "外部URL（https://）",
+              "required": false,
+              "options": {
+                "maxlength": 1000
+              },
+              "description": "ブラウザのアドレスをコピーしてください。",
+              "pattern": {
+                "regex": "^https://[^\\s]+$",
+                "message": "https:// から始まるURLを入力してください。"
+              }
+            },
+            {
+              "name": "hidden",
+              "type": "boolean",
+              "label": "一時非表示",
+              "description": "掲載を終了する場合はON。情報は残ります。",
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "store",
       "label": "営業時間・店舗情報",
       "type": "file",
@@ -651,6 +734,72 @@
               "options": {
                 "maxlength": 240
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "links",
+      "label": "SNS・外部リンク",
+      "type": "file",
+      "path": "data/links.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "items",
+          "type": "object",
+          "label": "外部リンク一覧",
+          "list": {
+            "max": 50,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{index}. {fields.title}"
+            }
+          },
+          "fields": [
+            {
+              "name": "title",
+              "type": "string",
+              "label": "リンク名（日本語）",
+              "required": true,
+              "options": {
+                "maxlength": 100
+              }
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "label": "外部URL（https://）",
+              "required": true,
+              "options": {
+                "maxlength": 1000
+              },
+              "description": "ブラウザのアドレスをコピーしてください。",
+              "pattern": {
+                "regex": "^https://[^\\s]+$",
+                "message": "https:// から始まるURLを入力してください。"
+              }
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "label": "補足（日本語）",
+              "required": false,
+              "options": {
+                "maxlength": 240
+              }
+            },
+            {
+              "name": "hidden",
+              "type": "boolean",
+              "label": "一時非表示",
+              "description": "掲載を終了する場合はON。情報は残ります。",
+              "default": false
             }
           ]
         }

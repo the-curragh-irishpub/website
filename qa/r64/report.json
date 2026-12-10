@@ -1,0 +1,40 @@
+{
+  "sourceBlob": "1e70770650606d9cebbd45d3513155fa9f578549",
+  "fragmentChars": 3284,
+  "fragmentFNV": "7a971baa8efdd798",
+  "scope": "real Chromium with synthetic fetch responses, real timers/AbortController and DOM; exact three slices; not full site or real HTTP",
+  "browser": "144.0.7559.96",
+  "checks": {
+    "httpSuccess": true,
+    "http503": true,
+    "oversize": true,
+    "headerTimeout": true,
+    "bodyTimeout": true,
+    "bodyAborted": true,
+    "bodyBounded": true,
+    "recovery": true,
+    "status_loaded": true,
+    "status_partial": true,
+    "status_fallback": true,
+    "missingSchema": true,
+    "emptyValid": true,
+    "badVisibility": true,
+    "hiddenValid": true,
+    "limit": true,
+    "invalidLink": true,
+    "validLink": true,
+    "invalidDate": true,
+    "overnight": true,
+    "noPageErrors": true,
+    "noExternalRequests": true
+  },
+  "timings": {
+    "headersTimeoutMs": 100.9000000001397,
+    "bodyTimeoutMs": 50.5
+  },
+  "requests": [],
+  "outside": [],
+  "errors": [],
+  "passed": 22,
+  "total": 22
+}

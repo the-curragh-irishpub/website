@@ -1,0 +1,29 @@
+{
+  "sourceHead": "a22940fe1067a81b2f17a543f24ee2be3615fc24",
+  "scope": "saved exact JS and HTML with real sanitized store data and mocked fetch/DOM; not browser",
+  "preflight": {
+    "passed": 14,
+    "total": 14
+  },
+  "readback": {
+    "passed": 18,
+    "total": 18
+  },
+  "structuredMatrix": {
+    "passed": 24,
+    "total": 24,
+    "withinReadback": true
+  },
+  "issuesFixed": [
+    "free-text structured-format translation without approval",
+    "hardcoded contact fallback",
+    "partially applied dynamic data not cleared after startup failure",
+    "stale R53 title"
+  ],
+  "limitations": [
+    "failure cleanup tested with DOM adapter",
+    "failure notice Japanese only",
+    "native staging and actual browser not executed",
+    "no publication or approval"
+  ]
+}

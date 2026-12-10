@@ -1,0 +1,34 @@
+'use strict';
+// Explicit local preview staging only; no publication and no write to repository.
+const {compile}=require('./translation-approval.cjs');
+const FILES=['.nojekyll','index.html','content.js','content.json','data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json','data/store-fields.json','data/special-hours.json'];
+function plan(read){
+ const result=compile(read('data/translation-reviews.json'),read('data/translation-approvals.json'));
+ const photos=read('data/photos.json'),files=FILES.slice();
+ for(const [slot,p] of Object.entries(photos)){
+  if(p?.approved!==true)continue;
+  if(!['interior','drinks','entrance'].includes(slot)||typeof p.path!=='string'||!/^\/assets\/photos\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(jpg|jpeg|png|webp)$/i.test(p.path)||p.path.includes('..')||!p.credit||!p.alt?.ja)throw Error('Invalid approved photo');
+  files.push(p.path.slice(1));
+ }
+ return {files:[...new Set(files)],generated:{'data/i18n-public.json':result.catalog},issues:result.issues,approved:Object.values(result.catalog.entries).reduce((n,x)=>n+Object.keys(x).length,0)};
+}
+function stage(root,target){
+ const fs=require('node:fs'),path=require('node:path');
+ root=fs.realpathSync(root);target=path.resolve(target);
+ const outside=(base,p)=>{const rel=path.relative(base,p);return rel==='..'||rel.startsWith('..'+path.sep)||path.isAbsolute(rel);};
+ const parent=fs.realpathSync(path.dirname(target));target=path.join(parent,path.basename(target));
+ if(!outside(root,target)||fs.existsSync(target))throw Error('Choose a new directory outside the repository');
+ const input=p=>{const f=path.join(root,p);if(fs.realpathSync(f)!==f||!fs.lstatSync(f).isFile())throw Error('Unsafe input '+p);return f;};
+ const result=plan(p=>JSON.parse(fs.readFileSync(input(p),'utf8')));
+ if(result.issues.length)throw Error('Resolve review/approval issues before staging');
+ for(const p of result.files)input(p);
+ const html=fs.readFileSync(input('index.html'),'utf8');
+ if(!/noindex/i.test(html))throw Error('Preview must retain noindex');
+ fs.mkdirSync(target,{recursive:false});
+ // If an I/O error occurs, leave the partial output for inspection; never delete or replace.
+ for(const p of result.files){const out=path.join(target,p);fs.mkdirSync(path.dirname(out),{recursive:true});fs.copyFileSync(input(p),out,fs.constants.COPYFILE_EXCL);}
+ for(const [p,v] of Object.entries(result.generated)){const out=path.join(target,p);fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,JSON.stringify(v,null,2)+'\n',{flag:'wx'});}
+ return {target,files:result.files.length+Object.keys(result.generated).length,approved:result.approved,previewOnly:true};
+}
+module.exports={plan,stage};
+if(require.main===module){if(process.argv.length!==3)throw Error('Usage: node tools/build-approved-preview.cjs NEW_DIRECTORY_OUTSIDE_REPO');const path=require('node:path');console.log(JSON.stringify(stage(path.resolve(__dirname,'..'),process.argv[2]),null,2));}

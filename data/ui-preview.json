@@ -19,11 +19,11 @@
       "kind": "text",
       "translations": {
         "en": "PRIVATE DEVELOPMENT · OWNER REVIEW / NOT LIVE",
-        "zh-Hans": "非公开开发版 · 店主审核中",
-        "ko": "비공개 개발판 · 점주 검토 중",
-        "pt": "Versão privada · revisão do proprietário",
-        "fr": "Version privée · validation du propriétaire",
-        "de": "Private Entwicklungsversion · Prüfung durch den Inhaber"
+        "zh-Hans": "非公开开发版 · 店主审核用 / 尚未发布",
+        "ko": "비공개 개발판 · 점주 확인용 / 공개 전",
+        "pt": "Versão privada · para revisão do proprietário / não publicada",
+        "fr": "Version privée · pour validation du propriétaire / non publiée",
+        "de": "Private Entwicklungsversion · zur Prüfung durch den Inhaber / nicht veröffentlicht"
       }
     },
     "ui-02": {
@@ -336,12 +336,12 @@
       "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
       "kind": "text",
       "translations": {
-        "en": "Rugby, football and more with good company. Fixtures to be confirmed.",
-        "zh-Hans": "与朋友一起观看橄榄球、足球等赛事。转播安排待店主确认。",
-        "ko": "럭비, 축구 등 스포츠를 친구들과 함께 즐기세요. 중계 일정은 매장 확인 후 안내합니다.",
-        "pt": "Rúgbi, futebol e outros esportes entre amigos. Programação a confirmar.",
-        "fr": "Rugby, football et autres sports entre amis. Programme des diffusions à confirmer.",
-        "de": "Rugby, Fußball und andere Sportarten gemeinsam erleben. Übertragungsplan noch zu bestätigen."
+        "en": "Enjoy rugby, football and other sports with friends. Screening schedules will be announced after confirmation by the pub.",
+        "zh-Hans": "与朋友一起观看橄榄球、足球等赛事。转播安排将在店方确认后公布。",
+        "ko": "친구들과 럭비, 축구 등 스포츠를 즐기세요. 중계 일정은 매장 확인 후 안내합니다.",
+        "pt": "Desfrute de rúgbi, futebol e outros esportes com amigos. A programação das transmissões será divulgada após confirmação pelo pub.",
+        "fr": "Retrouvez vos amis autour du rugby, du football et d’autres sports. Le programme des retransmissions sera annoncé après confirmation par le pub.",
+        "de": "Rugby, Fußball und andere Sportarten mit Freunden genießen. Die Übertragungszeiten werden nach Bestätigung durch den Pub bekannt gegeben."
       }
     },
     "ui-30": {
@@ -372,24 +372,24 @@
       "source": "仮メニュー・移転前の税込価格",
       "kind": "text",
       "translations": {
-        "en": "Draft menu · pre-relocation prices (tax included)",
-        "zh-Hans": "参考菜单 · 搬迁前含税价格",
-        "ko": "임시 메뉴 · 이전 전 세금 포함 가격",
-        "pt": "Menu provisório · preços anteriores à mudança, com impostos",
-        "fr": "Carte provisoire · anciens prix TTC",
-        "de": "Vorläufige Karte · frühere Preise inkl. MwSt."
+        "en": "Provisional menu · prices before relocation (tax included)",
+        "zh-Hans": "参考菜单 · 搬迁前价格（含税）",
+        "ko": "임시 메뉴 · 이전 전 가격(세금 포함)",
+        "pt": "Cardápio provisório · preços anteriores à mudança (impostos incluídos)",
+        "fr": "Carte provisoire · prix avant le déménagement (TTC)",
+        "de": "Vorläufige Speisekarte · Preise vor dem Umzug (inkl. Steuern)"
       }
     },
     "ui-33": {
       "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
       "kind": "text",
       "translations": {
-        "en": "Provisional listings based on the former location. Current availability and prices have not been confirmed.",
-        "zh-Hans": "根据旧店菜单暂列。当前供应和价格尚未确认，待店主确认后更新。",
-        "ko": "이전 매장의 메뉴를 기반으로 임시 등록했습니다. 현재 제공 품목과 가격은 점주 확인 후 갱신합니다.",
-        "pt": "Lista provisória baseada no antigo endereço. Disponibilidade e preços atuais ainda não confirmados.",
-        "fr": "Liste provisoire de l’ancien établissement. Disponibilité et prix actuels non confirmés.",
-        "de": "Vorläufige Liste des früheren Standorts. Aktuelle Verfügbarkeit und Preise sind noch nicht bestätigt."
+        "en": "Provisional listings based on the menu at the former location. Current items and prices have not been confirmed. They will be updated after owner confirmation.",
+        "zh-Hans": "根据旧店菜单暂列。当前供应品项和价格尚未确认，将在店主确认后更新。",
+        "ko": "이전 매장 메뉴를 바탕으로 임시 등록했습니다. 현재 판매 품목과 가격은 아직 확인되지 않았으며, 점주 확인 후 갱신합니다.",
+        "pt": "Lista provisória baseada no cardápio do endereço anterior. Os itens e preços atuais ainda não foram confirmados. Serão atualizados após confirmação pelo proprietário.",
+        "fr": "Liste provisoire établie à partir de la carte de l’ancien établissement. Les produits et prix actuels ne sont pas encore confirmés. Ils seront mis à jour après validation du propriétaire.",
+        "de": "Vorläufige Liste auf Grundlage der Karte am früheren Standort. Aktuelles Angebot und Preise sind noch nicht bestätigt. Die Aktualisierung erfolgt nach Bestätigung durch den Inhaber."
       }
     },
     "ui-34": {
@@ -468,12 +468,12 @@
       "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
       "kind": "text",
       "translations": {
-        "en": "Owner-approved photos of the interior, bar, drinks and second-floor entrance will be added.",
-        "zh-Hans": "经店主授权后将发布店内、吧台、饮品和二楼入口的实拍照片。",
-        "ko": "점주 허가 후 내부, 바, 음료 및 2층 입구의 실제 사진을 게시할 예정입니다.",
-        "pt": "Fotos reais do interior, balcão, bebidas e entrada no segundo andar serão adicionadas com autorização.",
-        "fr": "Des photos réelles de la salle, du bar, des boissons et de l’entrée à l’étage seront ajoutées avec autorisation.",
-        "de": "Echte Fotos von Innenraum, Theke, Getränken und Eingang im Obergeschoss folgen nach Freigabe."
+        "en": "Photos of the interior, bar counter, drinks and entrance on the second floor (one level above ground) will be added with the pub’s permission.",
+        "zh-Hans": "经店方许可后，将发布店内、吧台、饮品及二楼入口的实拍照片。",
+        "ko": "매장 허가를 받은 후 내부, 바 카운터, 음료 및 2층 입구의 실제 사진을 게시할 예정입니다.",
+        "pt": "Fotos reais do interior, do balcão, das bebidas e da entrada no andar acima do térreo serão adicionadas com autorização do pub.",
+        "fr": "Des photos réelles de la salle, du comptoir, des boissons et de l’entrée au premier étage seront ajoutées avec l’autorisation du pub.",
+        "de": "Fotos von Innenraum, Theke, Getränken und Eingang im ersten Obergeschoss folgen mit Genehmigung des Pubs."
       }
     },
     "ui-41": {
@@ -576,12 +576,12 @@
       "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
       "kind": "text",
       "translations": {
-        "en": "Opening hours need reconfirmation after the move.",
-        "zh-Hans": "旧官网营业时间需在迁址后重新确认。",
-        "ko": "기존 공식 사이트의 영업시간은 이전 후 재확인이 필요합니다.",
-        "pt": "Os horários do site anterior precisam ser reconfirmados após a mudança.",
-        "fr": "Les horaires de l’ancien site doivent être reconfirmés après le déménagement.",
-        "de": "Die bisherigen Öffnungszeiten müssen nach dem Umzug bestätigt werden."
+        "en": "Opening hours on the current official website need to be confirmed following the relocation.",
+        "zh-Hans": "现行官方网站公布的营业时间需在搬迁后重新确认。",
+        "ko": "현행 공식 웹사이트의 영업시간은 이전 후 확인이 필요합니다.",
+        "pt": "O horário de funcionamento informado no site oficial atual precisa ser confirmado após a mudança.",
+        "fr": "Les horaires du site officiel actuel doivent être confirmés après le déménagement.",
+        "de": "Die Öffnungszeiten auf der aktuellen offiziellen Website müssen nach dem Umzug bestätigt werden."
       }
     },
     "ui-52": {

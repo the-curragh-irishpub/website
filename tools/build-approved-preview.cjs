@@ -1,16 +1,22 @@
 'use strict';
 // Explicit local preview staging only; no publication and no write to repository.
-const {compile}=require('./translation-approval.cjs');
+const {inventory}=require('./translation-review-report.cjs');
 const FILES=['.nojekyll','index.html','content.js','content.json','data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json','data/store-fields.json','data/special-hours.json'];
 function plan(read){
- const result=compile(read('data/translation-reviews.json'),read('data/translation-approvals.json'));
+ const result=inventory(read),entries=Object.create(null);
+ for(const row of result.rows){
+  if(row.status!=='承認済み')continue;
+  if(!Object.hasOwn(entries,row.source))entries[row.source]=Object.create(null);
+  entries[row.source][row.language]=row.displayTranslation;
+ }
+ const catalog={version:1,entries};
  const photos=read('data/photos.json'),files=FILES.slice();
  for(const [slot,p] of Object.entries(photos)){
   if(p?.approved!==true)continue;
   if(!['interior','drinks','entrance'].includes(slot)||typeof p.path!=='string'||!/^\/assets\/photos\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(jpg|jpeg|png|webp)$/i.test(p.path)||p.path.includes('..')||!p.credit||!p.alt?.ja)throw Error('Invalid approved photo');
   files.push(p.path.slice(1));
  }
- return {files:[...new Set(files)],generated:{'data/i18n-public.json':result.catalog},issues:result.issues,approved:Object.values(result.catalog.entries).reduce((n,x)=>n+Object.keys(x).length,0)};
+ return {files:[...new Set(files)],generated:{'data/i18n-public.json':catalog},issues:result.issues.filter(x=>!String(x.reason).startsWith('source not in current dynamic inventory')),approved:Object.values(catalog.entries).reduce((n,x)=>n+Object.keys(x).length,0)};
 }
 function stage(root,target){
  const fs=require('node:fs'),path=require('node:path');

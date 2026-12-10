@@ -1,0 +1,38 @@
+{
+  "sourceHead": "4709b6a7e7c2b6de2da50d7b5b7ae8f69eb366df",
+  "scope": "V8 exact saved content.js functions with R54 sanitized JSON and mock fetch; minimal document, not actual browser",
+  "menuCounts": {
+    "beer": 9,
+    "whiskey": 11,
+    "cocktails": 14,
+    "soft": 6,
+    "food": 17
+  },
+  "weekdayMatrix": {
+    "total": 343,
+    "passed": 343
+  },
+  "tests": {
+    "preflight": {
+      "passed": 14,
+      "total": 14
+    },
+    "structure": {
+      "passed": 8,
+      "total": 8
+    },
+    "realDataFunctions": {
+      "passed": 23,
+      "total": 23
+    }
+  },
+  "ui": {
+    "keys": 65,
+    "translations": 390,
+    "approved": 0
+  },
+  "notes": [
+    "first readback failed due to mistyped SHA, resolved via branch lookup",
+    "revised next-day note from morning to next day before final readback"
+  ]
+}

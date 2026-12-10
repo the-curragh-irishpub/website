@@ -1,5 +1,5 @@
 'use strict';
-// R38 multilingual candidate. No credentials, build server, or external runtime dependencies.
+// R45 structured multilingual candidate. No credentials, build server, or external runtime dependencies.
 (()=>{
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 function validate(d){
@@ -35,7 +35,64 @@ function validate(d){
   return x;
 }
 function element(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
-function apply(d){for(const e of all('[data-field]')){const v=d[e.dataset.field][e.dataset.lang];e.textContent=v||(e.dataset.field==='hours'?(e.dataset.lang==='ja'?'店舗にご確認ください':'Please contact the pub'):'');}let anyVisit=false;for(const k of ["station","seating","payment","admission","groups"]){const row=$('[data-visit-row="'+k+'"]');const show=!!(d[k].ja||d[k].en);if(row)row.hidden=!show;anyVisit=anyVisit||show;}const visitNote=$('#visit-review-note');if(visitNote)visitNote.hidden=!anyVisit;$('#phone-value').textContent=d.phone||'—';const map=$('#map-link');if(d.address.ja==='所在地は店舗にご確認ください'){map.hidden=true;map.removeAttribute('href');}else{map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.address.ja);}$('#hours-note').hidden=!!d.hours.ja;$('#holiday-row').hidden=!d.holiday.ja;$('#notices').hidden=!d.notice.ja;for(const cat of ['drinks','food']){const art=$('[data-category="'+cat+'"]'),items=d.menu.filter(m=>m.category===cat);if(!items.length)continue;art.querySelector('p').hidden=true;const ul=element('ul');ul.className='menu-list';for(const m of items){const li=element('li'),name=element('span');for(const lang of ['ja','en']){const t=element('span',m.name[lang]);t.dataset.lang=lang;t.dataset.dynamic='1';name.append(t);}const price=element('span','¥'+m.price.toLocaleString('ja-JP'));price.className='menu-price';li.append(name,price);ul.append(li);}art.append(ul);}if(d.menu.length)for(const e of all('.menu-intro [data-lang]'))e.textContent=e.dataset.lang==='ja'?'掲載内容は店主確認用です。':'Menu for owner review.';for(const [k,p] of Object.entries(d.photos)){const el=$('[data-photo-slot="'+k+'"]'),fig=element('figure'),img=element('img'),caption=element('figcaption',p.credit);img.alt=p.alt[document.documentElement.lang==='en'?'en':'ja'];img.dataset.altJa=p.alt.ja;img.dataset.altEn=p.alt.en;img.loading='lazy';img.addEventListener('error',()=>{fig.remove();el.classList.remove('has-photo');for(const lang of ['ja','en']){const e=element('span',lang==='ja'?'写真を表示できません':'Photo unavailable');e.dataset.lang=lang;el.append(e);}renderLanguage(activeLanguage);});img.src=p.src;fig.append(img,caption);el.replaceChildren(fig);el.classList.add('has-photo');}}
+function apply(d){for(const e of all('[data-field]')){const v=d[e.dataset.field][e.dataset.lang];e.textContent=v||(e.dataset.field==='hours'?(e.dataset.lang==='ja'?'店舗にご確認ください':'Please contact the pub'):'');}let anyVisit=false;for(const k of ["station","seating","payment","admission","groups"]){const row=$('[data-visit-row="'+k+'"]');const show=!!(d[k].ja||d[k].en);if(row)row.hidden=!show;anyVisit=anyVisit||show;}const visitNote=$('#visit-review-note');if(visitNote)visitNote.hidden=!anyVisit;$('#phone-value').textContent=d.phone||'—';const map=$('#map-link');if(d.address.ja==='所在地は店舗にご確認ください'){map.hidden=true;map.removeAttribute('href');}else{map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.address.ja);}$('#hours-note').hidden=!!d.hours.ja;$('#holiday-row').hidden=!d.holiday.ja;$('#notices').hidden=!d.notice.ja;for(const cat of ['drinks','food']){const art=$('[data-category="'+cat+'"]'),items=d.menu.filter(m=>m.category===cat);if(!items.length)continue;art.querySelector('p').hidden=true;const ul=element('ul');ul.className='menu-list';for(const m of items){const li=element('li'),name=element('span');for(const lang of ['ja','en']){const t=element('span',m.name[lang]);t.dataset.lang=lang;t.dataset.dynamic='1';name.append(t);}const price=element('span',moneyJPY(m.price,'ja'));price.className='menu-price';price.dataset.priceJpy=String(m.price);li.append(name,price);ul.append(li);}art.append(ul);}if(d.menu.length)for(const e of all('.menu-intro [data-lang]'))e.textContent=e.dataset.lang==='ja'?'掲載内容は店主確認用です。':'Menu for owner review.';for(const [k,p] of Object.entries(d.photos)){const el=$('[data-photo-slot="'+k+'"]'),fig=element('figure'),img=element('img'),caption=element('figcaption',p.credit);img.alt=p.alt[document.documentElement.lang==='en'?'en':'ja'];img.dataset.altJa=p.alt.ja;img.dataset.altEn=p.alt.en;img.loading='lazy';img.addEventListener('error',()=>{fig.remove();el.classList.remove('has-photo');for(const lang of ['ja','en']){const e=element('span',lang==='ja'?'写真を表示できません':'Photo unavailable');e.dataset.lang=lang;el.append(e);}renderLanguage(activeLanguage);});img.src=p.src;fig.append(img,caption);el.replaceChildren(fig);el.classList.add('has-photo');}}
+// R45: parse only explicit Japanese formats; never infer missing facts.
+const STRUCT_LOCALES={
+ ja:{days:['月','火','水','木','金','土','日'],range:'〜',next:'翌',age:n=>n+'歳未満入店不可',smoke:'全席喫煙可',listed:'（掲載情報）',seats:n=>n+'席',yen:n=>n.toLocaleString('ja-JP')+'円',tax:'税込'},
+ en:{days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],range:'–',next:' (next day)',age:n=>'Admission for ages '+n+' and over only',smoke:'Smoking permitted throughout',listed:' (listed information)',seats:n=>n+' seats',tax:'Tax included'},
+ 'zh-Hans':{days:['周一','周二','周三','周四','周五','周六','周日'],range:'至',next:'次日',age:n=>'未满'+n+'岁不得入内',smoke:'所有座位允许吸烟',listed:'（公开资料）',seats:n=>n+'座',tax:'含税'},
+ ko:{days:['월','화','수','목','금','토','일'],range:'~',next:'다음 날 ',age:n=>n+'세 미만 입장 불가',smoke:'전 좌석 흡연 가능',listed:'(공개 정보)',seats:n=>n+'석',tax:'세금 포함'},
+ pt:{days:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],range:'–',next:' (dia seguinte)',age:n=>'Entrada permitida a partir de '+n+' anos',smoke:'Fumo permitido em todos os lugares',listed:' (informação publicada)',seats:n=>n+' lugares',tax:'Impostos incluídos'},
+ fr:{days:['Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.','Dim.'],range:'–',next:' (lendemain)',age:n=>'Entrée à partir de '+n+' ans uniquement',smoke:'Tabac autorisé dans tout l’établissement',listed:' (information publiée)',seats:n=>n+' places',tax:'Taxes comprises'},
+ de:{days:['Mo','Di','Mi','Do','Fr','Sa','So'],range:'–',next:' (Folgetag)',age:n=>'Einlass erst ab '+n+' Jahren',smoke:'Rauchen an allen Plätzen erlaubt',listed:' (veröffentlichte Angabe)',seats:n=>n+' Plätze',tax:'Inkl. MwSt.'}
+};
+const weekdayKeys='月火水木金土日';
+const LOCALE_MAP={ja:'ja-JP',en:'en-GB','zh-Hans':'zh-CN',ko:'ko-KR',pt:'pt-BR',fr:'fr-FR',de:'de-DE'};
+const integer=(s,min,max)=>/^(?:0|[1-9]\d*)$/.test(s)&&Number(s)>=min&&Number(s)<=max?Number(s):null;
+function moneyJPY(n,lang){
+ if(!Number.isSafeInteger(n)||n<0||n>1000000||!Object.hasOwn(LOCALE_MAP,lang))return null;
+ const amount=n.toLocaleString(LOCALE_MAP[lang]);
+ return lang==='ja'?'¥'+amount:amount+' JPY';
+}
+function structuredText(field,source,lang){
+ if(!Object.hasOwn(STRUCT_LOCALES,lang)||typeof source!=='string')return null;
+ if(lang==='ja')return source;
+ const l=STRUCT_LOCALES[lang],s=source.normalize('NFKC').trim().replace(/～/g,'〜');
+ const day=k=>l.days[weekdayKeys.indexOf(k)];
+ if(field==='hours'){
+  const m=s.match(/^([月火水木金土日])(?:〜([月火水木金土日]))?(?:曜(?:日)?)?\s+(\d{1,2}):([0-5]\d)〜(翌)?(\d{1,2}):([0-5]\d)$/);
+  if(!m)return null;
+  const open=Number(m[3]),close=Number(m[6]),next=!!m[5];
+  if(open>23||close>23||(!next&&close*60+Number(m[7])<=open*60+Number(m[4]))||(next&&close*60+Number(m[7])>open*60+Number(m[4])))return null;
+  const time=(h,min)=>String(h).padStart(2,'0')+':'+min;
+  const start=time(open,m[4]),end=time(close,m[7]),days=day(m[1])+(m[2]?l.range+day(m[2]):'');
+  const before=lang==='zh-Hans'||lang==='ko';
+  return days+' '+start+l.range+(next&&before?l.next:'')+end+(next&&!before?l.next:'');
+ }
+ if(field==='holiday'){
+  const m=s.match(/^([月火水木金土日])曜日$/);
+  return m?day(m[1]):null;
+ }
+ if(field==='admission'){
+  const m=s.match(/^(\d{1,3})歳未満入店不可(?:・全席喫煙可)?(\(掲載情報\))?$/);
+  if(!m)return null;const n=integer(m[1],1,120);if(n===null)return null;
+  return l.age(n)+(s.includes('全席喫煙可')?'; '+l.smoke:'')+(m[2]?l.listed:'');
+ }
+ if(field==='seating'){
+  const m=s.match(/^(\d{1,4})席\s*\/\s*(\d{1,3}(?:,\d{3})*|\d+)〜(\d{1,3}(?:,\d{3})*|\d+)円$/);
+  if(!m)return null;const n=integer(m[1],1,9999),a=integer(m[2].replace(/,/g,''),0,1000000),b=integer(m[3].replace(/,/g,''),0,1000000);
+  if(n===null||a===null||b===null||a>b)return null;
+  return l.seats(n)+' / '+moneyJPY(a,lang)+l.range+moneyJPY(b,lang);
+ }
+ return null;
+}
+function displayDate(iso,lang){
+ if(!Object.hasOwn(LOCALE_MAP,lang)||typeof iso!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(iso))return null;
+ const t=new Date(iso+'T00:00:00Z');
+ if(!Number.isFinite(t.getTime())||t.toISOString().slice(0,10)!==iso)return null;
+ return new Intl.DateTimeFormat(LOCALE_MAP[lang],{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(t);
+}
+
 const localeCodes=['ja','en','zh-Hans','ko','pt','fr','de'];
 let activeLanguage='ja',translationCatalog={};
 function translated(catalog,source,lang){if(lang==="ja")return source;const v=Object.hasOwn(catalog,source)?catalog[source]?.[lang]:null;return typeof v==="string"&&v.trim()&&v.length<=5000?v:null;}
@@ -49,10 +106,12 @@ function renderLanguage(lang){
    const source=ja.textContent.trim(),dynamic=ja.hasAttribute('data-field')||ja.dataset.dynamic==='1';
    ja.hidden=lang!=='ja';en.hidden=lang!=='en';
    const visible=!ja.parentElement.closest('[hidden]:not([data-lang])');
-   if(lang==='en'&&dynamic){const t=translated(translationCatalog,source,'en');en.textContent=t??source;en.lang=t?'en':'ja';if(source&&!t&&visible)incomplete=true;}
-   if(lang!=='ja'&&lang!=='en'){const t=translated(translationCatalog,source,lang);const span=element('span',t??source);span.dataset.lang=lang;span.dataset.generatedLocale='1';span.lang=t?lang:'ja';en.after(span);if(source&&!t&&visible)incomplete=true;}
+   if(lang==='en'&&dynamic){const t=structuredText(ja.dataset.field,source,'en')??translated(translationCatalog,source,'en');en.textContent=t??source;en.lang=t?'en':'ja';if(source&&!t&&visible)incomplete=true;}
+   if(lang!=='ja'&&lang!=='en'){const t=structuredText(ja.dataset.field,source,lang)??translated(translationCatalog,source,lang);const span=element('span',t??source);span.dataset.lang=lang;span.dataset.generatedLocale='1';span.lang=t?lang:'ja';en.after(span);if(source&&!t&&visible)incomplete=true;}
  }
  for(const im of all('[data-alt-ja]')){const source=im.dataset.altJa,t=translated(translationCatalog,source,lang);im.alt=t??source;if(lang!=='ja'&&source&&!t&&!im.closest('[hidden]'))incomplete=true;}
+ for(const e of all('[data-price-jpy]')){const n=Number(e.dataset.priceJpy);e.textContent=moneyJPY(n,lang)??'';e.title=STRUCT_LOCALES[lang].tax;}
+ for(const e of all('time[data-event-date]'))e.textContent=displayDate(e.dataset.eventDate,lang)??e.dataset.eventDate;
  const note=$('#translation-note');if(note){note.textContent=missingNotes[lang];note.hidden=!incomplete||lang==='ja';}
  const selector=$('#language');if(selector)selector.value=lang;
 }
@@ -73,7 +132,7 @@ function renderExtras(extras){
  const pair=(tag,ja)=>{const node=element(tag),a=element("span",ja),b=element("span",ja);a.dataset.lang="ja";b.dataset.lang="en";a.dataset.dynamic="1";b.dataset.dynamic="1";node.append(a,b);return node;};
  const link=(url,label)=>{const a=pair("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.className="external-link";return a;};
  const eventBox=$("#event-list"),linkBox=$("#external-list");eventBox.replaceChildren();linkBox.replaceChildren();
- for(const e of extras.events){const a=element("article");a.className="event-card";a.append(pair("h3",e.title));if(e.date){const t=element("time",e.date);t.dateTime=e.date;a.append(t);}if(e.schedule)a.append(pair("p",e.schedule));if(e.description)a.append(pair("p",e.description));if(e.url)a.append(link(e.url,"イベント詳細"));eventBox.append(a);}
+ for(const e of extras.events){const a=element("article");a.className="event-card";a.append(pair("h3",e.title));if(e.date){const t=element("time",e.date);t.dateTime=e.date;t.dataset.eventDate=e.date;a.append(t);}if(e.schedule)a.append(pair("p",e.schedule));if(e.description)a.append(pair("p",e.description));if(e.url)a.append(link(e.url,"イベント詳細"));eventBox.append(a);}
  for(const l of extras.links){const a=element("article");a.className="link-card";a.append(link(l.url,l.title));if(l.description)a.append(pair("p",l.description));linkBox.append(a);}
  $("#events").hidden=extras.events.length===0;$("#external-links").hidden=extras.links.length===0;const nav=$("#events-nav");if(nav)nav.hidden=extras.events.length===0;
 }
@@ -88,11 +147,11 @@ async function loadContent(){
   return {data:{...base,notice,photos,menu,visit:get(7),extras:validExtras(get(8),get(9))},warnings};
 }
 async function loadTranslations(){
- try{const r=await fetch('./data/i18n.json',{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('catalog too large');const v=JSON.parse(raw);if(v.version!==1||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid catalog');translationCatalog=v.entries;return true;}catch(e){console.warn('Translation catalog unavailable',e.message);return false;}
+ try{const r=await fetch('./data/i18n-reviewed.json',{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('catalog too large');const v=JSON.parse(raw);if(v.version!==1||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid catalog');translationCatalog=v.entries;return true;}catch(e){console.warn('Translation catalog unavailable',e.message);return false;}
 }
 async function start(){
  const [result,translation]=await Promise.allSettled([loadContent(),loadTranslations()]);
  try{if(result.status!=='fulfilled')throw result.reason;const value=result.value,d=validate(value.data);d.warnings.push(...value.warnings);if(translation.status!=='fulfilled'||!translation.value)d.warnings.push('translation catalog');apply(d);renderExtras(value.data.extras);renderLanguage(activeLanguage);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}
- catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R38 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
+ catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R45 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
 }
 start();})();

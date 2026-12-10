@@ -789,15 +789,15 @@
       }
     },
     "ui-75": {
-      "source": "翌日閉店の時刻は営業開始日の翌朝を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
       "kind": "text",
       "translations": {
-        "en": "A next-day closing time means the morning after opening. Please check with the pub about hours that extend into its regular closing day.",
-        "zh-Hans": "次日打烊指开门日之后的次日凌晨。若前一天的营业延续至固定休息日，请向酒吧确认。",
-        "ko": "다음 날 마감은 영업 시작일 다음 날 아침을 뜻합니다. 전날 영업이 정기 휴무일까지 이어지는 경우에는 매장에 확인해 주세요.",
-        "pt": "O fechamento no dia seguinte indica a manhã após a abertura. Confirme com o pub quando o horário se estender ao dia de fechamento habitual.",
-        "fr": "Une fermeture le lendemain indique le matin suivant l’ouverture. Si le service se prolonge sur le jour de fermeture habituel, veuillez vérifier auprès du pub.",
-        "de": "Eine Schließzeit am Folgetag bezeichnet den Morgen nach der Öffnung. Bitte erkundigen Sie sich beim Pub, wenn die Öffnungszeit in den regulären Ruhetag hineinreicht."
+        "en": "A next-day closing time means the day after opening. Please check with the pub about hours that extend into its regular closing day.",
+        "zh-Hans": "次日打烊指开门日之后的次日。若前一天的营业延续至固定休息日，请向酒吧确认。",
+        "ko": "다음 날 마감은 영업 시작일 다음 날을 뜻합니다. 전날 영업이 정기 휴무일까지 이어지는 경우에는 매장에 확인해 주세요.",
+        "pt": "O fechamento no dia seguinte indica o dia após a abertura. Confirme com o pub quando o horário se estender ao dia de fechamento habitual.",
+        "fr": "Une fermeture le lendemain indique le jour suivant l’ouverture. Si le service se prolonge sur le jour de fermeture habituel, veuillez vérifier auprès du pub.",
+        "de": "Eine Schließzeit am Folgetag bezeichnet den Tag nach der Öffnung. Bitte erkundigen Sie sich beim Pub, wenn die Öffnungszeit in den regulären Ruhetag hineinreicht."
       }
     }
   }

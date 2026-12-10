@@ -1,0 +1,98 @@
+{
+  "scope": "R57 exact prefix/script checksum; 762 synthetic rows and actual Chromium; no live data or CMS",
+  "browser": "144.0.7559.96",
+  "checksums": {
+    "prefix": "735d84132319231",
+    "script": "79cf407b0d2d2d6"
+  },
+  "checks": {
+    "initialHidden": true,
+    "headDisplayed": true,
+    "storeCounts": true,
+    "storeOutput": true,
+    "literalMarkup": true,
+    "page20": true,
+    "pageNext": true,
+    "pagePrev": true,
+    "selectJSON": true,
+    "invalidateInput": true,
+    "badJSON": true,
+    "atomicProtection": true,
+    "blockedLabel": true,
+    "compareProtected": true,
+    "existingConflict": true,
+    "compareExisting": true,
+    "candidateConflict": true,
+    "compareCandidate": true,
+    "duplicate": true,
+    "approvalRejected": true,
+    "idempotent": true,
+    "invalidateType": true,
+    "ui366": true,
+    "heroTwoLines": true,
+    "uiDestination": true,
+    "uiLastPage": true,
+    "heroMismatch": true,
+    "mixedReject": true,
+    "staleSource": true,
+    "errorCap": true,
+    "noOverflow320": true,
+    "target44_320": true,
+    "noOverflow360": true,
+    "target44_360": true,
+    "noOverflow390": true,
+    "target44_390": true,
+    "noOverflow520": true,
+    "target44_520": true,
+    "noOverflow768": true,
+    "target44_768": true,
+    "noOverflow1024": true,
+    "target44_1024": true,
+    "noOverflow1440": true,
+    "target44_1440": true,
+    "reset": true,
+    "noPageErrors": true,
+    "noNetwork": true
+  },
+  "layouts": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "buttonHeight": 47.5
+    },
+    {
+      "width": 360,
+      "scrollWidth": 360,
+      "buttonHeight": 47.5
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "buttonHeight": 47.5
+    },
+    {
+      "width": 520,
+      "scrollWidth": 520,
+      "buttonHeight": 47.5
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "buttonHeight": 47.5
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "buttonHeight": 47.5
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "buttonHeight": 47.5
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "passed": 47,
+  "total": 47
+}

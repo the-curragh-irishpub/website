@@ -1,5 +1,5 @@
 'use strict';
-// R37 candidate. No credentials, build server, or external runtime dependencies.
+// R37 multilingual candidate. No credentials, build server, or external runtime dependencies.
 (()=>{
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 function validate(d){
@@ -11,7 +11,7 @@ function validate(d){
     if(v==null&&!required)return {ja:'',en:''};
     let ja=txt(v?.ja??'',n),en=txt(v?.en??'',n);
     if(ja===null||en===null){warnings.push(k);ja=ja??'';en=en??'';}
-    if(Boolean(ja)!==Boolean(en)){warnings.push(k);ja=ja||en;en=en||ja;}
+    if(Boolean(ja)!==Boolean(en)){ja=ja||en;en=en||ja;}
     if(required&&!ja){warnings.push(k);return null;}
     return {ja,en};
   }
@@ -36,8 +36,30 @@ function validate(d){
   return x;
 }
 function element(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
-function apply(d){for(const e of all('[data-field]')){const v=d[e.dataset.field][e.dataset.lang];e.textContent=v||(e.dataset.field==='hours'?(e.dataset.lang==='ja'?'店舗にご確認ください':'Please contact the pub'):'');}let anyVisit=false;for(const k of ["station","seating","payment","admission","groups"]){const row=$('[data-visit-row="'+k+'"]');const show=!!(d[k].ja||d[k].en);if(row)row.hidden=!show;anyVisit=anyVisit||show;}const visitNote=$('#visit-review-note');if(visitNote)visitNote.hidden=!anyVisit;$('#phone-value').textContent=d.phone||'—';const map=$('#map-link');if(d.address.ja==='所在地は店舗にご確認ください'){map.hidden=true;map.removeAttribute('href');}else{map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.address.ja);}$('#hours-note').hidden=!!d.hours.ja;$('#holiday-row').hidden=!d.holiday.ja;$('#notices').hidden=!d.notice.ja;for(const cat of ['drinks','food']){const art=$('[data-category="'+cat+'"]'),items=d.menu.filter(m=>m.category===cat);if(!items.length)continue;art.querySelector('p').hidden=true;const ul=element('ul');ul.className='menu-list';for(const m of items){const li=element('li'),name=element('span');for(const lang of ['ja','en']){const t=element('span',m.name[lang]);t.dataset.lang=lang;name.append(t);}const price=element('span','¥'+m.price.toLocaleString('ja-JP'));price.className='menu-price';li.append(name,price);ul.append(li);}art.append(ul);}if(d.menu.length)for(const e of all('.menu-intro [data-lang]'))e.textContent=e.dataset.lang==='ja'?'掲載内容は店主確認用です。':'Menu for owner review.';for(const [k,p] of Object.entries(d.photos)){const el=$('[data-photo-slot="'+k+'"]'),fig=element('figure'),img=element('img'),caption=element('figcaption',p.credit);img.alt=p.alt[document.documentElement.lang==='en'?'en':'ja'];img.dataset.altJa=p.alt.ja;img.dataset.altEn=p.alt.en;img.loading='lazy';img.addEventListener('error',()=>{fig.remove();el.classList.remove('has-photo');for(const lang of ['ja','en']){const e=element('span',lang==='ja'?'写真を表示できません':'Photo unavailable');e.dataset.lang=lang;el.append(e);}});img.src=p.src;fig.append(img,caption);el.replaceChildren(fig);el.classList.add('has-photo');}}
-$('#language')?.addEventListener('click',()=>{for(const im of all('[data-alt-ja]'))im.alt=document.documentElement.lang==='ja'?im.dataset.altJa:im.dataset.altEn;});
+function apply(d){for(const e of all('[data-field]')){const v=d[e.dataset.field][e.dataset.lang];e.textContent=v||(e.dataset.field==='hours'?(e.dataset.lang==='ja'?'店舗にご確認ください':'Please contact the pub'):'');}let anyVisit=false;for(const k of ["station","seating","payment","admission","groups"]){const row=$('[data-visit-row="'+k+'"]');const show=!!(d[k].ja||d[k].en);if(row)row.hidden=!show;anyVisit=anyVisit||show;}const visitNote=$('#visit-review-note');if(visitNote)visitNote.hidden=!anyVisit;$('#phone-value').textContent=d.phone||'—';const map=$('#map-link');if(d.address.ja==='所在地は店舗にご確認ください'){map.hidden=true;map.removeAttribute('href');}else{map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.address.ja);}$('#hours-note').hidden=!!d.hours.ja;$('#holiday-row').hidden=!d.holiday.ja;$('#notices').hidden=!d.notice.ja;for(const cat of ['drinks','food']){const art=$('[data-category="'+cat+'"]'),items=d.menu.filter(m=>m.category===cat);if(!items.length)continue;art.querySelector('p').hidden=true;const ul=element('ul');ul.className='menu-list';for(const m of items){const li=element('li'),name=element('span');for(const lang of ['ja','en']){const t=element('span',m.name[lang]);t.dataset.lang=lang;t.dataset.dynamic='1';name.append(t);}const price=element('span','¥'+m.price.toLocaleString('ja-JP'));price.className='menu-price';li.append(name,price);ul.append(li);}art.append(ul);}if(d.menu.length)for(const e of all('.menu-intro [data-lang]'))e.textContent=e.dataset.lang==='ja'?'掲載内容は店主確認用です。':'Menu for owner review.';for(const [k,p] of Object.entries(d.photos)){const el=$('[data-photo-slot="'+k+'"]'),fig=element('figure'),img=element('img'),caption=element('figcaption',p.credit);img.alt=p.alt[document.documentElement.lang==='en'?'en':'ja'];img.dataset.altJa=p.alt.ja;img.dataset.altEn=p.alt.en;img.loading='lazy';img.addEventListener('error',()=>{fig.remove();el.classList.remove('has-photo');for(const lang of ['ja','en']){const e=element('span',lang==='ja'?'写真を表示できません':'Photo unavailable');e.dataset.lang=lang;el.append(e);}renderLanguage(activeLanguage);});img.src=p.src;fig.append(img,caption);el.replaceChildren(fig);el.classList.add('has-photo');}}
+const localeCodes=['ja','en','zh-Hans','ko','pt','fr','de'];
+let activeLanguage='ja',translationCatalog={};
+function translated(catalog,source,lang){if(lang==="ja")return source;const v=Object.hasOwn(catalog,source)?catalog[source]?.[lang]:null;return typeof v==="string"&&v.trim()&&v.length<=5000?v:null;}
+const missingNotes={ja:'',en:'Some recently updated content is shown in Japanese until translations are available.','zh-Hans':'部分新更新的内容在翻译完成前以日文显示。',ko:'새로 갱신된 일부 내용은 번역이 준비될 때까지 일본어로 표시됩니다.',pt:'Alguns conteúdos atualizados aparecem em japonês até a tradução ficar disponível.',fr:'Certains contenus récemment modifiés restent en japonais en attendant leur traduction.',de:'Einige aktualisierte Inhalte erscheinen bis zur Übersetzung auf Japanisch.'};
+function renderLanguage(lang){
+ if(!localeCodes.includes(lang))lang='ja';activeLanguage=lang;document.documentElement.lang=lang;
+ for(const e of all('[data-generated-locale]'))e.remove();
+ let incomplete=false;
+ for(const ja of all('span[data-lang="ja"]')){
+   const en=ja.nextElementSibling;if(!en||en.dataset.lang!=='en')continue;
+   const source=ja.textContent.trim(),dynamic=ja.hasAttribute('data-field')||ja.dataset.dynamic==='1';
+   ja.hidden=lang!=='ja';en.hidden=lang!=='en';
+   const visible=!ja.parentElement.closest('[hidden]:not([data-lang])');
+   if(lang==='en'&&dynamic){const t=translated(translationCatalog,source,'en');en.textContent=t??source;en.lang=t?'en':'ja';if(source&&!t&&visible)incomplete=true;}
+   if(lang!=='ja'&&lang!=='en'){const t=translated(translationCatalog,source,lang);const span=element('span',t??source);span.dataset.lang=lang;span.dataset.generatedLocale='1';span.lang=t?lang:'ja';en.after(span);if(source&&!t&&visible)incomplete=true;}
+ }
+ for(const im of all('[data-alt-ja]')){const source=im.dataset.altJa;im.alt=translated(translationCatalog,source,lang)??source;}
+ const note=$('#translation-note');if(note){note.textContent=missingNotes[lang];note.hidden=!incomplete||lang==='ja';}
+ const selector=$('#language');if(selector)selector.value=lang;
+}
+const localeSelect=$('#language');localeSelect?.addEventListener('change',()=>{renderLanguage(localeSelect.value);try{localStorage.setItem('curragh-language',activeLanguage);}catch{}});
+try{const saved=localStorage.getItem('curragh-language');if(localeCodes.includes(saved))activeLanguage=saved;}catch{}
+
 function validExtras(events,links){
  const str=(x,max)=>typeof x==="string"&&x.length<=max?x.trim():"";
  function https(x){if(typeof x!=="string"||x.length>1000||/[\s\\\u0000-\u001f\u007f]/.test(x))return "";return /^https:\/\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(?:[/?#][^\s\\]*)?$/i.test(x)?x:"";}
@@ -59,12 +81,12 @@ function renderExtras(extras){
 async function loadContent(){
   async function read(path){const r=await fetch('./'+path,{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('content too large');const v=JSON.parse(raw);if(!v||typeof v!=='object'||Array.isArray(v))throw Error('invalid content object');return v;}
   const basePromise=read('content.json');
-  const paths=['data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json'];
+  const paths=['data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json','data/i18n.json'];
   const [baseResult,...outcomes]=await Promise.allSettled([basePromise,...paths.map(read)]);if(baseResult.status!=='fulfilled')throw baseResult.reason;const base=baseResult.value;if(base.schema!==1)throw Error('invalid schema');const warnings=[];
   const get=i=>{if(outcomes[i].status==='fulfilled')return outcomes[i].value;warnings.push(paths[i]);return {};};
   const notice=get(0).notice??{},photos=get(1),menu=[];
   for(let i=2;i<7;i++){const v=get(i).items;if(v==null)continue;if(!Array.isArray(v)){warnings.push(paths[i]);continue;}if(v.length>80)warnings.push(paths[i]);for(const item of v.slice(0,80)){menu.push({...item,category:i===6?'food':'drinks'});}}
-  return {data:{...base,notice,photos,menu,visit:get(7),extras:validExtras(get(8),get(9))},warnings};
+  return {data:{...base,notice,photos,menu,visit:get(7),extras:validExtras(get(8),get(9))},translations:get(10),warnings};
 }
-async function start(){try{const result=await loadContent();const d=validate(result.data);d.warnings.push(...result.warnings);apply(d);renderExtras(result.data.extras);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R37 content unavailable',e.message);}}
+async function start(){try{const result=await loadContent();const d=validate(result.data);d.warnings.push(...result.warnings);translationCatalog=result.translations.version===1&&result.translations.entries&&typeof result.translations.entries==='object'?result.translations.entries:{};apply(d);renderExtras(result.data.extras);renderLanguage(activeLanguage);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R37 multilingual content unavailable',e.message);}}
 start();})();

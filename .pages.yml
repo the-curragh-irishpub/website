@@ -31,7 +31,7 @@
             {
               "name": "ja",
               "type": "text",
-              "label": "日本語",
+              "label": "日本語（原文）",
               "required": false,
               "options": {
                 "maxlength": 1000
@@ -40,14 +40,16 @@
             {
               "name": "en",
               "type": "text",
-              "label": "英語",
+              "label": "既存英語訳（保全用）",
               "required": false,
               "options": {
                 "maxlength": 1000
-              }
+              },
+              "readonly": true,
+              "hidden": true
             }
           ],
-          "description": "臨時休業やイベントのご案内。終了したお知らせは両言語を空欄にして保存してください。"
+          "description": "臨時休業やイベントのご案内。終了したお知らせは両言語を空欄にして保存してください。 日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
         }
       ]
     },
@@ -160,7 +162,7 @@
             {
               "name": "ja",
               "type": "string",
-              "label": "日本語",
+              "label": "日本語（原文）",
               "required": false,
               "options": {
                 "maxlength": 160
@@ -169,14 +171,16 @@
             {
               "name": "en",
               "type": "string",
-              "label": "英語",
+              "label": "既存英語訳（保全用）",
               "required": false,
               "options": {
                 "maxlength": 160
-              }
+              },
+              "readonly": true,
+              "hidden": true
             }
           ],
-          "description": "例：月〜土 18:00〜翌3:00。日本語・英語の両方を更新してください。"
+          "description": "例：月〜土 18:00〜翌3:00。日本語・英語の両方を更新してください。 日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
         },
         {
           "name": "holiday",
@@ -186,7 +190,7 @@
             {
               "name": "ja",
               "type": "string",
-              "label": "日本語",
+              "label": "日本語（原文）",
               "required": false,
               "options": {
                 "maxlength": 100
@@ -195,14 +199,16 @@
             {
               "name": "en",
               "type": "string",
-              "label": "英語",
+              "label": "既存英語訳（保全用）",
               "required": false,
               "options": {
                 "maxlength": 100
-              }
+              },
+              "readonly": true,
+              "hidden": true
             }
           ],
-          "description": "例：日曜日 / Sunday。臨時休業はお知らせ画面へ。"
+          "description": "例：日曜日 / Sunday。臨時休業はお知らせ画面へ。 日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
         },
         {
           "name": "phone",
@@ -225,7 +231,7 @@
             {
               "name": "ja",
               "type": "string",
-              "label": "日本語",
+              "label": "日本語（原文）",
               "required": true,
               "options": {
                 "maxlength": 240
@@ -234,13 +240,16 @@
             {
               "name": "en",
               "type": "string",
-              "label": "英語",
-              "required": true,
+              "label": "既存英語訳（保全用）",
+              "required": false,
               "options": {
                 "maxlength": 240
-              }
+              },
+              "readonly": true,
+              "hidden": true
             }
-          ]
+          ],
+          "description": "日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
         }
       ]
     },
@@ -281,7 +290,7 @@
                     {
                       "name": "ja",
                       "type": "string",
-                      "label": "商品名（日本語）",
+                      "label": "日本語（原文）",
                       "required": true,
                       "options": {
                         "maxlength": 100
@@ -290,13 +299,16 @@
                     {
                       "name": "en",
                       "type": "string",
-                      "label": "商品名（英語）",
-                      "required": true,
+                      "label": "既存英語訳（保全用）",
+                      "required": false,
                       "options": {
                         "maxlength": 100
-                      }
+                      },
+                      "readonly": true,
+                      "hidden": true
                     }
-                  ]
+                  ],
+                  "description": "日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
                 },
                 {
                   "name": "price",
@@ -352,7 +364,7 @@
                     {
                       "name": "ja",
                       "type": "string",
-                      "label": "商品名（日本語）",
+                      "label": "日本語（原文）",
                       "required": true,
                       "options": {
                         "maxlength": 100
@@ -361,13 +373,16 @@
                     {
                       "name": "en",
                       "type": "string",
-                      "label": "商品名（英語）",
-                      "required": true,
+                      "label": "既存英語訳（保全用）",
+                      "required": false,
                       "options": {
                         "maxlength": 100
-                      }
+                      },
+                      "readonly": true,
+                      "hidden": true
                     }
-                  ]
+                  ],
+                  "description": "日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
                 },
                 {
                   "name": "price",
@@ -423,7 +438,7 @@
                     {
                       "name": "ja",
                       "type": "string",
-                      "label": "商品名（日本語）",
+                      "label": "日本語（原文）",
                       "required": true,
                       "options": {
                         "maxlength": 100
@@ -432,13 +447,16 @@
                     {
                       "name": "en",
                       "type": "string",
-                      "label": "商品名（英語）",
-                      "required": true,
+                      "label": "既存英語訳（保全用）",
+                      "required": false,
                       "options": {
                         "maxlength": 100
-                      }
+                      },
+                      "readonly": true,
+                      "hidden": true
                     }
-                  ]
+                  ],
+                  "description": "日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
                 },
                 {
                   "name": "price",
@@ -494,7 +512,7 @@
                     {
                       "name": "ja",
                       "type": "string",
-                      "label": "商品名（日本語）",
+                      "label": "日本語（原文）",
                       "required": true,
                       "options": {
                         "maxlength": 100
@@ -503,13 +521,16 @@
                     {
                       "name": "en",
                       "type": "string",
-                      "label": "商品名（英語）",
-                      "required": true,
+                      "label": "既存英語訳（保全用）",
+                      "required": false,
                       "options": {
                         "maxlength": 100
-                      }
+                      },
+                      "readonly": true,
+                      "hidden": true
                     }
-                  ]
+                  ],
+                  "description": "日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
                 },
                 {
                   "name": "price",
@@ -565,7 +586,7 @@
                     {
                       "name": "ja",
                       "type": "string",
-                      "label": "商品名（日本語）",
+                      "label": "日本語（原文）",
                       "required": true,
                       "options": {
                         "maxlength": 100
@@ -574,13 +595,16 @@
                     {
                       "name": "en",
                       "type": "string",
-                      "label": "商品名（英語）",
-                      "required": true,
+                      "label": "既存英語訳（保全用）",
+                      "required": false,
                       "options": {
                         "maxlength": 100
-                      }
+                      },
+                      "readonly": true,
+                      "hidden": true
                     }
-                  ]
+                  ],
+                  "description": "日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
                 },
                 {
                   "name": "price",
@@ -621,12 +645,12 @@
           "name": "station",
           "type": "object",
           "label": "最寄り駅・交通案内",
-          "description": "駅名・出口・徒歩時間など。 両方空欄にするとサイトで非表示になります。",
+          "description": "駅名・出口・徒歩時間など。 両方空欄にするとサイトで非表示になります。 日本語を編集。翻訳辞書にない新しい文章は原文表示になります。",
           "fields": [
             {
               "name": "ja",
               "type": "string",
-              "label": "日本語",
+              "label": "日本語（原文）",
               "options": {
                 "maxlength": 240
               }
@@ -634,10 +658,13 @@
             {
               "name": "en",
               "type": "string",
-              "label": "英語",
+              "label": "既存英語訳（保全用）",
               "options": {
                 "maxlength": 240
-              }
+              },
+              "required": false,
+              "readonly": true,
+              "hidden": true
             }
           ]
         },
@@ -645,12 +672,12 @@
           "name": "seating",
           "type": "object",
           "label": "席数・予算の目安",
-          "description": "席数や一人あたりの予算目安。 両方空欄にするとサイトで非表示になります。",
+          "description": "席数や一人あたりの予算目安。 両方空欄にするとサイトで非表示になります。 日本語を編集。翻訳辞書にない新しい文章は原文表示になります。",
           "fields": [
             {
               "name": "ja",
               "type": "string",
-              "label": "日本語",
+              "label": "日本語（原文）",
               "options": {
                 "maxlength": 240
               }
@@ -658,10 +685,13 @@
             {
               "name": "en",
               "type": "string",
-              "label": "英語",
+              "label": "既存英語訳（保全用）",
               "options": {
                 "maxlength": 240
-              }
+              },
+              "required": false,
+              "readonly": true,
+              "hidden": true
             }
           ]
         },
@@ -669,12 +699,12 @@
           "name": "payment",
           "type": "object",
           "label": "お支払い方法",
-          "description": "利用できるカード・QR決済など。 両方空欄にするとサイトで非表示になります。",
+          "description": "利用できるカード・QR決済など。 両方空欄にするとサイトで非表示になります。 日本語を編集。翻訳辞書にない新しい文章は原文表示になります。",
           "fields": [
             {
               "name": "ja",
               "type": "string",
-              "label": "日本語",
+              "label": "日本語（原文）",
               "options": {
                 "maxlength": 240
               }
@@ -682,10 +712,13 @@
             {
               "name": "en",
               "type": "string",
-              "label": "英語",
+              "label": "既存英語訳（保全用）",
               "options": {
                 "maxlength": 240
-              }
+              },
+              "required": false,
+              "readonly": true,
+              "hidden": true
             }
           ]
         },
@@ -693,12 +726,12 @@
           "name": "admission",
           "type": "object",
           "label": "入店条件・喫煙",
-          "description": "年齢制限や喫煙条件。店主確認後に更新してください。 両方空欄にするとサイトで非表示になります。",
+          "description": "年齢制限や喫煙条件。店主確認後に更新してください。 両方空欄にするとサイトで非表示になります。 日本語を編集。翻訳辞書にない新しい文章は原文表示になります。",
           "fields": [
             {
               "name": "ja",
               "type": "string",
-              "label": "日本語",
+              "label": "日本語（原文）",
               "options": {
                 "maxlength": 240
               }
@@ -706,10 +739,13 @@
             {
               "name": "en",
               "type": "string",
-              "label": "英語",
+              "label": "既存英語訳（保全用）",
               "options": {
                 "maxlength": 240
-              }
+              },
+              "required": false,
+              "readonly": true,
+              "hidden": true
             }
           ]
         },
@@ -717,12 +753,12 @@
           "name": "groups",
           "type": "object",
           "label": "団体利用・貸切",
-          "description": "貸切の可否、問い合わせ方法など。 両方空欄にするとサイトで非表示になります。",
+          "description": "貸切の可否、問い合わせ方法など。 両方空欄にするとサイトで非表示になります。 日本語を編集。翻訳辞書にない新しい文章は原文表示になります。",
           "fields": [
             {
               "name": "ja",
               "type": "string",
-              "label": "日本語",
+              "label": "日本語（原文）",
               "options": {
                 "maxlength": 240
               }
@@ -730,10 +766,13 @@
             {
               "name": "en",
               "type": "string",
-              "label": "英語",
+              "label": "既存英語訳（保全用）",
               "options": {
                 "maxlength": 240
-              }
+              },
+              "required": false,
+              "readonly": true,
+              "hidden": true
             }
           ]
         }
@@ -835,7 +874,7 @@
                 {
                   "name": "ja",
                   "type": "string",
-                  "label": "日本語",
+                  "label": "日本語（原文）",
                   "required": false,
                   "options": {
                     "maxlength": 160
@@ -844,13 +883,16 @@
                 {
                   "name": "en",
                   "type": "string",
-                  "label": "英語",
+                  "label": "既存英語訳（保全用）",
                   "required": false,
                   "options": {
                     "maxlength": 160
-                  }
+                  },
+                  "readonly": true,
+                  "hidden": true
                 }
-              ]
+              ],
+              "description": "日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
             },
             {
               "name": "credit",
@@ -887,7 +929,7 @@
                 {
                   "name": "ja",
                   "type": "string",
-                  "label": "日本語",
+                  "label": "日本語（原文）",
                   "required": false,
                   "options": {
                     "maxlength": 160
@@ -896,13 +938,16 @@
                 {
                   "name": "en",
                   "type": "string",
-                  "label": "英語",
+                  "label": "既存英語訳（保全用）",
                   "required": false,
                   "options": {
                     "maxlength": 160
-                  }
+                  },
+                  "readonly": true,
+                  "hidden": true
                 }
-              ]
+              ],
+              "description": "日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
             },
             {
               "name": "credit",
@@ -939,7 +984,7 @@
                 {
                   "name": "ja",
                   "type": "string",
-                  "label": "日本語",
+                  "label": "日本語（原文）",
                   "required": false,
                   "options": {
                     "maxlength": 160
@@ -948,13 +993,16 @@
                 {
                   "name": "en",
                   "type": "string",
-                  "label": "英語",
+                  "label": "既存英語訳（保全用）",
                   "required": false,
                   "options": {
                     "maxlength": 160
-                  }
+                  },
+                  "readonly": true,
+                  "hidden": true
                 }
-              ]
+              ],
+              "description": "日本語を編集。翻訳辞書にない新しい文章は原文表示になります。"
             },
             {
               "name": "credit",

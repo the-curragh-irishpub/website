@@ -7,8 +7,7 @@ function requireObject(x){if(!plain(x))throw Error('Invalid object');return x;}
 function str(x,max){return typeof x==='string'&&x.length<=max?x.trim():'';}
 function pair(x,max){return {ja:str(x?.ja,max)};}
 function visible(x){return plain(x)&&(x.hidden===undefined||x.hidden===null||x.hidden===false);}
-function rows(x,max){requireObject(x);if(!Array.isArray(x.items)||x.items.length>max)throw Error('Invalid rows or limit');return x.items.filter(visible);}
-function pick(x,keys){const o={};for(const k of keys)if(Object.hasOwn(x,k))o[k]=x[k];return o;}
+function rows(x,max,strict=false){requireObject(x);if(!Array.isArray(x.items)||x.items.length>max)throw Error('Invalid rows or limit');return x.items.filter(v=>visible(v)&&(!strict||v.hidden!==null));}
 const time=x=>typeof x==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(x);
 function times(x,required=false){
  const a=x.startTime,b=x.endTime,n=x.nextDay;
@@ -33,9 +32,12 @@ function sanitize(read){
  if(settings.schema!==1)throw Error('Invalid store fields schema');
  const modes=['定型表示','原文表示','非表示'],spec={hours:['first','last','open','close','nextDay'],holiday:['day'],seating:['seats','budgetMin','budgetMax'],admission:['minimumAge','smoking','provisional']};
  const config={schema:1};
+ const day=x=>typeof x==='string'&&x.length===1&&'月火水木金土日'.includes(x);
+ const int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+ const structured={hours:v=>day(v.first)&&day(v.last)&&typeof v.nextDay==='boolean'&&!!times({startTime:v.open,endTime:v.close,nextDay:v.nextDay},true),holiday:v=>day(v.day),seating:v=>int(v.seats,1,9999)&&int(v.budgetMin,0,1000000)&&int(v.budgetMax,0,1000000)&&v.budgetMin<=v.budgetMax,admission:v=>int(v.minimumAge,1,120)&&['全席喫煙可','喫煙条件を掲載しない'].includes(v.smoking)&&typeof v.provisional==='boolean'};
  for(const [k,keys] of Object.entries(spec)){
   const v=requireObject(settings[k]);if(!modes.includes(v.mode))throw Error('Invalid store mode '+k);
-  const row={mode:v.mode};if(v.mode==='定型表示'){for(const field of keys){const val=v[field];if(!['string','number','boolean'].includes(typeof val))throw Error('Invalid structured field '+k);row[field]=val;}}
+  const row={mode:v.mode};if(v.mode==='定型表示'){if(!structured[k](v))throw Error('Invalid structured field '+k);for(const field of keys)row[field]=v[field];}
   config[k]=row;
  }
  out['data/store-fields.json']=config;
@@ -45,10 +47,12 @@ function sanitize(read){
  const visit=requireObject(read('data/visit.json'));out['data/visit.json']={};
  for(const k of ['station','seating','payment','admission','groups'])out['data/visit.json'][k]=config[k]&&config[k].mode!=='原文表示'?{ja:''}:pair(visit[k],240);
  for(const menu of MENUS){const p='data/menu-'+menu+'.json';out[p]={items:rows(read(p),80).flatMap(x=>{const name=pair(x.name,100);return name.ja&&Number.isInteger(x.price)&&x.price>=0&&x.price<=1000000?[{name,price:x.price}]:[];})};}
- out['data/events.json']={items:rows(read('data/events.json'),50).flatMap(x=>{const title=str(x.title,120),day=date(x.date,true),range=times(x);return title&&day!==null&&range?[{title,date:day,...range,schedule:str(x.schedule,120),description:str(x.description,1000),url:url(x.url)}]:[];})};
- out['data/links.json']={items:rows(read('data/links.json'),50).flatMap(x=>{const title=str(x.title,100),u=url(x.url);return title&&u?[{title,url:u,description:str(x.description,240)}]:[];})};
+ out['data/events.json']={items:rows(read('data/events.json'),50,true).flatMap(x=>{const title=str(x.title,120),day=date(x.date,true),range=times(x);return title&&day!==null&&range?[{title,date:day,...range,schedule:str(x.schedule,120),description:str(x.description,1000),url:url(x.url)}]:[];})};
+ out['data/links.json']={items:rows(read('data/links.json'),50,true).flatMap(x=>{const title=str(x.title,100),u=url(x.url);return title&&u?[{title,url:u,description:str(x.description,240)}]:[];})};
  // Retain invalid visible calendar rows as an error instead of hiding conflicting information.
- out['data/special-hours.json']={items:rows(read('data/special-hours.json'),50).map(x=>{
+ const calendar=requireObject(read('data/special-hours.json'));
+ if(!Array.isArray(calendar.items)||calendar.items.some(x=>!plain(x)||x.hidden!=null&&typeof x.hidden!=='boolean'))throw Error('Invalid calendar visibility');
+ out['data/special-hours.json']={items:rows(calendar,50).map(x=>{
   const day=date(x.date);if(!day||day<'2000-01-01'||day>'2100-12-31'||!['臨時休業','特別営業'].includes(x.kind))throw Error('Invalid special calendar row');
   if(x.kind==='臨時休業')return {date:day,kind:x.kind};
   const range=times(x,true);if(!range)throw Error('Invalid special opening times');return {date:day,kind:x.kind,...range};

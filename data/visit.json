@@ -1,0 +1,22 @@
+{
+  "station": {
+    "ja": "栄町駅から約168m",
+    "en": "Approx. 168 m from Sakaemachi Station"
+  },
+  "seating": {
+    "ja": "28席 / 2,001〜3,000円",
+    "en": "28 seats / ¥2,001–3,000"
+  },
+  "payment": {
+    "ja": "Visa・Mastercard・American Express・JCB / PayPay・楽天ペイ・au PAY",
+    "en": "Visa, Mastercard, Amex, JCB / PayPay, Rakuten Pay, au PAY"
+  },
+  "admission": {
+    "ja": "20歳未満入店不可・全席喫煙可（掲載情報）",
+    "en": "Ages 20+ only; smoking permitted throughout (listed information)"
+  },
+  "groups": {
+    "ja": "現行条件は店舗にお問い合わせください。",
+    "en": "Please contact the pub to confirm current arrangements."
+  }
+}

@@ -183,7 +183,7 @@ const localeCodes=['ja','en','zh-Hans','ko','pt','fr','de'];
 let activeLanguage='ja',translationCatalog={};
 function translated(catalog,source,lang){if(lang==="ja")return source;const v=Object.hasOwn(catalog,source)?catalog[source]?.[lang]:null;return typeof v==="string"&&v.trim()&&v.length<=5000?v:null;}
 const missingNotes={ja:'',en:'Some recently updated content is shown in Japanese until translations are available.','zh-Hans':'部分新更新的内容在翻译完成前以日文显示。',ko:'새로 갱신된 일부 내용은 번역이 준비될 때까지 일본어로 표시됩니다.',pt:'Alguns conteúdos atualizados aparecem em japonês até a tradução ficar disponível.',fr:'Certains contenus récemment modifiés restent en japonais en attendant leur traduction.',de:'Einige aktualisierte Inhalte erscheinen bis zur Übersetzung auf Japanisch.'};
-let uiCatalog=Object.create(null);
+let uiCatalog=Object.create(null),uiMode='unavailable';
 const uiLabels={ja:['メインナビゲーション','表示言語','写真受領予定'],en:['Main navigation','Language','Photo slots'],'zh-Hans':['主导航','显示语言','待提供照片'],ko:['주 메뉴','표시 언어','사진 등록 예정'],pt:['Navegação principal','Idioma','Espaços para fotos'],fr:['Navigation principale','Langue','Emplacements des photos'],de:['Hauptnavigation','Sprache','Platzhalter für Fotos']};
 function staticUI(catalog,key,source,lang){
  if(!Object.hasOwn(catalog,key??''))return null;
@@ -197,8 +197,8 @@ function setUI(node,value){
  else node.textContent=value;
 }
 async function loadStaticUI(){
- uiCatalog=Object.create(null);
- try{const r=await fetch('./data/ui-preview.json',{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('UI catalog too large');const v=JSON.parse(raw);if(v.version!==1||v.status!=='preview-candidate'||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid UI catalog');uiCatalog=v.entries;return true;}catch(e){console.warn('Static UI candidate unavailable',e.message);return false;}
+ uiCatalog=Object.create(null);uiMode='unavailable';
+ try{const r=await fetch('./data/ui-preview.json',{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('UI catalog too large');const v=JSON.parse(raw);if(v.version!==1||!['preview-candidate','approved-only'].includes(v.status)||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid UI catalog');uiCatalog=v.entries;uiMode=v.status;return true;}catch(e){console.warn('Static UI candidate unavailable',e.message);return false;}
 }
 function renderLanguage(lang){
  if(!localeCodes.includes(lang))lang='ja';activeLanguage=lang;document.documentElement.lang=lang;
@@ -214,7 +214,7 @@ function renderLanguage(lang){
    const dest=lang==='en'?en:element('span');
    if(lang!=='en'){dest.dataset.lang=lang;dest.dataset.generatedLocale='1';en.after(dest);}
    if(t!==null){setUI(dest,t);dest.lang=lang;}
-   else if(lang!=='en'||dynamic){dest.textContent=source;dest.lang='ja';if(source&&visible)incomplete=true;}
+   else {if(!dynamic&&ja.dataset.uiKey==='ui-08'){dest.replaceChildren(...Array.from(ja.childNodes,n=>n.cloneNode(true)));}else dest.textContent=source;dest.lang='ja';if(source&&visible)incomplete=true;}
  }
  for(const im of all('[data-alt-ja]')){const source=im.dataset.altJa,t=translated(translationCatalog,source,lang);im.alt=t??source;if(lang!=='ja'&&source&&!t&&!im.closest('[hidden]'))incomplete=true;}
  for(const e of all('[data-price-jpy]')){const n=Number(e.dataset.priceJpy);e.textContent=moneyJPY(n,lang)??'';e.title=STRUCT_LOCALES[lang].tax;}

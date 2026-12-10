@@ -1,0 +1,102 @@
+{
+  "items": [
+    {
+      "name": {
+        "ja": "レッドアイ",
+        "en": "Red eye"
+      },
+      "price": 750
+    },
+    {
+      "name": {
+        "ja": "シャンディガフ",
+        "en": "Shandy"
+      },
+      "price": 750
+    },
+    {
+      "name": {
+        "ja": "ハーフ＆ハーフ",
+        "en": "Half & half"
+      },
+      "price": 950
+    },
+    {
+      "name": {
+        "ja": "ジントニック",
+        "en": "Gin & tonic"
+      },
+      "price": 650
+    },
+    {
+      "name": {
+        "ja": "ジンリッキー",
+        "en": "Gin rickey"
+      },
+      "price": 850
+    },
+    {
+      "name": {
+        "ja": "モスコミュール",
+        "en": "Moscow mule"
+      },
+      "price": 650
+    },
+    {
+      "name": {
+        "ja": "キューバリブレ",
+        "en": "Cuba libre"
+      },
+      "price": 650
+    },
+    {
+      "name": {
+        "ja": "モヒート",
+        "en": "Mojito"
+      },
+      "price": 850
+    },
+    {
+      "name": {
+        "ja": "テキーラサンライズ",
+        "en": "Tequila sunrise"
+      },
+      "price": 700
+    },
+    {
+      "name": {
+        "ja": "ピニャコラーダ",
+        "en": "Piña colada"
+      },
+      "price": 850
+    },
+    {
+      "name": {
+        "ja": "キール",
+        "en": "Kir"
+      },
+      "price": 750
+    },
+    {
+      "name": {
+        "ja": "キティ",
+        "en": "Kitty"
+      },
+      "price": 750
+    },
+    {
+      "name": {
+        "ja": "ファジーネーブル",
+        "en": "Fuzzy navel"
+      },
+      "price": 650
+    },
+    {
+      "name": {
+        "ja": "チャイナブルー",
+        "en": "China blue"
+      },
+      "price": 850
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "name": {
+        "ja": "シャーリーテンプル（ノンアルコール）",
+        "en": "Shirley Temple (non-alcoholic)"
+      },
+      "price": 600
+    },
+    {
+      "name": {
+        "ja": "ウーロン茶",
+        "en": "Oolong tea"
+      },
+      "price": 450
+    },
+    {
+      "name": {
+        "ja": "オレンジジュース",
+        "en": "Orange juice"
+      },
+      "price": 450
+    },
+    {
+      "name": {
+        "ja": "ジンジャーエール",
+        "en": "Ginger ale"
+      },
+      "price": 450
+    },
+    {
+      "name": {
+        "ja": "パイナップルジュース",
+        "en": "Pineapple juice"
+      },
+      "price": 500
+    },
+    {
+      "name": {
+        "ja": "オールフリー",
+        "en": "All-Free"
+      },
+      "price": 600
+    }
+  ]
+}

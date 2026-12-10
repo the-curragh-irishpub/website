@@ -12,38 +12,19 @@
     "ja": "日曜日",
     "en": "Sunday"
   },
-  "notice": {
-    "ja": "",
-    "en": ""
-  },
   "phone": "052-265-9737",
-  "menu": [],
+  "notice": {
+    "ja": "管理画面の動作確認（公開前テスト）",
+    "en": "CMS functionality check (pre-launch test)"
+  },
   "photos": {
     "interior": {
-      "path": "",
-      "alt": {
-        "ja": "",
-        "en": ""
-      },
-      "credit": "",
       "approved": false
     },
     "drinks": {
-      "path": "",
-      "alt": {
-        "ja": "",
-        "en": ""
-      },
-      "credit": "",
       "approved": false
     },
     "entrance": {
-      "path": "",
-      "alt": {
-        "ja": "",
-        "en": ""
-      },
-      "credit": "",
       "approved": false
     }
   }

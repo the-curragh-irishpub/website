@@ -54,6 +54,90 @@
       ]
     },
     {
+      "name": "translation-reviews",
+      "label": "翻訳確認・承認",
+      "type": "file",
+      "path": "data/translation-reviews.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "version",
+          "type": "number",
+          "hidden": true,
+          "readonly": true
+        },
+        {
+          "name": "items",
+          "label": "翻訳確認リスト",
+          "type": "object",
+          "description": "現在の日本語原文をそのままコピーし、言語ごとに1件だけ登録。確認待ち・差し戻しは日本語表示。承認済みは翻訳内容を確認後に選択してください。既存試作辞書は別管理で正式承認済みではありません。原文を変更した場合は新しい原文で登録してください。",
+          "list": {
+            "max": 2000,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{fields.language} / {fields.status} / {fields.source}"
+            }
+          },
+          "fields": [
+            {
+              "name": "source",
+              "label": "日本語原文（完全一致）",
+              "type": "text",
+              "required": true,
+              "options": {
+                "maxlength": 5000
+              }
+            },
+            {
+              "name": "language",
+              "label": "対象言語",
+              "type": "select",
+              "required": true,
+              "options": {
+                "values": [
+                  "en",
+                  "zh-Hans",
+                  "ko",
+                  "pt",
+                  "fr",
+                  "de"
+                ]
+              },
+              "description": "en=英語、zh-Hans=簡体字中国語、ko=韓国語、pt=ポルトガル語、fr=フランス語、de=ドイツ語"
+            },
+            {
+              "name": "translation",
+              "label": "翻訳文（確認・修正）",
+              "type": "text",
+              "required": false,
+              "options": {
+                "maxlength": 5000
+              }
+            },
+            {
+              "name": "status",
+              "label": "確認状態",
+              "type": "select",
+              "required": true,
+              "default": "確認待ち",
+              "options": {
+                "values": [
+                  "確認待ち",
+                  "承認済み",
+                  "差し戻し"
+                ]
+              },
+              "description": "承認済みだけ表示します。空の翻訳や重複登録は表示されません。"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "special-hours",
       "label": "臨時休業・特別営業",
       "type": "file",

@@ -137,8 +137,256 @@
       ]
     },
     {
+      "name": "store-fields",
+      "label": "営業時間・入店条件（定型入力）",
+      "type": "file",
+      "path": "data/store-fields.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "schema",
+          "type": "number",
+          "hidden": true,
+          "readonly": true
+        },
+        {
+          "name": "hours",
+          "type": "object",
+          "label": "営業時間",
+          "description": "連続した曜日に同じ営業時間を適用します。変則的な営業時間は原文表示を選択してください。",
+          "fields": [
+            {
+              "name": "mode",
+              "type": "select",
+              "label": "表示方法",
+              "required": true,
+              "options": {
+                "values": [
+                  "定型表示",
+                  "原文表示",
+                  "非表示"
+                ]
+              },
+              "description": "定型表示：下の入力内容から7言語を表示。原文表示：従来の日本語欄を使用。非表示：案内を掲載しません。"
+            },
+            {
+              "name": "first",
+              "type": "select",
+              "label": "営業開始曜日",
+              "required": true,
+              "options": {
+                "values": [
+                  "月",
+                  "火",
+                  "水",
+                  "木",
+                  "金",
+                  "土",
+                  "日"
+                ]
+              }
+            },
+            {
+              "name": "last",
+              "type": "select",
+              "label": "営業終了曜日",
+              "required": true,
+              "options": {
+                "values": [
+                  "月",
+                  "火",
+                  "水",
+                  "木",
+                  "金",
+                  "土",
+                  "日"
+                ]
+              }
+            },
+            {
+              "name": "open",
+              "type": "string",
+              "label": "開店時刻",
+              "required": true,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記で入力してください。"
+              },
+              "options": {
+                "maxlength": 5
+              }
+            },
+            {
+              "name": "close",
+              "type": "string",
+              "label": "閉店時刻",
+              "required": true,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記で入力してください。"
+              },
+              "options": {
+                "maxlength": 5
+              }
+            },
+            {
+              "name": "nextDay",
+              "type": "boolean",
+              "label": "翌日の閉店（深夜営業）",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "holiday",
+          "type": "object",
+          "label": "定休日",
+          "description": "複数の定休日は原文表示を使用してください。",
+          "fields": [
+            {
+              "name": "mode",
+              "type": "select",
+              "label": "表示方法",
+              "required": true,
+              "options": {
+                "values": [
+                  "定型表示",
+                  "原文表示",
+                  "非表示"
+                ]
+              },
+              "description": "定型表示：下の入力内容から7言語を表示。原文表示：従来の日本語欄を使用。非表示：案内を掲載しません。"
+            },
+            {
+              "name": "day",
+              "type": "select",
+              "label": "休業曜日",
+              "required": true,
+              "options": {
+                "values": [
+                  "月",
+                  "火",
+                  "水",
+                  "木",
+                  "金",
+                  "土",
+                  "日"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "seating",
+          "type": "object",
+          "label": "席数・予算",
+          "description": "予算の下限は上限以下にしてください。",
+          "fields": [
+            {
+              "name": "mode",
+              "type": "select",
+              "label": "表示方法",
+              "required": true,
+              "options": {
+                "values": [
+                  "定型表示",
+                  "原文表示",
+                  "非表示"
+                ]
+              },
+              "description": "定型表示：下の入力内容から7言語を表示。原文表示：従来の日本語欄を使用。非表示：案内を掲載しません。"
+            },
+            {
+              "name": "seats",
+              "type": "number",
+              "label": "席数",
+              "required": true,
+              "options": {
+                "min": 1,
+                "max": 9999
+              }
+            },
+            {
+              "name": "budgetMin",
+              "type": "number",
+              "label": "予算の下限（円）",
+              "required": true,
+              "options": {
+                "min": 0,
+                "max": 1000000
+              }
+            },
+            {
+              "name": "budgetMax",
+              "type": "number",
+              "label": "予算の上限（円）",
+              "required": true,
+              "options": {
+                "min": 0,
+                "max": 1000000
+              }
+            }
+          ]
+        },
+        {
+          "name": "admission",
+          "type": "object",
+          "label": "入店条件・喫煙",
+          "description": "現在の店舗条件を確認してください。他の喫煙条件や複雑な制限は原文表示を使用してください。",
+          "fields": [
+            {
+              "name": "mode",
+              "type": "select",
+              "label": "表示方法",
+              "required": true,
+              "options": {
+                "values": [
+                  "定型表示",
+                  "原文表示",
+                  "非表示"
+                ]
+              },
+              "description": "定型表示：下の入力内容から7言語を表示。原文表示：従来の日本語欄を使用。非表示：案内を掲載しません。"
+            },
+            {
+              "name": "minimumAge",
+              "type": "number",
+              "label": "入店可能な最低年齢",
+              "required": true,
+              "options": {
+                "min": 1,
+                "max": 120
+              }
+            },
+            {
+              "name": "smoking",
+              "type": "select",
+              "label": "喫煙条件",
+              "required": true,
+              "options": {
+                "values": [
+                  "全席喫煙可",
+                  "喫煙条件を掲載しない"
+                ]
+              }
+            },
+            {
+              "name": "provisional",
+              "type": "boolean",
+              "label": "掲載情報・確認用の注記を表示",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "store",
-      "label": "営業時間・店舗情報",
+      "label": "所在地・電話・営業時間の原文",
       "type": "file",
       "path": "content.json",
       "operations": {
@@ -180,7 +428,7 @@
               "hidden": true
             }
           ],
-          "description": "自動多言語表示の形式：月〜土 18:00〜翌3:00（24時間表記、深夜は翌を付ける）。その他の書き方は確認済み翻訳がない限り日本語表示になります。"
+          "description": "「営業時間・入店条件（定型入力）」で原文表示を選んだ場合のみ使用します。"
         },
         {
           "name": "holiday",
@@ -208,7 +456,7 @@
               "hidden": true
             }
           ],
-          "description": "曜日のみの例：日曜日。定休日は自動多言語表示。臨時休業はお知らせ画面へ。"
+          "description": "「営業時間・入店条件（定型入力）」で原文表示を選んだ場合のみ使用します。"
         },
         {
           "name": "phone",
@@ -632,7 +880,7 @@
     },
     {
       "name": "visit",
-      "label": "来店案内・決済・貸切",
+      "label": "交通・決済・貸切・来店案内の原文",
       "type": "file",
       "path": "data/visit.json",
       "operations": {
@@ -672,7 +920,7 @@
           "name": "seating",
           "type": "object",
           "label": "席数・予算の目安",
-          "description": "自動多言語表示の例：28席 / 2,001〜3,000円。人数・金額・日本円を翻訳モデルに渡さず表示します。",
+          "description": "「営業時間・入店条件（定型入力）」で原文表示を選んだ場合のみ使用します。",
           "fields": [
             {
               "name": "ja",
@@ -726,7 +974,7 @@
           "name": "admission",
           "type": "object",
           "label": "入店条件・喫煙",
-          "description": "自動多言語表示の例：20歳未満入店不可・全席喫煙可（掲載情報）。実際の店舗条件を確認して入力。自由文は翻訳確認まで日本語表示。",
+          "description": "「営業時間・入店条件（定型入力）」で原文表示を選んだ場合のみ使用します。",
           "fields": [
             {
               "name": "ja",

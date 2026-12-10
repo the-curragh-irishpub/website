@@ -1,5 +1,5 @@
 'use strict';
-// R45 structured multilingual candidate. No credentials, build server, or external runtime dependencies.
+// R46 structured store fields. No credentials, build server, or external runtime dependencies.
 (()=>{
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 function validate(d){
@@ -136,15 +136,49 @@ function renderExtras(extras){
  for(const l of extras.links){const a=element("article");a.className="link-card";a.append(link(l.url,l.title));if(l.description)a.append(pair("p",l.description));linkBox.append(a);}
  $("#events").hidden=extras.events.length===0;$("#external-links").hidden=extras.links.length===0;const nav=$("#events-nav");if(nav)nav.hidden=extras.events.length===0;
 }
+// R46: structured editing source. Missing or malformed settings fail closed.
+function resolveStoreFields(data,settings){
+ const warnings=[],out={...data,visit:{...data.visit}};
+ const valid=settings&&settings.schema===1;
+ const int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+ const day=x=>typeof x==='string'&&x.length===1&&'月火水木金土日'.includes(x);
+ const time=x=>typeof x==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(x);
+ const minutes=x=>Number(x.slice(0,2))*60+Number(x.slice(3));
+ const format=x=>x.toLocaleString('ja-JP');
+ function source(k,make,legacy){
+  const f=valid?settings[k]:null;
+  if(f?.mode==='原文表示')return legacy;
+  if(f?.mode==='非表示')return {ja:'',en:''};
+  let ja=null;
+  if(f?.mode==='定型表示')ja=make(f);
+  if(ja===null){warnings.push('structured '+k);return {ja:'',en:''};}
+  return {ja,en:ja};
+ }
+ out.hours=source('hours',f=>{
+  if(!day(f.first)||!day(f.last)||!time(f.open)||!time(f.close)||typeof f.nextDay!=='boolean')return null;
+  const length=minutes(f.close)-minutes(f.open)+(f.nextDay?1440:0);
+  if(length<=0||length>1440)return null;
+  return f.first+(f.first===f.last?'':'〜'+f.last)+' '+f.open+'〜'+(f.nextDay?'翌':'')+f.close.replace(/^0(?=\d:)/,'');
+ },data.hours);
+ out.holiday=source('holiday',f=>day(f.day)?f.day+'曜日':null,data.holiday);
+ out.visit.seating=source('seating',f=>int(f.seats,1,9999)&&int(f.budgetMin,0,1000000)&&int(f.budgetMax,0,1000000)&&f.budgetMin<=f.budgetMax?f.seats+'席 / '+format(f.budgetMin)+'〜'+format(f.budgetMax)+'円':null,data.visit?.seating);
+ out.visit.admission=source('admission',f=>{
+  if(!int(f.minimumAge,1,120)||!['全席喫煙可','喫煙条件を掲載しない'].includes(f.smoking)||typeof f.provisional!=='boolean')return null;
+  return f.minimumAge+'歳未満入店不可'+(f.smoking==='全席喫煙可'?'・全席喫煙可':'')+(f.provisional?'（掲載情報）':'');
+ },data.visit?.admission);
+ return {data:out,warnings};
+}
+
 async function loadContent(){
   async function read(path){const r=await fetch('./'+path,{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('content too large');const v=JSON.parse(raw);if(!v||typeof v!=='object'||Array.isArray(v))throw Error('invalid content object');return v;}
   const basePromise=read('content.json');
-  const paths=['data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json'];
+  const paths=['data/news.json','data/photos.json','data/menu-beer.json','data/menu-whiskey.json','data/menu-cocktails.json','data/menu-soft.json','data/menu-food.json','data/visit.json','data/events.json','data/links.json','data/store-fields.json'];
   const [baseResult,...outcomes]=await Promise.allSettled([basePromise,...paths.map(read)]);if(baseResult.status!=='fulfilled')throw baseResult.reason;const base=baseResult.value;if(base.schema!==1)throw Error('invalid schema');const warnings=[];
   const get=i=>{if(outcomes[i].status==='fulfilled')return outcomes[i].value;warnings.push(paths[i]);return {};};
   const notice=get(0).notice??{},photos=get(1),menu=[];
   for(let i=2;i<7;i++){const v=get(i).items;if(v==null)continue;if(!Array.isArray(v)){warnings.push(paths[i]);continue;}if(v.length>80)warnings.push(paths[i]);for(const item of v.slice(0,80)){menu.push({...item,category:i===6?'food':'drinks'});}}
-  return {data:{...base,notice,photos,menu,visit:get(7),extras:validExtras(get(8),get(9))},warnings};
+  const resolved=resolveStoreFields({...base,notice,photos,menu,visit:get(7),extras:validExtras(get(8),get(9))},get(10));
+  return {data:resolved.data,warnings:[...warnings,...resolved.warnings]};
 }
 async function loadTranslations(){
  try{const r=await fetch('./data/i18n-reviewed.json',{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>150000)throw Error('catalog too large');const v=JSON.parse(raw);if(v.version!==1||!v.entries||typeof v.entries!=='object'||Array.isArray(v.entries))throw Error('invalid catalog');translationCatalog=v.entries;return true;}catch(e){console.warn('Translation catalog unavailable',e.message);return false;}
@@ -152,6 +186,6 @@ async function loadTranslations(){
 async function start(){
  const [result,translation]=await Promise.allSettled([loadContent(),loadTranslations()]);
  try{if(result.status!=='fulfilled')throw result.reason;const value=result.value,d=validate(value.data);d.warnings.push(...value.warnings);if(translation.status!=='fulfilled'||!translation.value)d.warnings.push('translation catalog');apply(d);renderExtras(value.data.extras);renderLanguage(activeLanguage);document.documentElement.dataset.contentStatus=d.warnings.length?'partial':'loaded';if(d.warnings.length)console.warn('Content fields need review',d.warnings);}
- catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R45 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
+ catch(e){document.documentElement.dataset.contentStatus='fallback';console.warn('R46 multilingual content unavailable',e.message);renderLanguage(activeLanguage);}
 }
 start();})();

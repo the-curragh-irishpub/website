@@ -1,0 +1,22 @@
+{
+  "node": "v22.16.0",
+  "plannerBlob": "3ea74bdebf52c3fb04325c6c15ca4a913d9df223",
+  "scope": "native CLI with synthetic inventory/sanitizer stubs, no live checkout",
+  "tests": {
+    "shaExact": true,
+    "dry": true,
+    "storeCLI": true,
+    "hashes": true,
+    "noApproval": true,
+    "uiCLI": true,
+    "noOverwrite": true,
+    "noInside": true,
+    "atomic": true,
+    "wrongDestination": true,
+    "sourceUnchanged": true,
+    "protected": true,
+    "replay": true
+  },
+  "passed": 13,
+  "total": 13
+}

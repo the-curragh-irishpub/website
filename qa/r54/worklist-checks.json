@@ -1,0 +1,19 @@
+{
+  "source": "08293900b519382aca44237bc2d57d135ef83e67",
+  "tests": {
+    "total": true,
+    "store": true,
+    "ui": true,
+    "unique": true,
+    "allLanguages": true,
+    "notApproval": true,
+    "htmlNoindex": true,
+    "csp": true,
+    "escaped": true,
+    "scriptSyntax": true,
+    "payload": true
+  },
+  "rows": 762,
+  "privateOnly": true,
+  "scope": "generated HTML and JS syntax / data checks, not real browser"
+}

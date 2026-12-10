@@ -55,7 +55,7 @@
     },
     {
       "name": "translation-reviews",
-      "label": "翻訳確認・承認",
+      "label": "翻訳候補・修正",
       "type": "file",
       "path": "data/translation-reviews.json",
       "operations": {
@@ -74,7 +74,7 @@
           "name": "items",
           "label": "翻訳確認リスト",
           "type": "object",
-          "description": "現在の日本語原文をそのままコピーし、言語ごとに1件だけ登録。確認待ち・差し戻しは日本語表示。承認済みは翻訳内容を確認後に選択してください。既存試作辞書は別管理で正式承認済みではありません。原文を変更した場合は新しい原文で登録してください。",
+          "description": "原文と対象言語の組ごとに1件。翻訳を修正・確認してから別画面「翻訳承認記録」に原文・言語・翻訳文を同じ内容で登録します。承認記録と完全一致した行だけ再ビルドで配信候補になります。",
           "list": {
             "max": 2000,
             "collapsible": {
@@ -131,7 +131,91 @@
                   "差し戻し"
                 ]
               },
-              "description": "承認済みだけ表示します。空の翻訳や重複登録は表示されません。"
+              "description": "承認済みを選ぶだけでは配信されません。別画面の承認記録との完全一致が必要です。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "translation-approvals",
+      "label": "翻訳承認記録（確定文）",
+      "type": "file",
+      "path": "data/translation-approvals.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "version",
+          "type": "number",
+          "hidden": true,
+          "readonly": true
+        },
+        {
+          "name": "items",
+          "label": "確認した翻訳の記録",
+          "type": "object",
+          "description": "確認した候補の原文・言語・翻訳文をそのまま記録。候補と違う場合は配信されません。1組1件。取消は記録を残して無効にします。",
+          "list": {
+            "max": 2000,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{fields.language} / {fields.status} / {fields.source}"
+            }
+          },
+          "fields": [
+            {
+              "name": "source",
+              "label": "日本語原文（完全一致）",
+              "type": "text",
+              "required": true,
+              "options": {
+                "maxlength": 5000
+              }
+            },
+            {
+              "name": "language",
+              "label": "対象言語",
+              "type": "select",
+              "required": true,
+              "options": {
+                "values": [
+                  "en",
+                  "zh-Hans",
+                  "ko",
+                  "pt",
+                  "fr",
+                  "de"
+                ]
+              },
+              "description": "en=英語、zh-Hans=簡体字中国語、ko=韓国語、pt=ポルトガル語、fr=フランス語、de=ドイツ語"
+            },
+            {
+              "name": "translation",
+              "label": "確認した翻訳文（確定文）",
+              "type": "text",
+              "required": true,
+              "options": {
+                "maxlength": 5000
+              }
+            },
+            {
+              "name": "status",
+              "label": "確認状態",
+              "type": "select",
+              "required": true,
+              "default": "確認待ち",
+              "options": {
+                "values": [
+                  "確認待ち",
+                  "承認済み",
+                  "取消"
+                ]
+              },
+              "description": "内容を確認した場合だけ承認済み。無効にするには取消。変更反映には配信用データの再ビルドが必要。"
             }
           ]
         }

@@ -1,0 +1,30 @@
+{
+  "scope": "owner review form only; Chromium set_content; no live CMS, no HTTP, no formal approvals",
+  "passed": 21,
+  "total": 21,
+  "checks": {
+    "86rows": true,
+    "allPending": true,
+    "menu57": true,
+    "media8": true,
+    "downloadInitiallyDisabled": true,
+    "rejectEmptyCorrection": true,
+    "identity": true,
+    "notApproval": true,
+    "completeAnswers": true,
+    "exactNote": true,
+    "confirmedOne": true,
+    "downloadMatches": true,
+    "staleCleared": true,
+    "width320": true,
+    "width390": true,
+    "width768": true,
+    "width1440": true,
+    "labels": true,
+    "noindex": true,
+    "offline": true,
+    "noErrors": true
+  },
+  "errors": [],
+  "requests": []
+}

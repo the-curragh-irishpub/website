@@ -1,0 +1,4 @@
+# R76｜受入停止条件・R75生成コード保全
+R75 995b03b7bd1bad4712fa49827f1a4f246e5de946 を親とする。R75 ZIP SHA256 9a5239ec40e3589f1b9638e51bc1a01992ca1d3daee408f8979463f827503bab、9ファイルCRC合格。実行済みR75生成・試験コードをgzipで保全。展開後build.py SHA256 68811ea2faa27a1aab04fb37e1d0d0a38d3f24cce5ae411a9b1c9a9fb7ba3dd9、test.py SHA256 0801256702312430c80f9cff8692a1c5e17d95f7db2841789bfbc0892b3e676e。再実行なし、R75の21/21試験結果を再利用。フォーム/全ZIPは会話添付に保全。
+GitHub PR #1と公開中のIssue一覧、当該会話の未生成添付一覧に新規店主回答を確認できず（別チャネルの回答有無は未確認）。Pages/Actions workflows/deployments の読取APIは接続側でINVALID_ARGUMENT、運用環境・無料枠・配信先の認可を確定できず。回避・追加課金・実CMS書込・公開・正式承認・main統合なし。
+次の実行可能条件: R75回答JSONまたは認可済み配信/CMS試験環境を受領後、差分のみ反映してQA。R73全ZIPのGitHub永続登録は未完了。追加機能/準備/既存試験の反復は行わず、公開保留。

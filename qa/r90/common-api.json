@@ -1,0 +1,71 @@
+{
+  "version": "R90",
+  "date": "2026-12-13",
+  "parent": "f44d30d33c11eb0e09fcee73cf7c56255bfc29c0",
+  "decision": "User explicitly rejects copy/paste of AI prompts/results; ZIP only initial setup; one manual admin and conversational AI must share latest data and update pathway. R88/R89 history retained; no further copy/paste workflow development.",
+  "source": {
+    "serviceBlob": "ae37172d9a16b7e5133d1bda6b9a261bbbe72fdc",
+    "serviceSHA256": "2eadad01d95b63db79ebd8b3935a76ec69543bfddf8168d662e741a42f58b25b",
+    "plannerBlob": "97be4e737989e1dcf7e82c053d8893c9180d4227",
+    "testBlobLocal": "b023bd8ab63a6481e417c1f8236290733fc6d4f6",
+    "testSHA256": "49a49b0b79b126ff5ffcb50a39f5e5de59c384afdad6b9e3b830525674e5d4b9",
+    "qaSHA256": "a26343b38cd77e246bd8aca52b310bc868b61adeb63295e78525ae4618875428",
+    "baselineBlobs": [
+      "b72a60875caeed2cee4141ba150e4c63d26e6d43",
+      "be7d8d5c21d9f4d09160abbaf9aaf3abd4b1ba2d"
+    ]
+  },
+  "qa": {
+    "pass": 27,
+    "total": 27,
+    "node": "v22.16.0",
+    "scope": "real loopback HTTP and isolated bare Git with no remotes; synthetic updates only",
+    "baselineCommit": "aed9e8ba5177bcce560771893fad2e28f95a3ee1",
+    "savedCommit": "081b19cc20fd83379dcdef6812d8cfe722fef9e6",
+    "checks": [
+      "anonymous rejected",
+      "bad token rejected",
+      "AI snapshot",
+      "no-store",
+      "invalid price rejected",
+      "deletion rejected",
+      "empty update rejected",
+      "AI prepares both files",
+      "prepare not write",
+      "manual same prepare",
+      "AI cannot self approve",
+      "AI cannot list owner drafts",
+      "owner reviews drafts",
+      "confirmation mandatory",
+      "digest mismatch rejected",
+      "owner commit succeeds",
+      "both files read back",
+      "single commit parent",
+      "only allowed paths changed",
+      "replay rejected",
+      "stale concurrent draft rejected",
+      "stale snapshot rejected",
+      "next manual edit prepared",
+      "expired draft rejected",
+      "failed writes did not alter head",
+      "AI sees latest saved data",
+      "no remotes"
+    ]
+  },
+  "package": {
+    "name": "CURRAGH-R90-common-api.zip",
+    "bytes": 10877,
+    "sha256": "0772333cf6aef556424bc0145d9c197727e57b8e5c40b585c5f38b9a083df8b0",
+    "library": "libfile_c3fea45e45ac8191a37910f633a97276",
+    "file": "file_00000000d86482068d958116f2bb3b6b",
+    "restore": "exact cmp/SHA verified; zip CRC and internal hashes checked",
+    "contents": "service, native test, QA JSON, planner, source copies, README, manifest"
+  },
+  "limitations": [
+    "test bearer only, local draft memory, no real owner login, OAuth, CSRF defense, persistent draft/audit or production rate limits",
+    "AI cannot approve own draft; actual human approval integration not implemented; no ChatGPT/Gemini connection",
+    "no browser admin UI, production GitHub adapter, public site reflection, or actual HTTPS test; R87 real GitHub separate evidence",
+    "no permission changes, publication, production data changes, main integration or new spending"
+  ],
+  "next": "R91: one-page owner admin with live snapshot, editable rows, prepare/review/save, integrated HTTP session and CSRF test in isolation; AI onboarding MCP/OAuth only after plan verification and explicit permission authorization."
+}

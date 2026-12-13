@@ -1,0 +1,43 @@
+{
+  "version": "R84",
+  "date": "2026-12-13",
+  "parent": "700dab3d30ba6ce9a056a8a4993669e1efd9c23e",
+  "scope": "Revision-pinned read-only candidate planner for actual R83 exported JSON; no live CMS write",
+  "code": {
+    "path": "tools/plan-r83-update.cjs",
+    "blob": "79ba9e7e967278353249a18359957af467e22f12",
+    "sha256": "ac9d384deb73a9d9ab14ffbcbb134ddf6d95771006b6d838987eef752faf5735",
+    "commit": "5c5deac835424daafb9657c8a75d16cfa22f3c6e",
+    "nativeTestedBlobMatches": true
+  },
+  "source": {
+    "revision": "ad56401dd52fed1ffd31871db4a6405f235e046d",
+    "beerBlob": "b72a60875caeed2cee4141ba150e4c63d26e6d43",
+    "eventsBlob": "be7d8d5c21d9f4d09160abbaf9aaf3abd4b1ba2d",
+    "sourceBytesReconstructedAndMatchedGitBlobs": true
+  },
+  "qa": {
+    "passed": 22,
+    "total": 22,
+    "reportSHA256": "aa62a736827a83cf94e6edbb1db8aa2690d0b352944cde430ffce8fd5743ecbf",
+    "testSHA256": "ad5e5135910881f9b3fc1a1b8c23b94fbeba2baaad8f92d2136d34e4c12ccfc9",
+    "actualChromiumExport": true,
+    "nativeNodeCLI": true,
+    "syntheticChangeOnly": true
+  },
+  "archive": {
+    "name": "CURRAGH-R84-review-bridge.zip",
+    "size": 10408,
+    "sha256": "97ed94d40ae48cbb616fae9b223d040c74b3ab8063f8020c00fc1c1b489d3eee",
+    "libraryFileId": "libfile_083269cbaeb081919a96d385a77cc008",
+    "fileId": "file_00000000b0508206b1f2d31483c5db55",
+    "members": 12,
+    "restore": "cmp exact match, SHA256 and CRC passed"
+  },
+  "limitations": [
+    "Only current R83 baseline with zero guest rows and one existing event; after first genuine update a fresh snapshot and stable row matching are needed.",
+    "No real store update requested; no CMS save, GitHub canonical data write, or independent QA.",
+    "R83 deployment check reused: no authorized Curragh Access/Pages app. No anonymous upload or access changes."
+  ],
+  "next": "Refreshable version-bound editor for repeated updates, preserve hidden rows, exact per-row mapping; then approved compare-and-swap commit and authenticated save/restore tests. Protected hosting requires authorized dedicated environment and confirmed free plan."
+}

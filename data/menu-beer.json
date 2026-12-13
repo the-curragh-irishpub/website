@@ -62,6 +62,13 @@
         "en": "Heartland (pint)"
       },
       "price": 850
+    },
+    {
+      "name": {
+        "ja": "ゲストビール：R87 QA ONLY（架空）"
+      },
+      "price": 900,
+      "hidden": false
     }
   ]
 }

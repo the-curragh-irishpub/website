@@ -7,6 +7,17 @@
       "description": "名古屋のアイリッシュ音楽コミュニティ Banna Beag が、月に一度、カーラでアイルランド伝統音楽のセッションを開催しています。開催日は確認後にご案内します。",
       "url": "",
       "hidden": false
+    },
+    {
+      "title": "R87 QA ONLY（架空イベント）",
+      "date": "2027-01-15",
+      "startTime": "21:00",
+      "endTime": "01:00",
+      "nextDay": true,
+      "schedule": "試験用・掲載不可",
+      "description": "架空の保存試験用データ",
+      "url": "",
+      "hidden": false
     }
   ]
 }

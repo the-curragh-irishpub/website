@@ -1,0 +1,47 @@
+{
+  "version": "R86",
+  "date": "2026-12-13",
+  "parent": "c79c3daa8fe7d853e848de238c1b05e4da20a235",
+  "scope": "Owner review URL approved conditionally: no new cost, no existing site changes, restricted preview only",
+  "status": "NOT_DEPLOYED",
+  "source": {
+    "html": "CURRAGH-R83-preview.html",
+    "sha256": "064a96091ccbc9a0fc2f77d58bd3771b980a215c9bd185f197f6bf0c0ec3c56b",
+    "previousQAPass": "221/221, reused; original unchanged"
+  },
+  "cloudflare": {
+    "accountSubscription": "403 authentication error; exact current contract not verified",
+    "entitlements": "Pages concurrent builds 1; teams users allowed 50; access users allowed 0; access max apps 500. Entitlements alone do not establish actual billing.",
+    "previousInventory": "R83 Pages 0, no Curragh Access/Worker",
+    "transferBlocker": "Connected tool exposes no container-file upload binding or custom Authorization header for the asset upload JWT; no authorized direct binary deployment path established.",
+    "mutations": 0
+  },
+  "package": {
+    "name": "CURRAGH-R86-pages-upload.zip",
+    "size": 4591305,
+    "sha256": "997cd3ad298986e29328e48aad9450b90f4d70b95bbf6a08ea133348434ca80a",
+    "libraryFileId": "libfile_73ee7b2466048191b54889a4847fd67d",
+    "fileId": "file_000000003514820687daf89c2ee5b604",
+    "members": [
+      "index.html",
+      "_headers"
+    ],
+    "restore": "raw materialization, cmp exact match, SHA256 and CRC passed",
+    "htmlSHA256": "533fd6884a79237fa668ea9a647a1ddc810f48391a5168e70a4f398b9dfe2ec3"
+  },
+  "security": {
+    "mode": "Static client-side AES-256-GCM encrypted complete R83 HTML; PBKDF2-SHA256 600000 iterations, random salt/IV and high-entropy password; password supplied to user only, not in repository/archive",
+    "limitations": "Not Cloudflare Access or server-side authentication. Ciphertext downloadable, anyone with password can decrypt; no per-user revocation, rotate and regenerate if needed. HTTPS WebCrypto required. Do not enable SEO or upload unencrypted R83.",
+    "headers": "X-Robots-Tag noindex,nofollow,noarchive; no-store; no-referrer; nosniff; frame deny. Not proof of deployed headers."
+  },
+  "qa": {
+    "native": "15/15; correct and wrong password, tamper, exact original bytes, actual JS via Node WebCrypto mock DOM; static package",
+    "browser": "2/2 embedded lock screen and 390px no overflow; real secure-context browser unlock NOT tested",
+    "initialFailure": "file navigation ERR_BLOCKED_BY_ADMINISTRATOR; repeated embedded script declarations caused conflict, fixed with IIFE/fresh page. No policy bypass.",
+    "qaZip": "CURRAGH-R86-qa.zip",
+    "qaZipSHA256": "4e8cb75a76c86d3d509361be67183ebbb01f773198c248ac827f3ef6ee701182",
+    "qaLibraryId": "libfile_a57d0c01683481919d5cb3ca6c9c352a",
+    "qaFileId": "file_000000005f3c8206bade1242992d0ceb"
+  },
+  "next": "User confirms free plan in dashboard and direct uploads encrypted-only ZIP into NEW isolated Pages project; verify actual HTTPS URL, response headers, incorrect password blocked and correct password renders R83 including video/calendar on Android. Never claim a URL until deployment verified. Keep existing domain untouched; defer SEO and CMS save. No password in handoff."
+}

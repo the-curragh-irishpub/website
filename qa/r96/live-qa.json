@@ -1,0 +1,135 @@
+{
+  "version": "R96",
+  "date": "2026-12-13",
+  "parent": "5b6e72efaf34d96a084f256a3c6ff9cd516daa30",
+  "authorization": "User ok after Free-plan confirmation request; dedicated isolated synthetic QA resources only; no master access, production changes, paid features or canonical migration. Billing API was previously denied; user confirmation relied on.",
+  "cloudflare": {
+    "worker": "the-curragh-r96-qa",
+    "url": "https://the-curragh-r96-qa.kyosuke2121.workers.dev/",
+    "d1": {
+      "name": "the-curragh-r96-qa",
+      "id": "fd775143-7892-4a94-b2c2-37c2882c99a1",
+      "region": "APAC",
+      "replication": "disabled"
+    },
+    "access": {
+      "application": "THE CURRAGH R96 QA ONLY",
+      "id": "56fcda61-a75b-47fb-a308-9809f3a5bb15",
+      "destination": "the-curragh-r96-qa.kyosuke2121.workers.dev",
+      "policy": "single existing account holder email only; no other user or group",
+      "session": "1h",
+      "verified": true
+    },
+    "bundle": {
+      "bytes": 33641,
+      "sha256": "e15e25247d15b28de0125883d51ad09d8793aece5fa484546571c582052a0b44",
+      "etag": "010d16ac35654378c974073ef21bb66de6b36321e80ab355421bb6f23dda1ae6",
+      "version": "27f4b682-a1ee-4a8b-b2d6-185c87b60917",
+      "deployment": "bec5b57c-0717-44a0-b02d-197f45f8e484",
+      "percentage": 100,
+      "compatibility_date": "2026-12-13",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "generatedSecret": "server-side random 32 bytes; not recorded",
+      "bindingsVerified": true
+    },
+    "route": {
+      "enabled": true,
+      "previews_enabled": false,
+      "accessPolicyReadBackBeforeEnable": true
+    },
+    "existingPreview": {
+      "enabled": true,
+      "previews_enabled": false,
+      "noWrites": true
+    }
+  },
+  "qa": {
+    "schema": {
+      "r92": "1d1e73ea1cb7a9c38c24bf1dbfd75c0c3fb94d89",
+      "r93": "427db5f14d2a676448980ad0f5031752e25acad6",
+      "tables": [
+        "revisions",
+        "drafts"
+      ],
+      "triggers": [
+        "revisions_no_update",
+        "revisions_no_delete",
+        "drafts_no_update",
+        "drafts_no_delete"
+      ],
+      "indexes": [
+        "drafts_created",
+        "drafts_expiry"
+      ]
+    },
+    "actualD1": {
+      "pass": 12,
+      "total": 12,
+      "checks": [
+        "seed synthetic",
+        "draft persists",
+        "atomic append",
+        "two documents read back",
+        "stale CAS rejected",
+        "duplicate ID rejected",
+        "revisions append-only trigger",
+        "drafts append-only trigger",
+        "restore via append",
+        "restore bytes exact",
+        "history retained",
+        "draft retained"
+      ],
+      "expectedRejections": [
+        {
+          "type": "duplicate request ID",
+          "status": 400,
+          "ray": "a6956f970cb24e5b-ICN"
+        },
+        {
+          "type": "revisions update",
+          "status": 400,
+          "ray": "a6956f991ee54e5b-ICN"
+        },
+        {
+          "type": "draft delete",
+          "status": 400,
+          "ray": "a6956f9b193c4e5b-ICN"
+        }
+      ],
+      "history": [
+        {
+          "seq": 1,
+          "action": "seed",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "seq": 2,
+          "action": "save",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "seq": 3,
+          "action": "restore",
+          "revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ],
+      "note": "Direct actual D1 SQL tests, synthetic fixture hashes are not application-computed digests. Not Worker-to-D1 or concurrent live test."
+    },
+    "externalHTTP": {
+      "web": "not accessible",
+      "container": "curl exit 6 Could not resolve host",
+      "actualResponseHeaders": null,
+      "authenticatedLogin": "not executed",
+      "workerRuntimeRequest": "not executed"
+    }
+  },
+  "limitations": [
+    "Only existing account holder allowed as QA operator; actual master identity and access not configured.",
+    "Cloudflare API confirms deployed version and route, not real end-to-end HTTP authentication or runtime request. User must test URL on device.",
+    "AI disabled; no production data, public site reflection, master onboarding, canonical switch or backup sync.",
+    "No upgrade or paid feature enabled; actual billing totals not independently readable."
+  ],
+  "next": "User opens protected URL, signs in with existing Cloudflare account, verifies R94 UI and synthetic add/review/save/history. Report screenshot or error. Reconcile D1 head and deployment after user test. Only then proceed to master identity and AI onboarding."
+}

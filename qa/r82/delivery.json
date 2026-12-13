@@ -1,0 +1,63 @@
+{
+  "version": "R82",
+  "date": "2026-12-13",
+  "parent": "ad56401dd52fed1ffd31871db4a6405f235e046d",
+  "scope": "Private visual integration preview; connector-derived values manually transcribed, not native CMS builder output",
+  "archive": {
+    "name": "CURRAGH-R82-integration-delivery.zip",
+    "size": 5405808,
+    "sha256": "4e4f014a76cf337717a1cd6e8758489983a487f2607a5aa067530338c9f21242",
+    "libraryFileId": "libfile_2f47b9981eac8191b97c5b1c961e8252",
+    "fileId": "file_0000000058d082069490bf5cb643c9fd",
+    "members": 18,
+    "restore": "raw materialization and cmp exact match"
+  },
+  "html": {
+    "name": "CURRAGH-R82-integration-preview.html",
+    "size": 4526593,
+    "sha256": "372eac75158b25af1a6775076dcb6d0c2dd08d3ed92dbd4cd766c65257d56299"
+  },
+  "manifestSHA256": "e4b8f5e2168038116556188c22354159b97e359ade39e68e0b2c35c842187aca",
+  "qa": {
+    "browser": {
+      "passed": 440,
+      "total": 440,
+      "widths": [
+        320,
+        360,
+        390,
+        700,
+        701,
+        768,
+        1024,
+        1440
+      ],
+      "languages": 7,
+      "errors": 0,
+      "network": 0,
+      "sha256": "039336fd691f84ac7073d56860134e582521312c4a684cc0f468efa5cffa51a9"
+    },
+    "syntheticDelta": {
+      "passed": 14,
+      "total": 14,
+      "sha256": "082dfecd00c05b61f598cb64f35a6a0f537193d50942a69160a96841b416425a"
+    },
+    "reproducibleHTML": true,
+    "exporterSyntax": "PASS"
+  },
+  "exporter": {
+    "path": "qa/r82/export_r82.cjs",
+    "blob": "ad3f16d3480b2386844fb38f104818070e03e3e6",
+    "sha256": "31fb07f6eb8b2655fd230e240f5bc0758f4510b3eeb1a6819321e8cb4761958f",
+    "nativeEndToEnd": "not run"
+  },
+  "initialIssue": "Visual review after 190 checks found playback button behind mobile fixed nav; moved to top of hero; verified hit test in final matrix",
+  "limitations": [
+    "No live CMS save or native builder execution; R72/R73 ZIP unavailable",
+    "Seven locales select candidate subset; unapproved dynamic text remains Japanese; no full translation claim",
+    "Stops on nonempty approved photo/UI catalog rather than silently ignoring it",
+    "Android device/independent QA and rights/owner approval not performed",
+    "Binary archive held in Library, GitHub metadata/export adapter only"
+  ],
+  "next": "Native clean-checkout builder.plan integration and exact snapshot parity; handle approved photos/UI, complete R81 strings and translated search; no public release without approval"
+}

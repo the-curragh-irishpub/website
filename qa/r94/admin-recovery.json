@@ -1,0 +1,52 @@
+{
+  "version": "R94",
+  "date": "2026-12-13",
+  "parent": "bdc49a62298a04ba2dba546619d7d4e486d3b5c7",
+  "implementation": "1515d9003fdc5f987ec82bd3d60f6e2aa2908fe9",
+  "sourceBlobs": {
+    "tools/admin.css": "93b607dc40b3e5f65666d4e6997b74fc4795e5d1",
+    "tools/admin.html": "ead056c0951a2b65391f8f345ff52dd7e2c342e6",
+    "tools/admin.js": "c6f3d95be847699fa5311a476e2224195adcf9a3",
+    "tools/api-r93.cjs": "9c656a672ef4016a3c8c2e7a8652a678ce7bf37e"
+  },
+  "decision": "R91 single-screen UI adapted to R93 authenticated session/drafts/history contract; retain manual entries until confirmation; show stale/expired status; no fake login/logout; store only pending request reference in sessionStorage; no auto resend; lock editing on uncertain commit, same request retry or history reconciliation. No copy/paste.",
+  "qa": {
+    "newPass": 35,
+    "newTotal": 35,
+    "ui": {
+      "pass": 30,
+      "total": 30,
+      "widths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "scope": "Chromium set_content with explicit mock fetch and sessionStorage, fresh-document pending restoration",
+      "sha256": "5802cd945079820bf19458bd8afdc81f10632c72f7ac014bb2fd3c804ad19518"
+    },
+    "transport": {
+      "pass": 5,
+      "total": 5,
+      "scope": "real HTTP loopback, signed synthetic JWT, local SQLite D1-shaped adapter, server destroys response after commit; history and identical retry prove one write",
+      "sha256": "d5bf4b0c217ac7e45a8597399941109d6961ad75b8865718d71372c3791433b1"
+    },
+    "prior": "R93 38/38 unchanged API evidence reused, not counted in R94",
+    "failure": "Initial Library materialize reported file not visible; list verified exact file_id and subsequent materialize/byte cmp passed. R91 browser network policy blockage remains; no policy bypass or repeated live-browser attempt."
+  },
+  "package": {
+    "name": "CURRAGH-R94-admin-recovery.zip",
+    "bytes": 142845,
+    "sha256": "a88f6c0def6b4acd3877c564a046ce196d75a50dca1f45ef32be392b6b02fda4",
+    "library": "libfile_ad9f261d3e8481919222360f696dc864",
+    "file": "file_0000000062948206a8eee51671060675",
+    "restore": "Library list, exact file-id materialize, cmp/SHA match; ZIP CRC and per-member hashes verified",
+    "contents": "3 exact UI files, test scripts, HTTP and UI QA results, screenshot, unchanged R93 source and test baseline copies, manifest, README"
+  },
+  "limitations": [
+    "Actual browser network/sessionStorage persistence, production authentication/logout, Workers/D1, AI accounts and public reflection not tested; sessionStorage unavailable falls back to memory; no auto resend on reload.",
+    "History shows latest 20 revisions; missing request not proof of failure. Restore operation UI not implemented. Manual input is retained in current document only.",
+    "No new cloud resources, public deployment, permissions, canonical migration or spending."
+  ],
+  "next": "R95: package Worker-compatible entrypoint, verified production JWT/JWKS adapter and isolated D1 runtime qualification with synthetic data; identify hard authorization/free-plan gate before actual deployment. Avoid more offline UI polishing before live connectivity path is resolved. MCP/OAuth onboarding after eligible actual account and approved access."
+}

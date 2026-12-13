@@ -1,0 +1,49 @@
+{
+  "version": "R85",
+  "date": "2026-12-13",
+  "parent": "92895293f4761a908ed4e1411766f8e4437c4449",
+  "scope": "Refreshable review-only owner editor; existing CMS schema unchanged",
+  "code": {
+    "path": "tools/plan-r85.cjs",
+    "blob": "97be4e737989e1dcf7e82c053d8893c9180d4227",
+    "sha256": "0c9459abcef4839c3fac175aeb27b969f2505a80ed4056894eb199dd1be7e13f",
+    "commit": "c8cb91288a576f3ad2af0dd443c74b54c22e1900",
+    "nativeTestedBlobMatches": true
+  },
+  "archive": {
+    "name": "CURRAGH-R85-owner-update.zip",
+    "size": 547234,
+    "sha256": "9f018d71913ae8ae86200e7596bdff6da3f08b06fa5eb46f1b26c70048f19503",
+    "libraryFileId": "libfile_d93c5c5261788191b7dbcd25333c1126",
+    "fileId": "file_0000000084f08206b48ec705df2f5102",
+    "members": 18,
+    "restore": "raw materialization cmp SHA256 exact match; original ZIP CRC and member SHA verified"
+  },
+  "editor": {
+    "name": "CURRAGH-R85-owner-editor.html",
+    "sha256": "dc6e9c3c41b67d29521c62f4f2f280fb241720e296a3533afeef3ee6f2b3cf97"
+  },
+  "qa": {
+    "native": {
+      "passed": 25,
+      "total": 25,
+      "sha256": "005f77708d214f23576b698d601a4c1b2713c88d5689d244b03f557254393a3b"
+    },
+    "browser": {
+      "passed": 26,
+      "total": 26,
+      "sha256": "fbb61717ae9b0da04a6e69e24dfd4aef7685e981f6645ff495367b89fd15a6a0",
+      "widths": [
+        320,
+        390,
+        768,
+        1440
+      ]
+    },
+    "initial": "23/26: global JS placeholder replacement broke JSON button label; script-tag-only replacement fixed; initial evidence retained"
+  },
+  "limitations": [
+    "Separate local editor; R83 visitor HTML unchanged. No live CMS save, no authentication or atomic write lease. No actual store changes. Row limit 80 beer/50 events unchanged; guest names cannot be renamed, pause then append. Refresh snapshot after each approved update. No authorized protected hosting found in R83; no repeated search."
+  ],
+  "next": "Authorized synthetic test branch atomic compare-and-swap commit and restoration, then authenticated CMS save and protected hosting. No canonical writes without approval."
+}

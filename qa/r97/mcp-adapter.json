@@ -1,0 +1,47 @@
+{
+  "version": "R97",
+  "date": "2026-12-14",
+  "parent": "aebf964ec5319d1d16732d4331bdb1f7e75971cc",
+  "implementation": "7dcaf1b6e082e84c294ad9ef2154269fd36a94f4",
+  "liveBaseline": {
+    "version": "f7011343-8a59-4deb-a296-ca57240e063a",
+    "lastObservedRevision": "6c7ba33ee9c3ba56544234a771237185f8520cce114205f0145891c97896d119",
+    "source": "R96-F05 prior observed evidence; no new cloud reads or writes in R97"
+  },
+  "decision": "AI read and prepare tools only, owner approval in existing UI; no copy/paste. Keep existing manual UI stable. Custom MCP client eligibility is not confirmed, no upgrade.",
+  "sourceBlobs": {
+    "tools/mcp-r97.mjs": "f87cba9354c553ce7fb8afe751d909fe195bc099",
+    "tools/api-r93.cjs": "9c656a672ef4016a3c8c2e7a8652a678ce7bf37e",
+    "tools/store-r92.cjs": "8c72995104344f7700f0d101ddc0635e7a96c3e4",
+    "tools/plan-r85.cjs": "97be4e737989e1dcf7e82c053d8893c9180d4227"
+  },
+  "qa": {
+    "pass": 28,
+    "total": 28,
+    "engine": "Node v22.16.0 actual loopback HTTP; custom MCP-shaped client; local SQLite and R93 API; synthetic credentials",
+    "sourceSHA256": "fa2a64fd11a24289d9a6fd9161af14cfd1eeb9fa421d4e558a9947d265db3574",
+    "testSHA256": "15196e6e904a3f78508c7dd78353477521e8199ae821d08c9911b5e52c6c7d7f",
+    "reportSHA256": "62561354aa8ae7f6aef603bfd5091b2d5dbcc8c6637f85a7f56d932fd29d57dd"
+  },
+  "package": {
+    "name": "CURRAGH-R97-mcp-adapter.zip",
+    "bytes": 18962,
+    "sha256": "3d53f66527463992b6c5a7dfd3c04fa2367e3497fce017ffdb9ad57f9a05c35e",
+    "library": "libfile_819dd7a791a081919469f6b6f9eeb49d",
+    "file": "file_000000001d9c82068293982b7661fae4",
+    "restore": "materialize cmp exact SHA and size, ZIP CRC and manifest verified on original"
+  },
+  "references": [
+    "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+    "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes",
+    "https://support.google.com/gemini/answer/13695044",
+    "https://support.google.com/gemini/answer/17209137",
+    "https://support.google.com/gemini/answer/17094507"
+  ],
+  "limitations": [
+    "MCP JSON/HTTP subset only, not SDK conformance, OAuth discovery/issuer, token refresh/revocation or prepare deduplication. No actual AI client/Cloudflare deployment. R96 deployed owner-only gateway remains unchanged and cannot accept these AI calls.",
+    "Actual master's ChatGPT/Gemini plan/region/client access unknown; documentation rollout and availability differ; do not promise free-plan MCP or ZIP-only setup.",
+    "Editing scope remains guest beer/events. Public site reflection, master identity and final setup ZIP not implemented."
+  ],
+  "next": "Verify master/client eligibility before any OAuth and external AI access authorization. Implement standard resource metadata and real token validation only for a supported client. Independently expand manual management and synthetic public-rendering projection without modifying live R96 or production."
+}

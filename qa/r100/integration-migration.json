@@ -1,0 +1,57 @@
+{
+  "version": "R100",
+  "date": "2026-12-14",
+  "parent": "0bd3bee91e1a16846cc4d2717908d2081c118f4a",
+  "sourceCommit": "ef88b0bef7fa79f784e97cf70beafa7504c70be0",
+  "migrationBlob": "2037fa31b3b5b4c1c541918b9315b7d30f1ad001",
+  "r99PackageSHA256": "c0ff8b2f302fb4afece8a79e954c1a41f78444cb4e2de75ccc0ccc956c118712",
+  "livePreflight": {
+    "mode": "SELECT only",
+    "head": "cfa3c6d2c76324bd05ca893143146b95024ada2ddf95759c21252781480dfb5d",
+    "revisions": 6,
+    "drafts": 4,
+    "committedDrafts": 3,
+    "activeDrafts": 0
+  },
+  "design": "New isolated SQLite generation; legacy revisions and drafts verbatim in append-only archive; explicit immutable migration receipt. Latest old beer/events bytes + pinned 4 category docs seed new generation. Do not fabricate historic six-doc snapshots or allow old drafts to execute. Source read-only, target must not exist; unresolved active drafts block. No live migration or cutover.",
+  "qa": {
+    "migration": {
+      "pass": 12,
+      "total": 12,
+      "scope": "synthetic local SQLite, six revisions and five drafts, including test expired draft",
+      "reportSHA256": "f51424e0fffee0d692f33143304e45ba42adb76b3990862a73122d41e940e400"
+    },
+    "integration": {
+      "pass": 21,
+      "total": 21,
+      "scope": "Chromium UI with explicit fetch/sessionStorage test bridge to actual Python-relayed loopback HTTP, synthetic JWT and SQLite; not native browser transport/storage or Cloudflare",
+      "reportSHA256": "fd97993a1b67f4bd87aee64ac3c04f25a2b48eb5c9cc0042ad17b871865056d9",
+      "serverTestSHA256": "37158dc32594d92570358fad1352e15ef61d97fe8e1a2e653857ef1ffba22420",
+      "browserTestSHA256": "cc428e3ddcc6da72a6ce979be8bf64b5a6a8b92283ca8a233c2979f6a92ccc36"
+    },
+    "failures": [
+      {
+        "cause": "Chromium direct loopback navigation ERR_BLOCKED_BY_ADMINISTRATOR",
+        "SHA256": "f7fff2c106a860b4e54164d6dd3d8d3a67c8e2d7ef7fdeaf01cfc71d7dfcc513"
+      },
+      {
+        "cause": "Chromium intercepted reserved fixture navigation ERR_BLOCKED_BY_ADMINISTRATOR; stopped navigation attempts; explicit test doubles instead",
+        "SHA256": "05f6cb3bc572083d52b8fbd8eb60629c2ae4e30dac89a4f430dafafcd032baac"
+      }
+    ]
+  },
+  "package": {
+    "name": "CURRAGH-R100-integration-migration.zip",
+    "bytes": 214141,
+    "sha256": "86a4cd209b942a609a85ed966948cac677511bd087adc59e9354a670193774bd",
+    "library": "libfile_6ef6e7138bc081919ba3adad366f41a2",
+    "file": "file_00000000f2788206a58972886e8f1a8c",
+    "restore": "Library materialize cmp SHA and size match; ZIP CRC+manifest verified; contains exact tested sources, dependencies, failures, reports, screenshot; tests preserved in archive, migration source in repo"
+  },
+  "limitations": [
+    "R99 source unchanged and no new test on real Cloudflare or browser-native network/session storage. Real R96 data not imported; local fixture is synthetic. Legacy history not yet exposed in new admin UI; production cutover requires consistent snapshot, archive validation, rollback plan, separate approval.",
+    "Store hours/special hours/news/links and public projection deferred to next independent implementation; no source schema changes.",
+    "No master permission, main merge, publication, billing changes; next-day Muse session confirmation external pending."
+  ],
+  "next": "R101: extend existing hours/special hours/news/links data shapes and UI, preserve translations and calendar overnight semantics, then visibility-safe public projection. Independently rehearse D1 migration with authorization; expose read-only legacy history and prove cutover/rollback before production."
+}

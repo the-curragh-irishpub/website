@@ -1,0 +1,36 @@
+{
+  "version": "R93",
+  "date": "2026-12-13",
+  "parent": "429360ff794df5a3e232d7fe25db16828a2195c5",
+  "implementation": "387067967b4f56df472fbb4fffbcbe0d7e8001c0",
+  "sourceBlobs": {
+    "tools/api-r93.cjs": "9c656a672ef4016a3c8c2e7a8652a678ce7bf37e",
+    "tools/schema-r93.sql": "427db5f14d2a676448980ad0f5031752e25acad6",
+    "tools/store-r92.cjs": "8c72995104344f7700f0d101ddc0635e7a96c3e4",
+    "tools/plan-r85.cjs": "97be4e737989e1dcf7e82c053d8893c9180d4227"
+  },
+  "qa": {
+    "pass": 38,
+    "total": 38,
+    "scope": "real loopback HTTP with synthetic signed RS256 JWT and SQLite D1-shaped adapter; no TLS, live Cloudflare or actual AI",
+    "node": "v22.16.0",
+    "testSHA256": "5933c1ee24409c46429cf8642dab95886496f6b5f83487cf479e3360f0969bcb",
+    "reportSHA256": "aa0c76ba586c7ee5b7a5651337237c46bd52110915475e9ca60e0735183655bc",
+    "firstRun": "34/34; added 4 manual-save and replay tests, reran 38/38"
+  },
+  "package": {
+    "name": "CURRAGH-R93-authenticated-drafts.zip",
+    "bytes": 16251,
+    "sha256": "8282a85bac225e8226741eeb09faf9c433aac44b8d22564ffac6711367f7d4e8",
+    "library": "libfile_56677cc2e7208191a940ccf6bf87d7f3",
+    "file": "file_0000000031448206b8de9c617be36f20",
+    "restore": "byte identical cmp, SHA-256 and ZIP CRC verified"
+  },
+  "decision": "Owner verifies exact draft before save in same screen; AI has read/prepare only, no self approval. Separate signed identity boundaries, Origin/CSRF, append-only drafts and R92 CAS/idempotency. No copy/paste workflow.",
+  "limitations": [
+    "Pinned-key verifier is not production OAuth; no JWKS rotation/revocation, live identity provider, actual Access, HTTPS, Worker/D1 runtime, browser end-to-end or actual AI connection.",
+    "R91 UI not yet wired to R93; draft list and commit contract tested over HTTP only.",
+    "No live site reflection, canonical migration, new cloud resources, permission changes, extra billing, publication or main merge."
+  ],
+  "next": "R94: integrate R91 one-screen admin with R93 authenticated session/snapshot/prepare/commit/history, handle expired/stale drafts and retry without duplicate writes. Then production auth/JWKS and isolated Workers/D1 validation, actual MCP/OAuth onboarding after eligibility/permission verification."
+}

@@ -1,0 +1,74 @@
+{
+  "version": "R88",
+  "date": "2026-12-13",
+  "parent": "06bb45d793611dc4d67f0d052c45b266dfb97c87",
+  "requirement": "Owner can update manually or via ChatGPT/Gemini natural-language requests; no new billing, owner approval and same protected save pipeline",
+  "scope": "Local prototype: AI prompt generation and untrusted JSON import alongside existing R85 manual editor; no external AI invoked, no live save",
+  "source": {
+    "R85zipSHA256": "9f018d71913ae8ae86200e7596bdff6da3f08b06fa5eb46f1b26c70048f19503",
+    "R85htmlSHA256": "dc6e9c3c41b67d29521c62f4f2f280fb241720e296a3533afeef3ee6f2b3cf97",
+    "plannerBlob": "97be4e737989e1dcf7e82c053d8893c9180d4227"
+  },
+  "code": {
+    "intakeBlob": "91252a31128d467553e76620795cc0da76a4cc9f",
+    "builderBlob": "586223e8e56eeff7d4ed72c57774d776bcce58d7",
+    "bothMatchNative": true
+  },
+  "html": {
+    "name": "CURRAGH-R88-ai-owner-editor.html",
+    "sha256": "08c64fad76111178ebbbc3932a127cb11509115ce78f0b14a35b3193917870c6",
+    "size": 13217
+  },
+  "archive": {
+    "name": "CURRAGH-R88-ai-owner-update.zip",
+    "size": 103210,
+    "sha256": "faa1dbea11a219aab21e1d8a015ec0ff78c5ffabc2f173066bf4294cd12c2dd3",
+    "libraryFileId": "libfile_fd20ef35a0488191a24dc51f033ade89",
+    "fileId": "file_0000000018108206bdf828a7fad359f2",
+    "members": 13,
+    "restore": "byte-identical cmp/SHA verified; original CRC/member hashes passed"
+  },
+  "qa": {
+    "passed": 57,
+    "total": 57,
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "scope": "Chromium set_content and native Node; mock AI JSON; no external AI or real writes",
+    "reportSHA256": "af5e99e085c2681bef8027fbfd65df75de6e249d5300acab580540815b71a6c4"
+  },
+  "architecture": {
+    "manual": "existing editor",
+    "portableAI": "copy generated prompt containing editable store snapshot and owner instruction; paste JSON; validate then visually review; export existing R85 envelope",
+    "futureMCP": [
+      "read current editable data",
+      "prepare allowed changes with exact diff and revision",
+      "owner-authenticated confirmation of exact candidate",
+      "commit with R87 verified compare-and-swap and receipt"
+    ],
+    "guardrails": [
+      "No guessing unspecified price/date/target; ambiguous requests need confirmation",
+      "AI output is data, not code",
+      "No browser-side GitHub credentials; shared review password is read-only",
+      "No deletion, permissions, source, domain, SEO, deployment or billing actions via AI",
+      "Reject stale revision; preserve hidden rows; record history and authorized restoration",
+      "Never send personal information or secrets in AI prompts; owner reviews data before sending"
+    ],
+    "references": [
+      "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+      "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt",
+      "https://help.openai.com/en/articles/8554397-creating-and-editing-gpts",
+      "https://support.google.com/gemini/answer/17209137"
+    ],
+    "availability": "Direct ChatGPT and Gemini MCP write support requires actual owner account/plan/client verification; custom GPT creation unavailable for personal accounts per current OpenAI help; no paid API assumption."
+  },
+  "limitations": [
+    "R85 baseline pinned; 9 regular beer rows assumed; regenerate and derive actual row count before repeated online operation.",
+    "Browser validations are not authorization; native planner remains authoritative.",
+    "No live ChatGPT/Gemini MCP connection, no owner login, no CMS save or deployment. Existing preview unchanged."
+  ],
+  "next": "Build and test authenticated shared save service and dynamic snapshots; test owner-account MCP eligibility before connecting ChatGPT/Gemini; retain manual and portable draft fallback."
+}

@@ -1,0 +1,109 @@
+{
+  "version": "R107",
+  "date": "2026-12-14",
+  "parent": "256131f209e49c93605de05c8985d1349fb29c93",
+  "sourceCommit": "30cbab4d9ed855b38dca236309cba1afcfc43314",
+  "sourceBlobs": {
+    "prepare-static-r107.cjs": "7d8956fe0ca8ae3fd7b30995ac2b78e848a910ed",
+    "release-r107.cjs": "665438405d6d7a8875813c979a560df3819b19e5",
+    "gateway-r107.mjs": "d5ceb2041412935ed2739bd599088762cc219085",
+    "build-r107.cjs": "c2c0578b07500f183ec504d8e0628af0e2352f83",
+    "make-r107-fixtures.cjs": "ca89542831dd386dbe2b1dc515b17702b20a3e9c",
+    "test-r107.mjs": "52e238ce0df5ce15e21f1ced8e898d7c78dd502c",
+    "test-r107-build.cjs": "bb27061a12a7142e3be53aa8099bae7f6cfe669f",
+    "test-r107-budget-baseline.mjs": "62029ca47f8f3931a5eb56073d56f01261f9c819",
+    "test-r107-budget-new.mjs": "9f8f3ca84990603e92c3be78e610f1620b76c360",
+    "test-r107-budget-cold.mjs": "91dda3dd37f839a5a6acef05e06043161ded1891",
+    "prepare-canonical-r107.cjs": "33931a0bac08cc13ea30e677ddc1278388283de4",
+    "test-r107-video-browser.py": "cf25f2fb2b6f832ea0e286a66198006e4407e2a0",
+    "README-R107.md": "7c726d1a4c92f03782913bc1e70c4249b0c6c1f9",
+    "fixtures/qa-prefix.mp4": "1b6fa0fd85829bb3b3eec3233f52d2aeda667648",
+    "rebuild-r107-video.cjs": "cf7d4c1e3629684b28fc7591585d2d13b4b6b8e5"
+  },
+  "design": "Build-time static approval and content-addressed binding, dynamic JSON only in D1 payload with combined manifest. One warm candidate cache pinned to DB object, revision, exact documents and build. Prepare reads current head/pointer, activation retains SQL CAS. Owner JWT required on every route; internal paths rejected. Future deployment requires worker-first all paths, pinned asset binding and verification before enabling. Static body length/SHA checked; video single Range support reads/hashes full file, not scalable proof.",
+  "qa": {
+    "integrated": {
+      "pass": 35,
+      "total": 35,
+      "scope": "Actual bundled ESM, synthetic RSA/JWKS, local SQLite D1-shaped and filesystem asset binding, synthetic fixtures",
+      "reportSHA256": "38da24cd706d1d276646ca41cc41e83491fa50fd59d5701066838c3a86897601",
+      "bundleSHA256": "1887cc6c618836e37c6c73ead74be952b72ad100afa249e5ac065d1466dde268",
+      "altBundleSHA256": "6e593e6a02935343ec8ee32ff991d9c8187b9463bb0d50825b7ba1cd5e319091",
+      "videoBundleSHA256": "1ae30e29cd7f65d853db33969b6b82a53afcb670327cb5bca8a8dddd46e73b88"
+    },
+    "build": {
+      "pass": 10,
+      "total": 10,
+      "reportSHA256": "0004bb6db51222cd8382225d989a7b42b9b4110474f3dc68b4db81b355ff9fc4"
+    },
+    "videoBrowser": {
+      "pass": 1,
+      "total": 1,
+      "scope": "Chromium data URI of exact bytes returned from local synthetic Worker; not native network or browser Range",
+      "bytes": 1048576,
+      "width": 320,
+      "height": 180,
+      "duration": 1,
+      "currentTime": 0.24688,
+      "videoSHA256": "b37a085c4308a47faa34cca0e2135f0216e8e62ad48c615e8aa8abe719d5c30f",
+      "reportSHA256": "a019a717b7693580411ec54f904be7457682c08e436fc3aefd99028ce3b0d076"
+    },
+    "budget": {
+      "scope": "Node local CPU, same synthetic fixture, baseline and new four routes x100 each; 100 forced candidate cache misses (static config warm). Regression 26/26 per profile, not added to main 46 checks. Not actual Worker runtime.",
+      "samples": 900,
+      "baseline": {
+        "median": 4.0755,
+        "p95": 9.605,
+        "max": 16.413,
+        "queries": 4,
+        "payload": [
+          6444,
+          6448
+        ],
+        "reportSHA256": "04b25cf7226c67d898e0fc63e0eaf34c8efba16e7d5f90bf380435edce4ff8bf"
+      },
+      "warm": {
+        "median": 0.582,
+        "p95": 1.229,
+        "max": 2.555,
+        "queries": 2,
+        "payload": [
+          4716,
+          4720
+        ],
+        "reportSHA256": "1c764be57179d3785e0f9d73c5035fa5572043803da817b09d6facbf328c0585"
+      },
+      "forcedMiss": {
+        "median": 3.186,
+        "p95": 8.571,
+        "max": 15.952,
+        "queries": 2,
+        "reportSHA256": "96d23725da6bdae5c6262b884889b1b8ce8a362bd3d5108104e0bec45cb9c895"
+      }
+    },
+    "failure": "Standalone gateway fragment syntax check fails undefined bundler exports P; full bundled ESM syntax and integrated tests PASS. Record retained. First source transfer exceeded max tool calls; bounded three groups succeeded; all 15 blobs exact readback.",
+    "failureSHA256": "2947530b9f7ff8287b552bd56918748430d24916dcb58e8bbe334a1ec68b90d7"
+  },
+  "package": {
+    "name": "CURRAGH-R107-static-delivery.zip",
+    "bytes": 375348,
+    "sha256": "4018d9803a64eff1edbaee3aa23b3e3ecd93f1c06f5f3d244c141dd84aa55f1b",
+    "manifestEntries": 78,
+    "manifestSHA256": "d257b16806ef9d65993d9c17ce81b86c92686eed2ca17821961ea718c7818bec",
+    "library": "libfile_c76cffbbde8881918d1f0a145f8dc1e0",
+    "file": "file_000000003f608206802e3a5a1c7585e1",
+    "restore": "materialize cmp byte identical, ZIP CRC and manifest verified",
+    "transferLibrary": "libfile_546f8492d61c8191917ad76101772b5e",
+    "transferFile": "file_0000000068bc820687513e273b59245f"
+  },
+  "references": [
+    "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/",
+    "https://developers.cloudflare.com/workers/static-assets/binding/",
+    "https://developers.cloudflare.com/workers/platform/limits/"
+  ],
+  "limitations": [
+    "Canonical visitor source exact fixture available in repo, local transfer unavailable. prepare-canonical-r107.cjs syntax only, not executed; full canonical browser test pending.",
+    "Actual Cloudflare static binding/worker-first routing, content-length, CPU, D1, real media and native browser Range untested. Video range whole-body hash costly. Account plan preflight still R106 HTTP403. No actual cloud writes, extra charges, permission changes, main merge, actual R96 import or anomaly acknowledgment."
+  ],
+  "next": "R108: obtain authorized canonical checkout and execute DOM integration; improve large-video range verification cost, then propose isolated live QA on verified Free plan with explicit authorization and binding/auth checks. Actual R96 migration and publication remain separate."
+}

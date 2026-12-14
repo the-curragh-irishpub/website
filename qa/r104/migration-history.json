@@ -1,0 +1,74 @@
+{
+  "version": "R104",
+  "date": "2026-12-14",
+  "parent": "7c21bbdc496236e3379261854f5d7785971f39da",
+  "sourceCommit": "d698ca97c97d987bab02212aaddcf346137ee58c",
+  "sourceBlobs": {
+    "tools/r99/build-r104.py": "4691a4d9dce562f563065678e2ff1a31e04c392e",
+    "tools/r99/durable-r104.cjs": "f51bf285a78f3b7112de4ce7abbc516c5feb3aa4"
+  },
+  "generatedBlobs": {
+    "migrate-r104.cjs": "e5f2cdae203ec4d52a437a6b5c22f1e89908f733",
+    "api-r104.cjs": "08b07492620ac89f5cc0c75edeb7ddf7f3f89f7a",
+    "admin-r104.html": "bfa9e16acd9da926a581288b76549f44bd569ef9",
+    "admin-r104.js": "c9967c04bf0a5cf3801ec232212f36380318f62b"
+  },
+  "livePreflight": {
+    "mode": "SELECT only",
+    "head": "cfa3c6d2c76324bd05ca893143146b95024ada2ddf95759c21252781480dfb5d",
+    "chain": true,
+    "revisions": 6,
+    "drafts": 4,
+    "committed": 3,
+    "active": 0,
+    "committedDigestMismatches": 0,
+    "anomaly": {
+      "id": "r96-qa-draft-only",
+      "expired": true,
+      "committed": false,
+      "fingerprint": "95c2aaf079e378d192da9962a0f4ebaaaa42a971004fd208ce5f38583824c091",
+      "acknowledged": false
+    }
+  },
+  "design": "New 10-document generation, exact old revision/draft archive sealed against insert/update/delete, immutable receipt, owner-only paged metadata history. Active or committed digest mismatch blocks. Expired uncommitted anomaly requires explicit exact fingerprint acknowledgment; preserve bytes, not correction. New generation can restore its own versions, old cannot. Durable local SQLite release registry uses transaction-bound revision and pointer CAS; only active release served, old bytes retained privately, old revision reactivation refused, restart persistence. Trusted caller only, no actual publication authority.",
+  "qa": {
+    "migrationAPI": {
+      "pass": 32,
+      "total": 32,
+      "scope": "25 synthetic legacy revisions, 4 synthetic drafts, 10-document seed; actual SQLite file and Request/Response with synthetic signed RSA JWT",
+      "reportSHA256": "be239611334ee25332ec71c2a223752010a696a01f2bdbb294f548b26cba7bb9",
+      "testSHA256": "c233b614203e202f9e857272cca8a4b92fd370a29d892e074bace15118354006"
+    },
+    "browser": {
+      "pass": 14,
+      "total": 14,
+      "scope": "Chromium explicit test fetch/sessionStorage relay to real local HTTP API, not native browser transport; 320/390/768/1440 widths",
+      "reportSHA256": "12a77870631171e11d081ad6f15a0420f7d80dca47ffcb67dc498ece49be0c44",
+      "testSHA256": "896f87e5092873657f17bed78374099773dfac6db1289f521b256e114c5ebee9",
+      "failure": "Initial test selector matched outer and inner section; test-only narrowed selector, original test and failure preserved",
+      "failureSHA256": "017219e23f0a2807ae7d7065ba0df066872aee836ea1259f4a21df9b4a002bb3"
+    },
+    "durable": {
+      "pass": 22,
+      "total": 22,
+      "scope": "Actual local SQLite file close/reopen, R103 fictional release bytes, Request/Response; isolated not integrated live publisher",
+      "reportSHA256": "aa01f23977abd955798bd1f539b48b8439efa20cb6725f9ac326d4181abc5137",
+      "testSHA256": "768bc1b4fdf6aa4356c7781158c6f869aa42eb79dc3027db8470325d250b3bd8"
+    }
+  },
+  "package": {
+    "name": "CURRAGH-R104-migration-history.zip",
+    "bytes": 124129,
+    "sha256": "d7b6aff38ccc7d21a58ab96ecdafa96429bbd78a0fe73167c226823a20537c12",
+    "manifestEntries": 72,
+    "manifestSHA256": "79aa043d5cc6975cf48b17612f8a74d2f2242c4130f867e306e589d58c391e51",
+    "library": "libfile_64daa70a42cc8191811a138915e9c969",
+    "file": "file_00000000be6882069ea4dfc7d4d8a859",
+    "restore": "Upload and listing confirmed; materialize failed visibility twice (citation and exact file ID), title search did not retrieve target. Original container file verified SHA/CRC/manifest, library byte readback pending. Do not delete original."
+  },
+  "limitations": [
+    "Actual D1 migration not executed; actual anomaly acknowledgment pending, no real source data copied. SQLite migration/registry not D1 compatible production code. Canonical full DOM/native HTTP not tested. Registry validates trusted build, not independent authorization; existing active release remains until new authorized activation.",
+    "No changes to R96, real store, main, public site, permissions, billing. No Muse overnight test by this agent."
+  ],
+  "next": "R105 canonical site rendering + Workers/D1-compatible integrated candidate (auth, transactional activation, same revision), free tier review and isolated live QA approval gate; resolve exact archive anomaly acknowledgment separately before any real import."
+}

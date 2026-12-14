@@ -1,0 +1,172 @@
+{
+  "pass": 40,
+  "total": 40,
+  "results": [
+    {
+      "name": "wrong mode fails closed",
+      "status": "PASS"
+    },
+    {
+      "name": "anonymous admin and preview denied",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong subject or audience denied",
+      "status": "PASS"
+    },
+    {
+      "name": "AI bearer refused",
+      "status": "PASS"
+    },
+    {
+      "name": "key endpoint outage fails closed",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated admin root query and new UI",
+      "status": "PASS"
+    },
+    {
+      "name": "session and exact initial snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "real migrated legacy history owner-only metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "uninitialized preview unavailable",
+      "status": "PASS"
+    },
+    {
+      "name": "CSRF enforced",
+      "status": "PASS"
+    },
+    {
+      "name": "prepare read only, candidate deterministic",
+      "status": "PASS"
+    },
+    {
+      "name": "activation needs explicit approval",
+      "status": "PASS"
+    },
+    {
+      "name": "tampered ID rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "first activation and replay",
+      "status": "PASS"
+    },
+    {
+      "name": "preview redirects and all served bytes are release scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "private paths and anonymous assets denied",
+      "status": "PASS"
+    },
+    {
+      "name": "HEAD returns no bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "existing owner API prepare and commit",
+      "status": "PASS"
+    },
+    {
+      "name": "save invalidates old preview immediately",
+      "status": "PASS"
+    },
+    {
+      "name": "old candidate activation rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "new revision prepares; stale pointer refused",
+      "status": "PASS"
+    },
+    {
+      "name": "new release activates and new Japanese is served",
+      "status": "PASS"
+    },
+    {
+      "name": "reopen persisted database; old release stays unavailable",
+      "status": "PASS"
+    },
+    {
+      "name": "pinned input change invalidates old release",
+      "status": "PASS"
+    },
+    {
+      "name": "append-only publication rows",
+      "status": "PASS"
+    },
+    {
+      "name": "no publication path for POST without CSRF and no writes to existing history",
+      "status": "PASS"
+    },
+    {
+      "name": "static file bytes not in D1, only hashes",
+      "status": "PASS"
+    },
+    {
+      "name": "binding direct paths denied before fetch",
+      "status": "PASS"
+    },
+    {
+      "name": "tampered static bytes fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "missing static binding fails closed but data available",
+      "status": "PASS"
+    },
+    {
+      "name": "cached prepare does not allow stale activation",
+      "status": "PASS"
+    },
+    {
+      "name": "one MiB synthetic video separated from D1",
+      "status": "PASS"
+    },
+    {
+      "name": "video range, suffix, invalid range and HEAD",
+      "status": "PASS"
+    },
+    {
+      "name": "video protected and unapproved path refused",
+      "status": "PASS"
+    },
+    {
+      "name": "full video bytes match build hash",
+      "status": "PASS"
+    },
+    {
+      "name": "small range reads one chunk only; HEAD and invalid ranges read zero",
+      "status": "PASS"
+    },
+    {
+      "name": "range spanning chunk boundary exact",
+      "status": "PASS"
+    },
+    {
+      "name": "first requested chunk corrupted fails before response",
+      "status": "PASS"
+    },
+    {
+      "name": "later corruption aborts stream without emitting corrupt bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "raw internal chunk inaccessible",
+      "status": "PASS"
+    }
+  ],
+  "payloadBytes": [
+    4716,
+    4720,
+    4801
+  ],
+  "scope": "Bundled ESM, synthetic RSA/JWKS, local SQLite D1-shaped adapter and filesystem static binding; no real Cloudflare"
+}

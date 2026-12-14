@@ -1,0 +1,79 @@
+{
+  "pass": 13,
+  "total": 13,
+  "scope": "Local synthetic 8 MiB padded H264; build+chunk helper+FFmpeg loopback HTTP; auth tested in integration suite, no actual Worker or browser-native HTTP",
+  "checks": [
+    {
+      "name": "approved 8 MiB video creates 16 immutable chunk descriptors",
+      "pass": true
+    },
+    {
+      "name": "build refuses unapproved and wrong digest",
+      "pass": true
+    },
+    {
+      "name": "16 MiB cap and 32 chunk bound",
+      "pass": true
+    },
+    {
+      "name": "invalid chunk manifest rejected",
+      "pass": true
+    },
+    {
+      "name": "build writes only chunks, no complete video duplicate",
+      "pass": true
+    },
+    {
+      "name": "small seek uses 1/16 of full video bytes",
+      "pass": true
+    },
+    {
+      "name": "open-ended range and suffix exact",
+      "pass": true
+    },
+    {
+      "name": "malformed and unsupported multiple ranges read zero chunks",
+      "pass": true
+    },
+    {
+      "name": "HEAD metadata reads zero chunks",
+      "pass": true
+    },
+    {
+      "name": "missing requested chunk fails before response",
+      "pass": true
+    },
+    {
+      "name": "complete stream matches pinned full digest",
+      "pass": true
+    },
+    {
+      "name": "FixedLengthStream branch exercised using local length-enforcing double",
+      "pass": true
+    },
+    {
+      "name": "FFmpeg native loopback HTTP decodes video frame",
+      "pass": true
+    }
+  ],
+  "videoBytes": 8388608,
+  "chunkBytes": 524288,
+  "smallRange": {
+    "reads": 1,
+    "bytes": 524288
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "range": "bytes=0-",
+      "status": 206,
+      "contentRange": "bytes 0-8388607/8388608"
+    },
+    {
+      "method": "GET",
+      "range": "bytes=0-",
+      "status": 206,
+      "contentRange": "bytes 0-8388607/8388608"
+    }
+  ]
+}

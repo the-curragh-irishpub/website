@@ -1,0 +1,72 @@
+{
+  "version": "R109-F03",
+  "date": "2026-12-14",
+  "parent": "dd5c607191bee8bab2c17192717fff924a549315",
+  "live": {
+    "worker": "3ea0ba07-7101-41de-a732-42690688000f",
+    "deployment": "43c9f798-6bb3-4844-9d7a-bc49c02fa6d7",
+    "staticHashesMatched": 4,
+    "staticTotal": 4,
+    "contentJsSHA256": "a43261222e9dec4fd0e8f2bc86100af866bd901d0e21ea4da1c9f6a953843042",
+    "qaHead": "ee37a2f4595b9958096b20e108889da33cee1c6a154846e19a6b4123cde46edc",
+    "revisions": 2,
+    "drafts": 1,
+    "publications": 1,
+    "r96Head": "cfa3c6d2c76324bd05ca893143146b95024ada2ddf95759c21252781480dfb5d",
+    "dynamicTranslationEntries": 0,
+    "approvedUIEntries": 0
+  },
+  "local": {
+    "pass": 131,
+    "total": 131,
+    "errors": 0,
+    "sourceLines": [
+      [
+        4,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        52,
+        52
+      ],
+      [
+        55,
+        120
+      ],
+      [
+        130,
+        147
+      ],
+      [
+        197,
+        213
+      ],
+      [
+        218,
+        247
+      ]
+    ],
+    "sourceSHA256": "601734ea0da127ea3897c57781889fd6ead498399d3009fd48d551ff5a427a26",
+    "reportSHA256": "233c0e8a9a6e020328f22b7c9b76a9de525c1f2d99398e562beac6ab8e5b141e",
+    "testSHA256": "c816de7cc4ffa8d6fbf727529d9f75e964fdcc9154a792f1fddda4cbbec89f85",
+    "scope": "Actual Chromium change events, exact deployed JS fragment hash matched, actual language selector, relevant CSS, reduced synthetic DOM and QA publication sample values. Seven languages and repeated Japanese return; structured overnight hours, date, JPY, accessibility labels, fallback warning, stale static translation rejection, synthetic approved catalog and inert markup. Not full canonical visitor DOM or live HTTP."
+  },
+  "package": {
+    "name": "CURRAGH-R109-F03-locale-browser-qa.zip",
+    "bytes": 83486,
+    "sha256": "4ece90d079dbb482374f01970c849451ec04602ae5ceea4762289515a9abca47",
+    "library": "libfile_feb707f486948191b7e3a8dd0f156515",
+    "file": "file_0000000094088206a1e7bec74d2e0ce1",
+    "manifestEntries": 9,
+    "restore": "cmp identical, sha, manifest, CRC verified"
+  },
+  "limitations": [
+    "Browser connector context missing; curl QA/GitHub DNS exit6; workflow artifacts0. Exact complete HTML/JS not transferred to local. No live OTP, full canonical page rendering, native storage persistence, HTTP/CSP/video/CPU; no full translation coverage claim.",
+    "No Cloudflare mutation, no production/R96/main/Access/billing changes."
+  ],
+  "next": "R109-F04: prepare reviewable translation coverage and candidate inventory without approving/activating, or use authorized browser context to execute full live visitor DOM/OTP and persistence. Avoid repeating already verified static and fragment tests without revision changes."
+}

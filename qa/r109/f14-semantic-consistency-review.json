@@ -1,0 +1,3478 @@
+{
+  "version": "R109-F14",
+  "date": "2026-12-15",
+  "parent": "2e34f34e9fbf7da6a3ce4f47fcb0b4ed8ceb11c5",
+  "scope": "Targeted AI semantic and terminology review of all 208 changed/new F13 rows plus explicitly documented adjacent corrections. No independent/native reviewer or owner approval.",
+  "source": {
+    "f13Blob": "1af57eb8708cc31acf6af81e7e2f83e7d5cae54a",
+    "originalCandidateBlob": "8f292efacd1be7a5ef216ce13ac4462a3635f951",
+    "workerBlob": "bf98e5860b37367d6f235acacc5bebf8759f4cc8",
+    "repositoryApprovalBlob": "189020e18bc9acace96439ae7cb707449522be03"
+  },
+  "counts": {
+    "targeted": 208,
+    "adjacent": 5,
+    "totalReviewed": 213,
+    "revised": 38,
+    "retained": 175,
+    "candidateRows": 456,
+    "approved": 0,
+    "perLanguage": {
+      "en": {
+        "reviewed": 40,
+        "revised": 5
+      },
+      "zh-Hans": {
+        "reviewed": 37,
+        "revised": 7
+      },
+      "ko": {
+        "reviewed": 25,
+        "revised": 2
+      },
+      "pt": {
+        "reviewed": 36,
+        "revised": 9
+      },
+      "fr": {
+        "reviewed": 35,
+        "revised": 3
+      },
+      "de": {
+        "reviewed": 40,
+        "revised": 12
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "208 targeted changed/new rows",
+      "pass": true
+    },
+    {
+      "name": "adjacent edits explicit",
+      "pass": true
+    },
+    {
+      "name": "76 unchanged source keys",
+      "pass": true
+    },
+    {
+      "name": "456 language rows",
+      "pass": true
+    },
+    {
+      "name": "unique review rows",
+      "pass": true
+    },
+    {
+      "name": "exact diff provenance",
+      "pass": true
+    },
+    {
+      "name": "no unrecorded change",
+      "pass": true
+    },
+    {
+      "name": "all texts valid",
+      "pass": true
+    },
+    {
+      "name": "year tokens retained",
+      "pass": true
+    },
+    {
+      "name": "German menu/map distinction",
+      "pass": true
+    },
+    {
+      "name": "Portuguese closure label consistent",
+      "pass": true
+    },
+    {
+      "name": "no unverified cider classification in revised KO",
+      "pass": true
+    },
+    {
+      "name": "456 pending with real repository empty approvals",
+      "pass": true
+    },
+    {
+      "name": "prior synthetic snapshots deny every F14 revised row",
+      "pass": true
+    }
+  ],
+  "reviewRows": [
+    {
+      "key": "ui-03",
+      "language": "zh-Hans",
+      "source": "楽しみ方",
+      "before": "酒吧体验",
+      "proposed": "酒吧体验",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-03",
+      "language": "pt",
+      "source": "楽しみ方",
+      "before": "Aproveite o pub",
+      "proposed": "Aproveite o pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-03",
+      "language": "fr",
+      "source": "楽しみ方",
+      "before": "Profiter du pub",
+      "proposed": "Profiter du pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-03",
+      "language": "de",
+      "source": "楽しみ方",
+      "before": "Pub erleben",
+      "proposed": "Pub erleben",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-04",
+      "language": "pt",
+      "source": "メニュー",
+      "before": "Cardápio",
+      "proposed": "Cardápio",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-04",
+      "language": "de",
+      "source": "メニュー",
+      "before": "Karte",
+      "proposed": "Karte",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-06",
+      "language": "en",
+      "source": "店内",
+      "before": "The interior",
+      "proposed": "The interior",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-06",
+      "language": "zh-Hans",
+      "source": "店内",
+      "before": "店内环境",
+      "proposed": "店内环境",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-07",
+      "language": "en",
+      "source": "アクセス",
+      "before": "Find us",
+      "proposed": "Find us",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "en",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "Raise a glass in Sakae.",
+        "A taste of Ireland, right here."
+      ],
+      "proposed": [
+        "Raise a glass in Sakae.",
+        "A taste of Ireland, right here."
+      ],
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: brand invitation and two-line hero. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "zh-Hans",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "在荣干杯。",
+        "来这里，喝一杯爱尔兰风味。"
+      ],
+      "proposed": [
+        "在荣举杯。",
+        "来这里，品味爱尔兰的一杯。"
+      ],
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Hero preserves invitation to toast in Sakae and an Irish drink; remove awkward or repeated toast phrasing.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "ko",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "사카에에서 건배.",
+        "여기서 즐기는 아일랜드의 한 잔."
+      ],
+      "proposed": [
+        "사카에에서 건배.",
+        "여기서 즐기는 아일랜드의 한 잔."
+      ],
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: brand invitation and two-line hero. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "pt",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "Um brinde em Sakae.",
+        "Um brinde ao estilo irlandês, aqui mesmo."
+      ],
+      "proposed": [
+        "Um brinde em Sakae.",
+        "Saboreie um pouco da Irlanda, aqui mesmo."
+      ],
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Hero preserves invitation to toast in Sakae and an Irish drink; remove awkward or repeated toast phrasing.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "fr",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "Trinquons à Sakae.",
+        "Un verre aux couleurs de l’Irlande, ici même."
+      ],
+      "proposed": [
+        "Trinquons à Sakae.",
+        "Un verre aux couleurs de l’Irlande, ici même."
+      ],
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: brand invitation and two-line hero. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "de",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "Prost, Sakae!",
+        "Hier ein Glas auf Irland."
+      ],
+      "proposed": [
+        "Stoßen Sie in Sakae an.",
+        "Ein irisches Getränk, hier bei uns."
+      ],
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Hero preserves invitation to toast in Sakae and an Irish drink; remove awkward or repeated toast phrasing.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-09",
+      "language": "en",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "Enjoy a draught beer or an Irish whiskey and make yourself at home. An Irish pub in Sakae since 2013.",
+      "proposed": "Enjoy a draught beer or an Irish whiskey and make yourself at home. An Irish pub in Sakae since 2013.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: brand, history and beverage scope. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-09",
+      "language": "zh-Hans",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "来杯生啤或爱尔兰威士忌，享受自在时光。自2013年起扎根名古屋荣地区的爱尔兰酒吧。",
+      "proposed": "来杯生啤或爱尔兰威士忌，享受自在时光。这是一家自2013年起便扎根名古屋荣地区的爱尔兰酒吧。",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "More idiomatic Chinese/German hospitality copy without making new factual claims.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-09",
+      "language": "ko",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "생맥주나 아이리시 위스키 한 잔과 함께 여유로운 시간을 보내세요. 2013년부터 사카에에서 이어져 온 아이리시 펍입니다.",
+      "proposed": "생맥주나 아이리시 위스키 한 잔과 함께 여유로운 시간을 보내세요. 2013년부터 사카에에서 이어져 온 아이리시 펍입니다.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: brand, history and beverage scope. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-09",
+      "language": "de",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "Lassen Sie sich bei einem Bier vom Fass oder einem irischen Whiskey Zeit. Ein Irish Pub in Sakae seit 2013.",
+      "proposed": "Genießen Sie ein Fassbier oder einen irischen Whiskey und lassen Sie den Alltag hinter sich. Ein Irish Pub in Sakae seit 2013.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "More idiomatic Chinese/German hospitality copy without making new factual claims.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-10",
+      "language": "en",
+      "source": "お店へのアクセス",
+      "before": "Find us",
+      "proposed": "Find us",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-10",
+      "language": "zh-Hans",
+      "source": "お店へのアクセス",
+      "before": "到店指南",
+      "proposed": "到店指南",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-11",
+      "language": "pt",
+      "source": "メニューを見る",
+      "before": "Ver cardápio",
+      "proposed": "Ver cardápio",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "en",
+      "source": "定休日・電話・地図",
+      "before": "Regular closing days, phone & map",
+      "proposed": "Regular closing days, phone & map",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: regular closure/phone/map distinction. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "zh-Hans",
+      "source": "定休日・電話・地図",
+      "before": "固定休息日、电话和地图",
+      "proposed": "固定休息日、电话和地图",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: regular closure/phone/map distinction. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "pt",
+      "source": "定休日・電話・地図",
+      "before": "Dias de fechamento habitual, telefone e mapa",
+      "proposed": "Dias em que o pub normalmente fecha, telefone e mapa",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Match regular-closing-day heading; distinguish city map from menu in German.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "fr",
+      "source": "定休日・電話・地図",
+      "before": "Jours de fermeture habituels, téléphone et plan",
+      "proposed": "Jours de fermeture habituels, téléphone et plan",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: regular closure/phone/map distinction. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "de",
+      "source": "定休日・電話・地図",
+      "before": "Ruhetage, Telefon und Karte",
+      "proposed": "Reguläre Ruhetage, Telefon und Lageplan",
+      "scope": "adjacent terminology consistency",
+      "disposition": "revise-candidate",
+      "reason": "Match regular-closing-day heading; distinguish city map from menu in German.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-15",
+      "language": "zh-Hans",
+      "source": "栄のアイリッシュパブ",
+      "before": "位于名古屋荣地区的爱尔兰酒吧",
+      "proposed": "位于名古屋荣地区的爱尔兰酒吧",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-15",
+      "language": "ko",
+      "source": "栄のアイリッシュパブ",
+      "before": "사카에에 있는 아이리시 펍",
+      "proposed": "사카에에 있는 아이리시 펍",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-16",
+      "language": "ko",
+      "source": "移転先のご案内（確認用）",
+      "before": "이전한 매장 위치 안내(확인용)",
+      "proposed": "이전한 매장 위치 안내(확인용)",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: provisional relocation. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-20",
+      "language": "en",
+      "source": "街の中の、くつろぎの場所。",
+      "before": "A place to unwind in the heart of the city.",
+      "proposed": "A place to unwind in the heart of the city.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-20",
+      "language": "zh-Hans",
+      "source": "街の中の、くつろぎの場所。",
+      "before": "城市中的一处自在角落。",
+      "proposed": "城市中的一处自在角落。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-20",
+      "language": "fr",
+      "source": "街の中の、くつろぎの場所。",
+      "before": "Une pause au cœur de la ville.",
+      "proposed": "Une pause au cœur de la ville.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "en",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "Opened in 2013 and moved to a new location in Nishiki in 2026. Dark-green window surrounds, a bar counter and time spent with friends. Even after the move, being a place for people to come together remains at the heart of the pub.",
+      "proposed": "Opened in 2013, the pub moved to a new location in Nishiki in 2026. Deep-green windows, a bar counter and time with friends. Even in a new location, bringing people together remains at the heart of the pub.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Natural phrasing for gathering place and windows; avoid asserting architectural surrounds or a new promise.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "zh-Hans",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "2013年开业，2026年迁至锦地区的新址。深绿色的窗边、吧台，还有与朋友相聚的时光。即使换了地点，我们依然珍视这里作为相聚之地的魅力。",
+      "proposed": "2013年开业，2026年迁至锦地区的新址。深绿色的窗边、吧台，还有与朋友相聚的时光。即使换了地点，我们依然珍视这个让人相聚的地方。",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Natural phrasing for gathering place and windows; avoid asserting architectural surrounds or a new promise.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "ko",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "2013년 문을 열고 2026년 니시키의 새 장소로 이전했습니다. 짙은 초록빛 창가, 바 카운터, 그리고 친구들과 함께하는 시간. 장소가 달라져도 사람들이 모이는 공간의 매력을 소중히 여깁니다.",
+      "proposed": "2013년 문을 열고 2026년 니시키의 새 장소로 이전했습니다. 짙은 초록빛 창가, 바 카운터, 그리고 친구들과 함께하는 시간. 장소가 달라져도 사람들이 모이는 공간의 매력을 소중히 여깁니다.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: history, relocation and brand voice. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "pt",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "Inaugurado em 2013, o pub mudou-se para um novo endereço em Nishiki em 2026. Janelas verde-escuras, um balcão e momentos entre amigos. Mesmo em um novo local, continua valorizando o prazer de reunir pessoas.",
+      "proposed": "Inaugurado em 2013, o pub mudou-se para um novo endereço em Nishiki em 2026. Janelas verde-escuras, um balcão e momentos entre amigos. Mesmo em um novo local, continua valorizando o prazer de reunir pessoas.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: history, relocation and brand voice. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "fr",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "Ouvert en 2013, le pub a déménagé à une nouvelle adresse à Nishiki en 2026. Des fenêtres vert foncé, un comptoir et du temps passé entre amis. Malgré le déménagement, il tient à rester un lieu de rencontre et de convivialité.",
+      "proposed": "Ouvert en 2013, le pub a déménagé à une nouvelle adresse à Nishiki en 2026. Des fenêtres vert foncé, un comptoir et du temps passé entre amis. Malgré le déménagement, il tient à rester un lieu de rencontre et de convivialité.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: history, relocation and brand voice. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "de",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "2013 eröffnet, 2026 an einen neuen Standort in Nishiki gezogen. Dunkelgrüne Fenster, eine Theke und Zeit mit Freunden. Auch nach dem Umzug bleibt uns der Charakter als Ort der Begegnung wichtig.",
+      "proposed": "2013 eröffnet und 2026 an einen neuen Standort in Nishiki gezogen. Dunkelgrüne Fenster, eine Theke und Zeit mit Freunden. Auch nach dem Umzug bleibt uns der Pub als Ort der Begegnung wichtig.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Natural phrasing for gathering place and windows; avoid asserting architectural surrounds or a new promise.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-23",
+      "language": "en",
+      "source": "カーラで過ごす夜",
+      "before": "A night at THE CURRAGH",
+      "proposed": "A night at THE CURRAGH",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-23",
+      "language": "zh-Hans",
+      "source": "カーラで過ごす夜",
+      "before": "在 THE CURRAGH 度过的夜晚",
+      "proposed": "在 THE CURRAGH 度过的夜晚",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-23",
+      "language": "ko",
+      "source": "カーラで過ごす夜",
+      "before": "THE CURRAGH에서 보내는 밤",
+      "proposed": "THE CURRAGH에서 보내는 밤",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-23",
+      "language": "pt",
+      "source": "カーラで過ごす夜",
+      "before": "Uma noite no THE CURRAGH",
+      "proposed": "Uma noite no THE CURRAGH",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-23",
+      "language": "fr",
+      "source": "カーラで過ごす夜",
+      "before": "Une soirée au THE CURRAGH",
+      "proposed": "Une soirée au THE CURRAGH",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-23",
+      "language": "de",
+      "source": "カーラで過ごす夜",
+      "before": "Ein Abend im THE CURRAGH",
+      "proposed": "Ein Abend im THE CURRAGH",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-24",
+      "language": "en",
+      "source": "アイリッシュパブの一杯",
+      "before": "A drink at an Irish pub",
+      "proposed": "A drink at an Irish pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-24",
+      "language": "zh-Hans",
+      "source": "アイリッシュパブの一杯",
+      "before": "爱尔兰酒吧的一杯美酒",
+      "proposed": "在爱尔兰酒吧喝一杯",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "A drink rather than wine or toast specifically.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-24",
+      "language": "pt",
+      "source": "アイリッシュパブの一杯",
+      "before": "Um brinde no pub irlandês",
+      "proposed": "Uma bebida no pub irlandês",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "A drink rather than wine or toast specifically.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-24",
+      "language": "fr",
+      "source": "アイリッシュパブの一杯",
+      "before": "Un verre au pub irlandais",
+      "proposed": "Un verre au pub irlandais",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-24",
+      "language": "de",
+      "source": "アイリッシュパブの一杯",
+      "before": "Ein Glas im Irish Pub",
+      "proposed": "Ein Glas im Irish Pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "en",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "Guinness on draught, Irish whiskey and craft beer. The selection is subject to confirmation by the pub.",
+      "proposed": "Guinness on draught, Irish whiskey and craft beer. The selection is subject to confirmation by the pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: provisional drink selection. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "zh-Hans",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "健力士生啤、爱尔兰威士忌与精酿啤酒。具体供应品种将在店方确认后确定。",
+      "proposed": "健力士生啤、爱尔兰威士忌与精酿啤酒。具体供应品种将在店方确认后确定。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: provisional drink selection. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "ko",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "기네스 생맥주, 아이리시 위스키, 크래프트 맥주. 판매 품목은 매장 확인 후 확정됩니다.",
+      "proposed": "기네스 생맥주, 아이리시 위스키, 크래프트 맥주. 판매 품목은 매장 확인 후 확정됩니다.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: provisional drink selection. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "pt",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "Guinness de pressão, uísque irlandês e cervejas artesanais. A seleção será definida após confirmação pelo pub.",
+      "proposed": "Guinness de pressão, uísque irlandês e cervejas artesanais. A seleção será definida após confirmação pelo pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: provisional drink selection. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "fr",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "Guinness à la pression, whiskey irlandais et bières artisanales. La sélection sera définie après confirmation par le pub.",
+      "proposed": "Guinness à la pression, whiskey irlandais et bières artisanales. La sélection sera définie après confirmation par le pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: provisional drink selection. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "de",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "Guinness vom Fass, irischer Whiskey und Craftbier. Das Sortiment wird nach Bestätigung durch den Pub festgelegt.",
+      "proposed": "Guinness vom Fass, irischer Whiskey und Craftbier. Das Sortiment wird nach Bestätigung durch den Pub festgelegt.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: provisional drink selection. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-26",
+      "language": "en",
+      "source": "気ままに過ごすひととき",
+      "before": "Time to unwind",
+      "proposed": "Time to unwind",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-27",
+      "language": "en",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "before": "A drink at the bar, a chat with friends. Enjoy the pub at your own pace.",
+      "proposed": "A drink at the bar, a chat with friends. Enjoy the pub at your own pace.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-27",
+      "language": "ko",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "before": "바에서 한 잔, 친구들과 나누는 이야기. 각자의 방식으로 즐기는 여유로운 펍의 시간.",
+      "proposed": "바에서 한 잔, 친구들과 나누는 이야기. 각자의 방식으로 즐기는 여유로운 펍의 시간.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-27",
+      "language": "de",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "before": "Ein Glas an der Theke, ein Gespräch mit Freunden. Genießen Sie die Zeit im Pub ganz nach Ihrem eigenen Rhythmus.",
+      "proposed": "Ein Glas an der Theke, ein Gespräch mit Freunden. Genießen Sie die Zeit im Pub ganz nach Ihrem eigenen Tempo.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Idiomatic German phrase for relaxing at one's own pace.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-28",
+      "language": "en",
+      "source": "仲間と楽しむ時間",
+      "before": "Good times with friends",
+      "proposed": "Good times with friends",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-28",
+      "language": "zh-Hans",
+      "source": "仲間と楽しむ時間",
+      "before": "与朋友共度的时光",
+      "proposed": "与朋友共度的时光",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-29",
+      "language": "en",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "before": "Watch rugby, football and other sports with friends. Screening schedules will be announced once confirmed by the pub.",
+      "proposed": "Watch rugby, football and other sports with friends. Screening schedules will be announced once confirmed by the pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: sports and unconfirmed schedule. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-29",
+      "language": "fr",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "before": "Partagez entre amis des moments autour du rugby, du football et d’autres sports. Le programme des retransmissions sera annoncé après confirmation par le pub.",
+      "proposed": "Partagez entre amis des moments autour du rugby, du football et d’autres sports. Le programme des retransmissions sera annoncé après confirmation par le pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: sports and unconfirmed schedule. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-29",
+      "language": "de",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "before": "Genießen Sie Rugby, Fußball und andere Sportarten gemeinsam mit Freunden. Die Übertragungstermine werden nach Bestätigung durch den Pub bekannt gegeben.",
+      "proposed": "Genießen Sie Rugby, Fußball und andere Sportarten gemeinsam mit Freunden. Die Übertragungstermine werden nach Bestätigung durch den Pub bekannt gegeben.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: sports and unconfirmed schedule. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-30",
+      "language": "zh-Hans",
+      "source": "お品書き",
+      "before": "美食与饮品",
+      "proposed": "美食与饮品",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-31",
+      "language": "pt",
+      "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "before": "O cardápio e os preços serão publicados após o recebimento do material fornecido pelo proprietário.",
+      "proposed": "O cardápio e os preços serão publicados após o recebimento do material fornecido pelo proprietário.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: owner material gate. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-31",
+      "language": "de",
+      "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "before": "Speisekarte und Preise folgen nach Erhalt der Angaben des Inhabers.",
+      "proposed": "Karte und Preise folgen nach Erhalt der Angaben des Inhabers.",
+      "scope": "adjacent terminology consistency",
+      "disposition": "revise-candidate",
+      "reason": "Use Karte for mixed food and drink menu consistently, Speisekarte only for food-specific UI-37.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-32",
+      "language": "zh-Hans",
+      "source": "仮メニュー・移転前の税込価格",
+      "before": "暂定菜单 · 搬迁前价格（含税）",
+      "proposed": "暂定菜单 · 搬迁前价格（含税）",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: former prices and tax. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-32",
+      "language": "de",
+      "source": "仮メニュー・移転前の税込価格",
+      "before": "Vorläufige Speisekarte · Preise vor dem Umzug (inkl. Steuern)",
+      "proposed": "Vorläufige Karte · Preise vor dem Umzug (inkl. Steuern)",
+      "scope": "adjacent terminology consistency",
+      "disposition": "revise-candidate",
+      "reason": "Mixed menu, not food-only.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-36",
+      "language": "zh-Hans",
+      "source": "フード",
+      "before": "餐点",
+      "proposed": "餐点",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-37",
+      "language": "en",
+      "source": "現行のお食事メニュー・提供条件を確認予定。",
+      "before": "Current food menu and serving conditions are to be confirmed.",
+      "proposed": "The current food menu and serving arrangements are to be confirmed.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Natural food-service phrasing; do not imply serving times or restrictions already confirmed.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-37",
+      "language": "zh-Hans",
+      "source": "現行のお食事メニュー・提供条件を確認予定。",
+      "before": "现行餐点菜单及供应条件尚待确认。",
+      "proposed": "现行餐点菜单及供应条件尚待确认。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: food and serving conditions. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-37",
+      "language": "pt",
+      "source": "現行のお食事メニュー・提供条件を確認予定。",
+      "before": "O cardápio atual de comidas e as condições de serviço ainda serão confirmados.",
+      "proposed": "O cardápio atual de comidas e as condições de atendimento ainda serão confirmados.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Natural food-service phrasing; do not imply serving times or restrictions already confirmed.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-37",
+      "language": "fr",
+      "source": "現行のお食事メニュー・提供条件を確認予定。",
+      "before": "La carte actuelle des plats et les conditions de service restent à confirmer.",
+      "proposed": "La carte actuelle des plats et les conditions de service restent à confirmer.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: food and serving conditions. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-37",
+      "language": "de",
+      "source": "現行のお食事メニュー・提供条件を確認予定。",
+      "before": "Die aktuelle Speisekarte und die Bedingungen für das Speisenangebot sind noch zu bestätigen.",
+      "proposed": "Das aktuelle Speisenangebot und die Bedingungen für den Service sind noch zu klären.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Natural food-service phrasing; do not imply serving times or restrictions already confirmed.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-38",
+      "language": "en",
+      "source": "カーラの空間",
+      "before": "Inside THE CURRAGH",
+      "proposed": "Inside THE CURRAGH",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-38",
+      "language": "zh-Hans",
+      "source": "カーラの空間",
+      "before": "THE CURRAGH 店内",
+      "proposed": "THE CURRAGH 店内",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-38",
+      "language": "ko",
+      "source": "カーラの空間",
+      "before": "THE CURRAGH의 공간",
+      "proposed": "THE CURRAGH의 공간",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-38",
+      "language": "pt",
+      "source": "カーラの空間",
+      "before": "O interior do THE CURRAGH",
+      "proposed": "O interior do THE CURRAGH",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-38",
+      "language": "fr",
+      "source": "カーラの空間",
+      "before": "À l’intérieur du THE CURRAGH",
+      "proposed": "À l’intérieur du THE CURRAGH",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-38",
+      "language": "de",
+      "source": "カーラの空間",
+      "before": "Im THE CURRAGH",
+      "proposed": "Im THE CURRAGH",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-39",
+      "language": "en",
+      "source": "深緑の窓辺と、バーカウンター。",
+      "before": "Dark-green window surrounds and a bar counter.",
+      "proposed": "Deep-green windows and a bar counter.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Keep description general, no unsupported material/architectural detail.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-40",
+      "language": "en",
+      "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+      "before": "Actual photos of the interior, bar counter, drinks and entrance one level above the ground floor will be added with the pub’s permission.",
+      "proposed": "Actual photos of the interior, bar counter, drinks and entrance one level above the ground floor will be added with the pub’s permission.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: photo permission and Japanese second floor. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-40",
+      "language": "pt",
+      "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+      "before": "Fotos reais do interior, do balcão, das bebidas e da entrada no andar imediatamente acima do térreo serão adicionadas com autorização do pub.",
+      "proposed": "Fotos reais do interior, do balcão, das bebidas e da entrada no andar imediatamente acima do térreo serão adicionadas com autorização do pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: photo permission and Japanese second floor. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-40",
+      "language": "fr",
+      "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+      "before": "Des photos réelles de la salle, du comptoir, des boissons et de l’entrée au premier étage (au-dessus du rez-de-chaussée) seront ajoutées avec l’autorisation du pub.",
+      "proposed": "Des photos réelles de la salle, du comptoir, des boissons et de l’entrée au premier étage (au-dessus du rez-de-chaussée) seront ajoutées avec l’autorisation du pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: photo permission and Japanese second floor. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-40",
+      "language": "de",
+      "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+      "before": "Originalfotos von Innenraum, Theke, Getränken und Eingang im ersten Obergeschoss folgen mit Genehmigung des Pubs.",
+      "proposed": "Originalfotos von Innenraum, Theke, Getränken und Eingang im ersten Obergeschoss folgen mit Genehmigung des Pubs.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: photo permission and Japanese second floor. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-43",
+      "language": "pt",
+      "source": "入口・看板",
+      "before": "Entrada e placa do pub",
+      "proposed": "Entrada e placa do pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-43",
+      "language": "de",
+      "source": "入口・看板",
+      "before": "Eingang und Pubschild",
+      "proposed": "Eingang und Pubschild",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-45",
+      "language": "en",
+      "source": "関連リンク",
+      "before": "Related links",
+      "proposed": "Related links",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-45",
+      "language": "pt",
+      "source": "関連リンク",
+      "before": "Links relacionados",
+      "proposed": "Links relacionados",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-45",
+      "language": "fr",
+      "source": "関連リンク",
+      "before": "Liens associés",
+      "proposed": "Liens utiles",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Idiomatic site navigation label.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-46",
+      "language": "zh-Hans",
+      "source": "お店へのアクセス",
+      "before": "到店指南",
+      "proposed": "到店指南",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-52",
+      "language": "pt",
+      "source": "定休日",
+      "before": "Dias de fechamento habitual",
+      "proposed": "Dias em que o pub normalmente fecha",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Match closing-day heading without unusual literal phrasing.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-52",
+      "language": "fr",
+      "source": "定休日",
+      "before": "Jours de fermeture habituels",
+      "proposed": "Jours de fermeture habituels",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: regular closure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-52",
+      "language": "de",
+      "source": "定休日",
+      "before": "Reguläre Ruhetage",
+      "proposed": "Reguläre Ruhetage",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: regular closure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "en",
+      "source": "電話（掲載情報・確認用）",
+      "before": "Phone (listed information · provisional)",
+      "proposed": "Phone (listed information · provisional)",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: provisional phone provenance. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "zh-Hans",
+      "source": "電話（掲載情報・確認用）",
+      "before": "电话（公开信息，待确认）",
+      "proposed": "电话（所列信息，待确认）",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "掲載情報 does not explicitly assert publicly available provenance; retain provisional review status.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "ko",
+      "source": "電話（掲載情報・確認用）",
+      "before": "전화(게시 정보·확인용)",
+      "proposed": "전화(게시 정보·확인용)",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: provisional phone provenance. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "pt",
+      "source": "電話（掲載情報・確認用）",
+      "before": "Telefone (informação publicada, a confirmar)",
+      "proposed": "Telefone (informação indicada, a confirmar)",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "掲載情報 does not explicitly assert publicly available provenance; retain provisional review status.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "fr",
+      "source": "電話（掲載情報・確認用）",
+      "before": "Téléphone (information publiée, à confirmer)",
+      "proposed": "Téléphone (information indiquée, à confirmer)",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "掲載情報 does not explicitly assert publicly available provenance; retain provisional review status.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "de",
+      "source": "電話（掲載情報・確認用）",
+      "before": "Telefon (veröffentlichte Angabe, vorläufig)",
+      "proposed": "Telefon (angegebene Information, noch zu prüfen)",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "掲載情報 does not explicitly assert publicly available provenance; retain provisional review status.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-55",
+      "language": "zh-Hans",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "before": "以下为根据搬迁后公开信息整理的暂定资料，尚待确认。",
+      "proposed": "以下为根据搬迁后所列信息整理的暂定资料，尚待确认。",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Preserve after-move listing provenance but avoid strengthening it to verified public source.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-55",
+      "language": "ko",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "before": "아래는 이전 후 공개 정보를 바탕으로 한 임시 정보입니다.",
+      "proposed": "아래는 이전 후 게시된 정보를 바탕으로 한 확인용 임시 정보입니다.",
+      "scope": "adjacent terminology consistency",
+      "disposition": "revise-candidate",
+      "reason": "Preserve after-move listing provenance but avoid strengthening it to verified public source.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-55",
+      "language": "fr",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "before": "Les informations ci-dessous sont provisoires et restent à vérifier. Elles se fondent sur les informations publiées après le déménagement.",
+      "proposed": "Les informations ci-dessous sont provisoires et restent à vérifier. Elles se fondent sur les informations publiées après le déménagement.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: provisional data provenance. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-56",
+      "language": "zh-Hans",
+      "source": "最寄り駅",
+      "before": "最近的车站",
+      "proposed": "最近的车站",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-56",
+      "language": "fr",
+      "source": "最寄り駅",
+      "before": "Station la plus proche",
+      "proposed": "Station la plus proche",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-56",
+      "language": "de",
+      "source": "最寄り駅",
+      "before": "Nächste Station",
+      "proposed": "Nächste Station",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-58",
+      "language": "en",
+      "source": "席数・予算の目安",
+      "before": "Number of seats & typical budget",
+      "proposed": "Number of seats & estimated budget",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Approximate budget, not typical spend asserted as fact.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-58",
+      "language": "pt",
+      "source": "席数・予算の目安",
+      "before": "Número de lugares e orçamento indicativo",
+      "proposed": "Número de lugares e orçamento indicativo",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-58",
+      "language": "fr",
+      "source": "席数・予算の目安",
+      "before": "Nombre de places et budget indicatif",
+      "proposed": "Nombre de places et budget indicatif",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-58",
+      "language": "de",
+      "source": "席数・予算の目安",
+      "before": "Anzahl der Sitzplätze und ungefähres Budget",
+      "proposed": "Anzahl der Sitzplätze und ungefähres Budget",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-62",
+      "language": "en",
+      "source": "入店条件・喫煙",
+      "before": "Entry requirements & smoking",
+      "proposed": "Entry requirements & smoking",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: entry and smoking conditions. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-62",
+      "language": "pt",
+      "source": "入店条件・喫煙",
+      "before": "Condições de entrada e regras para fumar",
+      "proposed": "Condições de entrada e regras para fumar",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: entry and smoking conditions. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-62",
+      "language": "fr",
+      "source": "入店条件・喫煙",
+      "before": "Conditions d’entrée et règles relatives au tabac",
+      "proposed": "Conditions d’entrée et règles relatives au tabac",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: entry and smoking conditions. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-62",
+      "language": "de",
+      "source": "入店条件・喫煙",
+      "before": "Einlassbedingungen und Raucherregelung",
+      "proposed": "Einlassbedingungen und Raucherregelung",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: entry and smoking conditions. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-64",
+      "language": "pt",
+      "source": "団体利用・貸切",
+      "before": "Grupos e reserva exclusiva do pub",
+      "proposed": "Grupos e reserva exclusiva do pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-64",
+      "language": "de",
+      "source": "団体利用・貸切",
+      "before": "Gruppen und exklusive Pub-Nutzung",
+      "proposed": "Gruppen und exklusive Pub-Nutzung",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-66",
+      "language": "fr",
+      "source": "栄・錦エリア",
+      "before": "Secteur Sakae / Nishiki",
+      "proposed": "Secteur Sakae / Nishiki",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-66",
+      "language": "de",
+      "source": "栄・錦エリア",
+      "before": "Gegend Sakae / Nishiki",
+      "proposed": "Gegend Sakae / Nishiki",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: navigation, brand copy or visitor UI label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "en",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "View a map of the publicly listed address. It will be used for official visitor directions once approved by the pub.",
+      "proposed": "View a map of the publicly listed address. It will be used for official visitor directions once approved by the pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: map approval gate. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "zh-Hans",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "可查看公开发布地址的地图。经店方批准后，将用作正式到店指引。",
+      "proposed": "可查看公开发布地址的地图。经店方批准后，将用作正式到店指引。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: map approval gate. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "pt",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "Consulte o mapa do endereço publicado. Ele será usado nas orientações oficiais de como chegar após a aprovação do estabelecimento.",
+      "proposed": "Consulte o mapa do endereço publicado. Ele será usado nas orientações oficiais de como chegar após a aprovação do estabelecimento.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: map approval gate. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "fr",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "Consultez le plan de l’adresse publiée. Il servira aux indications officielles d’accès après validation par l’établissement.",
+      "proposed": "Consultez le plan de l’adresse publiée. Il servira aux indications officielles d’accès après validation par l’établissement.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: map approval gate. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "de",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "Hier können Sie die Karte zur veröffentlichten Adresse ansehen. Nach Freigabe durch den Pub dient sie als offizielle Anfahrtsinformation.",
+      "proposed": "Hier können Sie die Karte zur veröffentlichten Adresse ansehen. Nach Freigabe durch den Pub dient sie als offizielle Anfahrtsinformation.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: map approval gate. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-68",
+      "language": "de",
+      "source": "地図で確認する",
+      "before": "Standort auf der Karte",
+      "proposed": "Auf der Karte anzeigen",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Natural explicit map action, separate from menu button.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-69",
+      "language": "en",
+      "source": "非公開開発 · 公開前確認中",
+      "before": "Private development · pre-publication review",
+      "proposed": "Private development · pre-publication review",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private preview. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-69",
+      "language": "pt",
+      "source": "非公開開発 · 公開前確認中",
+      "before": "Desenvolvimento privado · revisão antes da publicação",
+      "proposed": "Desenvolvimento privado · revisão antes da publicação",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private preview. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "menu-active",
+      "language": "en",
+      "source": "掲載内容は店主確認用です。",
+      "before": "Content for owner review.",
+      "proposed": "Content for owner review.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: owner review. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "photo-error",
+      "language": "en",
+      "source": "写真を表示できません",
+      "before": "Unable to display photo",
+      "proposed": "Unable to display photo",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: photo failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "photo-error",
+      "language": "pt",
+      "source": "写真を表示できません",
+      "before": "Não foi possível exibir a foto",
+      "proposed": "Não foi possível exibir a foto",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: photo failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "photo-error",
+      "language": "fr",
+      "source": "写真を表示できません",
+      "before": "Impossible d’afficher la photo",
+      "proposed": "Impossible d’afficher la photo",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: photo failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "photo-error",
+      "language": "de",
+      "source": "写真を表示できません",
+      "before": "Foto kann nicht angezeigt werden",
+      "proposed": "Foto kann nicht angezeigt werden",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: photo failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-70",
+      "language": "en",
+      "source": "樽生ビール・サイダー",
+      "before": "Draught beer & cider",
+      "proposed": "Draught beer & cider",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: beer and cider category. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-70",
+      "language": "zh-Hans",
+      "source": "樽生ビール・サイダー",
+      "before": "生啤酒与苹果西打酒",
+      "proposed": "生啤酒与西打酒",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Irish pub context suggests cider; avoid unverified apple-only or alcohol classification in label. Owner must confirm actual categories before publication.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-70",
+      "language": "ko",
+      "source": "樽生ビール・サイダー",
+      "before": "생맥주·애플 사이다(주류)",
+      "proposed": "생맥주·사이더(Cider)",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Irish pub context suggests cider; avoid unverified apple-only or alcohol classification in label. Owner must confirm actual categories before publication.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "zh-Hans",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "无酒精饮品和软饮料",
+      "proposed": "无酒精饮品和软饮料",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: nonalcoholic and soft drink category. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "ko",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "무알코올 음료·소프트드링크",
+      "proposed": "무알코올 음료·소프트드링크",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: nonalcoholic and soft drink category. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "pt",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "Bebidas sem álcool e refrigerantes",
+      "proposed": "Bebidas sem álcool e outras bebidas não alcoólicas",
+      "scope": "adjacent terminology consistency",
+      "disposition": "revise-candidate",
+      "reason": "Soft drinks not just carbonated soda; retain inclusive category.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "fr",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "Boissons sans alcool et sodas",
+      "proposed": "Boissons sans alcool et rafraîchissements",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Soft drinks not just carbonated soda; retain inclusive category.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "de",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "Alkoholfreie Getränke & Softdrinks",
+      "proposed": "Alkoholfreie Getränke & Softdrinks",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: nonalcoholic and soft drink category. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "en",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "A next-day closing time refers to the day after the business day begins. If the previous day’s opening hours extend into a regular closing day, please check with the pub.",
+      "proposed": "A closing time marked “next day” means the calendar day after the day of opening. If the previous day’s opening hours extend into a regular closing day, please check with the pub.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Anchor next-day closure to calendar date of opening, not abstract business day; no claim about actual holiday policy.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "zh-Hans",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "次日打烊时间是指开始营业当天的次日。若前一天的营业时间延续至固定休息日，请向酒吧确认。",
+      "proposed": "次日打烊时间是指开始营业当天的次日。若前一天的营业时间延续至固定休息日，请向酒吧确认。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: calendar day and closure ambiguity. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "ko",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "익일 마감 시간은 영업을 시작한 날의 다음 날을 뜻합니다. 전날 영업이 정기 휴무일까지 이어지는 경우에는 매장에 확인해 주세요.",
+      "proposed": "익일 마감 시간은 영업을 시작한 날의 다음 날을 뜻합니다. 전날 영업이 정기 휴무일까지 이어지는 경우에는 매장에 확인해 주세요.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: calendar day and closure ambiguity. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "pt",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "O horário de fechamento no dia seguinte refere-se ao dia posterior ao início do expediente. Se o expediente do dia anterior se estender até um dia de fechamento habitual, confirme com o pub.",
+      "proposed": "Um horário de fechamento indicado para o dia seguinte corresponde ao dia após a abertura. Se o funcionamento do dia anterior se estender até um dia em que o pub normalmente fecha, confirme com o pub.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Anchor next-day closure to calendar date of opening, not abstract business day; no claim about actual holiday policy.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "fr",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "Une heure de fermeture indiquée pour le lendemain correspond au jour suivant le début du service. Si le service de la veille se prolonge sur un jour de fermeture habituel, veuillez vous renseigner auprès du pub.",
+      "proposed": "Une heure de fermeture indiquée pour le lendemain correspond au jour suivant le début du service. Si le service de la veille se prolonge sur un jour de fermeture habituel, veuillez vous renseigner auprès du pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: calendar day and closure ambiguity. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "de",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "Eine Schließzeit am Folgetag bezieht sich auf den Tag nach dem jeweiligen Öffnungstag. Falls die Öffnungszeit des Vortags in einen regulären Ruhetag hineinreicht, erkundigen Sie sich bitte beim Pub.",
+      "proposed": "Eine mit „Folgetag“ gekennzeichnete Schließzeit liegt am Kalendertag nach dem Tag der Öffnung. Falls die Öffnungszeiten des Vortags in einen regulären Ruhetag hineinreichen, erkundigen Sie sich bitte beim Pub.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Anchor next-day closure to calendar date of opening, not abstract business day; no claim about actual holiday policy.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-76",
+      "language": "en",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "before": "Some pub information could not be loaded. Please contact the pub for any missing details.",
+      "proposed": "Some pub information could not be loaded. Please contact the pub for any missing details.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: partial data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-76",
+      "language": "zh-Hans",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "before": "部分酒吧信息未能加载。未显示的信息请向酒吧确认。",
+      "proposed": "部分酒吧信息未能加载。未显示的信息请向酒吧确认。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: partial data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-76",
+      "language": "ko",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "before": "일부 매장 정보를 불러오지 못했습니다. 표시되지 않는 정보는 매장에 문의해 주세요.",
+      "proposed": "일부 매장 정보를 불러오지 못했습니다. 표시되지 않는 정보는 매장에 문의해 주세요.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: partial data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-76",
+      "language": "pt",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "before": "Não foi possível carregar algumas informações do pub. Consulte o estabelecimento sobre os detalhes que não aparecem.",
+      "proposed": "Não foi possível carregar algumas informações do pub. Consulte o estabelecimento sobre as informações que faltam.",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Simpler customer-facing Portuguese failure message.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-76",
+      "language": "fr",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "before": "Certaines informations du pub n’ont pas pu être chargées. Veuillez vous renseigner auprès du pub pour les informations manquantes.",
+      "proposed": "Certaines informations du pub n’ont pas pu être chargées. Veuillez vous renseigner auprès du pub pour les informations manquantes.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: partial data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-76",
+      "language": "de",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "before": "Einige Informationen zum Pub konnten nicht geladen werden. Bitte erkundigen Sie sich beim Pub nach den fehlenden Angaben.",
+      "proposed": "Einige Informationen zum Pub konnten nicht geladen werden. Bitte erkundigen Sie sich beim Pub nach den fehlenden Angaben.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: partial data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-77",
+      "language": "en",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "before": "Pub information could not be loaded. Please reload the page or contact the pub.",
+      "proposed": "Pub information could not be loaded. Please reload the page or contact the pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: full data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-77",
+      "language": "zh-Hans",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "before": "未能加载酒吧信息。请重新加载页面或向酒吧确认。",
+      "proposed": "未能加载酒吧信息。请重新加载页面或向酒吧确认。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: full data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-77",
+      "language": "ko",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "before": "매장 정보를 불러오지 못했습니다. 페이지를 새로고침하거나 매장에 문의해 주세요.",
+      "proposed": "매장 정보를 불러오지 못했습니다. 페이지를 새로고침하거나 매장에 문의해 주세요.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: full data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-77",
+      "language": "pt",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "before": "Não foi possível carregar as informações do pub. Recarregue a página ou entre em contato com o estabelecimento.",
+      "proposed": "Não foi possível carregar as informações do pub. Recarregue a página ou entre em contato com o estabelecimento.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: full data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-77",
+      "language": "fr",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "before": "Les informations du pub n’ont pas pu être chargées. Veuillez recharger la page ou contacter le pub.",
+      "proposed": "Les informations du pub n’ont pas pu être chargées. Veuillez recharger la page ou contacter le pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: full data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-77",
+      "language": "de",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "before": "Die Informationen zum Pub konnten nicht geladen werden. Bitte laden Sie die Seite neu oder wenden Sie sich an den Pub.",
+      "proposed": "Die Informationen zum Pub konnten nicht geladen werden. Bitte laden Sie die Seite neu oder wenden Sie sich an den Pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: full data failure. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-78",
+      "language": "en",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "before": "JavaScript is required to display pub information. Please enable it and reload the page.",
+      "proposed": "JavaScript is required to display pub information. Please enable it and reload the page.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: no-JS guidance. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-78",
+      "language": "zh-Hans",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "before": "显示酒吧信息需要 JavaScript。请启用后重新加载页面。",
+      "proposed": "显示酒吧信息需要 JavaScript。请启用后重新加载页面。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: no-JS guidance. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-78",
+      "language": "ko",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "before": "매장 정보를 표시하려면 JavaScript가 필요합니다. 활성화한 후 페이지를 새로고침해 주세요.",
+      "proposed": "매장 정보를 표시하려면 JavaScript가 필요합니다. 활성화한 후 페이지를 새로고침해 주세요.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: no-JS guidance. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-78",
+      "language": "pt",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "before": "É necessário ativar o JavaScript para exibir as informações do pub. Ative-o e recarregue a página.",
+      "proposed": "É necessário ativar o JavaScript para exibir as informações do pub. Ative-o e recarregue a página.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: no-JS guidance. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-78",
+      "language": "fr",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "before": "JavaScript est nécessaire pour afficher les informations du pub. Activez-le, puis rechargez la page.",
+      "proposed": "JavaScript est nécessaire pour afficher les informations du pub. Activez-le, puis rechargez la page.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: no-JS guidance. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-78",
+      "language": "de",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "before": "JavaScript ist erforderlich, um Informationen zum Pub anzuzeigen. Bitte aktivieren Sie es und laden Sie die Seite neu.",
+      "proposed": "JavaScript ist erforderlich, um Informationen zum Pub anzuzeigen. Bitte aktivieren Sie es und laden Sie die Seite neu.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: no-JS guidance. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-79",
+      "language": "en",
+      "source": "所在地は店舗にご確認ください",
+      "before": "Please contact the pub for its address.",
+      "proposed": "Please contact the pub for its address.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: address fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-79",
+      "language": "zh-Hans",
+      "source": "所在地は店舗にご確認ください",
+      "before": "地址请向酒吧确认。",
+      "proposed": "地址请向酒吧确认。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: address fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-79",
+      "language": "ko",
+      "source": "所在地は店舗にご確認ください",
+      "before": "주소는 매장에 문의해 주세요.",
+      "proposed": "주소는 매장에 문의해 주세요.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: address fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-79",
+      "language": "pt",
+      "source": "所在地は店舗にご確認ください",
+      "before": "Consulte o pub para confirmar o endereço.",
+      "proposed": "Consulte o pub para confirmar o endereço.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: address fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-79",
+      "language": "fr",
+      "source": "所在地は店舗にご確認ください",
+      "before": "Veuillez contacter le pub pour connaître son adresse.",
+      "proposed": "Veuillez contacter le pub pour connaître son adresse.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: address fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-79",
+      "language": "de",
+      "source": "所在地は店舗にご確認ください",
+      "before": "Bitte erkundigen Sie sich beim Pub nach der Adresse.",
+      "proposed": "Bitte erkundigen Sie sich beim Pub nach der Adresse.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: address fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-80",
+      "language": "en",
+      "source": "店舗にご確認ください",
+      "before": "Please contact the pub.",
+      "proposed": "Please contact the pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: contact fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-80",
+      "language": "zh-Hans",
+      "source": "店舗にご確認ください",
+      "before": "请向酒吧确认。",
+      "proposed": "请向酒吧确认。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: contact fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-80",
+      "language": "ko",
+      "source": "店舗にご確認ください",
+      "before": "매장에 문의해 주세요.",
+      "proposed": "매장에 문의해 주세요.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: contact fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-80",
+      "language": "pt",
+      "source": "店舗にご確認ください",
+      "before": "Consulte o pub.",
+      "proposed": "Consulte o pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: contact fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-80",
+      "language": "fr",
+      "source": "店舗にご確認ください",
+      "before": "Veuillez vous renseigner auprès du pub.",
+      "proposed": "Veuillez vous renseigner auprès du pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: contact fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-80",
+      "language": "de",
+      "source": "店舗にご確認ください",
+      "before": "Bitte erkundigen Sie sich beim Pub.",
+      "proposed": "Bitte erkundigen Sie sich beim Pub.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: contact fallback. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-81",
+      "language": "en",
+      "source": "イベント詳細",
+      "before": "Event details",
+      "proposed": "Event details",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: event detail action. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-81",
+      "language": "zh-Hans",
+      "source": "イベント詳細",
+      "before": "活动详情",
+      "proposed": "活动详情",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: event detail action. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-81",
+      "language": "ko",
+      "source": "イベント詳細",
+      "before": "이벤트 상세 정보",
+      "proposed": "이벤트 상세 정보",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: event detail action. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-81",
+      "language": "pt",
+      "source": "イベント詳細",
+      "before": "Detalhes do evento",
+      "proposed": "Detalhes do evento",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: event detail action. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-81",
+      "language": "fr",
+      "source": "イベント詳細",
+      "before": "Détails de l’événement",
+      "proposed": "Détails de l’événement",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: event detail action. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-81",
+      "language": "de",
+      "source": "イベント詳細",
+      "before": "Veranstaltungsdetails",
+      "proposed": "Veranstaltungsdetails",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: event detail action. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-82",
+      "language": "en",
+      "source": "店舗確認後に掲載",
+      "before": "To be listed after confirmation by the pub",
+      "proposed": "To be listed after confirmation by the pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: pending publication. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-82",
+      "language": "zh-Hans",
+      "source": "店舗確認後に掲載",
+      "before": "经店方确认后公布",
+      "proposed": "经店方确认后公布",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: pending publication. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-82",
+      "language": "ko",
+      "source": "店舗確認後に掲載",
+      "before": "매장 확인 후 게시 예정",
+      "proposed": "매장 확인 후 게시 예정",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: pending publication. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-82",
+      "language": "pt",
+      "source": "店舗確認後に掲載",
+      "before": "A publicar após confirmação pelo pub",
+      "proposed": "A publicar após confirmação pelo pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: pending publication. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-82",
+      "language": "fr",
+      "source": "店舗確認後に掲載",
+      "before": "À publier après confirmation par le pub",
+      "proposed": "À publier après confirmation par le pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: pending publication. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-82",
+      "language": "de",
+      "source": "店舗確認後に掲載",
+      "before": "Veröffentlichung nach Bestätigung durch den Pub",
+      "proposed": "Veröffentlichung nach Bestätigung durch den Pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: pending publication. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-83",
+      "language": "en",
+      "source": "アイリッシュパブ",
+      "before": "Irish pub",
+      "proposed": "Irish pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: accessible pub label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-83",
+      "language": "zh-Hans",
+      "source": "アイリッシュパブ",
+      "before": "爱尔兰酒吧",
+      "proposed": "爱尔兰酒吧",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: accessible pub label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-83",
+      "language": "ko",
+      "source": "アイリッシュパブ",
+      "before": "아이리시 펍",
+      "proposed": "아이리시 펍",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: accessible pub label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-83",
+      "language": "pt",
+      "source": "アイリッシュパブ",
+      "before": "Pub irlandês",
+      "proposed": "Pub irlandês",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: accessible pub label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-83",
+      "language": "fr",
+      "source": "アイリッシュパブ",
+      "before": "Pub irlandais",
+      "proposed": "Pub irlandais",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: accessible pub label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-83",
+      "language": "de",
+      "source": "アイリッシュパブ",
+      "before": "Irish Pub",
+      "proposed": "Irish Pub",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: accessible pub label. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-84",
+      "language": "en",
+      "source": "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+      "before": "Some content is displayed in Japanese because translations are not available.",
+      "proposed": "Some content is displayed in Japanese because translations are not available.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: Japanese fallback notice. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-84",
+      "language": "zh-Hans",
+      "source": "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+      "before": "部分内容暂无译文，因此以日文显示。",
+      "proposed": "部分内容暂无译文，因此以日文显示。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: Japanese fallback notice. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-84",
+      "language": "ko",
+      "source": "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+      "before": "일부 내용은 번역을 이용할 수 없어 일본어로 표시됩니다.",
+      "proposed": "일부 내용은 번역을 이용할 수 없어 일본어로 표시됩니다.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: Japanese fallback notice. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-84",
+      "language": "pt",
+      "source": "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+      "before": "Alguns conteúdos são exibidos em japonês porque as traduções não estão disponíveis.",
+      "proposed": "Alguns conteúdos são exibidos em japonês porque as traduções não estão disponíveis.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: Japanese fallback notice. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-84",
+      "language": "fr",
+      "source": "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+      "before": "Certains contenus sont affichés en japonais, car les traductions ne sont pas disponibles.",
+      "proposed": "Certains contenus sont affichés en japonais, car les traductions ne sont pas disponibles.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: Japanese fallback notice. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-84",
+      "language": "de",
+      "source": "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+      "before": "Einige Inhalte werden auf Japanisch angezeigt, da keine Übersetzungen verfügbar sind.",
+      "proposed": "Einige Inhalte werden auf Japanisch angezeigt, da keine Übersetzungen verfügbar sind.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: Japanese fallback notice. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-85",
+      "language": "en",
+      "source": "THE CURRAGH | 非公開開発・店舗確認用",
+      "before": "THE CURRAGH | Private development · owner review",
+      "proposed": "THE CURRAGH | Private development · owner review",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private title. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-85",
+      "language": "zh-Hans",
+      "source": "THE CURRAGH | 非公開開発・店舗確認用",
+      "before": "THE CURRAGH | 非公开开发版 · 店方审核用",
+      "proposed": "THE CURRAGH | 非公开开发版 · 店方审核用",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private title. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-85",
+      "language": "ko",
+      "source": "THE CURRAGH | 非公開開発・店舗確認用",
+      "before": "THE CURRAGH | 비공개 개발판 · 매장 확인용",
+      "proposed": "THE CURRAGH | 비공개 개발판 · 매장 확인용",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private title. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-85",
+      "language": "pt",
+      "source": "THE CURRAGH | 非公開開発・店舗確認用",
+      "before": "THE CURRAGH | Desenvolvimento privado · revisão do proprietário",
+      "proposed": "THE CURRAGH | Desenvolvimento privado · revisão do proprietário",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private title. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-85",
+      "language": "fr",
+      "source": "THE CURRAGH | 非公開開発・店舗確認用",
+      "before": "THE CURRAGH | Développement privé · validation par le propriétaire",
+      "proposed": "THE CURRAGH | Développement privé · validation par le propriétaire",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private title. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-85",
+      "language": "de",
+      "source": "THE CURRAGH | 非公開開発・店舗確認用",
+      "before": "THE CURRAGH | Private Entwicklung · Prüfung durch den Inhaber",
+      "proposed": "THE CURRAGH | Nicht öffentliche Entwicklung · Prüfung durch den Inhaber",
+      "scope": "F13 changed/new",
+      "disposition": "revise-candidate",
+      "reason": "Clearly private preview; natural page title, not a security guarantee.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-86",
+      "language": "en",
+      "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+      "before": "Private development version of THE CURRAGH. For owner review before publication.",
+      "proposed": "Private development version of THE CURRAGH. For owner review before publication.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private description. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-86",
+      "language": "zh-Hans",
+      "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+      "before": "THE CURRAGH 的非公开开发版，供店方在发布前审核。",
+      "proposed": "THE CURRAGH 的非公开开发版，供店方在发布前审核。",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private description. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-86",
+      "language": "ko",
+      "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+      "before": "THE CURRAGH의 비공개 개발판입니다. 공개 전 매장 확인용입니다.",
+      "proposed": "THE CURRAGH의 비공개 개발판입니다. 공개 전 매장 확인용입니다.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private description. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-86",
+      "language": "pt",
+      "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+      "before": "Versão privada de desenvolvimento do THE CURRAGH, para revisão do proprietário antes da publicação.",
+      "proposed": "Versão privada de desenvolvimento do THE CURRAGH, para revisão do proprietário antes da publicação.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private description. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-86",
+      "language": "fr",
+      "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+      "before": "Version privée de développement du THE CURRAGH, destinée à la validation par le propriétaire avant publication.",
+      "proposed": "Version privée de développement du THE CURRAGH, destinée à la validation par le propriétaire avant publication.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private description. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-86",
+      "language": "de",
+      "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+      "before": "Private Entwicklungsversion von THE CURRAGH zur Prüfung durch den Inhaber vor der Veröffentlichung.",
+      "proposed": "Private Entwicklungsversion von THE CURRAGH zur Prüfung durch den Inhaber vor der Veröffentlichung.",
+      "scope": "F13 changed/new",
+      "disposition": "retain-candidate",
+      "reason": "Reviewed source intent: private description. No further change proposed in this pass.",
+      "approval": "確認待ち"
+    }
+  ],
+  "candidate": {
+    "version": 1,
+    "status": "preview-candidate",
+    "entries": {
+      "ui-00": {
+        "source": "本文へ",
+        "kind": "text",
+        "translations": {
+          "en": "Skip to content",
+          "zh-Hans": "跳至正文",
+          "ko": "본문으로",
+          "pt": "Ir para o conteúdo",
+          "fr": "Aller au contenu",
+          "de": "Zum Inhalt"
+        }
+      },
+      "ui-01": {
+        "source": "非公開開発版 · 店主確認用 / 公開前",
+        "kind": "text",
+        "translations": {
+          "en": "PRIVATE DEVELOPMENT · OWNER REVIEW / NOT LIVE",
+          "zh-Hans": "非公开开发版 · 店主审核用 / 尚未发布",
+          "ko": "비공개 개발판 · 점주 확인용 / 공개 전",
+          "pt": "Versão privada · para revisão do proprietário / não publicada",
+          "fr": "Version privée · pour validation du propriétaire / non publiée",
+          "de": "Private Entwicklungsversion · zur Prüfung durch den Inhaber / nicht veröffentlicht"
+        }
+      },
+      "ui-02": {
+        "source": "お店について",
+        "kind": "text",
+        "translations": {
+          "en": "About",
+          "zh-Hans": "关于酒吧",
+          "ko": "펍 소개",
+          "pt": "Sobre o pub",
+          "fr": "Le pub",
+          "de": "Über uns"
+        }
+      },
+      "ui-03": {
+        "source": "楽しみ方",
+        "kind": "text",
+        "translations": {
+          "en": "Experience",
+          "zh-Hans": "酒吧体验",
+          "ko": "즐길 거리",
+          "pt": "Aproveite o pub",
+          "fr": "Profiter du pub",
+          "de": "Pub erleben"
+        }
+      },
+      "ui-04": {
+        "source": "メニュー",
+        "kind": "text",
+        "translations": {
+          "en": "Menu",
+          "zh-Hans": "菜单",
+          "ko": "메뉴",
+          "pt": "Cardápio",
+          "fr": "Carte",
+          "de": "Karte"
+        }
+      },
+      "ui-05": {
+        "source": "イベント",
+        "kind": "text",
+        "translations": {
+          "en": "Events",
+          "zh-Hans": "活动",
+          "ko": "이벤트",
+          "pt": "Eventos",
+          "fr": "Événements",
+          "de": "Veranstaltungen"
+        }
+      },
+      "ui-06": {
+        "source": "店内",
+        "kind": "text",
+        "translations": {
+          "en": "The interior",
+          "zh-Hans": "店内环境",
+          "ko": "매장 내부",
+          "pt": "Interior",
+          "fr": "L’intérieur",
+          "de": "Innenraum"
+        }
+      },
+      "ui-07": {
+        "source": "アクセス",
+        "kind": "text",
+        "translations": {
+          "en": "Find us",
+          "zh-Hans": "到店指南",
+          "ko": "오시는 길",
+          "pt": "Como chegar",
+          "fr": "Accès",
+          "de": "Anfahrt"
+        }
+      },
+      "ui-08": {
+        "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+        "kind": "hero",
+        "translations": {
+          "en": [
+            "Raise a glass in Sakae.",
+            "A taste of Ireland, right here."
+          ],
+          "zh-Hans": [
+            "在荣举杯。",
+            "来这里，品味爱尔兰的一杯。"
+          ],
+          "ko": [
+            "사카에에서 건배.",
+            "여기서 즐기는 아일랜드의 한 잔."
+          ],
+          "pt": [
+            "Um brinde em Sakae.",
+            "Saboreie um pouco da Irlanda, aqui mesmo."
+          ],
+          "fr": [
+            "Trinquons à Sakae.",
+            "Un verre aux couleurs de l’Irlande, ici même."
+          ],
+          "de": [
+            "Stoßen Sie in Sakae an.",
+            "Ein irisches Getränk, hier bei uns."
+          ]
+        }
+      },
+      "ui-09": {
+        "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+        "kind": "text",
+        "translations": {
+          "en": "Enjoy a draught beer or an Irish whiskey and make yourself at home. An Irish pub in Sakae since 2013.",
+          "zh-Hans": "来杯生啤或爱尔兰威士忌，享受自在时光。这是一家自2013年起便扎根名古屋荣地区的爱尔兰酒吧。",
+          "ko": "생맥주나 아이리시 위스키 한 잔과 함께 여유로운 시간을 보내세요. 2013년부터 사카에에서 이어져 온 아이리시 펍입니다.",
+          "pt": "Relaxe com uma cerveja de pressão ou um uísque irlandês. Um pub irlandês em Sakae desde 2013.",
+          "fr": "Détendez-vous autour d’une bière pression ou d’un whiskey irlandais. Un pub irlandais à Sakae depuis 2013.",
+          "de": "Genießen Sie ein Fassbier oder einen irischen Whiskey und lassen Sie den Alltag hinter sich. Ein Irish Pub in Sakae seit 2013."
+        }
+      },
+      "ui-10": {
+        "source": "お店へのアクセス",
+        "kind": "text",
+        "translations": {
+          "en": "Find us",
+          "zh-Hans": "到店指南",
+          "ko": "오시는 길",
+          "pt": "Como chegar",
+          "fr": "Nous trouver",
+          "de": "Anfahrt"
+        }
+      },
+      "ui-11": {
+        "source": "メニューを見る",
+        "kind": "text",
+        "translations": {
+          "en": "View menu",
+          "zh-Hans": "查看菜单",
+          "ko": "메뉴 보기",
+          "pt": "Ver cardápio",
+          "fr": "Voir la carte",
+          "de": "Karte ansehen"
+        }
+      },
+      "ui-12": {
+        "source": "営業時間",
+        "kind": "text",
+        "translations": {
+          "en": "OPENING HOURS",
+          "zh-Hans": "营业时间",
+          "ko": "영업시간",
+          "pt": "Horário de funcionamento",
+          "fr": "Horaires d’ouverture",
+          "de": "Öffnungszeiten"
+        }
+      },
+      "ui-14": {
+        "source": "定休日・電話・地図",
+        "kind": "text",
+        "translations": {
+          "en": "Regular closing days, phone & map",
+          "zh-Hans": "固定休息日、电话和地图",
+          "ko": "정기휴무·전화·지도",
+          "pt": "Dias em que o pub normalmente fecha, telefone e mapa",
+          "fr": "Jours de fermeture habituels, téléphone et plan",
+          "de": "Reguläre Ruhetage, Telefon und Lageplan"
+        }
+      },
+      "ui-15": {
+        "source": "栄のアイリッシュパブ",
+        "kind": "text",
+        "translations": {
+          "en": "An Irish pub in Sakae",
+          "zh-Hans": "位于名古屋荣地区的爱尔兰酒吧",
+          "ko": "사카에에 있는 아이리시 펍",
+          "pt": "Pub irlandês em Sakae",
+          "fr": "Pub irlandais à Sakae",
+          "de": "Irish Pub in Sakae"
+        }
+      },
+      "ui-16": {
+        "source": "移転先のご案内（確認用）",
+        "kind": "text",
+        "translations": {
+          "en": "New location · pending confirmation",
+          "zh-Hans": "新店地址（待确认）",
+          "ko": "이전한 매장 위치 안내(확인용)",
+          "pt": "Novo endereço (a confirmar)",
+          "fr": "Nouvelle adresse (à confirmer)",
+          "de": "Neue Adresse (vorläufig)"
+        }
+      },
+      "ui-18": {
+        "source": "お知らせ",
+        "kind": "text",
+        "translations": {
+          "en": "News",
+          "zh-Hans": "公告",
+          "ko": "공지사항",
+          "pt": "Avisos",
+          "fr": "Actualités",
+          "de": "Aktuelles"
+        }
+      },
+      "ui-20": {
+        "source": "街の中の、くつろぎの場所。",
+        "kind": "text",
+        "translations": {
+          "en": "A place to unwind in the heart of the city.",
+          "zh-Hans": "城市中的一处自在角落。",
+          "ko": "도심 속 편안한 쉼터.",
+          "pt": "Um refúgio no coração da cidade.",
+          "fr": "Une pause au cœur de la ville.",
+          "de": "Ein Ort zum Entspannen mitten in der Stadt."
+        }
+      },
+      "ui-21": {
+        "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+        "kind": "text",
+        "translations": {
+          "en": "Opened in 2013, the pub moved to a new location in Nishiki in 2026. Deep-green windows, a bar counter and time with friends. Even in a new location, bringing people together remains at the heart of the pub.",
+          "zh-Hans": "2013年开业，2026年迁至锦地区的新址。深绿色的窗边、吧台，还有与朋友相聚的时光。即使换了地点，我们依然珍视这个让人相聚的地方。",
+          "ko": "2013년 문을 열고 2026년 니시키의 새 장소로 이전했습니다. 짙은 초록빛 창가, 바 카운터, 그리고 친구들과 함께하는 시간. 장소가 달라져도 사람들이 모이는 공간의 매력을 소중히 여깁니다.",
+          "pt": "Inaugurado em 2013, o pub mudou-se para um novo endereço em Nishiki em 2026. Janelas verde-escuras, um balcão e momentos entre amigos. Mesmo em um novo local, continua valorizando o prazer de reunir pessoas.",
+          "fr": "Ouvert en 2013, le pub a déménagé à une nouvelle adresse à Nishiki en 2026. Des fenêtres vert foncé, un comptoir et du temps passé entre amis. Malgré le déménagement, il tient à rester un lieu de rencontre et de convivialité.",
+          "de": "2013 eröffnet und 2026 an einen neuen Standort in Nishiki gezogen. Dunkelgrüne Fenster, eine Theke und Zeit mit Freunden. Auch nach dem Umzug bleibt uns der Pub als Ort der Begegnung wichtig."
+        }
+      },
+      "ui-22": {
+        "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+        "kind": "text",
+        "translations": {
+          "en": "All copy, photos and business details are subject to owner approval.",
+          "zh-Hans": "介绍、照片和营业信息需经店主确认。",
+          "ko": "소개 글, 사진 및 영업 정보는 점주 확인 후 확정됩니다.",
+          "pt": "Textos, fotos e informações sujeitos à confirmação do proprietário.",
+          "fr": "Textes, photos et informations à valider par le propriétaire.",
+          "de": "Texte, Fotos und Betriebsangaben vorbehaltlich der Bestätigung des Inhabers."
+        }
+      },
+      "ui-23": {
+        "source": "カーラで過ごす夜",
+        "kind": "text",
+        "translations": {
+          "en": "A night at THE CURRAGH",
+          "zh-Hans": "在 THE CURRAGH 度过的夜晚",
+          "ko": "THE CURRAGH에서 보내는 밤",
+          "pt": "Uma noite no THE CURRAGH",
+          "fr": "Une soirée au THE CURRAGH",
+          "de": "Ein Abend im THE CURRAGH"
+        }
+      },
+      "ui-24": {
+        "source": "アイリッシュパブの一杯",
+        "kind": "text",
+        "translations": {
+          "en": "A drink at an Irish pub",
+          "zh-Hans": "在爱尔兰酒吧喝一杯",
+          "ko": "아이리시 펍의 한 잔",
+          "pt": "Uma bebida no pub irlandês",
+          "fr": "Un verre au pub irlandais",
+          "de": "Ein Glas im Irish Pub"
+        }
+      },
+      "ui-25": {
+        "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+        "kind": "text",
+        "translations": {
+          "en": "Guinness on draught, Irish whiskey and craft beer. The selection is subject to confirmation by the pub.",
+          "zh-Hans": "健力士生啤、爱尔兰威士忌与精酿啤酒。具体供应品种将在店方确认后确定。",
+          "ko": "기네스 생맥주, 아이리시 위스키, 크래프트 맥주. 판매 품목은 매장 확인 후 확정됩니다.",
+          "pt": "Guinness de pressão, uísque irlandês e cervejas artesanais. A seleção será definida após confirmação pelo pub.",
+          "fr": "Guinness à la pression, whiskey irlandais et bières artisanales. La sélection sera définie après confirmation par le pub.",
+          "de": "Guinness vom Fass, irischer Whiskey und Craftbier. Das Sortiment wird nach Bestätigung durch den Pub festgelegt."
+        }
+      },
+      "ui-26": {
+        "source": "気ままに過ごすひととき",
+        "kind": "text",
+        "translations": {
+          "en": "Time to unwind",
+          "zh-Hans": "自在时光",
+          "ko": "여유로운 시간",
+          "pt": "Um momento de descontração",
+          "fr": "Un moment de détente",
+          "de": "Zeit zum Entspannen"
+        }
+      },
+      "ui-27": {
+        "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+        "kind": "text",
+        "translations": {
+          "en": "A drink at the bar, a chat with friends. Enjoy the pub at your own pace.",
+          "zh-Hans": "在吧台喝一杯，与朋友聊天，按自己的节奏享受酒吧时光。",
+          "ko": "바에서 한 잔, 친구들과 나누는 이야기. 각자의 방식으로 즐기는 여유로운 펍의 시간.",
+          "pt": "Uma bebida no balcão, uma conversa entre amigos. Aproveite o pub ao seu ritmo.",
+          "fr": "Un verre au comptoir, une conversation entre amis. Profitez du pub à votre rythme.",
+          "de": "Ein Glas an der Theke, ein Gespräch mit Freunden. Genießen Sie die Zeit im Pub ganz nach Ihrem eigenen Tempo."
+        }
+      },
+      "ui-28": {
+        "source": "仲間と楽しむ時間",
+        "kind": "text",
+        "translations": {
+          "en": "Good times with friends",
+          "zh-Hans": "与朋友共度的时光",
+          "ko": "함께 즐기는 시간",
+          "pt": "Bons momentos entre amigos",
+          "fr": "De bons moments entre amis",
+          "de": "Gemeinsam eine gute Zeit"
+        }
+      },
+      "ui-29": {
+        "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+        "kind": "text",
+        "translations": {
+          "en": "Watch rugby, football and other sports with friends. Screening schedules will be announced once confirmed by the pub.",
+          "zh-Hans": "与朋友一起观看橄榄球、足球等赛事。转播安排将在店方确认后公布。",
+          "ko": "친구들과 럭비, 축구 등 스포츠를 즐기세요. 중계 일정은 매장 확인 후 안내합니다.",
+          "pt": "Desfrute de rúgbi, futebol e outros esportes com amigos. A programação das transmissões será divulgada após confirmação pelo pub.",
+          "fr": "Partagez entre amis des moments autour du rugby, du football et d’autres sports. Le programme des retransmissions sera annoncé après confirmation par le pub.",
+          "de": "Genießen Sie Rugby, Fußball und andere Sportarten gemeinsam mit Freunden. Die Übertragungstermine werden nach Bestätigung durch den Pub bekannt gegeben."
+        }
+      },
+      "ui-30": {
+        "source": "お品書き",
+        "kind": "text",
+        "translations": {
+          "en": "Food & drink",
+          "zh-Hans": "美食与饮品",
+          "ko": "음식과 음료",
+          "pt": "Comidas e bebidas",
+          "fr": "À boire et à manger",
+          "de": "Speisen und Getränke"
+        }
+      },
+      "ui-31": {
+        "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+        "kind": "text",
+        "translations": {
+          "en": "The menu and prices will be added after receiving the owner’s materials.",
+          "zh-Hans": "收到店主资料后将公布菜单和价格。",
+          "ko": "점주 자료를 받은 후 메뉴와 가격을 게시합니다.",
+          "pt": "O cardápio e os preços serão publicados após o recebimento do material fornecido pelo proprietário.",
+          "fr": "La carte et les prix seront publiés après réception des informations du propriétaire.",
+          "de": "Karte und Preise folgen nach Erhalt der Angaben des Inhabers."
+        }
+      },
+      "ui-32": {
+        "source": "仮メニュー・移転前の税込価格",
+        "kind": "text",
+        "translations": {
+          "en": "Provisional menu · prices before relocation (tax included)",
+          "zh-Hans": "暂定菜单 · 搬迁前价格（含税）",
+          "ko": "임시 메뉴 · 이전 전 가격(세금 포함)",
+          "pt": "Cardápio provisório · preços anteriores à mudança (impostos incluídos)",
+          "fr": "Carte provisoire · prix avant le déménagement (TTC)",
+          "de": "Vorläufige Karte · Preise vor dem Umzug (inkl. Steuern)"
+        }
+      },
+      "ui-33": {
+        "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+        "kind": "text",
+        "translations": {
+          "en": "Provisional listings based on the menu at the former location. Current items and prices have not been confirmed. They will be updated after owner confirmation.",
+          "zh-Hans": "根据旧店菜单暂列。当前供应品项和价格尚未确认，将在店主确认后更新。",
+          "ko": "이전 매장 메뉴를 바탕으로 임시 등록했습니다. 현재 판매 품목과 가격은 아직 확인되지 않았으며, 점주 확인 후 갱신합니다.",
+          "pt": "Lista provisória baseada no cardápio do endereço anterior. Os itens e preços atuais ainda não foram confirmados. Serão atualizados após confirmação pelo proprietário.",
+          "fr": "Liste provisoire établie à partir de la carte de l’ancien établissement. Les produits et prix actuels ne sont pas encore confirmés. Ils seront mis à jour après validation du propriétaire.",
+          "de": "Vorläufige Liste auf Grundlage der Karte am früheren Standort. Aktuelles Angebot und Preise sind noch nicht bestätigt. Die Aktualisierung erfolgt nach Bestätigung durch den Inhaber."
+        }
+      },
+      "ui-36": {
+        "source": "フード",
+        "kind": "text",
+        "translations": {
+          "en": "Food",
+          "zh-Hans": "餐点",
+          "ko": "음식",
+          "pt": "Comidas",
+          "fr": "Plats",
+          "de": "Speisen"
+        }
+      },
+      "ui-37": {
+        "source": "現行のお食事メニュー・提供条件を確認予定。",
+        "kind": "text",
+        "translations": {
+          "en": "The current food menu and serving arrangements are to be confirmed.",
+          "zh-Hans": "现行餐点菜单及供应条件尚待确认。",
+          "ko": "현재 음식 메뉴 및 제공 조건 확인 예정입니다.",
+          "pt": "O cardápio atual de comidas e as condições de atendimento ainda serão confirmados.",
+          "fr": "La carte actuelle des plats et les conditions de service restent à confirmer.",
+          "de": "Das aktuelle Speisenangebot und die Bedingungen für den Service sind noch zu klären."
+        }
+      },
+      "ui-38": {
+        "source": "カーラの空間",
+        "kind": "text",
+        "translations": {
+          "en": "Inside THE CURRAGH",
+          "zh-Hans": "THE CURRAGH 店内",
+          "ko": "THE CURRAGH의 공간",
+          "pt": "O interior do THE CURRAGH",
+          "fr": "À l’intérieur du THE CURRAGH",
+          "de": "Im THE CURRAGH"
+        }
+      },
+      "ui-39": {
+        "source": "深緑の窓辺と、バーカウンター。",
+        "kind": "text",
+        "translations": {
+          "en": "Deep-green windows and a bar counter.",
+          "zh-Hans": "深绿色窗边与吧台。",
+          "ko": "짙은 초록색 창가와 바 카운터.",
+          "pt": "Janelas verde-escuras e balcão.",
+          "fr": "Fenêtres vert foncé et comptoir.",
+          "de": "Dunkelgrüne Fenster und Bartheke."
+        }
+      },
+      "ui-40": {
+        "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+        "kind": "text",
+        "translations": {
+          "en": "Actual photos of the interior, bar counter, drinks and entrance one level above the ground floor will be added with the pub’s permission.",
+          "zh-Hans": "经店方许可后，将发布店内、吧台、饮品及二楼入口的实拍照片。",
+          "ko": "매장 허가를 받은 후 내부, 바 카운터, 음료 및 2층 입구의 실제 사진을 게시할 예정입니다.",
+          "pt": "Fotos reais do interior, do balcão, das bebidas e da entrada no andar imediatamente acima do térreo serão adicionadas com autorização do pub.",
+          "fr": "Des photos réelles de la salle, du comptoir, des boissons et de l’entrée au premier étage (au-dessus du rez-de-chaussée) seront ajoutées avec l’autorisation du pub.",
+          "de": "Originalfotos von Innenraum, Theke, Getränken und Eingang im ersten Obergeschoss folgen mit Genehmigung des Pubs."
+        }
+      },
+      "ui-41": {
+        "source": "店内・カウンター",
+        "kind": "text",
+        "translations": {
+          "en": "Interior / bar",
+          "zh-Hans": "店内与吧台",
+          "ko": "내부·바 카운터",
+          "pt": "Interior e balcão",
+          "fr": "Salle et comptoir",
+          "de": "Innenraum und Theke"
+        }
+      },
+      "ui-42": {
+        "source": "ドリンク",
+        "kind": "text",
+        "translations": {
+          "en": "Drinks",
+          "zh-Hans": "饮品",
+          "ko": "음료",
+          "pt": "Bebidas",
+          "fr": "Boissons",
+          "de": "Getränke"
+        }
+      },
+      "ui-43": {
+        "source": "入口・看板",
+        "kind": "text",
+        "translations": {
+          "en": "Entrance / signage",
+          "zh-Hans": "入口与招牌",
+          "ko": "입구·간판",
+          "pt": "Entrada e placa do pub",
+          "fr": "Entrée et enseigne",
+          "de": "Eingang und Pubschild"
+        }
+      },
+      "ui-44": {
+        "source": "イベント・スポーツ放映",
+        "kind": "text",
+        "translations": {
+          "en": "Events & sports screenings",
+          "zh-Hans": "活动与体育转播",
+          "ko": "이벤트·스포츠 중계",
+          "pt": "Eventos e transmissões esportivas",
+          "fr": "Événements et retransmissions sportives",
+          "de": "Veranstaltungen und Sportübertragungen"
+        }
+      },
+      "ui-45": {
+        "source": "関連リンク",
+        "kind": "text",
+        "translations": {
+          "en": "Related links",
+          "zh-Hans": "相关链接",
+          "ko": "관련 링크",
+          "pt": "Links relacionados",
+          "fr": "Liens utiles",
+          "de": "Weitere Links"
+        }
+      },
+      "ui-46": {
+        "source": "お店へのアクセス",
+        "kind": "text",
+        "translations": {
+          "en": "Find us",
+          "zh-Hans": "到店指南",
+          "ko": "오시는 길",
+          "pt": "Como chegar",
+          "fr": "Nous trouver",
+          "de": "Anfahrt"
+        }
+      },
+      "ui-47": {
+        "source": "所在地（確認用）",
+        "kind": "text",
+        "translations": {
+          "en": "Address · provisional",
+          "zh-Hans": "地址（待确认）",
+          "ko": "주소(확인용)",
+          "pt": "Endereço (a confirmar)",
+          "fr": "Adresse (à confirmer)",
+          "de": "Adresse (vorläufig)"
+        }
+      },
+      "ui-49": {
+        "source": "営業時間",
+        "kind": "text",
+        "translations": {
+          "en": "Opening hours",
+          "zh-Hans": "营业时间",
+          "ko": "영업시간",
+          "pt": "Horário de funcionamento",
+          "fr": "Horaires d’ouverture",
+          "de": "Öffnungszeiten"
+        }
+      },
+      "ui-51": {
+        "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
+        "kind": "text",
+        "translations": {
+          "en": "Opening hours on the current official website need to be confirmed following the relocation.",
+          "zh-Hans": "现行官方网站公布的营业时间需在搬迁后重新确认。",
+          "ko": "현행 공식 웹사이트의 영업시간은 이전 후 확인이 필요합니다.",
+          "pt": "O horário de funcionamento informado no site oficial atual precisa ser confirmado após a mudança.",
+          "fr": "Les horaires du site officiel actuel doivent être confirmés après le déménagement.",
+          "de": "Die Öffnungszeiten auf der aktuellen offiziellen Website müssen nach dem Umzug bestätigt werden."
+        }
+      },
+      "ui-52": {
+        "source": "定休日",
+        "kind": "text",
+        "translations": {
+          "en": "Regular closing days",
+          "zh-Hans": "固定休息日",
+          "ko": "정기휴무",
+          "pt": "Dias em que o pub normalmente fecha",
+          "fr": "Jours de fermeture habituels",
+          "de": "Reguläre Ruhetage"
+        }
+      },
+      "ui-54": {
+        "source": "電話（掲載情報・確認用）",
+        "kind": "text",
+        "translations": {
+          "en": "Phone (listed information · provisional)",
+          "zh-Hans": "电话（所列信息，待确认）",
+          "ko": "전화(게시 정보·확인용)",
+          "pt": "Telefone (informação indicada, a confirmar)",
+          "fr": "Téléphone (information indiquée, à confirmer)",
+          "de": "Telefon (angegebene Information, noch zu prüfen)"
+        }
+      },
+      "ui-55": {
+        "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+        "kind": "text",
+        "translations": {
+          "en": "The details below are provisional, based on listings for the new location.",
+          "zh-Hans": "以下为根据搬迁后所列信息整理的暂定资料，尚待确认。",
+          "ko": "아래는 이전 후 게시된 정보를 바탕으로 한 확인용 임시 정보입니다.",
+          "pt": "Informações provisórias baseadas nos dados publicados após a mudança.",
+          "fr": "Les informations ci-dessous sont provisoires et restent à vérifier. Elles se fondent sur les informations publiées après le déménagement.",
+          "de": "Vorläufige Angaben aus Veröffentlichungen zum neuen Standort."
+        }
+      },
+      "ui-56": {
+        "source": "最寄り駅",
+        "kind": "text",
+        "translations": {
+          "en": "Nearest station",
+          "zh-Hans": "最近的车站",
+          "ko": "가장 가까운 역",
+          "pt": "Estação mais próxima",
+          "fr": "Station la plus proche",
+          "de": "Nächste Station"
+        }
+      },
+      "ui-58": {
+        "source": "席数・予算の目安",
+        "kind": "text",
+        "translations": {
+          "en": "Number of seats & estimated budget",
+          "zh-Hans": "座位数与预算参考",
+          "ko": "좌석 수·예산 안내",
+          "pt": "Número de lugares e orçamento indicativo",
+          "fr": "Nombre de places et budget indicatif",
+          "de": "Anzahl der Sitzplätze und ungefähres Budget"
+        }
+      },
+      "ui-60": {
+        "source": "お支払い",
+        "kind": "text",
+        "translations": {
+          "en": "Payment",
+          "zh-Hans": "支付方式",
+          "ko": "결제 방법",
+          "pt": "Pagamento",
+          "fr": "Paiement",
+          "de": "Zahlung"
+        }
+      },
+      "ui-62": {
+        "source": "入店条件・喫煙",
+        "kind": "text",
+        "translations": {
+          "en": "Entry requirements & smoking",
+          "zh-Hans": "入店条件与吸烟规定",
+          "ko": "입장 조건·흡연",
+          "pt": "Condições de entrada e regras para fumar",
+          "fr": "Conditions d’entrée et règles relatives au tabac",
+          "de": "Einlassbedingungen und Raucherregelung"
+        }
+      },
+      "ui-64": {
+        "source": "団体利用・貸切",
+        "kind": "text",
+        "translations": {
+          "en": "Groups & private hire",
+          "zh-Hans": "团体及包场",
+          "ko": "단체 이용·대관",
+          "pt": "Grupos e reserva exclusiva do pub",
+          "fr": "Groupes et privatisation",
+          "de": "Gruppen und exklusive Pub-Nutzung"
+        }
+      },
+      "ui-66": {
+        "source": "栄・錦エリア",
+        "kind": "text",
+        "translations": {
+          "en": "Sakae / Nishiki",
+          "zh-Hans": "荣・锦地区",
+          "ko": "사카에·니시키 지역",
+          "pt": "Região de Sakae/Nishiki",
+          "fr": "Secteur Sakae / Nishiki",
+          "de": "Gegend Sakae / Nishiki"
+        }
+      },
+      "ui-67": {
+        "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+        "kind": "text",
+        "translations": {
+          "en": "View a map of the publicly listed address. It will be used for official visitor directions once approved by the pub.",
+          "zh-Hans": "可查看公开发布地址的地图。经店方批准后，将用作正式到店指引。",
+          "ko": "공개 주소의 지도를 확인할 수 있습니다. 점주 승인 후 정식 방문 안내에 사용합니다.",
+          "pt": "Consulte o mapa do endereço publicado. Ele será usado nas orientações oficiais de como chegar após a aprovação do estabelecimento.",
+          "fr": "Consultez le plan de l’adresse publiée. Il servira aux indications officielles d’accès après validation par l’établissement.",
+          "de": "Hier können Sie die Karte zur veröffentlichten Adresse ansehen. Nach Freigabe durch den Pub dient sie als offizielle Anfahrtsinformation."
+        }
+      },
+      "ui-68": {
+        "source": "地図で確認する",
+        "kind": "text",
+        "translations": {
+          "en": "View map",
+          "zh-Hans": "查看地图",
+          "ko": "지도 보기",
+          "pt": "Ver mapa",
+          "fr": "Voir le plan",
+          "de": "Auf der Karte anzeigen"
+        }
+      },
+      "ui-69": {
+        "source": "非公開開発 · 公開前確認中",
+        "kind": "text",
+        "translations": {
+          "en": "Private development · pre-publication review",
+          "zh-Hans": "非公开开发 · 发布前审核",
+          "ko": "비공개 개발 · 공개 전 검토",
+          "pt": "Desenvolvimento privado · revisão antes da publicação",
+          "fr": "Développement privé · validation avant publication",
+          "de": "Private Entwicklung · Prüfung vor Veröffentlichung"
+        }
+      },
+      "menu-active": {
+        "source": "掲載内容は店主確認用です。",
+        "kind": "text",
+        "translations": {
+          "en": "Content for owner review.",
+          "zh-Hans": "内容供店主审核。",
+          "ko": "게시 내용은 점주 확인용입니다.",
+          "pt": "Conteúdo para revisão do proprietário.",
+          "fr": "Contenu à valider par le propriétaire.",
+          "de": "Inhalte zur Prüfung durch den Inhaber."
+        }
+      },
+      "photo-error": {
+        "source": "写真を表示できません",
+        "kind": "text",
+        "translations": {
+          "en": "Unable to display photo",
+          "zh-Hans": "无法显示照片",
+          "ko": "사진을 표시할 수 없습니다",
+          "pt": "Não foi possível exibir a foto",
+          "fr": "Impossible d’afficher la photo",
+          "de": "Foto kann nicht angezeigt werden"
+        }
+      },
+      "ui-70": {
+        "source": "樽生ビール・サイダー",
+        "kind": "text",
+        "translations": {
+          "en": "Draught beer & cider",
+          "zh-Hans": "生啤酒与西打酒",
+          "ko": "생맥주·사이더(Cider)",
+          "pt": "Chope e sidra",
+          "fr": "Bières pression et cidres",
+          "de": "Fassbier und Cider"
+        }
+      },
+      "ui-71": {
+        "source": "アイリッシュウイスキー",
+        "kind": "text",
+        "translations": {
+          "en": "Irish whiskey",
+          "zh-Hans": "爱尔兰威士忌",
+          "ko": "아이리시 위스키",
+          "pt": "Uísque irlandês",
+          "fr": "Whiskey irlandais",
+          "de": "Irischer Whiskey"
+        }
+      },
+      "ui-72": {
+        "source": "カクテル",
+        "kind": "text",
+        "translations": {
+          "en": "Cocktails",
+          "zh-Hans": "鸡尾酒",
+          "ko": "칵테일",
+          "pt": "Coquetéis",
+          "fr": "Cocktails",
+          "de": "Cocktails"
+        }
+      },
+      "ui-73": {
+        "source": "ノンアルコール・ソフトドリンク",
+        "kind": "text",
+        "translations": {
+          "en": "Alcohol-free & soft drinks",
+          "zh-Hans": "无酒精饮品和软饮料",
+          "ko": "무알코올 음료·소프트드링크",
+          "pt": "Bebidas sem álcool e outras bebidas não alcoólicas",
+          "fr": "Boissons sans alcool et rafraîchissements",
+          "de": "Alkoholfreie Getränke & Softdrinks"
+        }
+      },
+      "ui-74": {
+        "source": "現在の品揃えは店舗確認後にご案内します。",
+        "kind": "text",
+        "translations": {
+          "en": "The current selection will be listed after confirmation by the pub.",
+          "zh-Hans": "当前供应品项将在店方确认后公布。",
+          "ko": "현재 판매 품목은 매장 확인 후 안내합니다.",
+          "pt": "A seleção atual será divulgada após confirmação pelo pub.",
+          "fr": "L’offre actuelle sera annoncée après confirmation par le pub.",
+          "de": "Das aktuelle Angebot wird nach Bestätigung durch den Pub bekannt gegeben."
+        }
+      },
+      "ui-75": {
+        "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+        "kind": "text",
+        "translations": {
+          "en": "A closing time marked “next day” means the calendar day after the day of opening. If the previous day’s opening hours extend into a regular closing day, please check with the pub.",
+          "zh-Hans": "次日打烊时间是指开始营业当天的次日。若前一天的营业时间延续至固定休息日，请向酒吧确认。",
+          "ko": "익일 마감 시간은 영업을 시작한 날의 다음 날을 뜻합니다. 전날 영업이 정기 휴무일까지 이어지는 경우에는 매장에 확인해 주세요.",
+          "pt": "Um horário de fechamento indicado para o dia seguinte corresponde ao dia após a abertura. Se o funcionamento do dia anterior se estender até um dia em que o pub normalmente fecha, confirme com o pub.",
+          "fr": "Une heure de fermeture indiquée pour le lendemain correspond au jour suivant le début du service. Si le service de la veille se prolonge sur un jour de fermeture habituel, veuillez vous renseigner auprès du pub.",
+          "de": "Eine mit „Folgetag“ gekennzeichnete Schließzeit liegt am Kalendertag nach dem Tag der Öffnung. Falls die Öffnungszeiten des Vortags in einen regulären Ruhetag hineinreichen, erkundigen Sie sich bitte beim Pub."
+        }
+      },
+      "ui-76": {
+        "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+        "kind": "text",
+        "translations": {
+          "en": "Some pub information could not be loaded. Please contact the pub for any missing details.",
+          "zh-Hans": "部分酒吧信息未能加载。未显示的信息请向酒吧确认。",
+          "ko": "일부 매장 정보를 불러오지 못했습니다. 표시되지 않는 정보는 매장에 문의해 주세요.",
+          "pt": "Não foi possível carregar algumas informações do pub. Consulte o estabelecimento sobre as informações que faltam.",
+          "fr": "Certaines informations du pub n’ont pas pu être chargées. Veuillez vous renseigner auprès du pub pour les informations manquantes.",
+          "de": "Einige Informationen zum Pub konnten nicht geladen werden. Bitte erkundigen Sie sich beim Pub nach den fehlenden Angaben."
+        }
+      },
+      "ui-77": {
+        "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+        "kind": "text",
+        "translations": {
+          "en": "Pub information could not be loaded. Please reload the page or contact the pub.",
+          "zh-Hans": "未能加载酒吧信息。请重新加载页面或向酒吧确认。",
+          "ko": "매장 정보를 불러오지 못했습니다. 페이지를 새로고침하거나 매장에 문의해 주세요.",
+          "pt": "Não foi possível carregar as informações do pub. Recarregue a página ou entre em contato com o estabelecimento.",
+          "fr": "Les informations du pub n’ont pas pu être chargées. Veuillez recharger la page ou contacter le pub.",
+          "de": "Die Informationen zum Pub konnten nicht geladen werden. Bitte laden Sie die Seite neu oder wenden Sie sich an den Pub."
+        }
+      },
+      "ui-78": {
+        "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+        "kind": "text",
+        "translations": {
+          "en": "JavaScript is required to display pub information. Please enable it and reload the page.",
+          "zh-Hans": "显示酒吧信息需要 JavaScript。请启用后重新加载页面。",
+          "ko": "매장 정보를 표시하려면 JavaScript가 필요합니다. 활성화한 후 페이지를 새로고침해 주세요.",
+          "pt": "É necessário ativar o JavaScript para exibir as informações do pub. Ative-o e recarregue a página.",
+          "fr": "JavaScript est nécessaire pour afficher les informations du pub. Activez-le, puis rechargez la page.",
+          "de": "JavaScript ist erforderlich, um Informationen zum Pub anzuzeigen. Bitte aktivieren Sie es und laden Sie die Seite neu."
+        }
+      },
+      "ui-79": {
+        "source": "所在地は店舗にご確認ください",
+        "kind": "text",
+        "translations": {
+          "en": "Please contact the pub for its address.",
+          "zh-Hans": "地址请向酒吧确认。",
+          "ko": "주소는 매장에 문의해 주세요.",
+          "pt": "Consulte o pub para confirmar o endereço.",
+          "fr": "Veuillez contacter le pub pour connaître son adresse.",
+          "de": "Bitte erkundigen Sie sich beim Pub nach der Adresse."
+        }
+      },
+      "ui-80": {
+        "source": "店舗にご確認ください",
+        "kind": "text",
+        "translations": {
+          "en": "Please contact the pub.",
+          "zh-Hans": "请向酒吧确认。",
+          "ko": "매장에 문의해 주세요.",
+          "pt": "Consulte o pub.",
+          "fr": "Veuillez vous renseigner auprès du pub.",
+          "de": "Bitte erkundigen Sie sich beim Pub."
+        }
+      },
+      "ui-81": {
+        "source": "イベント詳細",
+        "kind": "text",
+        "translations": {
+          "en": "Event details",
+          "zh-Hans": "活动详情",
+          "ko": "이벤트 상세 정보",
+          "pt": "Detalhes do evento",
+          "fr": "Détails de l’événement",
+          "de": "Veranstaltungsdetails"
+        }
+      },
+      "ui-82": {
+        "source": "店舗確認後に掲載",
+        "kind": "text",
+        "translations": {
+          "en": "To be listed after confirmation by the pub",
+          "zh-Hans": "经店方确认后公布",
+          "ko": "매장 확인 후 게시 예정",
+          "pt": "A publicar após confirmação pelo pub",
+          "fr": "À publier après confirmation par le pub",
+          "de": "Veröffentlichung nach Bestätigung durch den Pub"
+        }
+      },
+      "ui-83": {
+        "source": "アイリッシュパブ",
+        "kind": "text",
+        "translations": {
+          "en": "Irish pub",
+          "zh-Hans": "爱尔兰酒吧",
+          "ko": "아이리시 펍",
+          "pt": "Pub irlandês",
+          "fr": "Pub irlandais",
+          "de": "Irish Pub"
+        }
+      },
+      "ui-84": {
+        "source": "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+        "kind": "text",
+        "translations": {
+          "en": "Some content is displayed in Japanese because translations are not available.",
+          "zh-Hans": "部分内容暂无译文，因此以日文显示。",
+          "ko": "일부 내용은 번역을 이용할 수 없어 일본어로 표시됩니다.",
+          "pt": "Alguns conteúdos são exibidos em japonês porque as traduções não estão disponíveis.",
+          "fr": "Certains contenus sont affichés en japonais, car les traductions ne sont pas disponibles.",
+          "de": "Einige Inhalte werden auf Japanisch angezeigt, da keine Übersetzungen verfügbar sind."
+        }
+      },
+      "ui-85": {
+        "source": "THE CURRAGH | 非公開開発・店舗確認用",
+        "kind": "text",
+        "translations": {
+          "en": "THE CURRAGH | Private development · owner review",
+          "zh-Hans": "THE CURRAGH | 非公开开发版 · 店方审核用",
+          "ko": "THE CURRAGH | 비공개 개발판 · 매장 확인용",
+          "pt": "THE CURRAGH | Desenvolvimento privado · revisão do proprietário",
+          "fr": "THE CURRAGH | Développement privé · validation par le propriétaire",
+          "de": "THE CURRAGH | Nicht öffentliche Entwicklung · Prüfung durch den Inhaber"
+        }
+      },
+      "ui-86": {
+        "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+        "kind": "text",
+        "translations": {
+          "en": "Private development version of THE CURRAGH. For owner review before publication.",
+          "zh-Hans": "THE CURRAGH 的非公开开发版，供店方在发布前审核。",
+          "ko": "THE CURRAGH의 비공개 개발판입니다. 공개 전 매장 확인용입니다.",
+          "pt": "Versão privada de desenvolvimento do THE CURRAGH, para revisão do proprietário antes da publicação.",
+          "fr": "Version privée de développement du THE CURRAGH, destinée à la validation par le propriétaire avant publication.",
+          "de": "Private Entwicklungsversion von THE CURRAGH zur Prüfung durch den Inhaber vor der Veröffentlichung."
+        }
+      }
+    }
+  },
+  "compilerEvidence": {
+    "empty": {
+      "確認待ち": 456
+    },
+    "previousSynthetic": {
+      "承認済み": 418,
+      "変更・再承認必要": 38
+    }
+  },
+  "ownerGates": [
+    {
+      "keys": [
+        "ui-09",
+        "ui-21",
+        "ui-39",
+        "ui-40"
+      ],
+      "reason": "Confirm opening/relocation history, window description, photo permission and exact visitor floor."
+    },
+    {
+      "keys": [
+        "ui-25",
+        "ui-31",
+        "ui-32",
+        "ui-33",
+        "ui-37",
+        "ui-70",
+        "ui-73",
+        "ui-74"
+      ],
+      "reason": "Confirm actual menu, prices, tax, cider classification and nonalcoholic offerings. No inference of stock or product type."
+    },
+    {
+      "keys": [
+        "ui-29",
+        "ui-54",
+        "ui-55",
+        "ui-62",
+        "ui-67",
+        "ui-75"
+      ],
+      "reason": "Confirm broadcast schedule, published contact/address provenance, admission/smoking and actual overnight holiday policy."
+    }
+  ],
+  "decisions": [
+    "German Karte for combined menu, Speisen for food-specific context, Lageplan/Standort for map; Brazilian Portuguese preference remains provisional.",
+    "Keep actual shop facts as approval blockers; no change to Japanese source or F06 separate brand concept.",
+    "Adjacent unchanged F13 rows edited only where required for the reviewed terminology; record each with before/after.",
+    "No translation approved or applied to runtime."
+  ],
+  "limitations": [
+    "This is an additional AI review, not independent human or native-speaker QA; semantic judgments are candidate proposals, not verified facts.",
+    "Structural and exact compiler tests executed, no browser/manifest, live D1, owner review, full dynamic content coverage or DNS retest this turn.",
+    "No production changes, main integration, rights changes, external release or billing."
+  ],
+  "next": "R109-F15: prepare owner-review package grouped by fact/brand/visitor safety, preserve F14 diff, and run independent QA plus full canonical Chromium/manifest validation when supported. No approval inferred from review."
+}

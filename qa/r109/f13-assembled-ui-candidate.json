@@ -1,0 +1,1105 @@
+{
+  "version": "R109-F13",
+  "date": "2026-12-15",
+  "parent": "0c16111448ddbd6882b98cf592d11c149f2fa71a",
+  "scope": "Isolated candidate assembly; not approved catalog, release asset, or production import. Existing Japanese source remains unchanged; F06 alternative Japanese brand copy excluded.",
+  "sourcePins": {
+    "qa/r109/f12-residual-localization-candidate.mjs": "bfe66330b76c19542877f643732f725e2216ae23",
+    "qa/r109/f09-localization-candidate.mjs": "fcd976b569b86e3663a662f9578f10da968a2b97",
+    "data/ui-preview.json": "8f292efacd1be7a5ef216ce13ac4462a3635f951",
+    "qa/r109/f04-translation-review-inventory.json": "c7fefc9d2827c2ed7b6260005d245226c012b7b0",
+    "qa/r109/f05-p0-translation-review.json": "ebe403df20fe2ea2f547d6716f1163fa54dc3dac",
+    "qa/r109/f06-p1-brand-translation-review.json": "72475b9d0904100a6bf45a844e76579a03bddce6",
+    "qa/r109/f07-p2-ui-translation-review.json": "24b134b5cfd8734b7ddcedb8562cddb498923c79",
+    "qa/r109/f08-unkeyed-localization-inventory.json": "92e0de585dcf9919b4d7c9349adc427c86c6adf7",
+    "data/ui-approvals.json": "189020e18bc9acace96439ae7cb707449522be03",
+    "tools/r99/worker-r109-f01-qa.mjs": "bf98e5860b37367d6f235acacc5bebf8759f4cc8"
+  },
+  "counts": {
+    "keys": 76,
+    "rows": 456,
+    "existingRetained": 248,
+    "existingRevised": 142,
+    "newRows": 66,
+    "changedOrAdded": 208,
+    "repositoryApproved": 0
+  },
+  "tests": {
+    "pass": 21,
+    "total": 21,
+    "results": [
+      {
+        "name": "source blob pins 10/10",
+        "pass": true
+      },
+      {
+        "name": "review sources and lineage",
+        "pass": true
+      },
+      {
+        "name": "390 exact unique review rows",
+        "pass": true
+      },
+      {
+        "name": "142 revised and 248 retained",
+        "pass": true
+      },
+      {
+        "name": "all 65 original Japanese sources and kinds unchanged",
+        "pass": true
+      },
+      {
+        "name": "F09 exact 36 F08 proposals",
+        "pass": true
+      },
+      {
+        "name": "76 disjoint keys and 456 translations",
+        "pass": true
+      },
+      {
+        "name": "hero shape and all translation plain text",
+        "pass": true
+      },
+      {
+        "name": "year tokens retained",
+        "pass": true
+      },
+      {
+        "name": "same-source visit navigation",
+        "pass": true
+      },
+      {
+        "name": "German distinct map/menu actions",
+        "pass": true
+      },
+      {
+        "name": "real repository approval snapshot empty and all 456 pending",
+        "pass": true
+      },
+      {
+        "name": "synthetic complete approval exact 456",
+        "pass": true
+      },
+      {
+        "name": "old snapshots reject exactly 142 changed",
+        "pass": true
+      },
+      {
+        "name": "old snapshots cannot enable changed or new text",
+        "pass": true
+      },
+      {
+        "name": "duplicate revoked stale approvals denied",
+        "pass": true
+      },
+      {
+        "name": "hero second line stale denied",
+        "pass": true
+      },
+      {
+        "name": "F09/F12 composed JavaScript parses",
+        "pass": true
+      },
+      {
+        "name": "private robots preserved",
+        "pass": true
+      },
+      {
+        "name": "no-JS unapproved unchanged; synthetic all seven",
+        "pass": true
+      },
+      {
+        "name": "all extension keys reachable in composed source",
+        "pass": true
+      }
+    ]
+  },
+  "compilerEvidence": {
+    "realRepository": {
+      "確認待ち": 456
+    },
+    "syntheticFull": {
+      "承認済み": 456
+    },
+    "syntheticOldSnapshots": {
+      "承認済み": 248,
+      "変更・再承認必要": 142,
+      "確認待ち": 66
+    }
+  },
+  "candidate": {
+    "version": 1,
+    "status": "preview-candidate",
+    "entries": {
+      "ui-00": {
+        "source": "本文へ",
+        "kind": "text",
+        "translations": {
+          "en": "Skip to content",
+          "zh-Hans": "跳至正文",
+          "ko": "본문으로",
+          "pt": "Ir para o conteúdo",
+          "fr": "Aller au contenu",
+          "de": "Zum Inhalt"
+        }
+      },
+      "ui-01": {
+        "source": "非公開開発版 · 店主確認用 / 公開前",
+        "kind": "text",
+        "translations": {
+          "en": "PRIVATE DEVELOPMENT · OWNER REVIEW / NOT LIVE",
+          "zh-Hans": "非公开开发版 · 店主审核用 / 尚未发布",
+          "ko": "비공개 개발판 · 점주 확인용 / 공개 전",
+          "pt": "Versão privada · para revisão do proprietário / não publicada",
+          "fr": "Version privée · pour validation du propriétaire / non publiée",
+          "de": "Private Entwicklungsversion · zur Prüfung durch den Inhaber / nicht veröffentlicht"
+        }
+      },
+      "ui-02": {
+        "source": "お店について",
+        "kind": "text",
+        "translations": {
+          "en": "About",
+          "zh-Hans": "关于酒吧",
+          "ko": "펍 소개",
+          "pt": "Sobre o pub",
+          "fr": "Le pub",
+          "de": "Über uns"
+        }
+      },
+      "ui-03": {
+        "source": "楽しみ方",
+        "kind": "text",
+        "translations": {
+          "en": "Experience",
+          "zh-Hans": "酒吧体验",
+          "ko": "즐길 거리",
+          "pt": "Aproveite o pub",
+          "fr": "Profiter du pub",
+          "de": "Pub erleben"
+        }
+      },
+      "ui-04": {
+        "source": "メニュー",
+        "kind": "text",
+        "translations": {
+          "en": "Menu",
+          "zh-Hans": "菜单",
+          "ko": "메뉴",
+          "pt": "Cardápio",
+          "fr": "Carte",
+          "de": "Karte"
+        }
+      },
+      "ui-05": {
+        "source": "イベント",
+        "kind": "text",
+        "translations": {
+          "en": "Events",
+          "zh-Hans": "活动",
+          "ko": "이벤트",
+          "pt": "Eventos",
+          "fr": "Événements",
+          "de": "Veranstaltungen"
+        }
+      },
+      "ui-06": {
+        "source": "店内",
+        "kind": "text",
+        "translations": {
+          "en": "The interior",
+          "zh-Hans": "店内环境",
+          "ko": "매장 내부",
+          "pt": "Interior",
+          "fr": "L’intérieur",
+          "de": "Innenraum"
+        }
+      },
+      "ui-07": {
+        "source": "アクセス",
+        "kind": "text",
+        "translations": {
+          "en": "Find us",
+          "zh-Hans": "到店指南",
+          "ko": "오시는 길",
+          "pt": "Como chegar",
+          "fr": "Accès",
+          "de": "Anfahrt"
+        }
+      },
+      "ui-08": {
+        "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+        "kind": "hero",
+        "translations": {
+          "en": [
+            "Raise a glass in Sakae.",
+            "A taste of Ireland, right here."
+          ],
+          "zh-Hans": [
+            "在荣干杯。",
+            "来这里，喝一杯爱尔兰风味。"
+          ],
+          "ko": [
+            "사카에에서 건배.",
+            "여기서 즐기는 아일랜드의 한 잔."
+          ],
+          "pt": [
+            "Um brinde em Sakae.",
+            "Um brinde ao estilo irlandês, aqui mesmo."
+          ],
+          "fr": [
+            "Trinquons à Sakae.",
+            "Un verre aux couleurs de l’Irlande, ici même."
+          ],
+          "de": [
+            "Prost, Sakae!",
+            "Hier ein Glas auf Irland."
+          ]
+        }
+      },
+      "ui-09": {
+        "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+        "kind": "text",
+        "translations": {
+          "en": "Enjoy a draught beer or an Irish whiskey and make yourself at home. An Irish pub in Sakae since 2013.",
+          "zh-Hans": "来杯生啤或爱尔兰威士忌，享受自在时光。自2013年起扎根名古屋荣地区的爱尔兰酒吧。",
+          "ko": "생맥주나 아이리시 위스키 한 잔과 함께 여유로운 시간을 보내세요. 2013년부터 사카에에서 이어져 온 아이리시 펍입니다.",
+          "pt": "Relaxe com uma cerveja de pressão ou um uísque irlandês. Um pub irlandês em Sakae desde 2013.",
+          "fr": "Détendez-vous autour d’une bière pression ou d’un whiskey irlandais. Un pub irlandais à Sakae depuis 2013.",
+          "de": "Lassen Sie sich bei einem Bier vom Fass oder einem irischen Whiskey Zeit. Ein Irish Pub in Sakae seit 2013."
+        }
+      },
+      "ui-10": {
+        "source": "お店へのアクセス",
+        "kind": "text",
+        "translations": {
+          "en": "Find us",
+          "zh-Hans": "到店指南",
+          "ko": "오시는 길",
+          "pt": "Como chegar",
+          "fr": "Nous trouver",
+          "de": "Anfahrt"
+        }
+      },
+      "ui-11": {
+        "source": "メニューを見る",
+        "kind": "text",
+        "translations": {
+          "en": "View menu",
+          "zh-Hans": "查看菜单",
+          "ko": "메뉴 보기",
+          "pt": "Ver cardápio",
+          "fr": "Voir la carte",
+          "de": "Karte ansehen"
+        }
+      },
+      "ui-12": {
+        "source": "営業時間",
+        "kind": "text",
+        "translations": {
+          "en": "OPENING HOURS",
+          "zh-Hans": "营业时间",
+          "ko": "영업시간",
+          "pt": "Horário de funcionamento",
+          "fr": "Horaires d’ouverture",
+          "de": "Öffnungszeiten"
+        }
+      },
+      "ui-14": {
+        "source": "定休日・電話・地図",
+        "kind": "text",
+        "translations": {
+          "en": "Regular closing days, phone & map",
+          "zh-Hans": "固定休息日、电话和地图",
+          "ko": "정기휴무·전화·지도",
+          "pt": "Dias de fechamento habitual, telefone e mapa",
+          "fr": "Jours de fermeture habituels, téléphone et plan",
+          "de": "Ruhetage, Telefon und Karte"
+        }
+      },
+      "ui-15": {
+        "source": "栄のアイリッシュパブ",
+        "kind": "text",
+        "translations": {
+          "en": "An Irish pub in Sakae",
+          "zh-Hans": "位于名古屋荣地区的爱尔兰酒吧",
+          "ko": "사카에에 있는 아이리시 펍",
+          "pt": "Pub irlandês em Sakae",
+          "fr": "Pub irlandais à Sakae",
+          "de": "Irish Pub in Sakae"
+        }
+      },
+      "ui-16": {
+        "source": "移転先のご案内（確認用）",
+        "kind": "text",
+        "translations": {
+          "en": "New location · pending confirmation",
+          "zh-Hans": "新店地址（待确认）",
+          "ko": "이전한 매장 위치 안내(확인용)",
+          "pt": "Novo endereço (a confirmar)",
+          "fr": "Nouvelle adresse (à confirmer)",
+          "de": "Neue Adresse (vorläufig)"
+        }
+      },
+      "ui-18": {
+        "source": "お知らせ",
+        "kind": "text",
+        "translations": {
+          "en": "News",
+          "zh-Hans": "公告",
+          "ko": "공지사항",
+          "pt": "Avisos",
+          "fr": "Actualités",
+          "de": "Aktuelles"
+        }
+      },
+      "ui-20": {
+        "source": "街の中の、くつろぎの場所。",
+        "kind": "text",
+        "translations": {
+          "en": "A place to unwind in the heart of the city.",
+          "zh-Hans": "城市中的一处自在角落。",
+          "ko": "도심 속 편안한 쉼터.",
+          "pt": "Um refúgio no coração da cidade.",
+          "fr": "Une pause au cœur de la ville.",
+          "de": "Ein Ort zum Entspannen mitten in der Stadt."
+        }
+      },
+      "ui-21": {
+        "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+        "kind": "text",
+        "translations": {
+          "en": "Opened in 2013 and moved to a new location in Nishiki in 2026. Dark-green window surrounds, a bar counter and time spent with friends. Even after the move, being a place for people to come together remains at the heart of the pub.",
+          "zh-Hans": "2013年开业，2026年迁至锦地区的新址。深绿色的窗边、吧台，还有与朋友相聚的时光。即使换了地点，我们依然珍视这里作为相聚之地的魅力。",
+          "ko": "2013년 문을 열고 2026년 니시키의 새 장소로 이전했습니다. 짙은 초록빛 창가, 바 카운터, 그리고 친구들과 함께하는 시간. 장소가 달라져도 사람들이 모이는 공간의 매력을 소중히 여깁니다.",
+          "pt": "Inaugurado em 2013, o pub mudou-se para um novo endereço em Nishiki em 2026. Janelas verde-escuras, um balcão e momentos entre amigos. Mesmo em um novo local, continua valorizando o prazer de reunir pessoas.",
+          "fr": "Ouvert en 2013, le pub a déménagé à une nouvelle adresse à Nishiki en 2026. Des fenêtres vert foncé, un comptoir et du temps passé entre amis. Malgré le déménagement, il tient à rester un lieu de rencontre et de convivialité.",
+          "de": "2013 eröffnet, 2026 an einen neuen Standort in Nishiki gezogen. Dunkelgrüne Fenster, eine Theke und Zeit mit Freunden. Auch nach dem Umzug bleibt uns der Charakter als Ort der Begegnung wichtig."
+        }
+      },
+      "ui-22": {
+        "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+        "kind": "text",
+        "translations": {
+          "en": "All copy, photos and business details are subject to owner approval.",
+          "zh-Hans": "介绍、照片和营业信息需经店主确认。",
+          "ko": "소개 글, 사진 및 영업 정보는 점주 확인 후 확정됩니다.",
+          "pt": "Textos, fotos e informações sujeitos à confirmação do proprietário.",
+          "fr": "Textes, photos et informations à valider par le propriétaire.",
+          "de": "Texte, Fotos und Betriebsangaben vorbehaltlich der Bestätigung des Inhabers."
+        }
+      },
+      "ui-23": {
+        "source": "カーラで過ごす夜",
+        "kind": "text",
+        "translations": {
+          "en": "A night at THE CURRAGH",
+          "zh-Hans": "在 THE CURRAGH 度过的夜晚",
+          "ko": "THE CURRAGH에서 보내는 밤",
+          "pt": "Uma noite no THE CURRAGH",
+          "fr": "Une soirée au THE CURRAGH",
+          "de": "Ein Abend im THE CURRAGH"
+        }
+      },
+      "ui-24": {
+        "source": "アイリッシュパブの一杯",
+        "kind": "text",
+        "translations": {
+          "en": "A drink at an Irish pub",
+          "zh-Hans": "爱尔兰酒吧的一杯美酒",
+          "ko": "아이리시 펍의 한 잔",
+          "pt": "Um brinde no pub irlandês",
+          "fr": "Un verre au pub irlandais",
+          "de": "Ein Glas im Irish Pub"
+        }
+      },
+      "ui-25": {
+        "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+        "kind": "text",
+        "translations": {
+          "en": "Guinness on draught, Irish whiskey and craft beer. The selection is subject to confirmation by the pub.",
+          "zh-Hans": "健力士生啤、爱尔兰威士忌与精酿啤酒。具体供应品种将在店方确认后确定。",
+          "ko": "기네스 생맥주, 아이리시 위스키, 크래프트 맥주. 판매 품목은 매장 확인 후 확정됩니다.",
+          "pt": "Guinness de pressão, uísque irlandês e cervejas artesanais. A seleção será definida após confirmação pelo pub.",
+          "fr": "Guinness à la pression, whiskey irlandais et bières artisanales. La sélection sera définie après confirmation par le pub.",
+          "de": "Guinness vom Fass, irischer Whiskey und Craftbier. Das Sortiment wird nach Bestätigung durch den Pub festgelegt."
+        }
+      },
+      "ui-26": {
+        "source": "気ままに過ごすひととき",
+        "kind": "text",
+        "translations": {
+          "en": "Time to unwind",
+          "zh-Hans": "自在时光",
+          "ko": "여유로운 시간",
+          "pt": "Um momento de descontração",
+          "fr": "Un moment de détente",
+          "de": "Zeit zum Entspannen"
+        }
+      },
+      "ui-27": {
+        "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+        "kind": "text",
+        "translations": {
+          "en": "A drink at the bar, a chat with friends. Enjoy the pub at your own pace.",
+          "zh-Hans": "在吧台喝一杯，与朋友聊天，按自己的节奏享受酒吧时光。",
+          "ko": "바에서 한 잔, 친구들과 나누는 이야기. 각자의 방식으로 즐기는 여유로운 펍의 시간.",
+          "pt": "Uma bebida no balcão, uma conversa entre amigos. Aproveite o pub ao seu ritmo.",
+          "fr": "Un verre au comptoir, une conversation entre amis. Profitez du pub à votre rythme.",
+          "de": "Ein Glas an der Theke, ein Gespräch mit Freunden. Genießen Sie die Zeit im Pub ganz nach Ihrem eigenen Rhythmus."
+        }
+      },
+      "ui-28": {
+        "source": "仲間と楽しむ時間",
+        "kind": "text",
+        "translations": {
+          "en": "Good times with friends",
+          "zh-Hans": "与朋友共度的时光",
+          "ko": "함께 즐기는 시간",
+          "pt": "Bons momentos entre amigos",
+          "fr": "De bons moments entre amis",
+          "de": "Gemeinsam eine gute Zeit"
+        }
+      },
+      "ui-29": {
+        "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+        "kind": "text",
+        "translations": {
+          "en": "Watch rugby, football and other sports with friends. Screening schedules will be announced once confirmed by the pub.",
+          "zh-Hans": "与朋友一起观看橄榄球、足球等赛事。转播安排将在店方确认后公布。",
+          "ko": "친구들과 럭비, 축구 등 스포츠를 즐기세요. 중계 일정은 매장 확인 후 안내합니다.",
+          "pt": "Desfrute de rúgbi, futebol e outros esportes com amigos. A programação das transmissões será divulgada após confirmação pelo pub.",
+          "fr": "Partagez entre amis des moments autour du rugby, du football et d’autres sports. Le programme des retransmissions sera annoncé après confirmation par le pub.",
+          "de": "Genießen Sie Rugby, Fußball und andere Sportarten gemeinsam mit Freunden. Die Übertragungstermine werden nach Bestätigung durch den Pub bekannt gegeben."
+        }
+      },
+      "ui-30": {
+        "source": "お品書き",
+        "kind": "text",
+        "translations": {
+          "en": "Food & drink",
+          "zh-Hans": "美食与饮品",
+          "ko": "음식과 음료",
+          "pt": "Comidas e bebidas",
+          "fr": "À boire et à manger",
+          "de": "Speisen und Getränke"
+        }
+      },
+      "ui-31": {
+        "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+        "kind": "text",
+        "translations": {
+          "en": "The menu and prices will be added after receiving the owner’s materials.",
+          "zh-Hans": "收到店主资料后将公布菜单和价格。",
+          "ko": "점주 자료를 받은 후 메뉴와 가격을 게시합니다.",
+          "pt": "O cardápio e os preços serão publicados após o recebimento do material fornecido pelo proprietário.",
+          "fr": "La carte et les prix seront publiés après réception des informations du propriétaire.",
+          "de": "Speisekarte und Preise folgen nach Erhalt der Angaben des Inhabers."
+        }
+      },
+      "ui-32": {
+        "source": "仮メニュー・移転前の税込価格",
+        "kind": "text",
+        "translations": {
+          "en": "Provisional menu · prices before relocation (tax included)",
+          "zh-Hans": "暂定菜单 · 搬迁前价格（含税）",
+          "ko": "임시 메뉴 · 이전 전 가격(세금 포함)",
+          "pt": "Cardápio provisório · preços anteriores à mudança (impostos incluídos)",
+          "fr": "Carte provisoire · prix avant le déménagement (TTC)",
+          "de": "Vorläufige Speisekarte · Preise vor dem Umzug (inkl. Steuern)"
+        }
+      },
+      "ui-33": {
+        "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+        "kind": "text",
+        "translations": {
+          "en": "Provisional listings based on the menu at the former location. Current items and prices have not been confirmed. They will be updated after owner confirmation.",
+          "zh-Hans": "根据旧店菜单暂列。当前供应品项和价格尚未确认，将在店主确认后更新。",
+          "ko": "이전 매장 메뉴를 바탕으로 임시 등록했습니다. 현재 판매 품목과 가격은 아직 확인되지 않았으며, 점주 확인 후 갱신합니다.",
+          "pt": "Lista provisória baseada no cardápio do endereço anterior. Os itens e preços atuais ainda não foram confirmados. Serão atualizados após confirmação pelo proprietário.",
+          "fr": "Liste provisoire établie à partir de la carte de l’ancien établissement. Les produits et prix actuels ne sont pas encore confirmés. Ils seront mis à jour après validation du propriétaire.",
+          "de": "Vorläufige Liste auf Grundlage der Karte am früheren Standort. Aktuelles Angebot und Preise sind noch nicht bestätigt. Die Aktualisierung erfolgt nach Bestätigung durch den Inhaber."
+        }
+      },
+      "ui-36": {
+        "source": "フード",
+        "kind": "text",
+        "translations": {
+          "en": "Food",
+          "zh-Hans": "餐点",
+          "ko": "음식",
+          "pt": "Comidas",
+          "fr": "Plats",
+          "de": "Speisen"
+        }
+      },
+      "ui-37": {
+        "source": "現行のお食事メニュー・提供条件を確認予定。",
+        "kind": "text",
+        "translations": {
+          "en": "Current food menu and serving conditions are to be confirmed.",
+          "zh-Hans": "现行餐点菜单及供应条件尚待确认。",
+          "ko": "현재 음식 메뉴 및 제공 조건 확인 예정입니다.",
+          "pt": "O cardápio atual de comidas e as condições de serviço ainda serão confirmados.",
+          "fr": "La carte actuelle des plats et les conditions de service restent à confirmer.",
+          "de": "Die aktuelle Speisekarte und die Bedingungen für das Speisenangebot sind noch zu bestätigen."
+        }
+      },
+      "ui-38": {
+        "source": "カーラの空間",
+        "kind": "text",
+        "translations": {
+          "en": "Inside THE CURRAGH",
+          "zh-Hans": "THE CURRAGH 店内",
+          "ko": "THE CURRAGH의 공간",
+          "pt": "O interior do THE CURRAGH",
+          "fr": "À l’intérieur du THE CURRAGH",
+          "de": "Im THE CURRAGH"
+        }
+      },
+      "ui-39": {
+        "source": "深緑の窓辺と、バーカウンター。",
+        "kind": "text",
+        "translations": {
+          "en": "Dark-green window surrounds and a bar counter.",
+          "zh-Hans": "深绿色窗边与吧台。",
+          "ko": "짙은 초록색 창가와 바 카운터.",
+          "pt": "Janelas verde-escuras e balcão.",
+          "fr": "Fenêtres vert foncé et comptoir.",
+          "de": "Dunkelgrüne Fenster und Bartheke."
+        }
+      },
+      "ui-40": {
+        "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+        "kind": "text",
+        "translations": {
+          "en": "Actual photos of the interior, bar counter, drinks and entrance one level above the ground floor will be added with the pub’s permission.",
+          "zh-Hans": "经店方许可后，将发布店内、吧台、饮品及二楼入口的实拍照片。",
+          "ko": "매장 허가를 받은 후 내부, 바 카운터, 음료 및 2층 입구의 실제 사진을 게시할 예정입니다.",
+          "pt": "Fotos reais do interior, do balcão, das bebidas e da entrada no andar imediatamente acima do térreo serão adicionadas com autorização do pub.",
+          "fr": "Des photos réelles de la salle, du comptoir, des boissons et de l’entrée au premier étage (au-dessus du rez-de-chaussée) seront ajoutées avec l’autorisation du pub.",
+          "de": "Originalfotos von Innenraum, Theke, Getränken und Eingang im ersten Obergeschoss folgen mit Genehmigung des Pubs."
+        }
+      },
+      "ui-41": {
+        "source": "店内・カウンター",
+        "kind": "text",
+        "translations": {
+          "en": "Interior / bar",
+          "zh-Hans": "店内与吧台",
+          "ko": "내부·바 카운터",
+          "pt": "Interior e balcão",
+          "fr": "Salle et comptoir",
+          "de": "Innenraum und Theke"
+        }
+      },
+      "ui-42": {
+        "source": "ドリンク",
+        "kind": "text",
+        "translations": {
+          "en": "Drinks",
+          "zh-Hans": "饮品",
+          "ko": "음료",
+          "pt": "Bebidas",
+          "fr": "Boissons",
+          "de": "Getränke"
+        }
+      },
+      "ui-43": {
+        "source": "入口・看板",
+        "kind": "text",
+        "translations": {
+          "en": "Entrance / signage",
+          "zh-Hans": "入口与招牌",
+          "ko": "입구·간판",
+          "pt": "Entrada e placa do pub",
+          "fr": "Entrée et enseigne",
+          "de": "Eingang und Pubschild"
+        }
+      },
+      "ui-44": {
+        "source": "イベント・スポーツ放映",
+        "kind": "text",
+        "translations": {
+          "en": "Events & sports screenings",
+          "zh-Hans": "活动与体育转播",
+          "ko": "이벤트·스포츠 중계",
+          "pt": "Eventos e transmissões esportivas",
+          "fr": "Événements et retransmissions sportives",
+          "de": "Veranstaltungen und Sportübertragungen"
+        }
+      },
+      "ui-45": {
+        "source": "関連リンク",
+        "kind": "text",
+        "translations": {
+          "en": "Related links",
+          "zh-Hans": "相关链接",
+          "ko": "관련 링크",
+          "pt": "Links relacionados",
+          "fr": "Liens associés",
+          "de": "Weitere Links"
+        }
+      },
+      "ui-46": {
+        "source": "お店へのアクセス",
+        "kind": "text",
+        "translations": {
+          "en": "Find us",
+          "zh-Hans": "到店指南",
+          "ko": "오시는 길",
+          "pt": "Como chegar",
+          "fr": "Nous trouver",
+          "de": "Anfahrt"
+        }
+      },
+      "ui-47": {
+        "source": "所在地（確認用）",
+        "kind": "text",
+        "translations": {
+          "en": "Address · provisional",
+          "zh-Hans": "地址（待确认）",
+          "ko": "주소(확인용)",
+          "pt": "Endereço (a confirmar)",
+          "fr": "Adresse (à confirmer)",
+          "de": "Adresse (vorläufig)"
+        }
+      },
+      "ui-49": {
+        "source": "営業時間",
+        "kind": "text",
+        "translations": {
+          "en": "Opening hours",
+          "zh-Hans": "营业时间",
+          "ko": "영업시간",
+          "pt": "Horário de funcionamento",
+          "fr": "Horaires d’ouverture",
+          "de": "Öffnungszeiten"
+        }
+      },
+      "ui-51": {
+        "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
+        "kind": "text",
+        "translations": {
+          "en": "Opening hours on the current official website need to be confirmed following the relocation.",
+          "zh-Hans": "现行官方网站公布的营业时间需在搬迁后重新确认。",
+          "ko": "현행 공식 웹사이트의 영업시간은 이전 후 확인이 필요합니다.",
+          "pt": "O horário de funcionamento informado no site oficial atual precisa ser confirmado após a mudança.",
+          "fr": "Les horaires du site officiel actuel doivent être confirmés après le déménagement.",
+          "de": "Die Öffnungszeiten auf der aktuellen offiziellen Website müssen nach dem Umzug bestätigt werden."
+        }
+      },
+      "ui-52": {
+        "source": "定休日",
+        "kind": "text",
+        "translations": {
+          "en": "Regular closing days",
+          "zh-Hans": "固定休息日",
+          "ko": "정기휴무",
+          "pt": "Dias de fechamento habitual",
+          "fr": "Jours de fermeture habituels",
+          "de": "Reguläre Ruhetage"
+        }
+      },
+      "ui-54": {
+        "source": "電話（掲載情報・確認用）",
+        "kind": "text",
+        "translations": {
+          "en": "Phone (listed information · provisional)",
+          "zh-Hans": "电话（公开信息，待确认）",
+          "ko": "전화(게시 정보·확인용)",
+          "pt": "Telefone (informação publicada, a confirmar)",
+          "fr": "Téléphone (information publiée, à confirmer)",
+          "de": "Telefon (veröffentlichte Angabe, vorläufig)"
+        }
+      },
+      "ui-55": {
+        "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+        "kind": "text",
+        "translations": {
+          "en": "The details below are provisional, based on listings for the new location.",
+          "zh-Hans": "以下为根据搬迁后公开信息整理的暂定资料，尚待确认。",
+          "ko": "아래는 이전 후 공개 정보를 바탕으로 한 임시 정보입니다.",
+          "pt": "Informações provisórias baseadas nos dados publicados após a mudança.",
+          "fr": "Les informations ci-dessous sont provisoires et restent à vérifier. Elles se fondent sur les informations publiées après le déménagement.",
+          "de": "Vorläufige Angaben aus Veröffentlichungen zum neuen Standort."
+        }
+      },
+      "ui-56": {
+        "source": "最寄り駅",
+        "kind": "text",
+        "translations": {
+          "en": "Nearest station",
+          "zh-Hans": "最近的车站",
+          "ko": "가장 가까운 역",
+          "pt": "Estação mais próxima",
+          "fr": "Station la plus proche",
+          "de": "Nächste Station"
+        }
+      },
+      "ui-58": {
+        "source": "席数・予算の目安",
+        "kind": "text",
+        "translations": {
+          "en": "Number of seats & typical budget",
+          "zh-Hans": "座位数与预算参考",
+          "ko": "좌석 수·예산 안내",
+          "pt": "Número de lugares e orçamento indicativo",
+          "fr": "Nombre de places et budget indicatif",
+          "de": "Anzahl der Sitzplätze und ungefähres Budget"
+        }
+      },
+      "ui-60": {
+        "source": "お支払い",
+        "kind": "text",
+        "translations": {
+          "en": "Payment",
+          "zh-Hans": "支付方式",
+          "ko": "결제 방법",
+          "pt": "Pagamento",
+          "fr": "Paiement",
+          "de": "Zahlung"
+        }
+      },
+      "ui-62": {
+        "source": "入店条件・喫煙",
+        "kind": "text",
+        "translations": {
+          "en": "Entry requirements & smoking",
+          "zh-Hans": "入店条件与吸烟规定",
+          "ko": "입장 조건·흡연",
+          "pt": "Condições de entrada e regras para fumar",
+          "fr": "Conditions d’entrée et règles relatives au tabac",
+          "de": "Einlassbedingungen und Raucherregelung"
+        }
+      },
+      "ui-64": {
+        "source": "団体利用・貸切",
+        "kind": "text",
+        "translations": {
+          "en": "Groups & private hire",
+          "zh-Hans": "团体及包场",
+          "ko": "단체 이용·대관",
+          "pt": "Grupos e reserva exclusiva do pub",
+          "fr": "Groupes et privatisation",
+          "de": "Gruppen und exklusive Pub-Nutzung"
+        }
+      },
+      "ui-66": {
+        "source": "栄・錦エリア",
+        "kind": "text",
+        "translations": {
+          "en": "Sakae / Nishiki",
+          "zh-Hans": "荣・锦地区",
+          "ko": "사카에·니시키 지역",
+          "pt": "Região de Sakae/Nishiki",
+          "fr": "Secteur Sakae / Nishiki",
+          "de": "Gegend Sakae / Nishiki"
+        }
+      },
+      "ui-67": {
+        "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+        "kind": "text",
+        "translations": {
+          "en": "View a map of the publicly listed address. It will be used for official visitor directions once approved by the pub.",
+          "zh-Hans": "可查看公开发布地址的地图。经店方批准后，将用作正式到店指引。",
+          "ko": "공개 주소의 지도를 확인할 수 있습니다. 점주 승인 후 정식 방문 안내에 사용합니다.",
+          "pt": "Consulte o mapa do endereço publicado. Ele será usado nas orientações oficiais de como chegar após a aprovação do estabelecimento.",
+          "fr": "Consultez le plan de l’adresse publiée. Il servira aux indications officielles d’accès après validation par l’établissement.",
+          "de": "Hier können Sie die Karte zur veröffentlichten Adresse ansehen. Nach Freigabe durch den Pub dient sie als offizielle Anfahrtsinformation."
+        }
+      },
+      "ui-68": {
+        "source": "地図で確認する",
+        "kind": "text",
+        "translations": {
+          "en": "View map",
+          "zh-Hans": "查看地图",
+          "ko": "지도 보기",
+          "pt": "Ver mapa",
+          "fr": "Voir le plan",
+          "de": "Standort auf der Karte"
+        }
+      },
+      "ui-69": {
+        "source": "非公開開発 · 公開前確認中",
+        "kind": "text",
+        "translations": {
+          "en": "Private development · pre-publication review",
+          "zh-Hans": "非公开开发 · 发布前审核",
+          "ko": "비공개 개발 · 공개 전 검토",
+          "pt": "Desenvolvimento privado · revisão antes da publicação",
+          "fr": "Développement privé · validation avant publication",
+          "de": "Private Entwicklung · Prüfung vor Veröffentlichung"
+        }
+      },
+      "menu-active": {
+        "source": "掲載内容は店主確認用です。",
+        "kind": "text",
+        "translations": {
+          "en": "Content for owner review.",
+          "zh-Hans": "内容供店主审核。",
+          "ko": "게시 내용은 점주 확인용입니다.",
+          "pt": "Conteúdo para revisão do proprietário.",
+          "fr": "Contenu à valider par le propriétaire.",
+          "de": "Inhalte zur Prüfung durch den Inhaber."
+        }
+      },
+      "photo-error": {
+        "source": "写真を表示できません",
+        "kind": "text",
+        "translations": {
+          "en": "Unable to display photo",
+          "zh-Hans": "无法显示照片",
+          "ko": "사진을 표시할 수 없습니다",
+          "pt": "Não foi possível exibir a foto",
+          "fr": "Impossible d’afficher la photo",
+          "de": "Foto kann nicht angezeigt werden"
+        }
+      },
+      "ui-70": {
+        "source": "樽生ビール・サイダー",
+        "kind": "text",
+        "translations": {
+          "en": "Draught beer & cider",
+          "zh-Hans": "生啤酒与苹果西打酒",
+          "ko": "생맥주·애플 사이다(주류)",
+          "pt": "Chope e sidra",
+          "fr": "Bières pression et cidres",
+          "de": "Fassbier und Cider"
+        }
+      },
+      "ui-71": {
+        "source": "アイリッシュウイスキー",
+        "kind": "text",
+        "translations": {
+          "en": "Irish whiskey",
+          "zh-Hans": "爱尔兰威士忌",
+          "ko": "아이리시 위스키",
+          "pt": "Uísque irlandês",
+          "fr": "Whiskey irlandais",
+          "de": "Irischer Whiskey"
+        }
+      },
+      "ui-72": {
+        "source": "カクテル",
+        "kind": "text",
+        "translations": {
+          "en": "Cocktails",
+          "zh-Hans": "鸡尾酒",
+          "ko": "칵테일",
+          "pt": "Coquetéis",
+          "fr": "Cocktails",
+          "de": "Cocktails"
+        }
+      },
+      "ui-73": {
+        "source": "ノンアルコール・ソフトドリンク",
+        "kind": "text",
+        "translations": {
+          "en": "Alcohol-free & soft drinks",
+          "zh-Hans": "无酒精饮品和软饮料",
+          "ko": "무알코올 음료·소프트드링크",
+          "pt": "Bebidas sem álcool e refrigerantes",
+          "fr": "Boissons sans alcool et sodas",
+          "de": "Alkoholfreie Getränke & Softdrinks"
+        }
+      },
+      "ui-74": {
+        "source": "現在の品揃えは店舗確認後にご案内します。",
+        "kind": "text",
+        "translations": {
+          "en": "The current selection will be listed after confirmation by the pub.",
+          "zh-Hans": "当前供应品项将在店方确认后公布。",
+          "ko": "현재 판매 품목은 매장 확인 후 안내합니다.",
+          "pt": "A seleção atual será divulgada após confirmação pelo pub.",
+          "fr": "L’offre actuelle sera annoncée après confirmation par le pub.",
+          "de": "Das aktuelle Angebot wird nach Bestätigung durch den Pub bekannt gegeben."
+        }
+      },
+      "ui-75": {
+        "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+        "kind": "text",
+        "translations": {
+          "en": "A next-day closing time refers to the day after the business day begins. If the previous day’s opening hours extend into a regular closing day, please check with the pub.",
+          "zh-Hans": "次日打烊时间是指开始营业当天的次日。若前一天的营业时间延续至固定休息日，请向酒吧确认。",
+          "ko": "익일 마감 시간은 영업을 시작한 날의 다음 날을 뜻합니다. 전날 영업이 정기 휴무일까지 이어지는 경우에는 매장에 확인해 주세요.",
+          "pt": "O horário de fechamento no dia seguinte refere-se ao dia posterior ao início do expediente. Se o expediente do dia anterior se estender até um dia de fechamento habitual, confirme com o pub.",
+          "fr": "Une heure de fermeture indiquée pour le lendemain correspond au jour suivant le début du service. Si le service de la veille se prolonge sur un jour de fermeture habituel, veuillez vous renseigner auprès du pub.",
+          "de": "Eine Schließzeit am Folgetag bezieht sich auf den Tag nach dem jeweiligen Öffnungstag. Falls die Öffnungszeit des Vortags in einen regulären Ruhetag hineinreicht, erkundigen Sie sich bitte beim Pub."
+        }
+      },
+      "ui-76": {
+        "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+        "kind": "text",
+        "translations": {
+          "en": "Some pub information could not be loaded. Please contact the pub for any missing details.",
+          "zh-Hans": "部分酒吧信息未能加载。未显示的信息请向酒吧确认。",
+          "ko": "일부 매장 정보를 불러오지 못했습니다. 표시되지 않는 정보는 매장에 문의해 주세요.",
+          "pt": "Não foi possível carregar algumas informações do pub. Consulte o estabelecimento sobre os detalhes que não aparecem.",
+          "fr": "Certaines informations du pub n’ont pas pu être chargées. Veuillez vous renseigner auprès du pub pour les informations manquantes.",
+          "de": "Einige Informationen zum Pub konnten nicht geladen werden. Bitte erkundigen Sie sich beim Pub nach den fehlenden Angaben."
+        }
+      },
+      "ui-77": {
+        "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+        "kind": "text",
+        "translations": {
+          "en": "Pub information could not be loaded. Please reload the page or contact the pub.",
+          "zh-Hans": "未能加载酒吧信息。请重新加载页面或向酒吧确认。",
+          "ko": "매장 정보를 불러오지 못했습니다. 페이지를 새로고침하거나 매장에 문의해 주세요.",
+          "pt": "Não foi possível carregar as informações do pub. Recarregue a página ou entre em contato com o estabelecimento.",
+          "fr": "Les informations du pub n’ont pas pu être chargées. Veuillez recharger la page ou contacter le pub.",
+          "de": "Die Informationen zum Pub konnten nicht geladen werden. Bitte laden Sie die Seite neu oder wenden Sie sich an den Pub."
+        }
+      },
+      "ui-78": {
+        "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+        "kind": "text",
+        "translations": {
+          "en": "JavaScript is required to display pub information. Please enable it and reload the page.",
+          "zh-Hans": "显示酒吧信息需要 JavaScript。请启用后重新加载页面。",
+          "ko": "매장 정보를 표시하려면 JavaScript가 필요합니다. 활성화한 후 페이지를 새로고침해 주세요.",
+          "pt": "É necessário ativar o JavaScript para exibir as informações do pub. Ative-o e recarregue a página.",
+          "fr": "JavaScript est nécessaire pour afficher les informations du pub. Activez-le, puis rechargez la page.",
+          "de": "JavaScript ist erforderlich, um Informationen zum Pub anzuzeigen. Bitte aktivieren Sie es und laden Sie die Seite neu."
+        }
+      },
+      "ui-79": {
+        "source": "所在地は店舗にご確認ください",
+        "kind": "text",
+        "translations": {
+          "en": "Please contact the pub for its address.",
+          "zh-Hans": "地址请向酒吧确认。",
+          "ko": "주소는 매장에 문의해 주세요.",
+          "pt": "Consulte o pub para confirmar o endereço.",
+          "fr": "Veuillez contacter le pub pour connaître son adresse.",
+          "de": "Bitte erkundigen Sie sich beim Pub nach der Adresse."
+        }
+      },
+      "ui-80": {
+        "source": "店舗にご確認ください",
+        "kind": "text",
+        "translations": {
+          "en": "Please contact the pub.",
+          "zh-Hans": "请向酒吧确认。",
+          "ko": "매장에 문의해 주세요.",
+          "pt": "Consulte o pub.",
+          "fr": "Veuillez vous renseigner auprès du pub.",
+          "de": "Bitte erkundigen Sie sich beim Pub."
+        }
+      },
+      "ui-81": {
+        "source": "イベント詳細",
+        "kind": "text",
+        "translations": {
+          "en": "Event details",
+          "zh-Hans": "活动详情",
+          "ko": "이벤트 상세 정보",
+          "pt": "Detalhes do evento",
+          "fr": "Détails de l’événement",
+          "de": "Veranstaltungsdetails"
+        }
+      },
+      "ui-82": {
+        "source": "店舗確認後に掲載",
+        "kind": "text",
+        "translations": {
+          "en": "To be listed after confirmation by the pub",
+          "zh-Hans": "经店方确认后公布",
+          "ko": "매장 확인 후 게시 예정",
+          "pt": "A publicar após confirmação pelo pub",
+          "fr": "À publier après confirmation par le pub",
+          "de": "Veröffentlichung nach Bestätigung durch den Pub"
+        }
+      },
+      "ui-83": {
+        "source": "アイリッシュパブ",
+        "kind": "text",
+        "translations": {
+          "en": "Irish pub",
+          "zh-Hans": "爱尔兰酒吧",
+          "ko": "아이리시 펍",
+          "pt": "Pub irlandês",
+          "fr": "Pub irlandais",
+          "de": "Irish Pub"
+        }
+      },
+      "ui-84": {
+        "source": "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+        "kind": "text",
+        "translations": {
+          "en": "Some content is displayed in Japanese because translations are not available.",
+          "zh-Hans": "部分内容暂无译文，因此以日文显示。",
+          "ko": "일부 내용은 번역을 이용할 수 없어 일본어로 표시됩니다.",
+          "pt": "Alguns conteúdos são exibidos em japonês porque as traduções não estão disponíveis.",
+          "fr": "Certains contenus sont affichés en japonais, car les traductions ne sont pas disponibles.",
+          "de": "Einige Inhalte werden auf Japanisch angezeigt, da keine Übersetzungen verfügbar sind."
+        }
+      },
+      "ui-85": {
+        "source": "THE CURRAGH | 非公開開発・店舗確認用",
+        "kind": "text",
+        "translations": {
+          "en": "THE CURRAGH | Private development · owner review",
+          "zh-Hans": "THE CURRAGH | 非公开开发版 · 店方审核用",
+          "ko": "THE CURRAGH | 비공개 개발판 · 매장 확인용",
+          "pt": "THE CURRAGH | Desenvolvimento privado · revisão do proprietário",
+          "fr": "THE CURRAGH | Développement privé · validation par le propriétaire",
+          "de": "THE CURRAGH | Private Entwicklung · Prüfung durch den Inhaber"
+        }
+      },
+      "ui-86": {
+        "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+        "kind": "text",
+        "translations": {
+          "en": "Private development version of THE CURRAGH. For owner review before publication.",
+          "zh-Hans": "THE CURRAGH 的非公开开发版，供店方在发布前审核。",
+          "ko": "THE CURRAGH의 비공개 개발판입니다. 공개 전 매장 확인용입니다.",
+          "pt": "Versão privada de desenvolvimento do THE CURRAGH, para revisão do proprietário antes da publicação.",
+          "fr": "Version privée de développement du THE CURRAGH, destinée à la validation par le propriétaire avant publication.",
+          "de": "Private Entwicklungsversion von THE CURRAGH zur Prüfung durch den Inhaber vor der Veröffentlichung."
+        }
+      }
+    }
+  },
+  "reviewGates": [
+    {
+      "id": "G01",
+      "status": "HOLD",
+      "reason": "Native-language and owner review for 142 revisions and 66 new entries; existing 248 entries also not approved."
+    },
+    {
+      "id": "G02",
+      "status": "HOLD",
+      "reason": "Verify consistency of German Karte/Speisekarte and Portuguese Menu/Cardápio in context; avoid unreviewed global replace."
+    },
+    {
+      "id": "G03",
+      "status": "HOLD",
+      "reason": "Korean cider alcohol classification and Japanese 2F visitor wording require store fact check; historical/price/hours claims unverified."
+    },
+    {
+      "id": "G04",
+      "status": "HOLD",
+      "reason": "Complete full canonical Chromium rendering, network and timeout cases, real accessibility tree, asset manifest integration and independent QA."
+    },
+    {
+      "id": "G05",
+      "status": "HOLD",
+      "reason": "Dynamic owner data and actual live approval state not retrieved; repository empty snapshot is not proof of live D1 state."
+    }
+  ],
+  "decisions": [
+    "No additional linguistic rewrite in this assembly; retain reviewed proposals byte-for-byte.",
+    "Candidate nested in QA evidence, not data/ui-preview.json and not automatically loaded by runtime.",
+    "No actual approval rows written; synthetic catalogs only evaluated in memory.",
+    "Alternative Japanese brand copy remains separate, requires source approval then retranslation."
+  ],
+  "limitations": [
+    "Connector JS structural and exact compiler tests, not independent linguistic review or actual browser run. Previous DNS/asset-transfer blocker remains unverified in this turn; no assertion that it is still occurring.",
+    "The 456 rows count fixed UI candidates only, not complete multilingual website coverage.",
+    "No main merge, runtime replacement, publication, permission changes or extra billing."
+  ],
+  "next": "R109-F14: targeted cross-language consistency and semantic review of 208 changed/new rows, verify store-dependent facts as approval blockers, preserve candidate diff without auto-approval. Full canonical browser/manifest QA remains separate HOLD."
+}

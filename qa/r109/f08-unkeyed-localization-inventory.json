@@ -1,0 +1,746 @@
+{
+  "version": "R109-F08",
+  "date": "2026-12-14",
+  "parent": "574ec32934fe34f16efdb3372dc672b415334d33",
+  "scope": "Visitor QA embedded HTML/JS static source inspection outside F04 65-key candidate set; explicit non-exhaustive issue inventory, not live/browser QA",
+  "source": {
+    "inventoryBlob": "c7fefc9d2827c2ed7b6260005d245226c012b7b0",
+    "candidateBlob": "8f292efacd1be7a5ef216ce13ac4462a3635f951",
+    "f07Blob": "24b134b5cfd8734b7ddcedb8562cddb498923c79",
+    "workerBlob": "bf98e5860b37367d6f235acacc5bebf8759f4cc8",
+    "sourceRef": "c2b78899f3baf0ad1dd830e37afa1c4564071603",
+    "htmlAsset": "/__r107_static/5664e30bfd5138a849040c2cad97b2e172f8652ef326e8b8479816b0057faaeb/index.html",
+    "jsAsset": "/__r107_static/a43261222e9dec4fd0e8f2bc86100af866bd901d0e21ea4da1c9f6a953843042/content.js",
+    "assetHashStatus": "Path pins and worker blob identity checked; individual SHA256 not recomputed in this run; F03 recorded byte hash evidence."
+  },
+  "counts": {
+    "issues": 12,
+    "byPriority": {
+      "P0": 7,
+      "P1": 3,
+      "P2": 2
+    },
+    "proposedSourceStrings": 6,
+    "proposedRows": 36,
+    "existingLocaleGroups": 5,
+    "decorativeLabels": 18,
+    "approved": 0
+  },
+  "checks": {
+    "sourcePins": true,
+    "previous390": true,
+    "uniqueItems": true,
+    "evidence": true,
+    "proposalCoverage": true,
+    "plainText": true,
+    "noApproval": true,
+    "existingKeyExcluded": true
+  },
+  "items": [
+    {
+      "id": "F08-01",
+      "priority": "P0",
+      "category": "status",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "state": "Japanese-only status",
+      "evidence": [
+        {
+          "asset": "index.html",
+          "line": 29,
+          "needle": "id=\"content-partial\""
+        },
+        {
+          "asset": "content.js",
+          "line": 14,
+          "needle": "function setContentStatus(status)"
+        },
+        {
+          "asset": "content.js",
+          "line": 222,
+          "needle": "function renderLanguage(lang)"
+        }
+      ],
+      "action": "Locale-aware status text and matching lang; preserve visibility and role=status. Do not reveal technical errors."
+    },
+    {
+      "id": "F08-02",
+      "priority": "P0",
+      "category": "status",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "state": "Japanese-only status",
+      "evidence": [
+        {
+          "asset": "index.html",
+          "line": 29,
+          "needle": "id=\"content-failure\""
+        },
+        {
+          "asset": "content.js",
+          "line": 343,
+          "needle": "function clearFailedContent()"
+        }
+      ],
+      "action": "Locale-aware failure text; preserve clearing of stale data and map link."
+    },
+    {
+      "id": "F08-03",
+      "priority": "P0",
+      "category": "status",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "state": "Japanese-only noscript",
+      "evidence": [
+        {
+          "asset": "index.html",
+          "line": 29,
+          "needle": "class=\"content-noscript\""
+        }
+      ],
+      "action": "Provide static multilingual noscript guidance; cannot depend on JS or localStorage when disabled. Decide compact layout before implementation."
+    },
+    {
+      "id": "F08-04",
+      "priority": "P0",
+      "category": "fallback",
+      "source": "所在地は店舗にご確認ください",
+      "state": "dynamic dictionary-dependent fallback; embedded English does not ensure translated rendering",
+      "evidence": [
+        {
+          "asset": "index.html",
+          "line": 29,
+          "needle": "data-field=\"address\""
+        },
+        {
+          "asset": "content.js",
+          "line": 24,
+          "needle": "const fallback={ja:"
+        },
+        {
+          "asset": "content.js",
+          "line": 343,
+          "needle": "function clearFailedContent()"
+        },
+        {
+          "asset": "content.js",
+          "line": 232,
+          "needle": "const t=dynamic?"
+        }
+      ],
+      "action": "Use dedicated approved fallback label, preserve map hidden condition; do not treat as actual address."
+    },
+    {
+      "id": "F08-05",
+      "priority": "P0",
+      "category": "fallback",
+      "source": "店舗にご確認ください",
+      "state": "dynamic dictionary-dependent hours fallback",
+      "evidence": [
+        {
+          "asset": "index.html",
+          "line": 29,
+          "needle": "data-field=\"hours\""
+        },
+        {
+          "asset": "content.js",
+          "line": 53,
+          "needle": "function apply(d)"
+        },
+        {
+          "asset": "content.js",
+          "line": 343,
+          "needle": "function clearFailedContent()"
+        }
+      ],
+      "action": "Separate hours fallback from store source data; do not make empty/invalid hours appear confirmed."
+    },
+    {
+      "id": "F08-06",
+      "priority": "P1",
+      "category": "fallback",
+      "source": "店舗確認後に掲載",
+      "state": "initial HTML only; overwritten by normal or failure path",
+      "evidence": [
+        {
+          "asset": "index.html",
+          "line": 29,
+          "needle": "店舗確認後に掲載"
+        },
+        {
+          "asset": "content.js",
+          "line": 53,
+          "needle": "function apply(d)"
+        },
+        {
+          "asset": "content.js",
+          "line": 343,
+          "needle": "function clearFailedContent()"
+        }
+      ],
+      "action": "Review pre-JS/initial display consistency; distinguish pending listing from contact fallback."
+    },
+    {
+      "id": "F08-07",
+      "priority": "P1",
+      "category": "generated-action",
+      "source": "イベント詳細",
+      "state": "dynamic dictionary-dependent fixed link label",
+      "evidence": [
+        {
+          "asset": "content.js",
+          "line": 264,
+          "needle": "link(e.url,\"イベント詳細\")"
+        },
+        {
+          "asset": "content.js",
+          "line": 219,
+          "needle": "function dynamicTranslation("
+        }
+      ],
+      "action": "Dedicated UI label separate from event title/description; keep HTTPS and rel safeguards."
+    },
+    {
+      "id": "F08-08",
+      "priority": "P0",
+      "category": "accessibility",
+      "source": "言語 / Language",
+      "state": "visible-to-assistive-tech label remains bilingual; select aria-label changes",
+      "evidence": [
+        {
+          "asset": "index.html",
+          "line": 29,
+          "needle": "<label class=\"sr-only\" for=\"language\">"
+        },
+        {
+          "asset": "content.js",
+          "line": 244,
+          "needle": "const labels=uiLabels[lang]"
+        }
+      ],
+      "action": "Synchronize associated label, aria-label, current locale and accessible name; test keyboard and accessibility tree."
+    },
+    {
+      "id": "F08-09",
+      "priority": "P1",
+      "category": "accessibility",
+      "source": "Irish pub",
+      "state": "fixed English aside accessible label",
+      "evidence": [
+        {
+          "asset": "index.html",
+          "line": 29,
+          "needle": "aria-label=\"Irish pub\""
+        },
+        {
+          "asset": "content.js",
+          "line": 244,
+          "needle": "const labels=uiLabels[lang]"
+        }
+      ],
+      "action": "Localize aside label or keep brand with explicit lang after accessible name review."
+    },
+    {
+      "id": "F08-10",
+      "priority": "P0",
+      "category": "translation-status",
+      "source": "Some recently updated content is shown in Japanese until translations are available.",
+      "state": "existing six foreign-language strings; Japanese empty by design; wording may be inaccurate for unapproved static UI",
+      "evidence": [
+        {
+          "asset": "content.js",
+          "line": 200,
+          "needle": "const missingNotes="
+        },
+        {
+          "asset": "content.js",
+          "line": 243,
+          "needle": "note.hidden=!incomplete"
+        }
+      ],
+      "action": "Review wording for all untranslated/unapproved sources, not only recently updated content; retain fallback indicator."
+    },
+    {
+      "id": "F08-11",
+      "priority": "P2",
+      "category": "document-metadata",
+      "source": "THE CURRAGH | 非公開開発・店舗確認用",
+      "state": "Japanese browser title",
+      "evidence": [
+        {
+          "asset": "index.html",
+          "line": 3,
+          "needle": "<title>THE CURRAGH |"
+        }
+      ],
+      "action": "Locale-aware QA title candidate; never drop private-development identification."
+    },
+    {
+      "id": "F08-12",
+      "priority": "P2",
+      "category": "document-metadata",
+      "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+      "state": "Japanese meta description",
+      "evidence": [
+        {
+          "asset": "index.html",
+          "line": 3,
+          "needle": "name=\"description\""
+        },
+        {
+          "asset": "index.html",
+          "line": 3,
+          "needle": "noindex,nofollow,noarchive"
+        }
+      ],
+      "action": "QA metadata only; no SEO/publication or robots changes."
+    }
+  ],
+  "existingLocaleGroups": [
+    {
+      "name": "STRUCT_LOCALES",
+      "fields": [
+        "days",
+        "range",
+        "next",
+        "age",
+        "smoke",
+        "listed",
+        "seats",
+        "tax"
+      ],
+      "role": "Existing structured display: weekday, next-day marker, age/smoking, seats and tax. No facts inferred; `yen` JA helper not counted as shared field.",
+      "needle": "const STRUCT_LOCALES=",
+      "evidence": {
+        "asset": "content.js",
+        "line": 55,
+        "needle": "const STRUCT_LOCALES="
+      },
+      "locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "ko",
+        "pt",
+        "fr",
+        "de"
+      ]
+    },
+    {
+      "name": "scheduleLabels",
+      "fields": [
+        "heading",
+        "closed",
+        "special",
+        "priority",
+        "unknown",
+        "time"
+      ],
+      "role": "Existing special hours and timezone labels.",
+      "needle": "const scheduleLabels=",
+      "evidence": {
+        "asset": "content.js",
+        "line": 112,
+        "needle": "const scheduleLabels="
+      },
+      "locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "ko",
+        "pt",
+        "fr",
+        "de"
+      ]
+    },
+    {
+      "name": "missingNotes",
+      "fields": [
+        "fallbackNote"
+      ],
+      "role": "Existing six-language note, empty Japanese intentional. Included as F08-10 review.",
+      "needle": "const missingNotes=",
+      "evidence": {
+        "asset": "content.js",
+        "line": 200,
+        "needle": "const missingNotes="
+      },
+      "locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "ko",
+        "pt",
+        "fr",
+        "de"
+      ]
+    },
+    {
+      "name": "uiLabels",
+      "fields": [
+        "navigation",
+        "languageSelector",
+        "photoSlots"
+      ],
+      "role": "Existing locale-aware aria labels; separate from associated HTML label and aside.",
+      "needle": "const uiLabels=",
+      "evidence": {
+        "asset": "content.js",
+        "line": 202,
+        "needle": "const uiLabels="
+      },
+      "locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "ko",
+        "pt",
+        "fr",
+        "de"
+      ]
+    },
+    {
+      "name": "LOCALE_MAP",
+      "fields": [
+        "locale"
+      ],
+      "role": "Existing locale identifiers; not translations.",
+      "needle": "const LOCALE_MAP=",
+      "evidence": {
+        "asset": "content.js",
+        "line": 65,
+        "needle": "const LOCALE_MAP="
+      },
+      "locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "ko",
+        "pt",
+        "fr",
+        "de"
+      ]
+    }
+  ],
+  "decorative": {
+    "state": "English visual/brand treatment, not automatically counted as defect; owner decision and screen-reader language check",
+    "labels": [
+      "IRISH HOSPITALITY / SAKAE",
+      "NAGOYA · SAKAE",
+      "Est. 2013",
+      "OPENING HOURS UPDATE",
+      "NEWS",
+      "OUR STORY",
+      "THE PUB EXPERIENCE",
+      "DRINK",
+      "PUB",
+      "SPORTS",
+      "FOOD & DRINK",
+      "THE SPACE",
+      "WHAT’S ON",
+      "LINKS",
+      "VISIT US",
+      "LOCATION",
+      "IRISH PUB · NAGOYA",
+      "IRISH"
+    ],
+    "brand": "THE CURRAGH",
+    "nativeLanguageOptions": [
+      "日本語",
+      "English",
+      "简体中文",
+      "한국어",
+      "Português",
+      "Français",
+      "Deutsch"
+    ],
+    "neutralSymbols": [
+      "—",
+      "↗",
+      "→"
+    ]
+  },
+  "proposals": [
+    {
+      "id": "F08-01",
+      "language": "en",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "proposed": "Some pub information could not be loaded. Please contact the pub for any missing details.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-01",
+      "language": "zh-Hans",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "proposed": "部分酒吧信息未能加载。未显示的信息请向酒吧确认。",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-01",
+      "language": "ko",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "proposed": "일부 매장 정보를 불러오지 못했습니다. 표시되지 않는 정보는 매장에 문의해 주세요.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-01",
+      "language": "pt",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "proposed": "Não foi possível carregar algumas informações do pub. Consulte o estabelecimento sobre os detalhes que não aparecem.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-01",
+      "language": "fr",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "proposed": "Certaines informations du pub n’ont pas pu être chargées. Veuillez vous renseigner auprès du pub pour les informations manquantes.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-01",
+      "language": "de",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "proposed": "Einige Informationen zum Pub konnten nicht geladen werden. Bitte erkundigen Sie sich beim Pub nach den fehlenden Angaben.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-02",
+      "language": "en",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "proposed": "Pub information could not be loaded. Please reload the page or contact the pub.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-02",
+      "language": "zh-Hans",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "proposed": "未能加载酒吧信息。请重新加载页面或向酒吧确认。",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-02",
+      "language": "ko",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "proposed": "매장 정보를 불러오지 못했습니다. 페이지를 새로고침하거나 매장에 문의해 주세요.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-02",
+      "language": "pt",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "proposed": "Não foi possível carregar as informações do pub. Recarregue a página ou entre em contato com o estabelecimento.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-02",
+      "language": "fr",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "proposed": "Les informations du pub n’ont pas pu être chargées. Veuillez recharger la page ou contacter le pub.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-02",
+      "language": "de",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "proposed": "Die Informationen zum Pub konnten nicht geladen werden. Bitte laden Sie die Seite neu oder wenden Sie sich an den Pub.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-03",
+      "language": "en",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "proposed": "JavaScript is required to display pub information. Please enable it and reload the page.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-03",
+      "language": "zh-Hans",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "proposed": "显示酒吧信息需要 JavaScript。请启用后重新加载页面。",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-03",
+      "language": "ko",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "proposed": "매장 정보를 표시하려면 JavaScript가 필요합니다. 활성화한 후 페이지를 새로고침해 주세요.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-03",
+      "language": "pt",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "proposed": "É necessário ativar o JavaScript para exibir as informações do pub. Ative-o e recarregue a página.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-03",
+      "language": "fr",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "proposed": "JavaScript est nécessaire pour afficher les informations du pub. Activez-le, puis rechargez la page.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-03",
+      "language": "de",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "proposed": "JavaScript ist erforderlich, um Informationen zum Pub anzuzeigen. Bitte aktivieren Sie es und laden Sie die Seite neu.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-04",
+      "language": "en",
+      "source": "所在地は店舗にご確認ください",
+      "proposed": "Please contact the pub for its address.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-04",
+      "language": "zh-Hans",
+      "source": "所在地は店舗にご確認ください",
+      "proposed": "地址请向酒吧确认。",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-04",
+      "language": "ko",
+      "source": "所在地は店舗にご確認ください",
+      "proposed": "주소는 매장에 문의해 주세요.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-04",
+      "language": "pt",
+      "source": "所在地は店舗にご確認ください",
+      "proposed": "Consulte o pub para confirmar o endereço.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-04",
+      "language": "fr",
+      "source": "所在地は店舗にご確認ください",
+      "proposed": "Veuillez contacter le pub pour connaître son adresse.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-04",
+      "language": "de",
+      "source": "所在地は店舗にご確認ください",
+      "proposed": "Bitte erkundigen Sie sich beim Pub nach der Adresse.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-05",
+      "language": "en",
+      "source": "店舗にご確認ください",
+      "proposed": "Please contact the pub.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-05",
+      "language": "zh-Hans",
+      "source": "店舗にご確認ください",
+      "proposed": "请向酒吧确认。",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-05",
+      "language": "ko",
+      "source": "店舗にご確認ください",
+      "proposed": "매장에 문의해 주세요.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-05",
+      "language": "pt",
+      "source": "店舗にご確認ください",
+      "proposed": "Consulte o pub.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-05",
+      "language": "fr",
+      "source": "店舗にご確認ください",
+      "proposed": "Veuillez vous renseigner auprès du pub.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-05",
+      "language": "de",
+      "source": "店舗にご確認ください",
+      "proposed": "Bitte erkundigen Sie sich beim Pub.",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-07",
+      "language": "en",
+      "source": "イベント詳細",
+      "proposed": "Event details",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-07",
+      "language": "zh-Hans",
+      "source": "イベント詳細",
+      "proposed": "活动详情",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-07",
+      "language": "ko",
+      "source": "イベント詳細",
+      "proposed": "이벤트 상세 정보",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-07",
+      "language": "pt",
+      "source": "イベント詳細",
+      "proposed": "Detalhes do evento",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-07",
+      "language": "fr",
+      "source": "イベント詳細",
+      "proposed": "Détails de l’événement",
+      "approval": "確認待ち"
+    },
+    {
+      "id": "F08-07",
+      "language": "de",
+      "source": "イベント詳細",
+      "proposed": "Veranstaltungsdetails",
+      "approval": "確認待ち"
+    }
+  ],
+  "excluded": {
+    "existingKeyed": [
+      "menu-active",
+      "photo-error",
+      "ui-08 nested hero",
+      "ui-75 overnight note"
+    ],
+    "dynamicOwnerContent": [
+      "address",
+      "hours",
+      "holiday",
+      "notice",
+      "station",
+      "seating",
+      "payment",
+      "admission",
+      "groups",
+      "menu names",
+      "event title/schedule/description",
+      "external link title/description",
+      "photo alt"
+    ],
+    "photoCredit": "Preserve attribution; do not machine translate names or license text without review.",
+    "technicalWarnings": "console diagnostics/validation codes are not direct visitor-facing UI; do not expose them.",
+    "structuredFormatting": "Date/JPY/range and source provenance are not missing translation strings."
+  },
+  "limitations": [
+    "Static source inspection, not full AST/DOM coverage or live D1/browser verification. Dynamic source count unknown. Existing locale group presence does not certify correctness.",
+    "No native-language reviewer, layout, accessibility tree, no-JS browser, or actual HTTP failure execution.",
+    "Six proposed strings are AI review drafts only; no new approval schema or locale keys committed to runtime. English decoration retention and P0/P1/P2 priorities are review proposals."
+  ],
+  "next": "R109-F09: construct isolated candidate patch for status/fallback/action localization; test seven locale switches, failure/partial paths, no-JS behavior, language attributes/accessibility, stale map denial, and original approval gates. Confirm new fixed UI labels remain owner-review candidates; do not activate, publish, or alter production."
+}

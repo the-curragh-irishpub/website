@@ -1,0 +1,79 @@
+{
+  "version": "R106",
+  "date": "2026-12-14",
+  "parent": "2e651c87aa0c949330bf9de82f98d0433a77f3d1",
+  "sourceCommit": "c234b14679195babfeadac9aceb3191b65c8c44e",
+  "sourceBlobs": {
+    "init-r106.cjs": "278c9ce29c718069c671e91398f69c93bff1b4e5",
+    "test-r106-init.cjs": "0c31f66adccc4a5f968f98efb454b08d81c7403a",
+    "test-r106-budget.mjs": "5b202fd5df85545497286b3cf280871e948f2d78",
+    "media-budget-r106.py": "29701a60203d2730a36fa33a7ffd9664606b41c8",
+    "test-r106-canonical.py": "cc48b6ec04a6114222b8a13b6318ac82a3c1730e",
+    "fixture-r106-canonical.json": "e485c4d494fc04cb3d6c32296a905f57b864ce55"
+  },
+  "preflight": {
+    "workers": 3,
+    "d1": 1,
+    "d1Bytes": 45056,
+    "accessApps": 2,
+    "r106Exists": false,
+    "subscriptionRead": "HTTP403; actual plan and quotas not verified",
+    "mode": "read-only",
+    "githubActions": "permission and billing reads unavailable, no runs triggered"
+  },
+  "qa": {
+    "initialization": {
+      "pass": 12,
+      "total": 12,
+      "steps": 27,
+      "queries": 31,
+      "reportSHA256": "3370543d3f91f01093c73b99457148046f39a95cbbab7c479b2aa678dc05166a",
+      "planSHA256": "5c11a8cff7dcc1ca949ce6351ad0a87c4688ffba0d357d79ffb0189e68aec0f7",
+      "scope": "Actual local SQLite batch simulation, new synthetic legacy seed and ten documents; rejects nonempty target, pinned hash mismatch and nonsynthetic mode; fault rollback verified. No R96 data or D1 invocation."
+    },
+    "budget": {
+      "regressionPass": 26,
+      "regressionTotal": 26,
+      "routes": 9,
+      "samplesEach": 20,
+      "maxD1ShapedQueries": 4,
+      "prepareMedianLocalCPUms": 4.137,
+      "prepareP95LocalCPUms": 12.294,
+      "prepareMaxLocalCPUms": 18.018,
+      "reportSHA256": "c727b2ccbb3c2c051dabd7db9ef0766499a6630dba68bdcd18ccb7af208e7220",
+      "scope": "Node process CPU and local SQLite synthetic adapter, not Worker CPU or actual D1 metrics. Local result raises free CPU headroom concern, not direct comparison."
+    },
+    "media": {
+      "photosBytes": 337118,
+      "videosBytes": 13150736,
+      "r83HtmlBytes": 4543391,
+      "threeLargestPhotoBase64Bytes": 392104,
+      "releaseRowCap": 750000,
+      "reportSHA256": "b9b7dd54d0ee765992f1d1287bd715891e57d234e7a3b2bd42dc4ec607394951",
+      "decision": "Do not embed videos or full R83 HTML in D1 rows. Future separately pinned static assets; no media approval or actual serving."
+    },
+    "canonical": {
+      "fixtureBytes": 146259,
+      "htmlBlob": "2d338ebfebf2e67e2513a5d15383217853fb1d4a",
+      "rendererBlob": "1e70770650606d9cebbd45d3513155fa9f578549",
+      "uiCandidateBlob": "8f292efacd1be7a5ef216ce13ac4462a3635f951",
+      "uiApprovalBlob": "189020e18bc9acace96439ae7cb707449522be03",
+      "staticChecks": "JS syntax PASS; 25 unique IDs, 13 literal references all present, no duplicate; 390 static UI review rows, 0 approvals and 0 issues; no approved photos in repo.",
+      "browser": "NOT RUN. Exact canonical source fixture registered in repo, connector does not expose file transfer to local browser; harness prepared, Python syntax checked only. Local package omits fixture, use authorized checkout. No GitHub Actions execution; free quota not verified."
+    }
+  },
+  "package": {
+    "name": "CURRAGH-R106-preflight.zip",
+    "bytes": 250226,
+    "sha256": "c5904fd1be796e4c4164ac990d211aad610e71dd8f772d08caa00848240cbb03",
+    "manifestEntries": 11,
+    "manifestSHA256": "179104b0f21c887d1273870d7626c4e61f1e964f5a3e9378b13be81145c6e590",
+    "library": "libfile_d6ff03accb40819180963ff9bbdedb6e",
+    "file": "file_000000009fa08206ae90b1a87666d3be",
+    "restore": "Library materialized, cmp SHA exact, original CRC and manifest verified"
+  },
+  "limitations": [
+    "No actual canonical DOM/browser, actual Worker CPU or D1 runtime, real Muse, production import or publication. R104 legacy anomaly acknowledgment pending. Free plan read blocked, no cloud writes or permissions expansion. No changes to existing R96/main/billing."
+  ],
+  "next": "R107: separate large immutable assets from D1 dynamic payload and reduce preview generation CPU, canonical DOM harness execution from authorized checkout; then explicit verified-free isolated live QA approval. No actual R96 migration or new entitlement until separate authorization."
+}

@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),{DatabaseSync}=require('node:sqlite');
+const {initPlan,initialize}=require('./init-r106.cjs'),{store}=require('./store-r101.cjs');
+const documents=JSON.parse(fs.readFileSync('fixture-docs-r105.json')),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+const input={documents,expectedHashes:Object.fromEntries(Object.entries(documents).map(([k,v])=>[k,sha(v)])),mode:'synthetic-isolated-qa'};
+const db=new DatabaseSync(':memory:');db.exec('PRAGMA foreign_keys=ON');let count=0,inject=false;
+const adapter={prepare(sql){assert(!/^\s*(BEGIN|COMMIT|ROLLBACK|PRAGMA)\b/i.test(sql));return {bind(...args){return {sql,args,first:async()=>{count++;return db.prepare(sql).get(...args)||null},all:async()=>{count++;return {results:db.prepare(sql).all(...args)}},run:async()=>{count++;return {meta:{changes:Number(db.prepare(sql).run(...args).changes)}}}}}}},async batch(steps){count+=steps.length;db.exec('BEGIN IMMEDIATE');try{let a=[];for(const [i,s] of steps.entries()){if(inject&&i===10)throw Error('Injected batch fault');db.prepare(s.sql).run(...s.args);a.push({success:true});}db.exec('COMMIT');return a;}catch(e){db.exec('ROLLBACK');throw e;}}};
+const out=[];async function ck(name,fn){try{await fn();out.push({name,pass:true});}catch(e){out.push({name,pass:false,error:String(e)});fs.writeFileSync('qa-r106-init-failure.json',JSON.stringify(out,null,2));throw e;}}
+(async()=>{let p,done;
+ await ck('deterministic exact plan',()=>{p=initPlan(input);assert.deepEqual(p,initPlan(input));assert.equal(p.receipt.syntheticOnly,true);});
+ await ck('non synthetic mode blocked',()=>assert.throws(()=>initPlan({...input,mode:'production'})));
+ await ck('wrong expected hash blocked',()=>assert.throws(()=>initPlan({...input,expectedHashes:{...input.expectedHashes,'data/news.json':'0'.repeat(64)}})));
+ await ck('extra input rejected',()=>assert.throws(()=>initPlan({...input,documents:{...documents,'private.json':'{}'}})));
+ await ck('D1 SQL size and parameters',()=>{assert(p.steps.length+4<=50);assert(p.steps.every(s=>Buffer.byteLength(s.sql)<=100000&&s.params.length<=100));});
+ await ck('injected failure rolls back all DDL and data in local batch',async()=>{inject=true;await assert.rejects(initialize(adapter,input));inject=false;assert.equal(db.prepare("SELECT count(*) n FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").get().n,0);});
+ count=0;await ck('new isolated schema seeded and read back',async()=>{done=await initialize(adapter,input);assert.equal(done.receipt.seedRevision,p.receipt.seedRevision);assert.equal(count,p.steps.length+4);});const initQueries=count;
+ await ck('second initialize refused without mutation',async()=>{await assert.rejects(initialize(adapter,input),/not empty/);assert.equal(db.prepare('SELECT count(*) n FROM revisions').get().n,1);});
+ await ck('archive sealed against insert update delete',()=>{for(const sql of ["INSERT INTO legacy_revisions SELECT * FROM legacy_revisions","UPDATE legacy_revisions SET actor='x'","DELETE FROM legacy_revisions","INSERT INTO legacy_drafts SELECT 'x',revision,'x','owner','{}',request_hash,1,2 FROM legacy_revisions","DELETE FROM migration_receipt"])assert.throws(()=>db.exec(sql),/sealed archive|append only/);});
+ await ck('no current pending drafts or preview',()=>{assert.equal(db.prepare('SELECT count(*) n FROM drafts').get().n,0);assert.equal(db.prepare('SELECT count(*) n FROM qa_publications').get().n,0);});
+ await ck('existing store reads exact ten-doc seed',async()=>{const s=await store(adapter).read();assert.equal(s.revision,p.receipt.seedRevision);assert.equal(Object.keys(s.snapshot.sourceHashes).length,10);assert.deepEqual(s.snapshot.sourceHashes,input.expectedHashes);});
+ await ck('foreign key and database integrity',()=>{assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);});
+ fs.writeFileSync('qa-r106-init.json',JSON.stringify({pass:out.length,total:out.length,initQueries,steps:p.steps.length,scope:'Local SQLite simulated D1 batch only, synthetic data; no remote DB operations',checks:out},null,2)+'\n');fs.writeFileSync('init-plan-r106.json',JSON.stringify(p,null,2)+'\n');console.log('PASS',out.length,'steps',p.steps.length,'queries',initQueries);db.close();})().catch(e=>{console.error(e);process.exitCode=1;});

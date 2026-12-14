@@ -1,0 +1,58 @@
+{
+  "version": "R103",
+  "date": "2026-12-14",
+  "parent": "8ea31df37a743d1ae152883a949c18cf45bbd46c",
+  "sourceCommit": "1d3aad712070cd176647c5229ef68df1b1654adf",
+  "sourceBlobs": {
+    "tools/r99/release-r103.cjs": "cc1dbceb724f66caea71078a350996bee2a20f90",
+    "tools/r99/ui-approval.cjs": "6ff438b9069b498e78438e7a4744f5e8acfeaf01",
+    "tools/r99/r103-site/index.html": "2d338ebfebf2e67e2513a5d15383217853fb1d4a",
+    "tools/r99/r103-site/content.js": "d1427a345e01f08c30bdfb4a7c74f793a1329009",
+    "tools/r99/r103-site/data/ui-preview.json": "4daed1c97617fc5ed382015db453c1d57e5e4c46"
+  },
+  "design": "Local release ID binds committed DB revision and all output file SHA256 values; canonical HTML copied, content.js single photo URL anchor made release-relative. Static UI approved-only; image inventory exact/pinned and signature checked. Root 302/no-store, per-release ETag/private no-cache must-revalidate. In-memory CAS activation, staged/retired URLs return 410, default old routes retired without deleting stored files. Explicit retainPrevious for safe-update rehearsal only. Rollback explicit CAS; no authority to republish old hidden content.",
+  "actualSourceCheck": {
+    "renderer": "1e70770650606d9cebbd45d3513155fa9f578549",
+    "uiCandidate": "8f292efacd1be7a5ef216ce13ac4462a3635f951",
+    "uiApprovals": "189020e18bc9acace96439ae7cb707449522be03",
+    "sourceAnchorCount": 1,
+    "staticUIReviewed": 390,
+    "staticUIApproved": 0,
+    "issues": 0,
+    "scope": "Exact repo source and real UI compiler executed in connector JS environment; generated Git blobs read back; not canonical full DOM/browser rendering."
+  },
+  "qa": {
+    "http": {
+      "pass": 32,
+      "total": 32,
+      "scope": "Two actual synthetic committed R101 SQLite revisions; R102 projectSavedHead; Node loopback real HTTP; synthetic static HTML/JS fixture; in-memory release pointer",
+      "testSHA256": "434a32d449f9a8bcc1644edf72654440a543ee9889b0b7a2396b2de1350d07a3",
+      "reportSHA256": "c068bcd39a89e8b4ed60152b8f2269510160e537921175809217207dde96c18c"
+    },
+    "visual": {
+      "pass": 126,
+      "total": 126,
+      "scope": "R83 standalone visual preview verified SHA; synthetic R103 release JSON transferred into existing R83 render, old editor removed in transient fixture, seven locales at 390/1440 widths, two releases and calendar, Chromium set_content; no external requests; not canonical index/content.js nor native HTTP/cache",
+      "r83SHA256": "064a96091ccbc9a0fc2f77d58bd3771b980a215c9bd185f197f6bf0c0ec3c56b",
+      "testSHA256": "6867b35bf80f9b77d0310130545be5ddb84f6ea004d04a598cdd0d5743823502",
+      "reportSHA256": "7eaa23731ca3f5fd4dfb50c09e482e56b9986b54270194bf8c1d62ef478b5020"
+    },
+    "failure": "Initial test regex treated ui-preview.json as private review; test-only fix 31/31, then design hardening retirement and cache revalidation final 32/32. Prior failure and sources retained.",
+    "failureSHA256": "d0ead928b8fbb5326ae43219fde58849aa2b1b47b18c2810512bc4bb54acdbd5"
+  },
+  "package": {
+    "name": "CURRAGH-R103-release-delivery.zip",
+    "bytes": 240689,
+    "sha256": "35aa234f3c3e726ca7f6c66d56e44c43514d4d47b63d42d0e8a0fb81a40d19bf",
+    "manifestEntries": 117,
+    "manifestSHA256": "3eefc600ca3e85cc3f466e98bda0a703cafb8a3279b6bec3368cc8bb8d72a19f",
+    "library": "libfile_97d4cb97f94c81919b95bb91e0ec5200",
+    "file": "file_000000002a40820689f35d83087cc152",
+    "restore": "materialize and cmp byte-identical SHA; CRC and manifest verified"
+  },
+  "limitations": [
+    "Full canonical DOM/browser-native HTTP and cache not tested; R83 comparison only. Old downloaded bytes cannot be recalled, retired pages can need refresh; production must revalidate authoritative head inside durable atomic publish transaction and implement auth, refresh guidance and visibility-safe rollback.",
+    "No real Cloudflare/R96/Muse operations, migration to 10 documents or legacy history UI. Static UI approvals 0; no new translation generation; no publication or master permission."
+  ],
+  "next": "R104: ten-document migration rehearsal and read-only legacy history UI, preserve original revisions/drafts; then durable pointer and canonical full browser integration, isolated D1/Worker authorization gate."
+}

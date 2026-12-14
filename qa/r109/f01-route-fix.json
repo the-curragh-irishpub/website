@@ -1,0 +1,69 @@
+{
+  "version": "R109-F01",
+  "date": "2026-12-14",
+  "parent": "c55257e462c12ac8af4c86d22bc1597f78c21aff",
+  "sourceCommit": "c2b78899f3baf0ad1dd830e37afa1c4564071603",
+  "source": {
+    "path": "tools/r99/worker-r109-f01-qa.mjs",
+    "blob": "bf98e5860b37367d6f235acacc5bebf8759f4cc8",
+    "bytes": 202787,
+    "sha256": "3e6825acab6c9fa5e829990f7d6735831c217112bf8d4d637529c9961765d362",
+    "change": "Replace path regex with existing PUBLIC exact inventory and explicit static paths. Old regex excluded content.json and data/i18n-public.json. Owner authentication, release identity, static manifest checks unchanged."
+  },
+  "qa": {
+    "liveReadOnly": {
+      "originalSourceSHA256": "c85c896c7ef520ce698bc0e1451e5981a62c2355dd553056ee36a7ddcb543979",
+      "reconstructedBaseSHA256": "7b71c69d476bcc80f679b6ea51fd31249b88de1017d444e269ee5e2b90c09ae5",
+      "pinMatch": true,
+      "staticAssets": "4/4 embedded byte hashes match",
+      "documents": "10/10 match exact receipt",
+      "archiveMatch": true
+    },
+    "local": {
+      "initialFailure": "content.json 404 instead of 200 in actual local request handler; retained before-fix test and failure",
+      "fixedPass": 22,
+      "total": 22,
+      "scope": "Verified R108 core reconstructed with exact R109 pin and exact R109 synthetic initialization plan; synthetic RSA and local SQLite adapter. Two locally available static assets (photo/UI); missing exact canonical HTML/JS deliberately fail closed. Not full R109 module runtime, native browser, Access or Cloudflare CPU.",
+      "allTenDocumentsAtomicSave": true,
+      "publicJSON": 14,
+      "unapprovedPathsDenied": true,
+      "reportSHA256": "ec8d46629e576beb62d75d7763fcde0b85447f20256a97a6a6a8b4efa28c4f33",
+      "failureSHA256": "c007e8a868a8dec1369ae2895105f654a6171dabb6a79d5a803ec218be4362ff",
+      "testSHA256": "f65d4ec4129b24c58d81fea09817e8784d4e7653b43923ba50609cc707e46866"
+    }
+  },
+  "deployment": {
+    "worker": "the-curragh-r109-qa",
+    "previous": "66fcd6b0-b756-4703-a165-d64d8bd0d85c",
+    "version": "3ea0ba07-7101-41de-a732-42690688000f",
+    "id": "43c9f798-6bb3-4844-9d7a-bc49c02fa6d7",
+    "percentage": 100,
+    "bindingsUnchanged": true,
+    "compatibilityUnchanged": true,
+    "usageModelUnchanged": true,
+    "routeUnchanged": true,
+    "accessUnchanged": true,
+    "logpush": false,
+    "liveHead": "3dcbcb6c42a369f3c9419a9002170301889eec45082cd51e059aa2a7ad5e6d34",
+    "liveCounts": {
+      "revisions": 1,
+      "drafts": 0,
+      "publications": 0
+    },
+    "r96Head": "cfa3c6d2c76324bd05ca893143146b95024ada2ddf95759c21252781480dfb5d",
+    "r96Version": "f7011343-8a59-4deb-a296-ca57240e063a"
+  },
+  "package": {
+    "name": "CURRAGH-R109-F01-route-fix.zip",
+    "bytes": 16635,
+    "sha256": "a9b6104e885bd7dc89038b44e640aa44ebded95a26dc04183efc002aee8a6083",
+    "library": "libfile_5348e7ebcecc8191a1c602d5f1411513",
+    "file": "file_00000000fd188206a7678b53cad0fadc",
+    "restore": "byte-identical cmp and SHA verified, six manifest entries checked"
+  },
+  "limitations": [
+    "No connected browser extension context; real OTP, external HTTP, full canonical DOM, real saved/activated preview, Muse, native assets/video and CPU remain untested. Do not claim live PASS. Billing plan API remains unavailable; no paid settings changed.",
+    "No production, R96, permission, Access policy, D1 or main changes. Only isolated Worker code patch."
+  ],
+  "next": "Owner/Muse opens existing R109 QA URL in incognito, confirms OTP gate and internal asset denial, confirms initial revision 3dcbcb6c42a3, prepares first preview without data changes, obtains owner approval before activation. Verify visitor view and seven language choices, then one synthetic edit and second preview, independent D1 readback. No credentials in chat."
+}

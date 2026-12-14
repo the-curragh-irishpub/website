@@ -1,0 +1,58 @@
+{
+  "version": "R101",
+  "date": "2026-12-14",
+  "parent": "a3c71eed416e9785547d2e275b989f46a38bc0b2",
+  "sourceCommit": "7013d422d87f2201a3019d62fc4f7f9f309647a1",
+  "referenceBlobs": {
+    "content.js": "1e70770650606d9cebbd45d3513155fa9f578549",
+    "content.json": "9298577fc1475e9aeca8e8b93931034d924e6acf",
+    "data/store-fields.json": "404974f7cd249835a6edae1142237f872ac830e5",
+    "data/special-hours.json": "2feb21015d1cf419bfcead749b36612d224fac02",
+    "data/news.json": "77803d25d8f8f0b5173264f3612c5bf5f1633412",
+    "data/links.json": "79431ac42cf34580b73817824a0f18a3804af558"
+  },
+  "scope": "R99 6 documents + 4 existing document shapes, 10-document isolated candidate. Structured hours and holiday, special dates, Japanese notice, external links. Explicit raw/hidden modes retain dormant fields; no original-text edit. Existing translations and unknown fields preserved; translation validity/publication not assumed. ISO dates, 24h direct times, category panels.",
+  "sourceBlobs": {
+    "tools/r99/plan-r101.cjs": "80fbe1d3b25979b27f670bd4ea0f6b9a7d7d54df",
+    "tools/r99/build-r101.py": "86f50e9f5ced5b15b2f8d54a584aa4b8cf48dd19"
+  },
+  "generatedBlobs": {
+    "store-r101.cjs": "69a6b422f53825668ef6a53b2dfbca59da02c051",
+    "api-r101.cjs": "349d28fa64a08d0e96f956dad05531b563c45e2a",
+    "admin-r101.html": "49dfe0fcca1b636e7bc0e8ed84d83f023f6103b8",
+    "admin-r101.js": "52583de6a223d9deb49ec6d8e269f55b99aea367",
+    "admin-r101.css": "6c84fd29706fad686a1e7eb34cf77468f5efaf07"
+  },
+  "qa": {
+    "api": {
+      "pass": 40,
+      "total": 40,
+      "scope": "synthetic fixtures, actual Request/Response handler and RSA JWT, D1-shaped in-memory SQLite, direct planner tests",
+      "testSHA256": "c9ca42a37f80a46f8ed10d8f25a3d1af4010111baa46ae4d7c923ea5a879f15d",
+      "reportSHA256": "932bb1f858541884612df7ed5f05ffe2e8006f4e8bf2cf247a3516ab47f9181e"
+    },
+    "ui": {
+      "pass": 17,
+      "total": 17,
+      "scope": "Chromium UI with explicit fetch/sessionStorage doubles relaying real loopback HTTP and SQLite, 320/390/768/1440 widths. No native network or real Cloudflare.",
+      "testSHA256": "860399aada20b8da3b4c0ca02688d15b3bd2580b8da7ca9f9c7342d6f27ed869",
+      "reportSHA256": "f11317481061d4bffa1bda651f5050a5315d9a409c38b3dab46dcb000af2eb9b",
+      "screenshotSHA256": "97ffe97b7fc7a2838465836bb63d0a77c6b90379d9bb0b46f3011bf8341c0ad1"
+    },
+    "findings": "Initial screen showed AM/PM in browser locale; switched all time input to text HH:MM, improved category panels, reran 40+17 PASS, before and after screenshots retained. Prior R100 direct browser navigation block reused; no bypass attempts."
+  },
+  "package": {
+    "name": "CURRAGH-R101-store-management.zip",
+    "bytes": 129307,
+    "sha256": "dced96d7fa7cd906b12601937ddd5f565770db7713d9e6757dbc1d1d0c77a383",
+    "library": "libfile_6c3cc30f85e481919a770f540d5cee28",
+    "file": "file_000000009214820688a733786e951562",
+    "restore": "materialize cmp/sha/CRC exact, original manifest verified"
+  },
+  "limitations": [
+    "Regular weekdays denote opening days per current content.js; special-special collision checked, including midnight half-open. Interaction of ordinary overnight carryover with next-day special closure is not formally defined; do not infer store policy or publish until resolved.",
+    "Old notice translations are retained but not treated as current. Translation review, visibility-safe projection, public rendering, original-text editing, seating/payment/address/phone remain pending.",
+    "No migration from 6 to 10 documents, live D1 cutover or legacy history UI, native browser or real Muse test. All data synthetic; no live Cloudflare calls/writes or main merge/publication/rights/billing changes."
+  ],
+  "next": "R102: visibility-safe Japanese public projection and stale-translation suppression, compare existing content.js rendering, handle unresolved ordinary-vs-special overnight policy without silently choosing; extend store details separately, then migration/legacy read-only history and isolated live QA authorization."
+}

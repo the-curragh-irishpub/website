@@ -1,0 +1,2 @@
+'use strict';
+const fs=require('node:fs'),crypto=require('node:crypto');const b=fs.readFileSync('fixtures/qa-prefix.mp4'),n=1048576-b.length;if(n<8)throw Error('Invalid prefix');const box=Buffer.alloc(n);box.writeUInt32BE(n);box.write('free',4);const out=Buffer.concat([b,box]);if(crypto.createHash('sha256').update(out).digest('hex')!=="b37a085c4308a47faa34cca0e2135f0216e8e62ad48c615e8aa8abe719d5c30f")throw Error('Synthetic video hash mismatch');fs.writeFileSync('fixtures/qa.mp4',out,{flag:'wx'});

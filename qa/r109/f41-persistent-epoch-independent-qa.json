@@ -1,0 +1,127 @@
+{
+  "version": "R109-F41-PERSISTENT-EPOCH-INDEPENDENT-QA",
+  "date": "2026-12-15",
+  "parent": "bd437997ca084351775e12504d374f44aaf4e91d",
+  "decision": "PARTIAL PASS isolated; G04 and all publication gates HOLD",
+  "sources": [
+    {
+      "path": "qa/r109/f40-persistent-epoch-evidence.zip.b64",
+      "encodedBytes": 27533,
+      "encodedSHA256": "57baa499de78ed86e992da8fd5a1188d83fabef1c33e85d3348f55d7b4c782c9",
+      "decodedBytes": 20649,
+      "decodedSHA256": "75570bafc9f8a9386f593db5dafc70b3ccf90151f1d14015cab5bacbb8fefd1b"
+    },
+    {
+      "path": "qa/r109/f40-persistent-epoch-authority-receipt.json",
+      "bytes": 13476,
+      "sha256": "abf0d8dfe13f65be0b8eac38f85a9e2dacf9985cb35639db9060fec370fc34b5"
+    }
+  ],
+  "execution": {
+    "runtime": "Node v22.16.0 actual SQLite, Ed25519, child process crash",
+    "runnerBytes": 13429,
+    "runnerSHA256": "43ac259180e836ee815b71a911ef433bacb1259cf39e1f04f7fda7ee8c2ffeaf",
+    "reportBytes": 8274,
+    "reportSHA256": "ce4549f976f0300c05d1565bf90593047af73f8b84477e4c2386d31e87b3f029",
+    "reportMatchesF40Digest": true,
+    "cases": 8,
+    "passed": 8,
+    "checks": 41,
+    "checksPassed": 41,
+    "perCase": [
+      6,
+      8,
+      6,
+      5,
+      5,
+      6,
+      3,
+      2
+    ],
+    "transfer": "Full ZIP decoded and hashed in connector; original runner extracted from transferred first ZIP entry, exact runner digest verified. Initial partial deflate stream lacked final byte, recovered complete uncompressed runner via streaming decompressor and verified digest before running. Original conversation file materialisation unavailable. Other archive entries not individually verified."
+  },
+  "additional": {
+    "firstRun": {
+      "cases": 10,
+      "passed": 9,
+      "checks": 45,
+      "checksPassed": 44,
+      "failure": "External floor throws ROLLBACK_DENIED inside fetch; F40 maps it to BLOCKED. Expected status corrected, implementation unchanged."
+    },
+    "secondRun": {
+      "cases": 10,
+      "passed": 10,
+      "checks": 45,
+      "checksPassed": 45,
+      "reportBytes": 9115,
+      "reportSHA256": "ceaa27e793bea141678fe0a01c1a3e4d712ffd94883d32eee49191dd169dd568"
+    },
+    "newChecks": [
+      [
+        "independent external floor rejects dual restore",
+        "BLOCKED"
+      ],
+      [
+        "fresh source unavailable",
+        "BLOCKED"
+      ],
+      [
+        "withdrawal after final signed read can still return success",
+        "PASS (limitation reproduced)"
+      ],
+      [
+        "next request rejects",
+        "HOLD"
+      ]
+    ],
+    "reproduce": "Insert tests before const report={version: in exact runner, execute in new directory; floor is isolated in-memory observation, not persistent external authority.",
+    "injection": "test('F41_external_floor_model',(ck)=>{const s=setup();s.auth.issue(read(s.a),rec(2,true),1001);s.set(1001);const floor=read(s.a);const dir=path.join(path.dirname(s.a),'restore');fs.mkdirSync(dir);const a=path.join(dir,'a.sqlite'),v=path.join(dir,'v.sqlite');provision(a,rec(1),1000);provision(v,rec(1),1000);const restored=authority(a,privateKey);const gate=(n,t)=>{const e=restored.respond(n,t);const r=authenticate(e,n,t,publicKey);if(r.epoch<floor.epoch||r.epoch===floor.epoch&&sha(r)!==floor.digest)stop('ROLLBACK_DENIED');return e};ck('independent floor rejects dual restore',result(()=>verifier(v,publicKey,gate,()=>1001).deliver(bundle)),'BLOCKED');ck('fresh source unavailable',result(()=>verifier(v,publicKey,()=>{stop('BLOCKED')},()=>1001).deliver(bundle)),'BLOCKED');});\ntest('F41_final_read_race',(ck)=>{const s=setup();let n=0;const v=s.view((nonce,time)=>{const e=s.auth.respond(nonce,time);if(++n===2)s.auth.issue(read(s.a),rec(2,true),time);return e});ck('withdrawal after final signed read can still return success',result(()=>v.deliver(bundle)),'PASS');ck('next request rejects',result(()=>s.view().deliver(bundle)),'HOLD');});"
+  },
+  "minimumBoundary": [
+    "Prefer existing CMS and Worker/D1; owner edits and confirms facts only, no manual keys. Publish/withdraw distinct authorised operation.",
+    "Existing private GitHub can hold independent release epoch/digest/tombstone audit evidence, but current QA branch is writable and not a proven nonrollback authority. Runtime read credentials, permissions, authenticated freshness, branch protection and quota not verified. No new credentials or rights.",
+    "If independently current source cannot be proven within existing permissions, fail closed for affected publication; no stale fallback. Recovery requires comparison with independent evidence and authorised new generation. Merely pinning old commit or signing restored state is insufficient.",
+    "Avoid per-request GitHub API dependency if possible: use independent checkpoint at boot/recovery and bounded authenticated freshness during service only if revocation bound explicitly approved and tested; otherwise require fresh authoritative read. No claim of instant revocation after final read; define in-flight response boundary and cache policy.",
+    "Do not expand into redundant paid infrastructure or store-owner key operation; no adoption until actual authorisation, consistency, free quota and recovery test confirmed."
+  ],
+  "ledger": {
+    "version": 1,
+    "items": [],
+    "approved": 0,
+    "total": 456
+  },
+  "ownerAnswers": "O01–O08 unanswered carried forward",
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "notRun": [
+    "independent rerun of previous 103 checks in F41 (already F39 verified)",
+    "full ZIP manifest per-entry verification",
+    "actual external nonrollback authority and runtime access",
+    "live Worker/D1/HTTP/CDN integration",
+    "actual concurrent contention and revocation latency",
+    "free quota audit",
+    "owner verification",
+    "Notion sync"
+  ],
+  "next": "R109-F42-MINIMUM-INDEPENDENT-ANCHOR-FEASIBILITY: read-only existing-authority and free-quota audit; validate independent current epoch source and recovery/revocation boundary without provisioning or deployment."
+}

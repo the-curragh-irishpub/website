@@ -1,0 +1,265 @@
+{
+  "version": "R109-F55-R02-R22-INDEPENDENT-SIGNED-COMPOSITION-CLOSEOUT",
+  "date": "2026-12-15 JST",
+  "parent": "c91e0ec729c66f769525f8a78a9bc7200a2e7c5a",
+  "decision": "REVISE explicit fail-closed pin and result gates; independent fresh composition 66/66 and issuance 71/71; candidate only; actual integration/publication HOLD",
+  "archive": {
+    "path": "qa/r109/f55-r02-r21-signed-composition-evidence.zip.b64",
+    "encodedBytes": 68937,
+    "encodedSHA256": "f94298acd7cb1934b79c91c24096b4678309aa3c99c7af0f8a8f83f74cc74190",
+    "bytes": 51700,
+    "sha256": "aa22fc035517b2621a1a898547ecd5c5c6b8b71079690ae07872b6cecf8bfee2",
+    "entries": 21,
+    "manifestMatched": 20,
+    "crc": "PASS",
+    "exactPathSet": true,
+    "transfer": "Fixed HEAD receipt plus three existing Library text chunks, reassembled and decoded. Direct GitHub archive payload retrieval NOT_RUN."
+  },
+  "inputs": [
+    [
+      "R15-R02",
+      134447,
+      "ed8f723e19f7f14e714ba5e9902a35c77781fc28352db13a79097c2ba3dbe4c2",
+      28
+    ],
+    [
+      "R15",
+      147413,
+      "c7c29dc5791a903154fea8a1651d5441c8ad2df4af52dad1e86b441e29237e1e",
+      null
+    ],
+    [
+      "R19",
+      47073,
+      "9948f02d967637bb85eda91b3471af7ec99e38740adee50401ccf479f47f2f7e",
+      20
+    ],
+    [
+      "R06",
+      561242,
+      "10d24235a7c59aef1a78eba99f3e288e52c7ae537e605546dd2db0b3c0f8970a",
+      36
+    ],
+    [
+      "R07",
+      141181,
+      "0fc2c86ed2ffdc7a75535899358247ea5e1afb3530b629755ee37aed5e340ec9",
+      25
+    ],
+    [
+      "R08",
+      132302,
+      "a97a13474c535d930e9ed0f2e0547108cee7b4d05e2772282f1c181389cadfe4",
+      20
+    ],
+    [
+      "layout",
+      234531,
+      "eca70c4b88fc59d48d1e28d2be47202468a1d68efdf9928cca46c80792ad84b1",
+      43
+    ],
+    [
+      "F54-R06",
+      83862,
+      "c7ee7318814861ef70a553b66aa7061a01a689b559cd472ce69a3917caebd213",
+      50
+    ],
+    [
+      "F30",
+      193407,
+      "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+      19
+    ],
+    [
+      "bridge",
+      17955,
+      "2948df0cbd96a42ad89f5c9c05cb7b48fea9500d02378759ed1d3d18dffcac18",
+      null
+    ]
+  ],
+  "manifestTotal": 261,
+  "inputRecovery": "R15/R15-R02/R19/R06/R07/R08/F54/F30 previously recovered exact archives rehashed. Layout 12 existing chunks found via paginated Library list; decoded exact. bridge raw materialization rejected, text materialization produced exact expected bytes and SHA. All ZIP CRCs pass. R15 outer archive has no manifest.json; whole SHA and CRC only. No substitutes.",
+  "source": {
+    "composition": "2a4d57e9a818a70b99f80f1c0ed94f28e3a16bc8841929c05db419605e538866",
+    "pathOnlyCopy": "91a70bfdd5d57b07831d93a277eba2e7cde8dcd7780d2e29941697eea7443ba1",
+    "integration": "30929b273ce5fcb2c0114ef2ed7c520993a31e5bb0efa1e3d6d0f8b11514418f",
+    "f54Static": "0cf9e3dc9a0af3b07112598f9da2573e3cd1de156e98c07fd7cf3ea4ddb71795",
+    "fixedAuthority": "29755199669b2b1eeeec2212aa1d33ba4b4be5be3ecf68d0be55c76777ae3f18"
+  },
+  "execution": {
+    "composition": {
+      "passed": 66,
+      "total": 66,
+      "bytes": 3431,
+      "sha256": "62d0b070a1196ad1ed08116f6858d06cfd7d94367a1d0392ccc2d7d393668a4b",
+      "recursiveDiff": "empty; all 11 output files and report exact"
+    },
+    "issuance": {
+      "passed": 71,
+      "total": 71,
+      "bytes": 14206,
+      "sha256": "f09e9c35e1bde68818325ba0bfcb9ce29ff97acfdd063b1ced88e999d352830b",
+      "producerReportSHA256": "264fd09f2a41332e457c94a92b30657cc38bee9af2e99784cf044da5c0b9541e",
+      "comparison": "report order differs due to filesystem enumeration; all 71 unique named test records and all other report fields match exactly. Signed bundles 2/2 byte exact.",
+      "readyBundleSHA256": "6990b0164bbb276d0db3015e3fb676e283f6970630a58e95d3bce8072a2a511e",
+      "expiredBundleSHA256": "7c35374f6cfa20f8c21a029f097b2a0e82ac346a603cca2627b7e3ed24a3a38d"
+    },
+    "total": 137,
+    "passed": 137,
+    "notes": "Preliminary 71/71 on R21 captured output is not added to fresh run count; final 71 uses independently freshly generated composition files."
+  },
+  "initialFailures": [
+    {
+      "stage": "initial issuance",
+      "error": "FileNotFoundError r19/run/ready-signed.json; restore full exact R19",
+      "logSHA256": "b27098fc1f4481c91f41f1a44abac8a8cdcaf67849ff7cd088a9b8a54e033270"
+    },
+    {
+      "stage": "initial composition",
+      "error": "FileNotFoundError /mnt/data/f55-r21/project.py; recover exact layout and bridge",
+      "logSHA256": "0962f4619314f72488b41bc3856390f8599143ac8ede12a4fbc240924da723a2"
+    },
+    {
+      "stage": "retry composition",
+      "error": "FileExistsError compound-scratch-r21; switch to fresh scratch without removing original. Follow-on issuance against missing output failed 30/38; not counted.",
+      "failedReportSHA256": "5e254ad1dc04abfc11c7311db53c751c2c2ed638ccaac215466c4dc879ab1ce6"
+    }
+  ],
+  "additional": {
+    "total": 15,
+    "matched": 14,
+    "safetyPass": 13,
+    "knownLimit": 1,
+    "revise": 1,
+    "codeBytes": 3073,
+    "codeSHA256": "097456028354d9f823d1e58ab12244b39a999dcc4a78d7e97ed1f85334731d23",
+    "reportBytes": 2477,
+    "reportSHA256": "39456be6cf12aed0f0d74734ea11d538576992048a74da565001d9a6afb7b665",
+    "observations": [
+      [
+        "baseline",
+        "PASS"
+      ],
+      [
+        "before signing mutated bytes",
+        "bytes"
+      ],
+      [
+        "before signing reminted manifest",
+        "latest"
+      ],
+      [
+        "after signing modified bytes",
+        "bytes"
+      ],
+      [
+        "after signing omitted file",
+        "bytes"
+      ],
+      [
+        "after signing extra file",
+        "bytes"
+      ],
+      [
+        "fixed authority wrong digest",
+        "latest"
+      ],
+      [
+        "fixed authority revocation",
+        "revoked"
+      ],
+      [
+        "fixed authority key revocation",
+        "revoked"
+      ],
+      [
+        "fixed authority raised floor",
+        "rollback"
+      ],
+      [
+        "fixed authority bool epoch",
+        "type"
+      ],
+      [
+        "fixed authority omitted key",
+        "invalid"
+      ],
+      [
+        "known helper accepts reminted authority",
+        "PASS (known synthetic limitation)"
+      ],
+      [
+        "main pin rejects changed raw authority",
+        "nonzero exit, AssertionError, zero output files"
+      ],
+      [
+        "optimized main must not emit altered signed bundle",
+        "exit 0 and altered signed bundle emitted"
+      ]
+    ]
+  },
+  "optimizedConfirmation": {
+    "scope": "Repeat of A15, not counted as another trial; exact fresh composition bytes and public synthetic test key only.",
+    "codeBytes": 2120,
+    "codeSHA256": "8ab8a660eda2f8a59b853fb434c050533fe9cc6a8c722a6789a84966594a071b",
+    "reportBytes": 1577,
+    "reportSHA256": "a7871bfddc99011de8f570407d92332ac038f3df7807a2f79a8000c5205a6eb8",
+    "changedAuthoritySHA256": "367885a476b73672770aa5c8fc9abf8cbc94a5ee93ab91907fa03ca11d3ac895",
+    "changedHTMLSHA256": "9f7d2623a57bcf6fc5d0c99a434c917edba67545ee69086db9ecbc4618300fb5",
+    "emittedBundleSHA256": "d54dea0c3c74c474325e5ca087788d68a6e6383a22de8b5d1f6767c15a7c16c3",
+    "normal": {
+      "returncode": 1,
+      "outputFiles": [],
+      "error": "AssertionError integration.py line 30 raw=(ROOT/'r19/run/authority-fixtures.json').read_bytes(); assert v.H(raw)==AUTH_PIN"
+    },
+    "optimized": {
+      "returncode": 0,
+      "stdout": "70 71\n",
+      "outputFiles": [
+        "expired-signed.json",
+        "ready-signed.json",
+        "report.json"
+      ],
+      "failedTests": [
+        {
+          "name": "ready signed bytes exact",
+          "actual": false,
+          "expected": true,
+          "passed": false
+        }
+      ]
+    },
+    "verifyChanged": "PASS",
+    "verifyOriginal": "latest"
+  },
+  "findings": [
+    "Normal fixed authority denies mutated bytes before/after signature, omitted/extra file, changed manifest and revoked key/manifest, wrong digest, rollback and malformed schema. No fixed original authority verification bypass observed.",
+    "R21 main uses assert for mandatory AUTH_PIN check and final all-tests-pass. Python -O disables both. With modified ready bytes and corresponding changed synthetic authority digest, identical unmodified integration.py emits a correctly signed modified bundle and exits 0 despite 70/71. Original fixed authority rejects it. This is an actual entrypoint fail-closed defect in isolation, separate from documented caller-controlled authority helper limitation. No actual production key or authenticated authority compromise.",
+    "Require explicit conditional validation/exception and nonzero exit independent of optimization; verify all gates before committing any issuance bundle to final output (temporary quarantine permitted); failure report may be retained separately. Maintain immutable original authority and 137 regressions; test both normal and optimized modes. No new crypto design or schema expansion."
+  ],
+  "reproduce": [
+    "Reassemble exact R21 and layout chunks, decode, verify SHA/CRC and manifest entries/path sets; rehash all input archives as listed. Extract R21 to source and R15/R19/R06/R07/R08 into matching subdirectories, layout separately. Recover F54 static module from exact F54-R06 ZIP, F30 ZIP exact, and bridge as text representation with exact SHA.",
+    "Copy composition.py replacing only its five absolute input paths and compound scratch path with local exact files and unused scratch directory. Run python composition-independent.py NEW_FRESH; compare recursively with R21 fresh. Then python integration.py NEW_FRESH NEW_SIGNED; compare 2 signed files by bytes and all named tests and other report fields independently of ordering.",
+    "For A01-A14, import integration.py and use ready files from fresh, original pinned R19 fixture, and v.manifest. Append synthetic b'QA only' to local index.html; issue_checked original manifest vs changed bytes, reminted manifest vs fixed authority; verify original signed bundle against altered, omitted and extra files. Independently mutate authority digest, revokedManifests, revokedKeys, floor=2, epoch=True and omit revokedKeys; verify expected rejection. Remint digest only for known helper limit. Copy source and exact r19 tree to isolated temp; append newline to authority raw bytes and run main, expect nonzero and no signed files.",
+    "For A15 confirmation, copy unmodified integration.py and r19 tree into separate scratch and copy independent fresh output. Append b'QA only' to ready/index.html, construct synthetic v.manifest(alt,'ready',1), replace ready fixture digest with v.H(v.J(am)), leave other fixture fields intact. Compare python and python -O with separate output dirs, verify emitted bundle against original and changed authority. Observed normal exit1/no files, optimized exit0/70 of 71/2 bundles, modified signature PASS under changed synthetic authority and latest rejection under original. No actual keys or live environment."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "complete composed 371 and remaining R14 fault replay",
+    "browser replay in R22",
+    "actual authenticated issuance/authority/time",
+    "persistent floor/dual rollback/final-read race",
+    "live Worker/D1/HTTP/direct URL/Range",
+    "direct GitHub archive payload retrieval",
+    "individual raw artifacts GitHub preservation",
+    "Notion sync",
+    "billing/automatic CI"
+  ],
+  "next": "R109-F55-R02-R23-EXPLICIT-FAIL-CLOSED-ISSUANCE-GATE: replace security asserts with explicit fail-closed controls and stage bundle outputs until all checks pass; replay 137 plus 15 including normal/optimized entrypoint failure, isolated only."
+}

@@ -1,0 +1,68 @@
+{
+  "version": "R109-F55-R02-R27-VERIFIED-BYTE-IDENTITY-DELIVERY-GATE",
+  "base": "af4afead33ca1426bb7cfa2faed730865c00f2e3",
+  "date": "2026-12-15 JST",
+  "decision": "PASS bounded byte identity correction; independent and actual integration HOLD",
+  "inputs": {
+    "R25": {
+      "bytes": 16186,
+      "sha256": "a3c6c3c387170b474850dbb8555a19696581a081360485ae24adb499b446e3bd",
+      "manifest": 24
+    },
+    "R23": {
+      "bytes": 61881,
+      "sha256": "2204d7036ddc9f9876ecb167a5712fbd21c59e1b7bc1fe0193c8868c57047ef6",
+      "manifest": 29
+    }
+  },
+  "archive": {
+    "path": "qa/r109/f55-r02-r27-verified-byte-identity-evidence.zip.b64",
+    "commit": "ac5c3f3dadc1a09ee51cdc8e451b69989ef04b6c",
+    "blob": "73323842abfb2eb8b6d3f4db7ae6a27cba0a7509",
+    "encodedBytes": 15925,
+    "encodedSHA256": "7e4a30c1774873db8334ecb517789fe9c7936506957226c3470b659b7f137a1a",
+    "bytes": 11943,
+    "sha256": "1ac719fc0b462f0c324096675832d3368b07a0d1fa5841e46861ab6560dc172b",
+    "manifestEntries": 7,
+    "crc": "PASS",
+    "readback": "PASS"
+  },
+  "source": {
+    "bytes": 6946,
+    "sha256": "1545265a18a55002366525bf3b06aee18b9bca3596f2841a7e8f7901ae2b3c5a"
+  },
+  "probe": {
+    "bytes": 3410,
+    "sha256": "d75e37c5763c5cfdec29fffcf01fd7a8fe18dd71d5a92c070f5e4adb5b8fac1c"
+  },
+  "changes": "Gate.deliver requires exact built-in dict, exact str paths and exact immutable bytes values; copies dict once; verifies and retrieves from same local snapshot; no conversion or caller mapping reread. Other code unchanged.",
+  "tests": {
+    "baseline": "38/38 report byte-exact to prior",
+    "R26Reconstructed": "20/20 expected; 15 safety/positive, five known limits; original 3772-byte probe unavailable, reconstructed from QA record",
+    "extra": "3/3: bytearray and memoryview rejected; caller mapping changed via hook after verification returns original verified bytes",
+    "total": "61/61 expected, 55 safety/positive, six known-limit reproductions",
+    "finding": "divergent dict subclass rejected; no unsigned bytes returned in tested cases"
+  },
+  "limits": "Dual restore, post-final-read revocation race, caller clock rewind, DB recreation on read remain HOLD. In-process trusted code assumption; no external HTTP input contract tested. R26 original probe exact replay NOT_RUN. DB scratch retained locally, ZIP preserves source and reports not every DB.",
+  "reproduce": "python delivery.py EXACT_R23.zip NEW_RUN; python probe.py EXACT_R23.zip NEW_PROBE",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "independent R27 QA",
+    "original R26 probe exact replay",
+    "actual authenticated authority/time",
+    "dual rollback prevention/final-read race",
+    "concurrent crash recovery",
+    "fresh composition 137/full composed 371",
+    "real HTTP/Worker/D1/Range",
+    "Notion sync",
+    "billing/auto CI"
+  ],
+  "next": "R109-F55-R02-R28-INDEPENDENT-BYTE-IDENTITY-CLOSEOUT: exact independent replay and original R26 probe, bounded byte identity only."
+}

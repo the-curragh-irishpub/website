@@ -1,0 +1,146 @@
+{
+  "version": "R109-F17",
+  "date": "2026-12-15",
+  "parent": "96e3b279083c91856ee1c5c4b495d2d309bc21e8",
+  "decision": "PARTIAL PASS: loopback HTTP runner implemented and locally smoke-tested. Chromium smoke BLOCKED by managed policy; full page NOT_RUN.",
+  "source": {
+    "f16Commit": "5a3341751811e870ab1a2337798bdabe5e212000",
+    "f16Blob": "31cd8dfc29b721c0da6bf5f6d19d978c4615b923",
+    "runnerBlob": "6a912eaa5b26e5eb43e3d12271c75ae8f34886f6",
+    "runnerSHA256": "83c71417f7c388b75dc26b605def08801ce2d6642d0097edec790ab5d409063b",
+    "localAndRepositoryRunnerMatch": true
+  },
+  "environment": {
+    "node": "v22.16.0",
+    "chromium": "144.0.7559.96",
+    "playwrightAvailable": true,
+    "githubDNS": "getent hosts github.com returned no addresses",
+    "existingTransfer": "Recovered R109-worker-source-transfer.txt decompresses to 98753 bytes SHA256 7b71c69d476bcc80f679b6ea51fd31249b88de1017d444e269ee5e2b90c09ae5; lacks QA_MODULE_FILES, not pinned worker; cannot use as full source.",
+    "policy": "Chromium managed URLBlocklist contains '*'; loopback navigation rejected with net::ERR_BLOCKED_BY_ADMINISTRATOR. No policy changes or bypass attempted."
+  },
+  "smoke": {
+    "pass": 10,
+    "total": 11,
+    "reportSHA256": "fdf634513ac6945a5d5e1e8c1f30933a6460a3903ce360c13c68bd558a471243",
+    "checks": [
+      {
+        "name": "normal real HTTP",
+        "pass": true
+      },
+      {
+        "name": "partial real HTTP",
+        "pass": true
+      },
+      {
+        "name": "failure real HTTP",
+        "pass": true
+      },
+      {
+        "name": "unknown real HTTP",
+        "pass": true
+      },
+      {
+        "name": "traversal real HTTP",
+        "pass": true
+      },
+      {
+        "name": "query real HTTP",
+        "pass": true
+      },
+      {
+        "name": "fixture endpoints",
+        "pass": true
+      },
+      {
+        "name": "timeout delay policy",
+        "pass": true
+      },
+      {
+        "name": "invalid JSON body",
+        "pass": true
+      },
+      {
+        "name": "oversize body",
+        "pass": true
+      },
+      {
+        "name": "Chromium probe navigation",
+        "pass": false,
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:42241/; requests=[]; pageErrors=[]; blockedExternal=[]"
+      }
+    ]
+  },
+  "supplement": {
+    "pass": 7,
+    "total": 7,
+    "reportSHA256": "97d547a9b1d3741266a96ea907f445d48b87159dde0750308a31adeb95565af4",
+    "checks": [
+      {
+        "name": "normal actual response schema and synthetic phone",
+        "pass": true
+      },
+      {
+        "name": "no-store and robots headers",
+        "pass": true
+      },
+      {
+        "name": "bind only loopback",
+        "pass": true
+      },
+      {
+        "name": "missing address actual body",
+        "pass": true
+      },
+      {
+        "name": "invalid actual body",
+        "pass": true
+      },
+      {
+        "name": "oversize actual body",
+        "pass": true
+      },
+      {
+        "name": "real delayed HTTP response (0.15s fixture, not runtime timeout)",
+        "pass": true
+      }
+    ]
+  },
+  "planned": {
+    "fullBrowserCases": 16,
+    "widths": [
+      390,
+      1440
+    ],
+    "scenarios": [
+      "normal",
+      "partial",
+      "failure",
+      "missing",
+      "invalid",
+      "oversize",
+      "timeout",
+      "no-JS"
+    ],
+    "locales": [
+      "ja",
+      "en",
+      "zh-Hans",
+      "ko",
+      "pt",
+      "fr",
+      "de"
+    ],
+    "status": "NOT_RUN"
+  },
+  "limitations": [
+    "No full F16 static file transfer or CLI execution; read_static guard and full runner branch are authored but not exercised on actual F16 files.",
+    "Chromium probe failed before any request reached server. No full-page screenshots, layout, actual 10s deadline, accessibility tree, real browser no-JS or approved-catalog language rendering tested.",
+    "Harness contains only empty synthetic menu/event fixture; richer dynamic fixture and accessible tree/keyboard tests remain needed. Smoke probe should wait for asynchronous fetch text in future authorized browser environment.",
+    "All five F16 release gates HOLD. No approval, main, deployment, permission expansion, additional billing or production modification."
+  ],
+  "reproduce": [
+    "python qa/r109/f17-http-browser-qa.py --selftest --out NEW_SMOKE_DIR --chromium AUTHORIZED_CHROMIUM_PATH",
+    "Generate F16 output using pinned repository and worker as documented in F16; python qa/r109/f17-http-browser-qa.py --root F16_OUTPUT --out NEW_REPORT_DIR --chromium AUTHORIZED_CHROMIUM_PATH"
+  ],
+  "next": "R109-F18: independent static safety audit of exact composed F16 code (including preview-candidate vs approved-only runtime behavior), close only verified candidate defects; retain G03 full browser gate until an authorized environment permits loopback, no policy changes."
+}

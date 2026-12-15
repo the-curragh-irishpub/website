@@ -1,0 +1,123 @@
+{
+  "version": "R109-F29-EN-FINAL-RECHECK",
+  "date": "2026-12-15",
+  "decision": "PASS independent AI linguistic recheck, candidate only; formal adoption and publication HOLD",
+  "source": {
+    "path": "qa/r109/f28-en-targeted-revision.json",
+    "head": "c932244c787cd74af1a728bde66f44c8ad3a5256",
+    "bytes": 89378,
+    "sha256": "6c0ad718cd4a36f5c7b56358ed340a5d81891dfdb4ddd41b12ad395438b3d17c"
+  },
+  "baseline": [
+    {
+      "head": "86b34f87ab1b83721e703ca395519b88843ef778",
+      "bytes": 5487,
+      "sha256": "f0fe778c67ccdbf4ab00a4c25d05f9be9981e56e2f588b6b3d9afd9e10f805a0"
+    },
+    {
+      "head": "f716da5f652b836c9a956f397f2eef4a8bb88e29",
+      "bytes": 88624,
+      "sha256": "22e740e212a76a00bbab24a07297209bfc05f0387e50629ba45e762b26587511"
+    }
+  ],
+  "checks": {
+    "exactRevisions": 3,
+    "retainedPASS": 64,
+    "retainedHOLD": 9,
+    "otherLanguagesRetained": 380,
+    "mismatches": 0,
+    "uniqueKeys": 76,
+    "approvalLedgerEqual": true,
+    "approved": 0,
+    "total": 456
+  },
+  "counts": {
+    "PASS": 3,
+    "REVISE": 0,
+    "HOLD": 0
+  },
+  "cumulative": {
+    "PASS": 67,
+    "REVISE": 0,
+    "HOLD": 9
+  },
+  "rows": [
+    {
+      "key": "ui-40",
+      "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+      "applied": "Photos of the actual interior, bar counter, drinks and entrance one floor above ground level will be added with the pub’s permission.",
+      "exactF27Suggestion": true,
+      "fidelity": "PASS",
+      "naturalness": "PASS",
+      "translationSafety": "PASS",
+      "verdict": "PASS",
+      "reason": "Explicit floor above ground avoids UK/US numbering ambiguity; actual photos and permission condition retained. Real entrance location and photo rights remain owner-dependent."
+    },
+    {
+      "key": "ui-52",
+      "source": "定休日",
+      "applied": "Days closed",
+      "exactF27Suggestion": true,
+      "fidelity": "PASS",
+      "naturalness": "PASS",
+      "translationSafety": "PASS",
+      "verdict": "PASS",
+      "reason": "Natural concise UI label, consistent with ui-14; no actual closing days asserted."
+    },
+    {
+      "key": "ui-75",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "applied": "A closing time marked “next day” means the calendar day after the date on which the pub opens. If opening hours extend into a regular closing day, please check the arrangements with the pub.",
+      "exactF27Suggestion": true,
+      "fidelity": "PASS",
+      "naturalness": "PASS",
+      "translationSafety": "PASS",
+      "verdict": "PASS",
+      "reason": "Calendar-day distinction explicit; overnight overlap refers visitors to the pub without asserting operating hours."
+    }
+  ],
+  "ownerHoldKeys": [
+    "ui-08",
+    "ui-09",
+    "ui-15",
+    "ui-21",
+    "ui-29",
+    "ui-39",
+    "ui-66",
+    "ui-70",
+    "ui-73"
+  ],
+  "ownerAnswers": "O01–O08 unanswered (carried forward; no new owner verification)",
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "notRun": [
+    "human/native QA",
+    "actual store facts and permissions",
+    "legal compliance",
+    "runtime/browser/device QA",
+    "full quality review of unchanged 73 English rows",
+    "quality review of other languages",
+    "Notion sync"
+  ],
+  "next": "R109-F30-EN-OWNER-REVIEW-PACK: prepare owner-facing confirmation packet for nine HOLD entries and unresolved publication prerequisites; no approvals or publication."
+}

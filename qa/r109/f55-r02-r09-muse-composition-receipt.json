@@ -1,0 +1,65 @@
+{
+  "version": "R109-F55-R02-R09-COMMON-TIME-AND-CALENDAR-COMPOSITION",
+  "date": "2026-12-15 JST",
+  "base": "d966ac07410a5d8ca3c75da4d67423e02868fd88",
+  "source": "Muse implementation and execution report relayed by user; not locally rerun",
+  "decision": "Reported bounded synthetic PASS 64/64; independent QA and archive readback NOT_RUN",
+  "inputs": [
+    {
+      "name": "F55-R06-R02-EVIDENCE.zip",
+      "bytes": 561242,
+      "sha256": "10d24235a7c59aef1a78eba99f3e288e52c7ae537e605546dd2db0b3c0f8970a"
+    },
+    {
+      "name": "F55-R07-R02-EVIDENCE.zip",
+      "bytes": 141181,
+      "sha256": "0fc2c86ed2ffdc7a75535899358247ea5e1afb3530b629755ee37aed5e340ec9"
+    },
+    {
+      "name": "F55-R08-EVIDENCE.zip",
+      "bytes": 132302,
+      "sha256": "a97a13474c535d930e9ed0f2e0547108cee7b4d05e2772282f1c181389cadfe4"
+    }
+  ],
+  "inputVerification": "Muse reports exact byte and SHA matches for all three",
+  "mapping": "Common JST time; 2030-01-01 maps to 1000 and 2030-01-07 maps to 2000; exact interpolation/rounding implementation not yet inspected",
+  "tests": {
+    "logic": {
+      "passed": 56,
+      "total": 56,
+      "scope": "before start, ready, after event end, at and after expiry; no stale facts/media/events in HTML or distribution; special opening on closed day requires value-hash-bound permit; revoked, denied, wrong date, insufficient window, expired and tampered permits rejected; calendar mutation rejected; media revocation isolated"
+    },
+    "chromium": {
+      "passed": 8,
+      "total": 8,
+      "scope": "ready/expired x JA/EN x desktop/mobile; no horizontal overflow"
+    },
+    "screenshots": 8
+  },
+  "archive": {
+    "locator": "Muse local: CURRAGH-R109-F55-R09-COMPOSITION.zip",
+    "bytes": 173766,
+    "sha256": "d8fa0f3c04b1c6887d4c23e3a56d29c70527b5b4fa167986b66e4082b655f51a",
+    "files": 23,
+    "manifestReported": true,
+    "actualBytesReceived": false,
+    "readback": "NOT_RUN"
+  },
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered"
+  },
+  "gates": "5/5 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD",
+  "notRun": [
+    "archive acquisition and readback",
+    "independent QA",
+    "updated full 371 regression",
+    "real Worker/D1",
+    "real HTTP/direct URL/Range",
+    "authenticated authority/clock",
+    "formal adoption/publication"
+  ],
+  "next": "R109-F55-R02-R10-INDEPENDENT-COMPOSITION-QA-GATE"
+}

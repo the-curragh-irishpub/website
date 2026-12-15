@@ -1,0 +1,176 @@
+{
+  "version": "R109-F54-R05-INDEPENDENT-FINAL-BOUNDARY-QA",
+  "date": "2026-12-15",
+  "parent": "a49df40c162d8878eda7c1a33d6dfbdc3d12a266",
+  "decision": "REVISE limited mixed control and transition deadline boundary; 307/307 isolated regression PASS; integration and publication HOLD",
+  "archives": [
+    {
+      "path": "qa/r109/f54-r04-r02-evidence.zip.b64",
+      "encodedBytes": 91385,
+      "encodedSHA256": "ab5aba04d80bc0d8861ecba4062a05e79664632fe731366208da7df1909b6e40",
+      "bytes": 68538,
+      "sha256": "eb8cb2a997d29d9093e7f54071cfb0c806a68aae7c95f6af8fc66f0c648ddce8",
+      "manifestMatched": 27
+    },
+    {
+      "path": "qa/r109/f30-portable-original.zip.b64",
+      "encodedBytes": 257877,
+      "encodedSHA256": "783a91df0975079884e069909a0239687174caba00df993524e118d8850c2fc0",
+      "bytes": 193407,
+      "sha256": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+      "manifestMatched": 19
+    }
+  ],
+  "transfer": "Fixed HEAD directory and receipt retrieved; existing Library exact text chunks 4+10 restored, both encoded and decoded hashes match fixed receipt; CRC PASS. Direct GitHub archive payload download NOT_RUN.",
+  "execution": {
+    "runtime": "Python, Playwright Chromium, Node 22.16.0 native SQLite Ed25519",
+    "static": 122,
+    "DOM": 60,
+    "local": 40,
+    "targeted": 62,
+    "native": 23,
+    "total": 307,
+    "passed": 307,
+    "reports": [
+      [
+        "static",
+        11829,
+        "855ce99e46b920000cad4150ae56b5e57b34ddec0ccf88d628d8ae9813f77494"
+      ],
+      [
+        "DOM",
+        4069,
+        "7dc27934fa05b56428b6a83775940ee0b95cd0ca45c19163b4e4d6652d4786e3"
+      ],
+      [
+        "local",
+        2405,
+        "ac5e763cbf6720e317e51b09f0fe46ce7fb29ae38042c03486ab307f5bf40370"
+      ],
+      [
+        "targeted",
+        4950,
+        "8df6fdf424a3b86777fc80f7814244a600bb332564dcdeb6c8a833403e81b2e7"
+      ],
+      [
+        "native",
+        2193,
+        "a120af319220acc6788d2e1dd69c83b7a227f9015411d0685bcce9bc1d12323a"
+      ]
+    ],
+    "allReportsExact": true,
+    "fixtureExact": true,
+    "fixtureSHA256": "c86445d0388eb51be18cd45fa8291a72a8ca506c5d448b8eb06895efa3410f09"
+  },
+  "additional": {
+    "private": [
+      [
+        "mixed U+202E",
+        false,
+        "PASS"
+      ],
+      [
+        "mixed U+2067",
+        false,
+        "PASS"
+      ],
+      [
+        "mixed U+0000",
+        true,
+        "REVISE"
+      ],
+      [
+        "mixed U+001B",
+        true,
+        "REVISE"
+      ],
+      [
+        "mixed U+200B",
+        true,
+        "REVIEW context-sensitive"
+      ],
+      [
+        "mixed U+FEFF",
+        true,
+        "REVISE"
+      ],
+      [
+        "partial address expiry",
+        1001,
+        false,
+        true,
+        "PASS"
+      ],
+      [
+        "unavailable address expiry",
+        2000,
+        false,
+        true,
+        "REVISE signed deadline excludes negative state dependency"
+      ],
+      [
+        "future category activation",
+        2000,
+        false,
+        true,
+        "REVISE transition deadline excludes future start"
+      ]
+    ],
+    "native": [
+      [
+        "guidance dependency expiry initial signed min",
+        2000,
+        2000
+      ],
+      [
+        "guidance before contact expiry",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "changed guidance at contact expiry blocked",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "future category before activation",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "future category changes signed output blocked",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    "nativeTotalIncludingBaseline": 28,
+    "nativePass": 28,
+    "interpretation": "No signed delivery bypass demonstrated. Recompile catches changed bytes, stops safely; signed expiry is minimum emitted positive permit expiry, not earliest possible projection transition. Mixed controls exact-approved synthetic copy can survive JSON/HTML; no execution demonstrated.",
+    "reproduce": "Import static module, load exact F30, fixture. For each cp 202E,2067,0000,001B,200B,FEFF replace ui-00 EN with QA+cp+XYZ and update copySha; compile_bound with recalculated synthetic anchor. For partial/unavailable set address fact end=1001; for ready set menu-beer start=1001; compare entries and expiresAt at 1000/1001. Native insert below before report write in separate copy of f54-authority.mjs.",
+    "nativeInjection": "x=clone(fixtures.baseline);x.state='unavailable';x.factPermits.find(p=>p.id==='address').end=1001;issued=bundle(x);ck('guidance dependency expiry initial signed min',issued.expiresAt,2000);s=setup(x,issued);ck('guidance before contact expiry',result(()=>s.deliver()),'PASS');s.set(1001);ck('changed guidance at contact expiry blocked',result(()=>s.deliver()),'HOLD');\nx=clone(fixtures.baseline);x.factPermits.find(p=>p.id==='menu-beer').start=1001;issued=bundle(x);s=setup(x,issued);ck('future category before activation',result(()=>s.deliver()),'PASS');s.set(1001);ck('future category changes signed output blocked',result(()=>s.deliver()),'HOLD');"
+  },
+  "requirements": [
+    "Reject NUL, ESC and unintended embedded BOM; define context-sensitive zero-width character policy rather than blanket rejection of legitimate multilingual joiners. Test JSON/HTML text parity with actual DOM.",
+    "Bind earliest projection transition (negative dependencies and future activation) or explicitly require recomputation and fail closed for every delivery with no caching past transition. Current native gate safe under tested condition.",
+    "Actual category evidence and state detector, authenticated latest independent authority and trusted clock remain integration HOLD; no actual F28 compiler or full F30 design parity."
+  ],
+  "ledger": {
+    "items": 0,
+    "approved": 0,
+    "total": 456
+  },
+  "owner": "O01–O08 unanswered carried forward",
+  "gates": "G01–G05 HOLD",
+  "notRun": [
+    "direct GitHub archive payload download",
+    "actual F28/F50/F51 composition",
+    "real operational state detector and authority/time",
+    "dual DB restore and post-final-read race rerun",
+    "live Worker/D1/HTTP/CDN",
+    "actual owner confirmation",
+    "billing and auto CI",
+    "Notion sync",
+    "raw extra evidence individual GitHub preservation"
+  ],
+  "next": "R109-F54-R06-CONTROL-AND-TRANSITION-DEADLINE-REVISION: narrow control and projection transition correction, retain 307 regressions, no F55 transition or live deployment."
+}

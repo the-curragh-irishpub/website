@@ -1,0 +1,71 @@
+{
+  "version": "R109-F55-R02-R15-INTEGRATED-SAME-CANDIDATE-REGRESSION-GATE",
+  "date": "2026-12-15 JST",
+  "base": "15a8a69f54caf7eca02208b03b206bc965137fce",
+  "decision": "PARTIAL PASS: integrated 74/74 and same compound component 371/371. Entire final composed HTML 371 NOT_RUN, not a full gate pass.",
+  "inputs": [
+    {
+      "name": "CURRAGH-R109-F55-R14-CALENDAR-BINDING.zip",
+      "bytes": 174381,
+      "sha256": "6c14d3b81622be2dbba4186afd93c372d53578d0618d3c4e2b2d0881cf146ed4",
+      "manifest": 22
+    },
+    {
+      "name": "CURRAGH-R109-F55-R03-371-REGRESSION.zip",
+      "bytes": 444438,
+      "sha256": "7c7b32c6c76449a8407b2064745192b4ec61860e1c2027f3249d0e80e8e9b69b",
+      "manifest": 21
+    }
+  ],
+  "priorInputs": "R06/R07/R08 exact SHA and CRC confirmed; existing fixed local project, rows, F54, F30, bridge used; bridge pin checked on load. Separate SHA recheck of all individual prerequisite files NOT_RUN.",
+  "archive": {
+    "path": "qa/r109/f55-r02-r15-integrated-regression-evidence.zip.b64",
+    "commit": "0940a235e168164a7d635bf31fe7be77e02f3a7e",
+    "blob": "c478ba0293b410a134b04e4e02339f6b138e122a",
+    "encodedBytes": 196553,
+    "encodedSHA256": "52973f67b3c9f1a8c7a4975ebbe2ee922ca43d39e717a1c6a128f399942132eb",
+    "decodedBytes": 147413,
+    "decodedSHA256": "c7c29dc5791a903154fea8a1651d5441c8ad2df4af52dad1e86b441e29237e1e",
+    "readbackExact": true,
+    "manifestEntries": 37
+  },
+  "source": {
+    "path": "composition.py",
+    "bytes": 10771,
+    "sha256": "f0faa3bb388f045271ea6a0047d17e61f513004862d4129d31c4971a9a9c89c2"
+  },
+  "tests": {
+    "integratedLogic": 66,
+    "integratedDOM": 8,
+    "integratedTotal": 74,
+    "componentLogic": 115,
+    "componentDOM": 256,
+    "componentTotal": 371,
+    "allExecutedPassed": true,
+    "screenshots": 8,
+    "fullComposed371": "NOT_RUN",
+    "additionalR14faults": "not all 15 rerun; IC01 duplicate special row separately rejected"
+  },
+  "changes": "Input-wide events.ids before special split; compound render invoked afresh using int(numeric(now)), synthetic base starts changed from 900 to 1000; initial float HOLD snapshot and before facts assertion failures preserved. DOM fixed counts from R14 and uniqueness, fixed media/event ID sets, offline set_content. Component 371 uses exact same compound definitions and start adjustment but bypasses media/event composition; historical unsafe element exclusions therefore not silently weakened. R14 shared calendar derivation still present; arbitrary caller clock and synthetic anchors not production authentication.",
+  "reproduce": "Archive README-R15.txt; python composition.py NEW_RUN; python fixed_dom.py NEW_RUN NEW_DOM; python component_371.py; python component_dom.py. Fresh scratch path and exact prerequisite file locations required.",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "full composed 371",
+    "all 15 additional R14 faults",
+    "fine-grained integer rounding and clock reversal independent QA",
+    "full fixed per-fact value oracle in composed DOM",
+    "signed final HTML",
+    "real Worker D1 HTTP direct URL Range",
+    "authenticated authority/time",
+    "Notion sync",
+    "actual billing/auto CI"
+  ],
+  "next": "R15 continuation: adapt fixed 371 assertions to full composed output with separately authorized media/events exact IDs, values and paths; no substitution, rerun remaining R14 faults, preserve."
+}

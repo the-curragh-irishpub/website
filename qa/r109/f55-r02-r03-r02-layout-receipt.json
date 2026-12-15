@@ -1,0 +1,130 @@
+{
+  "version": "R109-F55-R02-R03-R02-LAYOUT-PROJECTION-IMPLEMENTATION",
+  "date": "2026-12-15 JST",
+  "base": "c6282d4a727fc38b6678cc804e58dcf592d720cb",
+  "decision": "PARTIAL PASS IQ02 isolated actual layout candidate; final 288/288; no full design/function parity, no live integration, no formal approval",
+  "archive": {
+    "path": "qa/r109/f55-r02-r03-r02-layout-evidence.zip.b64",
+    "commit": "64085478178ede0bf174db2f4c357b97104d78c1",
+    "blob": "1854856a7de654e6186beab52b2cc386a5016485",
+    "encoded": {
+      "bytes": 312709,
+      "sha256": "a1ce7bae50d50daabce42650e23bb38a2883b9fd5e6bc6c63135f301f0f4d78d"
+    },
+    "decoded": {
+      "bytes": 234531,
+      "sha256": "eca70c4b88fc59d48d1e28d2be47202468a1d68efdf9928cca46c80792ad84b1"
+    },
+    "base64ReadbackExact": true,
+    "manifestEntries": 43,
+    "zipEntries": 44
+  },
+  "sources": {
+    "project": {
+      "bytes": 11563,
+      "sha256": "66365b0787098b2bf1a9954273c1c2365613bede01f24ab8234165212efdaef5"
+    },
+    "browser": {
+      "bytes": 3194,
+      "sha256": "9fd8365aba208cb53ce95ee69c3750c7d290f4f522aa948462d86ab845d9b409"
+    },
+    "rows": {
+      "bytes": 8638,
+      "sha256": "b5ec41f2f59372a425a94f9ebad4208b4ea32b50aa801cf240a1f628abcc4f11",
+      "note": "compact JSON without final LF; exact F55 R02 R02 compiler output"
+    },
+    "F54": "0cf9e3dc9a0af3b07112598f9da2573e3cd1de156e98c07fd7cf3ea4ddb71795",
+    "F30": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+    "CSS": "c5c7dfff77cfb76da5ccd166b254fba2fb56d3a92328c880cedbfdc26ca2233c"
+  },
+  "tests": {
+    "projection": 96,
+    "DOM": 192,
+    "total": 288,
+    "passed": 288,
+    "priorCompiler88": "not rerun or counted",
+    "initialTrial": "95+192 excluded; retained initial-trial reports/output and PC EN capture; dead Events label and lost sr-only fixed",
+    "DOMScope": "3 variants x 2 languages x 2 viewports x JS on/off x 8 checks, actual offline Chromium set_content; no HTTP or link traversal",
+    "reportPins": [
+      [
+        "final-run/report.json",
+        9162,
+        "812e5deb71726319c4f554073d3f0093093f5e18962256dff0125e751d3c5659"
+      ],
+      [
+        "final-run/browser-report.json",
+        17712,
+        "95f5ee0c740e899a6563367ccd590451ce57e43c797e99aee72daeb605443997"
+      ]
+    ]
+  },
+  "projection": {
+    "ready": "32 distinct rendered keys per locale, 11 F54-eligible omitted, 33 denied/ineligible; 76 individual missing-copy checks include already denied/unplaced keys, not 76 positive render tests",
+    "hero": "JA exact F30 split concatenates F28 source; EN exact two-element array encoded together for F54 copy hash, split only after F54 build. Per-language missing or altered pair, missing dependency and expiry denied. No fallback.",
+    "deadline": "F54 compile_bound inherited conservative 2000 synthetic; final HTML not bound into native signed wrapper",
+    "layout": "Exact original inline CSS, allowlisted structural tags/classes/IDs; no source text nodes except exact approved keyed text, no SVG or old JS. Inert content.js, static local links; no dynamic fact value or media rights. QA marker and locale labels private technical strings, no production approval. Original candidate fact copy visible only with synthetic approvals in marked QA view.",
+    "unplaced": [
+      "ui-05",
+      "ui-28",
+      "ui-47",
+      "ui-52",
+      "ui-54",
+      "ui-56",
+      "ui-58",
+      "ui-60",
+      "ui-62",
+      "ui-64",
+      "ui-81"
+    ]
+  },
+  "screenshots": [
+    [
+      "final-run/pc-ja.jpg",
+      40569,
+      "35e590f66131c5b7b0b50edb9b3b98093c1ade85e9a858ad4d93a8858c06e712",
+      1440,
+      900
+    ],
+    [
+      "final-run/pc-en.jpg",
+      41495,
+      "2b8f737d86bd080ccf4da8504c6b83eabd392a739ebe6dae1b9e302957a7f9d9",
+      1440,
+      900
+    ],
+    [
+      "final-run/mobile-ja.jpg",
+      23884,
+      "da65475c480930475d5ac04251337b34e1f18b53fe797ffaeaf745fa54be313e",
+      390,
+      844
+    ],
+    [
+      "final-run/mobile-en.jpg",
+      22686,
+      "c374c2cd05ae4c466d59059e2de9e0a70e5fa9ac71ee5f304420b3c0bf94ed1d",
+      390,
+      844
+    ]
+  ],
+  "reproduce": [
+    "Decode archive and F30/F54 fixed archives, verify SHA and manifest, extract F54 source.",
+    "python project.py rows.json /path/f54-static-fact-permit.py /path/F30.zip NEW_RUN",
+    "python browser.py NEW_RUN"
+  ],
+  "transfer": "Existing Library Base64 text intermediate 12 chunks, retained; no new mechanism; GitHub exact readback. Original files untouched.",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "bytes": 34,
+    "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "gates": "IQ01-03 PARTIAL, IG01-05 HOLD, G01-G05 HOLD",
+  "limits": [
+    "Actual signed manifest binding, dynamic facts F50, actual state detector, complete F30 visual/function parity, actual locale navigation/HTTP, actual Worker/D1/CDN, six-language DOM, real authority/clock, P01-P04, F51 deferred native composition, independent QA, Notion sync, actual billing/auto CI NOT_RUN. No live writes, no manual Actions, no original deletion."
+  ],
+  "next": "R109-F55-R02-R04-F50-DYNAMIC-FACT-SLOT-PROJECTION: isolated F50 projected dynamic facts into existing safe layout slots, retain F54/F28 exact binding and no leakage; no new compiler development or live deployment."
+}

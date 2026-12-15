@@ -1,0 +1,105 @@
+{
+  "version": "R109-F55-R02-R30-R04-REMAINING-I0-EVIDENCE-INTAKE",
+  "date": "2026-12-15 JST",
+  "base": "b41a43413f44f84a1c843f6f99900e8563b7aa0d",
+  "sourceR30R03": {
+    "path": "qa/r109/f55-r02-r30-r03-remaining-i0-evidence-intake.json",
+    "blob": "f10b98cdcd28cd32b6a775ff62efc3e22789d8f4",
+    "bytes": 4439,
+    "sha256": "f5642105c03c3f0950da85a3d808078a33cb9d2cccfe19db9c9351e5e54badcb"
+  },
+  "decision": "I0 HOLD; P03 PARTIAL PASS with zero-dollar budget caps confirmed by owner report, hard-stop unverified; A retained, no automatic B",
+  "evidence": {
+    "source": "User message relayed by Muse reporting owner screenshot observations; original screenshot not supplied, raw screenshot locator/hash/size/readback NOT_RUN",
+    "observedJST": "2026-12-15 21:09",
+    "observedUTC": "2026-12-15 12:09",
+    "budgets": [
+      {
+        "product": "Packages",
+        "capUSD": "0.00",
+        "spentUSD": "0.00",
+        "display": "$0.00 / $0.00 spent; 100%",
+        "hardStop": "UNVERIFIED"
+      },
+      {
+        "product": "Git LFS",
+        "capUSD": "0.00",
+        "spentUSD": "0.00",
+        "display": "$0.00 / $0.00 spent; 100%",
+        "hardStop": "UNVERIFIED"
+      },
+      {
+        "product": "Actions",
+        "capUSD": "0.00",
+        "spentUSD": "0.00",
+        "display": "$0.00 / $0.00 spent; 100%",
+        "hardStop": "UNVERIFIED"
+      },
+      {
+        "product": "All AI Credit SKUs",
+        "capUSD": "0.00",
+        "spentUSD": "0.00",
+        "display": "$0.00 / $0.00 spent; 100%",
+        "hardStop": "UNVERIFIED"
+      },
+      {
+        "product": "Codespaces",
+        "capUSD": "0.00",
+        "spentUSD": "0.00",
+        "display": "$0.00 / $0.00 spent; 100%",
+        "hardStop": "UNVERIFIED"
+      }
+    ],
+    "screenDescriptionReported": "Budgets can set monthly usage limits; products without budgets are unlimited.",
+    "interpretation": "Five reported zero caps and zero spend. 100% display at zero cap is not proof of exhausted included quota or enforcement. Product coverage, scope, overlapping budgets, exceptions and effective stop still unverified. Prior Free plan and usage snapshots carried forward with original dates, not fresh measurements."
+  },
+  "assessment": {
+    "P01": "PASS contract identity, carried forward R30-R02; not cost guarantee",
+    "P02": "PARTIAL PASS carried forward; Cloudflare overage behavior/hard stop, reset and CPU limits unresolved",
+    "P03": "PARTIAL PASS advanced: 5/5 cap values reported, 0/5 hard stops verified; remaining Actions allowance units and actual execution minutes not verified",
+    "P04": "HOLD",
+    "TB01": "HOLD independent authenticated latest authority",
+    "TB02": "HOLD independent durable epoch floor",
+    "TB03": "HOLD trusted time",
+    "TB04": "HOLD cancellation and delivery ordering",
+    "P05": "WAITING",
+    "I0": "HOLD"
+  },
+  "remaining": [
+    {
+      "owner": "Existing GitHub billing administrator",
+      "request": "Read existing budget details for each relevant product, especially Actions: Stop usage when budget limit is reached or equivalent enabled/disabled, scope/account or organization, period, exceptions and overlapping budgets; confirm included execution allowance and units. Do not edit or trigger usage. If unavailable, explicitly retain HOLD."
+    },
+    {
+      "owner": "Existing Cloudflare administrator",
+      "request": "Verify existing Free plan overage behavior and enforced stop, paid add-ons or automatic upgrade/charge, reset and CPU limits. Do not change settings."
+    },
+    {
+      "owner": "Existing Cloudflare administrator and independent approval operator (existence unverified)",
+      "request": "Supply existing P04/TB01-TB04 evidence per R29/R30: independently authorized fresh read source, restore-domain/role matrix, persistent nonrollback checkpoint, trusted clock and cancellation/response ordering. No keys or credentials shared."
+    },
+    {
+      "owner": "User/使い魔",
+      "request": "Provide redacted original screenshots or fixed locator if available; P05 decision only after evidence. No additional technical work requested from master; O01-O08 remain unanswered."
+    }
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "original screenshot acquisition and byte verification",
+    "new dashboard/API reads",
+    "GitHub hard stop verification or actual spending test",
+    "Cloudflare hard stop verification",
+    "P04/TB01-TB04 operational evidence",
+    "actual Worker/D1/HTTP integration",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R109-F55-R02-R30-R05-REMAINING-I0-EVIDENCE-INTAKE: receive only remaining effective stop and independent trust evidence, then reassess I0; no new implementation or live change"
+}

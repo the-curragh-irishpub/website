@@ -1,0 +1,73 @@
+{
+  "version": "R109-F55-R02-R05-R03-SAME-CANDIDATE-REGRESSION / R109-F55-R02-R06-MENU-CATEGORY-AND-ROW-IDENTITY-BOUNDARY",
+  "date": "2026-12-15 JST",
+  "base": "006dd85c3e7d1335a20dcd537bca325d487970b6",
+  "externalRegression": {
+    "source": "Muse user-relayed execution report; not independently rerun by this chat",
+    "result": "371/371 PASS",
+    "counts": {
+      "static": 96,
+      "dynamic": 19,
+      "layoutDOM": 192,
+      "dynamicDOM": 64,
+      "fail": 0,
+      "notRun": 0
+    },
+    "baseline": "96+192,19+64,36+64 all PASS reported",
+    "adaptations": [
+      "synthetic to ready",
+      "data-fact-id exact approved ID and value only",
+      "capture tamper rejected by fixed bridge SHA",
+      "permit expiresAt=2000",
+      "local Chromium executable"
+    ],
+    "archive": {
+      "locator": "Muse local: CURRAGH-R109-F55-R03-371-REGRESSION.zip",
+      "bytes": 444438,
+      "sha256": "7c7b32c6c76449a8407b2064745192b4ec61860e1c2027f3249d0e80e8e9b69b",
+      "actualBytesRetrieved": false,
+      "readback": "NOT_RUN; metadata reported only"
+    }
+  },
+  "menuProbe": {
+    "decision": "REVISE",
+    "passed": 40,
+    "total": 42,
+    "failed": 2,
+    "details": "All five categories JA/EN, removal and unrelated category isolation, fixed-anchor price mutation passed. Same and cross-category duplicate ID each rendered twice in both locale DOM markup. No browser run for R06. Synthetic extra rows, not fresh F50 issuance.",
+    "source": "compound.py unchanged SHA256 96fa897ef9ac9d768cc1ac0ce2744b5c4b4a734e42b9dee4af6eec62105240ea",
+    "archive": {
+      "path": "qa/r109/f55-r02-r06-menu-probe.zip.b64",
+      "commit": "6332cc8c63bbc967ff1f9e0371c579c9e9093314",
+      "blob": "35b4acfc2cbb79d39e1abd2982ef966a1d888340",
+      "encoded": {
+        "bytes": 28805,
+        "sha256": "da1e6095b08a9622593b09612ec8642cc32b6af8b93530963d76b78dd31d5809"
+      },
+      "decoded": {
+        "bytes": 21602,
+        "sha256": "a860c9acb6a6155d9020cd6e3fe7fd34ea9f7458a93faebec485cd0b51f866da"
+      },
+      "readbackExact": true,
+      "manifestEntries": 7
+    },
+    "reproduce": "python menu_probe.py /path/compound.py /path/project.py /path/rows.json /path/f54-static-fact-permit.py /path/F30.zip /path/bridge.json NEW_RUN"
+  },
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered"
+  },
+  "gates": "5/5 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD",
+  "notRun": [
+    "external ZIP actual retrieval",
+    "duplicate fix",
+    "R06 real browser execution",
+    "fresh F50 issuance",
+    "live integration",
+    "Notion sync",
+    "actual billing/automatic CI"
+  ],
+  "next": "R109-F55-R02-R06-R02-DUPLICATE-ROW-FAIL-CLOSED: reject duplicate IDs globally before issuance/rendering and rerun 42 plus same-candidate regression."
+}

@@ -1,0 +1,109 @@
+{
+  "version": "R109-F55-I1-INTEGRATION-GATE-VERIFICATION",
+  "date": "2026-12-15 JST",
+  "base": "b6e48f78353acd468c67d20c03474f8aef81a276",
+  "decision": "PARTIAL PASS scoped isolated measurements; all actual integration and publication gates HOLD. F54 closeout unchanged.",
+  "mapping": "F54-R07 integrationRequired quality/securityHOLD arrays have no explicit IDs; map IQ01-03 and IG01-05 in original order.",
+  "archive": {
+    "path": "qa/r109/f55-evidence.zip.b64",
+    "commit": "97da469cea20109a84a2925e5237040d3fb794d9",
+    "blob": "778f79869be0f0474c128a4597a3837f59382869",
+    "encodedBytes": 4129,
+    "encodedSHA256": "81c1393f1c835e6b7373df4b92eec7a956a2f37f8d2e15849fc635a2ae731dd6",
+    "decodedBytes": 3096,
+    "decodedSHA256": "56fefeeacfb9029f389ef9746380285b0c50c25988a09fb2ae0e9f287913b49b",
+    "readbackExact": true
+  },
+  "tests": {
+    "passed": 16,
+    "total": 16,
+    "IQ01": 10,
+    "IQ02": 2,
+    "IQ03": 4,
+    "IG01": "NOT_RUN actual composition; IQ02 surface inventory only",
+    "runtime": "Local Python fixed F54 R06 and exact F30 pins verified, 152 copy permits and 28 fact permits synthetic ja/en",
+    "timingMs": [
+      [
+        "baseline",
+        5.543,
+        8.42,
+        1
+      ],
+      [
+        "future category",
+        8.393,
+        10.356,
+        1
+      ],
+      [
+        "negative dependency",
+        6.85,
+        10.086,
+        1
+      ],
+      [
+        "staggered denied permits",
+        418.752,
+        437.414,
+        113
+      ]
+    ],
+    "timingNote": "Five iterations per case; measured host Python, no Worker SLA; no six-language scale claim. All first actual byte changes equal signed candidate deadline."
+  },
+  "gates": [
+    {
+      "id": "IQ01",
+      "state": "PARTIAL",
+      "evidence": "10/10 string policy smoke checks including Japanese/Chinese/Korean/Portuguese/French/German, joiners and forbidden controls; no real approved text",
+      "required": "Actual F28 approved ja and six translations, locale-specific joining rules and DOM byte/text parity, human language review."
+    },
+    {
+      "id": "IQ02",
+      "state": "PARTIAL",
+      "evidence": "2/2 surface inventory, exact F30 HTML 41838 vs 2375 candidate; JS 33337 vs 100, 43 ready keys; no visual parity",
+      "required": "Integrate permit-gated original design candidate and actual F28 compiler in isolated checkout; compare responsive screenshot/DOM, no-JS/failure/link/media paths, all 76 keys."
+    },
+    {
+      "id": "IQ03",
+      "state": "PARTIAL",
+      "evidence": "4/4 transition correctness, 20 timing samples; 113 boundaries median 418.752 ms",
+      "required": "Measure actual full multilingual inventory, CPU/memory, cold/warm, worst-case boundaries on authorized Worker-equivalent runtime; compare to verified plan quota and limits, fail closed on budget exceed; no threshold invented."
+    },
+    {
+      "id": "IG01",
+      "state": "HOLD",
+      "required": "Authenticated state provenance, actual F28 compiler and F50/F54 projection generation, F51 R04 exact native full recompute with 32+35 checks on authorized isolated checkout; bind a single manifest, verify negative/future expiry and real rendering. No F51 transfer-method development."
+    },
+    {
+      "id": "IG02",
+      "state": "HOLD",
+      "required": "Existing independent authority outside both rollback domains, authenticated fresh read, signer custody and trusted clock evidence, owner exact fact/copy permits, expiry/revocation and source revision; P04. Owner confirms via CMS only, no credentials transfer."
+    },
+    {
+      "id": "IG03",
+      "state": "HOLD",
+      "required": "Exercise dual restore against independent durable floor, revoke between final read and send, record accepted in-flight bound and next-request deny, prove cache never outlives signed deadline; no instant withdrawal claim."
+    },
+    {
+      "id": "IG04",
+      "state": "HOLD",
+      "required": "After I0 approval, existing admin verifies P01-P04, isolated then authorized actual Worker/D1/CDN GET/HEAD/Range old generation, failure/no JS, response and cache headers, SHA/epoch/expiry; no write authorized now."
+    },
+    {
+      "id": "IG05",
+      "state": "HOLD",
+      "required": "Existing admin read-only contract/billing and current remaining Workers/D1/GitHub Actions free units, hard overage-stop evidence, current Access scope, branch protections and owner/editor role; P01-P03. Do not enable billing or widen permission."
+    }
+  ],
+  "reproduce": "Decode F55 archive and F30 original, verify pins, extract F54 R06 fixed source; python f55-gate-probes.py /path/f54-static-fact-permit.py F30.zip NEW_REPORT.json",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "release": "G01-G05 HOLD",
+  "notRun": "Actual composition, visual parity, actual quota/permissions/billing, live HTTP/Worker/D1, owner evidence, independent QA and Notion sync. No manual Actions, live writes, policy or permission change. Library text intermediate retained.",
+  "next": "R109-F55-R02-IQ02-F28-COMPILER-AND-TEMPLATE-CONTRACT: isolated actual F28 source and F30 template permit contract, preserve original visual/function requirements and test no leaks; no live deployment."
+}

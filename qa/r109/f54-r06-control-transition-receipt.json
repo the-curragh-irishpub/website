@@ -1,0 +1,89 @@
+{
+  "version": "R109-F54-R06-CONTROL-AND-TRANSITION-DEADLINE-REVISION",
+  "date": "2026-12-15 JST",
+  "base": "5155b332e49365ec5591d4c620832835893129aa",
+  "decision": "PASS bounded isolated revision and exact archive preservation; candidate only; propose end isolated refinement loop and defer nonblocking locale nuance to mandatory integration checks, no F55 transition or formal adoption",
+  "archive": {
+    "path": "qa/r109/f54-r06-evidence.zip.b64",
+    "commit": "ad8ee683ad0c150bef63d45565c5da2eb5082ca5",
+    "blob": "3672983ece4aa3ed9a0a34a6a9363ad6551851b8",
+    "encoded": {
+      "bytes": 111817,
+      "sha256": "3bcf932b331cd8436a2ebc3649401e7fa004f75a73e741e6877f8e28f1ef69bf"
+    },
+    "decoded": {
+      "bytes": 83862,
+      "sha256": "c7ee7318814861ef70a553b66aa7061a01a689b559cd472ce69a3917caebd213"
+    },
+    "base64ReadbackExact": true,
+    "manifestEntries": 50,
+    "zipEntries": 51
+  },
+  "source": {
+    "static": {
+      "bytes": 18169,
+      "sha256": "0cf9e3dc9a0af3b07112598f9da2573e3cd1de156e98c07fd7cf3ea4ddb71795"
+    },
+    "authority": {
+      "bytes": 6353,
+      "sha256": "4ced20fecaa9509179f5df4b64d3cfe8140ff2c61b0f66ee5752622126d01b41"
+    },
+    "newProbes": {
+      "bytes": 3147,
+      "sha256": "86862fb269e4a4099515ec3822e549cbbc01a082c93f97fb09b80f9fb3f0825f"
+    },
+    "fixture": {
+      "bytes": 340764,
+      "sha256": "6c8502b09f2cb80b207b8468fecf67caff1d056f6d74ae0986da26daa2a958a7"
+    },
+    "F30": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+    "F40": "43ac259180e836ee815b71a911ef433bacb1259cf39e1f04f7fda7ee8c2ffeaf"
+  },
+  "tests": {
+    "static": 122,
+    "DOM": 60,
+    "local": 40,
+    "targetedR04": 62,
+    "native": 28,
+    "targetedR06": 15,
+    "total": 327,
+    "passed": 327,
+    "prior307": "All 307 unique within-suite test names retained, rerun on final source; 9 private R05 plus 5 native R05 corresponding probes with corrected safe expectations, 6 extra. No previous results counted.",
+    "reports": {
+      "static": "19ccfc3dfa22eb80bfc6b7aff23f363e677ef432a863f31edde03ddd58ccdc72",
+      "DOM": "7dc27934fa05b56428b6a83775940ee0b95cd0ca45c19163b4e4d6652d4786e3",
+      "local": "ac5e763cbf6720e317e51b09f0fe46ce7fb29ae38042c03486ab307f5bf40370",
+      "targetedR04": "8df6fdf424a3b86777fc80f7814244a600bb332564dcdeb6c8a833403e81b2e7",
+      "native": "c9b2ba1936bf0618c59df98854ddd406eb8a1bb8fa1c3f77070a97f2ba128be6",
+      "targetedR06": "2b53feb06960e14350ac9fe11f36e3bd8a2d2e577bd380bf8083b6c4a766d98c"
+    }
+  },
+  "changes": {
+    "controls": "Reject embedded Cc/Cf/Cs except LF/TAB and contextual Arabic letters, virama-letter and symbol-symbol ZWJ/ZWNJ rules; reject ZWSP/BOM/NUL/ESC and bidi controls. Reject entire copy, not strip. Exact DOM text parity tested. Heuristics not full script policy; actual locale approved rules at integration.",
+    "transition": "Compare exact projection files at each future permit start/end preceding current minimum positive expiry; sign earliest output-changing boundary. SQLite case 9/10 both a/v read-only record expiresAt=1001, before PASS at HOLD. Fixed synthetic snapshots only. Raw DBs retained in archive."
+  },
+  "reproduce": [
+    "Decode exact F30 and R06 archives and verify SHA-256; unzip and verify manifest.",
+    "python f54-static-fact-permit.py F30.zip NEW_RUN",
+    "python f54-probes.py F30.zip",
+    "python f54-r04-targeted-probes.py F30.zip",
+    "python f54-r06-probes.py F30.zip",
+    "python f52-offline-browser-qa.py NEW_RUN",
+    "node --experimental-sqlite f54-authority.mjs f40-persistent-epoch-authority.mjs F30.zip NEW_AUTH"
+  ],
+  "transfer": "Existing Library Base64 text intermediate, 4 chunks retained; no original deletion or transport development.",
+  "limits": [
+    "Real locale/grapheme joiner policy, scale and transition performance, actual state detector, F28/F50/F51 composition, design parity, actual trusted time and independent latest authority, dual DB rollback and post-final-read withdrawal race, real HTTP/Worker/D1/CDN, P01-P04, independent R06 QA, Notion sync, actual billing/auto CI NOT_RUN. These remain integration HOLD; no claim of lightness for security blockers. No manual Actions."
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "bytes": 34,
+    "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "gates": "5/5 HOLD",
+  "next": "R109-F54-R07-BOUNDARY-CLOSEOUT-AND-INTEGRATION-GATE-REVIEW: independent read-only final evidence check and decision on bounded F54 candidate closure, with remaining integration gates fixed; no F55 transition without user decision."
+}

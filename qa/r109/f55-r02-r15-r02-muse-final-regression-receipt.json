@@ -1,0 +1,41 @@
+{
+  "version": "R109-F55-R02-R15-R02-FULL-COMPOSED-REGRESSION-CLOSEOUT",
+  "base": "46cd977a27acf1ed817b2880c671dc671a829fde",
+  "date": "2026-12-15 JST",
+  "source": "Muse execution report relayed by user; not independently rerun here",
+  "decision": "PARTIAL PASS reported; final composed 14 checks are not full composed 371; integration HOLD",
+  "input": {
+    "name": "F55-R15-EVIDENCE.zip",
+    "bytes": 147413,
+    "sha256": "c7c29dc5791a903154fea8a1651d5441c8ad2df4af52dad1e86b441e29237e1e",
+    "verification": "Muse reported PASS"
+  },
+  "tests": {
+    "integrationLogic": "66/66 including IC01",
+    "fixedDOM": "8/8",
+    "component": {
+      "static": 96,
+      "dynamic": 19,
+      "layoutDOM": 192,
+      "dynamicDOM": 64,
+      "total": "371/371"
+    },
+    "finalComposed": "14/14 ready/expired JA/EN exact media/event IDs, fact presence and media file counts; exact every value and path not established by report"
+  },
+  "archive": {
+    "locator": "Muse local: CURRAGH-R109-F55-R15-R02-FINAL-REGRESSION.zip",
+    "bytes": 134447,
+    "sha256": "ed8f723e19f7f14e714ba5e9902a35c77781fc28352db13a79097c2ba3dbe4c2",
+    "files": 29,
+    "actualBytesReceived": false,
+    "readback": "NOT_RUN"
+  },
+  "notRun": [
+    "R14 full 15 additional fault replay (IC01 resolved reported)",
+    "full composed 371",
+    "signed final HTML",
+    "real Worker/D1/HTTP",
+    "formal adoption/publication"
+  ],
+  "next": "R109-F55-R02-R16-PRE-INTEGRATION-GATE-INVENTORY"
+}

@@ -1,0 +1,46 @@
+{
+  "version": "R109-F55-R02-R16-PRE-INTEGRATION-GATE-INVENTORY",
+  "date": "2026-12-15 JST",
+  "decision": "HOLD; read-only evidence inventory and gate definition, no new implementation",
+  "sourceRefs": [
+    "qa/r109/f55-r02-r15-integrated-regression-receipt.json",
+    "qa/r109/f55-r02-r14-independent-calendar-closeout-qa.json",
+    "qa/r109/f55-integration-gate-verification.json"
+  ],
+  "criteria": [
+    {
+      "id": "IG01",
+      "status": "HOLD",
+      "required": "Exact R15-R02 archive and manifest; final composed regression with all applicable 371 conditions, fixed approved ID/value/path/multiplicity, remaining R14 faults, independent same-revision replay; actual F28/F50/F51 composition."
+    },
+    {
+      "id": "IG02",
+      "status": "HOLD",
+      "required": "Authenticated independent latest approval authority and trusted clock; signed final distribution manifest includes HTML and every media byte, revision, epoch, expiry and provenance; reject tamper, unknown signer, revoked/expired and clock rollback."
+    },
+    {
+      "id": "IG03",
+      "status": "HOLD",
+      "required": "Dual rollback protection, final-read race and cache expiry/invalidation independently verified; no stale response after required boundary."
+    },
+    {
+      "id": "IG04",
+      "status": "HOLD",
+      "required": "Authorized actual Worker/D1/CDN/HTTP tests including denied direct asset URL and Range; P01-P04 actual evidence; no policy bypass."
+    },
+    {
+      "id": "IG05",
+      "status": "HOLD",
+      "required": "Existing authorized owner verifies contract/free quota and overage hard stop for Cloudflare and GitHub; permissions unchanged."
+    }
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "G01-G05 HOLD; IQ01-IQ03 PARTIAL",
+  "next": "R109-F55-R02-R17-SIGNED-FINAL-DISTRIBUTION-ISOLATED: exact R15-R02 input required; synthetic signature verification only, no actual deployment."
+}

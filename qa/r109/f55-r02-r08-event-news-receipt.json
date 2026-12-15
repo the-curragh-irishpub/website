@@ -1,0 +1,50 @@
+{
+  "version": "R109-F55-R02-R08-EVENT-NEWS-FACT-BOUND-SLOT-PROJECTION",
+  "date": "2026-12-15 JST",
+  "base": "ab0a614b332b88348958386ae98627cb7c90e53f",
+  "decision": "PASS bounded synthetic projection and offline DOM, not production integration",
+  "archive": {
+    "path": "qa/r109/f55-r02-r08-event-news-evidence.zip.b64",
+    "commit": "41fbbb44a6a3f052cbc49aa21adb629c50960827",
+    "blob": "f235ff1e009d2800dad184ae0727ed6abd944062",
+    "encodedBytes": 176405,
+    "encodedSHA256": "4eb437069192908afd56e08eebb86117e1a2c6b3300b510f599c2521e476f233",
+    "decodedBytes": 132302,
+    "decodedSHA256": "a97a13474c535d930e9ed0f2e0547108cee7b4d05e2772282f1c181389cadfe4",
+    "readbackExact": true,
+    "manifestEntries": 20
+  },
+  "tests": {
+    "projection": 183,
+    "offlineDOM": 48,
+    "total": 231,
+    "passed": 231,
+    "screenshots": 4
+  },
+  "scope": "Synthetic event/news only. Local digest anchor, distinct URL digest, exact value binding, global event/news ID uniqueness, explicit topic general only. Calendar is a single synthetic Saturday interval with Sunday closure and carry flag, not authenticated F54 calendar; no special opening exception implemented. Event expiry test does not recompute media permits or base projection. Offline inspection embeds verified media bytes, no HTTP. DOM tested ready/expired, fault cases tested via Python HTML inspection. URL allowlist example.invalid only. No sport schedule included. No full updated 371 replay.",
+  "reproduce": [
+    "python events.py /path/R07-R02/replay/ready NEW_RUN",
+    "python dom.py NEW_RUN NEW_DOM"
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "shared authenticated calendar and common time/expiry composition",
+    "special opening exception",
+    "actual HTTP and Range delivery",
+    "actual external links",
+    "fresh F50 issuance",
+    "updated full 371 regression",
+    "independent QA",
+    "Notion sync",
+    "live Worker D1 CDN",
+    "billing and automatic CI"
+  ],
+  "next": "R109-F55-R02-R09-COMMON-TIME-AND-CALENDAR-COMPOSITION: isolate shared calendar and expiry across base/media/event/news, verify no stale components; no production deployment."
+}

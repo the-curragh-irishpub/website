@@ -1,0 +1,246 @@
+{
+  "version": "R109-F55-R02-R18-SIGNED-DISTRIBUTION-INDEPENDENT-QA",
+  "date": "2026-12-15 JST",
+  "parent": "05382423c0a5ed75a64edc5fa4bd589926487bc4",
+  "decision": "REVISE malformed authority input validation; baseline 66 NOT_RUN due exact input unavailable; candidate only; integration/publication HOLD",
+  "archive": {
+    "path": "qa/r109/f55-r02-r17-signed-distribution-evidence.zip.b64",
+    "encodedBytes": 59361,
+    "encodedSHA256": "1663961d729383e1b03a56e94525e545fbd04282377d32b23ad3e56e203bdc39",
+    "bytes": 44518,
+    "sha256": "7074d5157e770414137a421feecc0f6ff278f755105fc9c012161e608ce3f953",
+    "entries": 19,
+    "manifestMatched": 18,
+    "exactPathSet": true,
+    "crc": "PASS",
+    "sourceBytes": 6066,
+    "sourceSHA256": "1bffafc5220ece7fc850e5acdf76e6b47315654a686c4c0b019fc1257e6dc821",
+    "transfer": "Fixed HEAD receipt fetched. Three existing Library text chunks materialized, joined and decoded; both encoded and decoded hashes match. Direct GitHub ZIP payload retrieval NOT_RUN."
+  },
+  "input": {
+    "required": "CURRAGH-R109-F55-R15-R02-FINAL-REGRESSION.zip",
+    "bytes": 134447,
+    "sha256": "ed8f723e19f7f14e714ba5e9902a35c77781fc28352db13a79097c2ba3dbe4c2",
+    "directMaterialization": "This Project file does not have an authorized raw-byte materialization path.",
+    "fallback": "Eight existing R15 text chunks decoded to a different evidence ZIP, 147413 bytes, SHA256 c7c29dc5791a903154fea8a1651d5441c8ad2df4af52dad1e86b441e29237e1e; CRC PASS; no nested ZIP. All 11 ready/expired distribution files in integrated-run-r3 match R17 captured files byte-for-byte. Not the required input and not substituted.",
+    "r15Receipt": "qa/r109/f55-r02-r15-r02-muse-final-regression-receipt.json explicitly records final archive actualBytesReceived=false and readback NOT_RUN."
+  },
+  "baseline": {
+    "total": 66,
+    "producerReported": 66,
+    "independent": "NOT_RUN",
+    "attempt": "python source/signed_distribution.py /mnt/data/r18qa/r15.zip /mnt/data/r18qa/independent-run",
+    "failure": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/r18qa/r15.zip' at source line 38, src.read_bytes(). No baseline checks executed."
+  },
+  "additional": {
+    "scope": "Exact R17 archived distributions and unmodified verify() with real Ed25519; not replacement for R15 archive or 66 checks.",
+    "total": 28,
+    "matched": 24,
+    "mismatched": 4,
+    "codeBytes": 4128,
+    "codeSHA256": "263c8fb7dc8f9aabe399c84cf11f76b45703b9e566ac84ed1b609b793df6b98d",
+    "reportBytes": 5217,
+    "reportSHA256": "00018d91ed47bcaa90862c6b7d12b870d70444d0556a45649222fd717af5d534",
+    "observations": [
+      [
+        "captured ready signature",
+        "fixed authority",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "captured expired signature",
+        "fixed authority",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "correct signature key revoked",
+        "fixed authority",
+        "revoked",
+        "revoked"
+      ],
+      [
+        "correct signature manifest revoked",
+        "fixed authority",
+        "revoked",
+        "revoked"
+      ],
+      [
+        "old valid signature against current generation",
+        "fixed authority",
+        "rollback",
+        "rollback"
+      ],
+      [
+        "old valid signature at common deadline",
+        "fixed authority",
+        "time",
+        "time"
+      ],
+      [
+        "old valid signature against newer same-time floor",
+        "fixed authority",
+        "rollback",
+        "rollback"
+      ],
+      [
+        "correct signature wrong latest digest",
+        "fixed authority",
+        "latest",
+        "latest"
+      ],
+      [
+        "correct signature missing authority",
+        "fixed authority",
+        "invalid",
+        "invalid"
+      ],
+      [
+        "correct signature wrong clock floor",
+        "fixed authority",
+        "clock rollback",
+        "clock rollback"
+      ],
+      [
+        "new valid signature with unapproved extra file fixed authority",
+        "fixed authority",
+        "latest",
+        "latest"
+      ],
+      [
+        "old signature with unapproved extra file",
+        "fixed authority",
+        "bytes",
+        "bytes"
+      ],
+      [
+        "new signed subset fixed authority",
+        "fixed authority",
+        "latest",
+        "latest"
+      ],
+      [
+        "signed ready manifest paired with expired files",
+        "fixed authority",
+        "bytes",
+        "bytes"
+      ],
+      [
+        "new signed set with caller reminted latest digest",
+        "known synthetic authority limit",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "old valid signature with rolled back authority and time",
+        "known synthetic authority limit",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "unknown state fixed authority",
+        "fixed authority",
+        "latest",
+        "latest"
+      ],
+      [
+        "unknown state reminted authority",
+        "known synthetic authority limit",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "expired label with ready bytes fixed authority",
+        "fixed authority",
+        "latest",
+        "latest"
+      ],
+      [
+        "expired label with ready bytes reminted authority",
+        "known synthetic authority limit",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "extended expiry fixed authority",
+        "fixed authority",
+        "latest",
+        "latest"
+      ],
+      [
+        "extended expiry reminted authority",
+        "known synthetic authority limit",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "boolean authority epoch true",
+        "schema hardening",
+        "type",
+        "PASS"
+      ],
+      [
+        "revocation list wrong type empty string",
+        "schema hardening",
+        "invalid",
+        "PASS"
+      ],
+      [
+        "revocation list wrong type empty dict",
+        "schema hardening",
+        "invalid",
+        "PASS"
+      ],
+      [
+        "null revocation list",
+        "schema hardening",
+        "invalid",
+        "invalid"
+      ],
+      [
+        "negative floor with valid current epoch",
+        "schema hardening",
+        "invalid",
+        "PASS"
+      ],
+      [
+        "signed path traversal with reminted authority",
+        "schema hardening",
+        "path",
+        "path"
+      ]
+    ]
+  },
+  "findings": [
+    "Normal fixed latest authority blocks correctly signed revoked manifests/keys, older generations, unapproved file sets and mixed distributions. 17/17 fixed-authority observations match. Known synthetic limitation probes 5/5 reproduce acceptance with caller reminted or rolled back authority; these are HOLD limits, not security PASS or real authority compromise. Schema hardening 2/6 match; 4 mismatches.",
+    "verify() checks type of floor and nowFloor but not authority.epoch; Python True == 1. It accepts empty strings/dicts as revocation collections and a negative floor. Require exact authority schema, integer non-boolean epoch/floor, nonnegative/valid generation bounds and list of validated key/digest IDs; fail closed on malformed records. Do not interpret malformed revocation state as no revocations.",
+    "Signed state, validity interval and allowed manifest issuance are not independently enforced by verify() if caller can remint the latest digest. Actual signer issuance policy and authenticated latest source, persistent floor, trusted time and rollback protection remain integration HOLD, as already disclosed in R17."
+  ],
+  "reproduction": [
+    "Decode R17 chunks 00-02 after removing per-chunk line break, append one newline for exact encoded hash; decode ZIP and check exact manifest path set, CRC, lengths and hashes.",
+    "Import signed_distribution.py from extracted source. Load run/ready-signed.json, run/expired-signed.json, run/authority-fixtures.json, and bytes of files under run/ready and run/expired. Call verify(bundle,files,now,authority) at ready=1000, expired=2000. Use original ready authority except separately revokedKeys=[KID], revokedManifests=[H(J(manifest))], floor=2, digest='0'*64, missing authority {}, nowFloor=1001. Old ready against expired authority now=1999 with nowFloor=1000; at 2000 use original expired authority.",
+    "Sign manifest of ready files plus unapproved.txt bytes b'QA synthetic unapproved bytes' or subset index.html using test key, verify with original ready authority. For reminted authority set epoch=floor=manifest.epoch and digest=H(J(manifest)); also test original ready bundle with restored original authority/time. Modify manifest state='other' or 'expired', or expiresAt=3000, sign each and compare fixed and reminted authority. Malformed records: epoch=True; both revoked lists=''; both revoked lists={}; revokedKeys=None; floor=-1, individually. Sign traversal file ../escape with reminted matching authority, expect path. No production keys.",
+    "For full 66 rerun only after acquiring exact required 134447-byte input: python signed_distribution.py R15-original.zip NEW_RUN; diff -qr source/run NEW_RUN."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "G01-G05 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD",
+  "notRun": [
+    "exact R15 input SHA/manifest",
+    "66 complete independent rerun",
+    "actual authenticated authority/clock and independent issuance",
+    "persistent generation floor, dual rollback, final-read race",
+    "fresh composed output signing",
+    "real Worker/D1/HTTP/direct URL/Range",
+    "full composed 371 and remaining R14 replay",
+    "individual raw probe artifacts permanent GitHub preservation",
+    "Notion sync",
+    "billing/automatic CI"
+  ],
+  "next": "R109-F55-R02-R19-SIGNED-AUTHORITY-SCHEMA-AND-EXACT-INPUT-REPLAY: recover exact R15 archive and enforce strict authority schema, rerun 66+28 in isolation; no production changes."
+}

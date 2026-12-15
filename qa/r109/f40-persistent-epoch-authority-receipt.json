@@ -1,0 +1,323 @@
+{
+  "version": "R109-F40-PERSISTENT-EPOCH-AUTHORITY-CANDIDATE",
+  "date": "2026-12-15",
+  "parent": "0f411169dee4205c676f60f70d9111a6f127ccd1",
+  "decision": "PARTIAL PASS: F39 four gap boundaries addressed under isolated authenticated current-source assumptions; known dual-store rollback reproduced; live G04 HOLD",
+  "sourcePins": {
+    "qa/r109/f39-trusted-authority-independent-qa.json": "5801ac243f5cca10eb96d461f4bbb8f3192cd850",
+    "qa/r109/f38-trusted-authority-freshness.mjs": "4901eecf539453987bc57cf38c8618e9f6f9dfef",
+    "qa/r109/f38-trusted-authority-freshness-receipt.json": "d41e46f0fa9718fe67c4e849854aca0b5222d21a",
+    "qa/r109/f35-sports-section-candidate.md": "0d3e74130fbe65e159a827209be1794a2552ec1e",
+    "qa/r109/f32-en-owner-review-pack.md": "8db3e75952ec02bc1340f773ed568f34d9059b67",
+    "data/ui-approvals.json": "189020e18bc9acace96439ae7cb707449522be03"
+  },
+  "sourceDigests": {
+    "qa/r109/f39-trusted-authority-independent-qa.json": {
+      "bytes": 4699,
+      "sha256": "7711d1e61a4973ee5bf1691ec12b98e19b76fcdb130f273cac54c61f2e3932cd"
+    },
+    "qa/r109/f38-trusted-authority-freshness.mjs": {
+      "bytes": 17109,
+      "sha256": "8bba18d2b7cb2e6e3358170644ce3bfe45b03a63c2daddc79f1d63d114dbad86"
+    },
+    "qa/r109/f38-trusted-authority-freshness-receipt.json": {
+      "bytes": 23384,
+      "sha256": "31522583a010e87ddd0736ab8df4a47f065092c9fd01db85091fbb1f09054fec"
+    },
+    "qa/r109/f35-sports-section-candidate.md": {
+      "bytes": 26459,
+      "sha256": "17e21299c7830f6135f12da67aa47fa66025994e17bb93389e17fc6cee5df8e6"
+    },
+    "qa/r109/f32-en-owner-review-pack.md": {
+      "bytes": 30831,
+      "sha256": "e8154d584f2e63c6340bf6a278c8de1fa8c671b300c2a14ae82fe5e48d5b51bc"
+    },
+    "data/ui-approvals.json": {
+      "bytes": 34,
+      "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8"
+    }
+  },
+  "requirementsNote": "F39 source has seven prose requirement bullets; REQ01-REQ10 mapping below follows the ten dimensions in the user F40 instruction. No fabricated numbered IDs in F39 original.",
+  "requirements": [
+    {
+      "id": "REQ01",
+      "requirement": "承認側の世代・digest・撤回状態の永続化",
+      "candidate": "SQLite実DB、明示的な新規provisionのみ。通常openで欠落時に初期化しない。",
+      "tests": "C01,C03/C06",
+      "state": "ISOLATED_TESTED_NOT_INTEGRATED"
+    },
+    {
+      "id": "REQ02",
+      "requirement": "検証側のhigh-water永続化と再起動",
+      "candidate": "別SQLite DBでepoch/digest/max_time/tombstoneを保存。検証器再生成と旧DB応答で確認。",
+      "tests": "C01,C03/C06",
+      "state": "ISOLATED_TESTED_NOT_INTEGRATED"
+    },
+    {
+      "id": "REQ03",
+      "requirement": "最新取得不能時の停止",
+      "candidate": "fresh challenge read必須、旧キャッシュの代用なし。",
+      "tests": "C07",
+      "state": "ISOLATED_TESTED_NOT_INTEGRATED"
+    },
+    {
+      "id": "REQ04",
+      "requirement": "認証経路・権限分離",
+      "candidate": "実Ed25519署名・検証、nonce付き応答、公開検証器にissueなし。鍵は架空でメモリ内のみ。同一プロセスclosureの隔離モデル。",
+      "tests": "C05,C07",
+      "state": "ISOLATED_TESTED_NOT_INTEGRATED"
+    },
+    {
+      "id": "REQ05",
+      "requirement": "同世代異内容・旧世代拒否",
+      "candidate": "署名が正しくてもcheckpointより古いepoch又は同epoch別digestを拒否。",
+      "tests": "C01,C03/C06",
+      "state": "ISOLATED_TESTED_NOT_INTEGRATED"
+    },
+    {
+      "id": "REQ06",
+      "requirement": "時刻巻き戻り防止",
+      "candidate": "両DBにmax_timeを永続保存、expiry境界HOLD、巻戻し拒否。実時計の真正性は未検証。",
+      "tests": "C04",
+      "state": "ISOLATED_TESTED_NOT_INTEGRATED"
+    },
+    {
+      "id": "REQ07",
+      "requirement": "原子更新",
+      "candidate": "BEGIN IMMEDIATE＋CAS＋synchronous=FULL。逐次競合と子プロセスcommit前後の強制終了を実測。同時競合・実D1は未実施。",
+      "tests": "C08",
+      "state": "ISOLATED_TESTED_NOT_INTEGRATED"
+    },
+    {
+      "id": "REQ08",
+      "requirement": "認証後に確定",
+      "candidate": "署名、nonce、完全record検証後にcheckpointを更新。偽の高epochが正常世代を汚染しない。",
+      "tests": "C05",
+      "state": "ISOLATED_TESTED_NOT_INTEGRATED"
+    },
+    {
+      "id": "REQ09",
+      "requirement": "配信直前確認",
+      "candidate": "候補のmanifest・ファイルSHA検証後に再度fresh readし、世代変更/撤回を拒否。実HTTP送信直前や送信後の取消競合は未実施。",
+      "tests": "C09",
+      "state": "ISOLATED_TESTED_NOT_INTEGRATED"
+    },
+    {
+      "id": "REQ10",
+      "requirement": "障害復旧・安全側停止",
+      "candidate": "欠落/不明/停止時はHOLD/BLOCKED、fresh応答復旧で再開。両DB同時復元は残存限界。",
+      "tests": "C03/C06,C07,C08,C10",
+      "state": "ISOLATED_TESTED_NOT_INTEGRATED"
+    }
+  ],
+  "priorRegression": {
+    "execution": "V8 isolated JS, exact F38 source and F36/Worker inputs rerun separately from F40 gate",
+    "cases": 12,
+    "casePass": 12,
+    "originalChecks": 63,
+    "originalChecksPass": 63,
+    "priorAdditional": {
+      "A06": 5,
+      "A07": 7,
+      "A08": 5,
+      "A10": 5,
+      "B01": 13,
+      "B02": 5
+    },
+    "totalChecks": 103,
+    "checksPass": 103,
+    "exactFields": [
+      "original",
+      "additional",
+      "fixture",
+      "provenance"
+    ],
+    "matchesReceipt": true,
+    "limitations": "B02 includes known stale acceptance reproduction, not defence. F40 is a new isolated gate, not an integrated replacement of F38; same underlying tests maintained but no end-to-end composition."
+  },
+  "localExecution": {
+    "runtime": "Node v22.16.0, real SQLite database, Ed25519 local synthetic keypairs, spawnSync child process exit",
+    "cases": 8,
+    "checks": 41,
+    "checksPass": 41,
+    "expectedOutcomes": [
+      {
+        "id": "C01_restart_revocation",
+        "checks": 6,
+        "passed": 6,
+        "observations": [
+          "initial PASS",
+          "withdrawal HOLD, tombstone persisted",
+          "restart HOLD",
+          "old signed fresh response ROLLBACK_DENIED",
+          "epoch 2 retained"
+        ]
+      },
+      {
+        "id": "C03_C06_authority_restart_equivocation",
+        "checks": 8,
+        "passed": 8,
+        "observations": [
+          "authority reload epoch 2",
+          "old update ROLLBACK_DENIED",
+          "valid current PASS",
+          "same epoch signed alternative EQUIVOCATION",
+          "digest unchanged",
+          "missing authority/checkpoint BLOCKED, no file created"
+        ]
+      },
+      {
+        "id": "C04_clock_rollback",
+        "checks": 6,
+        "passed": 6,
+        "observations": [
+          "1999 PASS",
+          "2000 HOLD, max_time persisted",
+          "1999 after restart CLOCK_ROLLBACK",
+          "authority clock rollback denied",
+          "2001 HOLD"
+        ]
+      },
+      {
+        "id": "C05_untrusted_epoch",
+        "checks": 5,
+        "passed": 5,
+        "observations": [
+          "invalid signature at epoch 999999 AUTH_DENIED",
+          "epoch/digest unchanged",
+          "valid current PASS",
+          "nonce replay on final read AUTH_DENIED"
+        ]
+      },
+      {
+        "id": "C07_outage_recovery",
+        "checks": 5,
+        "passed": 5,
+        "observations": [
+          "offline BLOCKED",
+          "state retained",
+          "fresh recovery PASS",
+          "tampered bytes FAIL",
+          "public verifier only deliver"
+        ]
+      },
+      {
+        "id": "C08_atomic_CAS_crash",
+        "checks": 6,
+        "passed": 6,
+        "observations": [
+          "stale competing writer CAS_CONFLICT",
+          "winner digest retained",
+          "child exit 73 before commit, time retained 1001",
+          "child exit 73 after commit, time persisted 1002"
+        ]
+      },
+      {
+        "id": "C09_before_response",
+        "checks": 3,
+        "passed": 3,
+        "observations": [
+          "withdrawal between reads HOLD",
+          "tombstone stored",
+          "generation changes between reads INVALID"
+        ]
+      },
+      {
+        "id": "C10_residual_dual_rollback",
+        "checks": 2,
+        "passed": 2,
+        "observations": [
+          "withdrawal HOLD",
+          "both stores restored with trusted signer: old state accepted PASS (LIMITATION REPRODUCED)"
+        ]
+      }
+    ],
+    "dbFiles": 22,
+    "network": 0,
+    "credentialsUsed": 0,
+    "privateKeysSaved": 0,
+    "scope": "new local fixture databases only, same-process authority closure and synthetic time; verifier recreated against persisted DB, actual child exit only for transaction crash probes. No concurrent parallel contention or remote authenticated authority."
+  },
+  "limits": [
+    "C10 explicitly reproduces dual rollback of authority and checkpoint: a valid fresh signature can accompany stale state, so both restored DBs cannot detect the old generation. Need an independent nonrollback current-state anchor or fail closed when restoration/freshness cannot be trusted.",
+    "Simulated independently scoped operator/signing capability; no actual IAM, identity audit, trusted clock, actual key provisioning or external network. A legitimate authority that signs false content is not prevented by cryptography. Clock and key compromise beyond scope.",
+    "Verification after final read still has TOCTOU; no actual HTTP response, CDN/caching, D1 isolation/replica behavior, simultaneous contention, full F30/F38 composition or browser/device testing.",
+    "First archive creation failed on root-owned working directory, no code change. Recreated archive outside root-owned directory; first base64 readback hash calculation erroneously treated binary bytes as UTF-8 (no write), corrected raw byte hashing with self-test, then exact archive preservation succeeded."
+  ],
+  "minimalOperation": {
+    "proposal": "Use existing CMS and existing Worker/D1 only if their existing authorisation, consistency, free capacity and independent authority can be verified. Store just one current release state (epoch,digest,tombstone) plus durable verification checkpoint and audit history; avoid new paid service and separate store-owner workflow. Store-owner continues existing CMS edits/confirmation. Existing authorised publisher performs release/withdrawal approval separately. No manual key handling or repeated approval for everyday drafts. Existing independent approved release record must be genuinely current and nonrollback; do not assume same DB tables are independent against restore. If trusted current source is unavailable, fail closed; no live activation. Measure per-request reads/latency/free usage before integration; never reduce freshness for performance. No new schema adopted in existing DB."
+  },
+  "preservation": {
+    "archive": {
+      "path": "qa/r109/f40-persistent-epoch-evidence.zip.b64",
+      "commit": "d2192e34793df0b0352117ab4799b95a8afe062a",
+      "blob": "889c1bde3c137e9b5ece560bf1c4f9cadd403073",
+      "encoding": "base64 text, decoded exact archive",
+      "encodedBytes": 27533,
+      "encodedSHA256": "57baa499de78ed86e992da8fd5a1188d83fabef1c33e85d3348f55d7b4c782c9",
+      "decodedBytes": 20649,
+      "decodedSHA256": "75570bafc9f8a9386f593db5dafc70b3ccf90151f1d14015cab5bacbb8fefd1b",
+      "decodedReadbackExact": true,
+      "manifestEntries": 25,
+      "manifestSHA256": "1b69a46e3663ce5af81f35c069a78eca82b45b669047eafa3d1c4924ff56e3fb",
+      "fileId": "file_00000000756c82a784eec8230a1cf73d"
+    },
+    "runner": {
+      "path": "f40-persistent-epoch-authority.mjs",
+      "bytes": 13429,
+      "sha256": "43ac259180e836ee815b71a911ef433bacb1259cf39e1f04f7fda7ee8c2ffeaf"
+    },
+    "result": {
+      "path": "run-01/report.json",
+      "bytes": 8274,
+      "sha256": "ce4549f976f0300c05d1565bf90593047af73f8b84477e4c2386d31e87b3f029"
+    },
+    "reproduce": [
+      "base64 -d f40-persistent-epoch-evidence.zip.b64 > F40.zip",
+      "sha256sum F40.zip",
+      "unzip F40.zip -d F40",
+      "cd F40 && node --experimental-sqlite f40-persistent-epoch-authority.mjs run NEW_DIRECTORY",
+      "Prior regression separately: exact F38 CLI with F36 and Worker pins in F39, F38 CLI NOT_RUN in this session, V8 core rerun PASS."
+    ]
+  },
+  "owner": {
+    "unanswered": "O01-O08",
+    "O08": null,
+    "existingApproved": 0,
+    "total": 456,
+    "sportsApproved": 0,
+    "sportsTotal": 6
+  },
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "notRun": [
+    "F40 independent QA",
+    "actual Worker/D1/HTTP integration",
+    "actual authenticated authority and trusted clock",
+    "parallel contention and remote crash",
+    "full F38/F40 composition and F30 DOM",
+    "production and real revocation latency",
+    "owner confirmation"
+  ],
+  "next": "R109-F41-PERSISTENT-EPOCH-INDEPENDENT-QA: decode and verify F40 archive, reproduce local suite, review dual rollback and freshness assumptions; assess minimum existing-authority nonrollback requirement, without actual environment connection."
+}

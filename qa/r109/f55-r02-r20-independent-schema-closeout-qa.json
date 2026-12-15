@@ -1,0 +1,110 @@
+{
+  "version": "R109-F55-R02-R20-SIGNED-SCHEMA-INDEPENDENT-CLOSEOUT",
+  "date": "2026-12-15 JST",
+  "parent": "754b5759654921e433c69994e371bf6676a64897",
+  "decision": "PASS bounded authority schema closeout; actual integration/publication HOLD",
+  "input": {
+    "name": "CURRAGH-R109-F55-R15-R02-FINAL-REGRESSION(1).zip",
+    "bytes": 134447,
+    "sha256": "ed8f723e19f7f14e714ba5e9902a35c77781fc28352db13a79097c2ba3dbe4c2",
+    "manifestMatched": 28,
+    "entries": 29,
+    "crc": "PASS",
+    "exactPathSet": true
+  },
+  "archive": {
+    "path": "qa/r109/f55-r02-r19-authority-schema-evidence.zip.b64",
+    "bytes": 47073,
+    "sha256": "9948f02d967637bb85eda91b3471af7ec99e38740adee50401ccf479f47f2f7e",
+    "encodedBytes": 62765,
+    "encodedSHA256": "f42bcd92e7db184b354ee2051e622ca8404f0e52757dff261fdb6d65a152391f",
+    "manifestMatched": 20,
+    "entries": 21,
+    "crc": "PASS",
+    "exactPathSet": true,
+    "transfer": "Three existing Library text chunks reassembled and checked against fixed HEAD receipt; direct GitHub payload retrieval NOT_RUN."
+  },
+  "execution": {
+    "runtime": "Python cryptography 46.0.4 Ed25519",
+    "baseline": {
+      "passed": 66,
+      "total": 66,
+      "bytes": 9001,
+      "sha256": "a6a71af5d6878310d0890a0500e0cf8914c4a7cb39a4ab711634f10bdc7b7543",
+      "recursiveDiff": "empty"
+    },
+    "producerProbe": {
+      "matched": 38,
+      "total": 38,
+      "bytes": 6565,
+      "sha256": "5832f85f3dc990d9c152a7383bb441f64d85a6d83f55687115c4ea1aa357674f",
+      "byteExact": true
+    },
+    "originalR18": {
+      "matched": 28,
+      "total": 28,
+      "originalBytes": 4128,
+      "originalSHA256": "263c8fb7dc8f9aabe399c84cf11f76b45703b9e566ac84ed1b609b793df6b98d",
+      "change": "Only input path changed from source/run to independent-run; same test conditions and expectations",
+      "adaptedSHA256": "3e27857b06133c51495578ba8a17b4ceaec5bc77d78e78d1c3bded87caced5ab",
+      "reportBytes": 5222,
+      "reportSHA256": "a7d97ab16381778dd5d9ac5a63ee90138e17b9f6943b2f6dbd277ca1f4453036"
+    },
+    "uniqueRequestedExpectedMatches": 104,
+    "knownSyntheticLimitAcceptances": 5
+  },
+  "additional": {
+    "passed": 17,
+    "total": 17,
+    "codeBytes": 1417,
+    "codeSHA256": "b1928d46246bcecfb41d9e772c87a187bda93b5f03256996d1f31f85e43a66af",
+    "reportBytes": 2240,
+    "reportSHA256": "9c1a875120dd6d90bfa23ad173fb7cd6ed08d8016b44d57fb77e9674d8956f6d",
+    "cases": [
+      "epoch False",
+      "nowFloor True",
+      "floor 1.0",
+      "uppercase digest",
+      "uppercase revoked key",
+      "boolean revoked manifest member",
+      "tuple revokedKeys",
+      "duplicate revoked manifest digest",
+      "floor 2**100",
+      "epoch 2**100",
+      "nowFloor 2**100",
+      "omit each of six required keys"
+    ],
+    "allRejected": true,
+    "extraKnownLimit": "Signed manifest schema=True with original fixed authority rejected latest; with locally reminted matching digest accepted PASS. This is a manifest schema equality/issuance limitation under synthetic remint, not a fixed-authority bypass. Mandatory integration check: exact manifest schema type and issuance semantics; no new isolated authority-schema revision requested."
+  },
+  "findings": [
+    "All four R18 failures now rejected: epoch True -> type, empty string/dict revocation lists -> invalid, floor -1 -> invalid.",
+    "Normal fixed latest authority checks reject revoked correctly signed sets, old generation and unapproved file sets. No new material bypass observed in bounded tests.",
+    "Actual authenticated issuance and latest authority, persistent generation floor, trusted clock, dual rollback and final-read race remain mandatory integration HOLD."
+  ],
+  "reproduce": [
+    "Decode R19 exact three text chunks, verify encoded SHA and decoded ZIP hash; CRC and exact manifest path set and every entry. Same for supplied R15 attachment.",
+    "python source/signed_distribution.py EXACT_R15.zip independent-run; diff -qr source/run independent-run; python source/probe.py independent-run > independent-probe.json; cmp source/probe-report.json independent-probe.json",
+    "Use R18 original probe with SHA above; change only root from source/run to independent-run; run from directory containing R19 source and independent-run. Expect 28/28.",
+    "Import R19 verifier and load independent-run ready bundle, files, authority. For each additional case mutate one authority field, expect non-PASS. Remove each required key separately. Sign manifest with schema=True using public test seed; original authority rejects latest, reminted matching digest accepts; record separately as known synthetic limit."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01–O08 unanswered carried forward"
+  },
+  "gates": "IQ01–03 PARTIAL; IG01–05 HOLD; G01–G05 HOLD",
+  "notRun": [
+    "fresh composition signing",
+    "actual authenticated issuance/authority/clock",
+    "persistent floor/dual rollback/final-read race",
+    "full composed 371",
+    "real Worker/D1/HTTP/direct URL/Range",
+    "direct GitHub archive payload retrieval",
+    "raw evidence individual GitHub preservation",
+    "Notion sync",
+    "billing/automatic CI"
+  ],
+  "next": "R109-F55-R02-R21-ISOLATED-SIGNED-COMPOSITION-INTEGRATION-GATE: connect fresh composed distribution to fixed authority validation and verify mandatory integration conditions in isolation; no new isolated schema refinement loop; release HOLD."
+}

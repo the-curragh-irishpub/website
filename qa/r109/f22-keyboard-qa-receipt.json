@@ -1,0 +1,205 @@
+{
+  "version": "R109-F22-KEYBOARD-QA",
+  "date": "2026-12-15",
+  "parent": "084686730fe2a81d24e49a3ae6770f59809f8aed",
+  "decision": "PARTIAL PASS: complete offline keyboard navigation and 7-language selector tested; delayed focus visibility in four initial cases, targeted diagnostics recover all 8 affected stops. Preserve initial FAIL; no source change or release.",
+  "sourcePins": {
+    "qa/r109/f21-fullpage-qa-receipt.json": "96736776b821e1ce52c31e791ff76ef0196ad5da",
+    "qa/r109/f20-portable-qa.py": "e4eb983f248fdd0eb02338208700a48894fec2f5",
+    "qa/r109/f15-owner-review.md": "f0b6c40b757451c088d316834e18a54806a1524e",
+    "data/ui-approvals.json": "189020e18bc9acace96439ae7cb707449522be03"
+  },
+  "museHandoff": {
+    "source": "User-provided Louise (Muse) report in chat, 2026-12-15",
+    "status": "REPORTED_PASS; raw Muse evidence not received or independently checked in this turn",
+    "F21ActualHttp": {
+      "pass": 16,
+      "fail": 0,
+      "notRun": 0,
+      "checksPass": 336,
+      "checksTotal": 336
+    },
+    "archiveSHA256": "8ee4a9c8253cea9e95735209886dceb1b65efe2faa059ea412996832ff301c74",
+    "archiveBytes": 5676394,
+    "manifestEntries": 40,
+    "reportedOriginalUnchanged": true,
+    "reportedTimeoutSeconds": 10.2,
+    "reportedExternalRequests": 0,
+    "reportedPageErrors": 0,
+    "reportedOwnerPackPrepared": true,
+    "note": "F21 historical local NOT_RUN preserved. Muse reports separate HTTP completion; request original report/logs/screenshots and SHA locator for independent closure. No duplicate HTTP test."
+  },
+  "localEvidence": {
+    "scope": "Exact complete F21 HTML/CSS/JS in offline Chromium, real Tab/Shift+Tab/Home/ArrowDown/Enter; all fetch responses synthetic. No HTTP navigation, external link activation or screen reader.",
+    "chromium": "144.0.7559.96",
+    "sourceZipSHA256": "8ee4a9c8253cea9e95735209886dceb1b65efe2faa059ea412996832ff301c74",
+    "archiveFilesVerified": 40,
+    "sourceSixFilesUnchanged": true,
+    "policyBefore": "3b740260e337305aaef268e6c63af8fa2796057ce46f43df5ae5a3949e085e86",
+    "policyAfter": "3b740260e337305aaef268e6c63af8fa2796057ce46f43df5ae5a3949e085e86",
+    "initial": {
+      "cases": [
+        [
+          "normal-390",
+          "FAIL"
+        ],
+        [
+          "extras-390",
+          "FAIL"
+        ],
+        [
+          "failure-390",
+          "PASS"
+        ],
+        [
+          "normal-1440",
+          "FAIL"
+        ],
+        [
+          "extras-1440",
+          "FAIL"
+        ],
+        [
+          "failure-1440",
+          "PASS"
+        ]
+      ],
+      "pass": 2,
+      "fail": 4,
+      "notRun": 0,
+      "checksPass": 126,
+      "checksTotal": 134,
+      "forwardStops": 76,
+      "reverseStops": 70,
+      "keyboardLanguageSteps": 42,
+      "sampleDelayMs": 50,
+      "failedChecks": "Focused elements outside viewport at 50ms; center hit test consequently failed. All other initial checks passed."
+    },
+    "targetedProbe": {
+      "pass": 8,
+      "total": 8,
+      "ceilingMs": 1800,
+      "firstVisibleMaxMs": 643,
+      "settledMaxMs": 1201,
+      "measurements": [
+        [
+          "normal-390",
+          "map",
+          643,
+          1201
+        ],
+        [
+          "extras-390",
+          "event",
+          509,
+          1143
+        ],
+        [
+          "extras-390",
+          "link",
+          6,
+          170
+        ],
+        [
+          "extras-390",
+          "map",
+          226,
+          696
+        ],
+        [
+          "normal-1440",
+          "map",
+          511,
+          1070
+        ],
+        [
+          "extras-1440",
+          "event",
+          453,
+          1068
+        ],
+        [
+          "extras-1440",
+          "link",
+          4,
+          169
+        ],
+        [
+          "extras-1440",
+          "map",
+          174,
+          671
+        ]
+      ],
+      "finding": "Long smooth scrolling delays visual focus tracking; eventual keyboard operation confirmed. Initial 50ms sample and 1.8s diagnostic bound are internal criteria, not WCAG conformance thresholds. Potential UX improvement, not a claim of WCAG violation.",
+      "pageErrors": 0,
+      "externalRequests": 0
+    },
+    "noSourcePatch": true
+  },
+  "preservation": {
+    "path": "/CURRAGH-R109-F22-KEYBOARD-QA.zip",
+    "libraryFileId": "libfile_1a611a969f8c8191bab7fda2ca5769b5",
+    "fileId": "file_00000000cbc882a7bc97e27aeb0f340e",
+    "bytes": 2076936,
+    "sha256": "9f542415778c4b2e0317e69e4d41841115d9b7c47e3f8dc89202197c0473245d",
+    "manifestSHA256": "29193585ab3cd2ee16dee7fc0148ee3efec0f45a192f4bf25cb81c4857f70b00",
+    "manifestEntries": 39,
+    "screenshots": 32,
+    "retrievedAndCompared": true,
+    "files": [
+      {
+        "path": "evidence/run-01/keyboard-report.json",
+        "bytes": 121856,
+        "sha256": "81db7bf6432ae12aed27138070f40040e93b374e6e2896a52228c8427b70b1c2"
+      },
+      {
+        "path": "evidence/scroll-probe/scroll-probe-report.json",
+        "bytes": 20452,
+        "sha256": "2d15991961fa6cd1eafc4d004a4904ae4ffbd14bdb948950868661d2cc0cd925"
+      }
+    ]
+  },
+  "owner": {
+    "unanswered": [
+      "O01",
+      "O02",
+      "O03",
+      "O04",
+      "O05",
+      "O06",
+      "O07",
+      "O08"
+    ],
+    "repositoryApproved": 0,
+    "liveApprovalState": "NOT_RUN"
+  },
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "limitations": [
+    "No physical device, actual screen reader, Worker/D1 check, independent native review, actual HTTP keyboard test or external link activation in F22. No policy, production, rights, billing, publication or formal adoption changes.",
+    "The F22 runner evaluates initial focus visibility at 50ms. The targeted probe documents animation timing separately; no retroactive alteration of failures. Two initial cases pass; four fail. No arbitrary reclassification as full PASS.",
+    "Muse raw evidence locator remains pending; not independently reverified."
+  ],
+  "next": "R109-F23-FOCUS-SCROLL-CANDIDATE: isolate keyboard-focus scroll improvement preserving pointer anchor smooth scrolling where appropriate, honor reduced motion, compare exact F22 baseline against candidate, re-test only affected keyboard stops. Candidate only, no formal adoption. Muse can alternatively execute F22 script from ZIP using original F21 ZIP in already authorized Chromium; HTTP confirmation needs same permitted loopback environment with real keyboard events. Do not rerun F21 16 cases solely to increase totals."
+}

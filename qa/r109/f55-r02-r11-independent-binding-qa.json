@@ -1,0 +1,166 @@
+{
+  "version": "R109-F55-R02-R11-COMPOSITION-APPROVAL-BINDING-INDEPENDENT-QA",
+  "date": "2026-12-15",
+  "parent": "cbd3f603f7f4ea5a73b458c13f9e68aefcc73ee1",
+  "decision": "PASS narrow eventSha fix; REVISE composition-wide candidate; publication HOLD",
+  "archive": {
+    "name": "CURRAGH-R109-F55-R11-COMPOSITION-BINDING.zip",
+    "bytes": 173934,
+    "sha256": "046e6c055909b0657edf06cdc2c7c8512afd6981ee431a2ec2692a68991879ac",
+    "entries": 23,
+    "manifestMatched": 22,
+    "crc": "PASS"
+  },
+  "inputs": [
+    [
+      "r06.zip",
+      561242,
+      "10d24235a7c59aef1a78eba99f3e288e52c7ae537e605546dd2db0b3c0f8970a"
+    ],
+    [
+      "r07.zip",
+      141181,
+      "0fc2c86ed2ffdc7a75535899358247ea5e1afb3530b629755ee37aed5e340ec9"
+    ],
+    [
+      "r08.zip",
+      132302,
+      "a97a13474c535d930e9ed0f2e0547108cee7b4d05e2772282f1c181389cadfe4"
+    ]
+  ],
+  "execution": {
+    "logic": {
+      "passed": 58,
+      "total": 58,
+      "bytes": 2966,
+      "sha256": "3e5523600fb8d62ef36f4e9329189004bb46af568dbe11c23b3f780a6b8241b8",
+      "recursiveDiff": "empty; all output files exact"
+    },
+    "dom": {
+      "passed": 8,
+      "total": 8,
+      "bytes": 1147,
+      "sha256": "a2b937c0933310a28a21fcd07cf65908f467a6c3595eb45f6c0baa9b322591fa",
+      "reportExact": true,
+      "mode": "prior R10 offline runner reused; system Chromium set_content; original browser/navigation not retried"
+    }
+  },
+  "additional": {
+    "count": 11,
+    "bytes": 1072,
+    "sha256": "60e1b8b500c6f4413cde47feeafc92fc751d6ffa40c1daba5b537153ce3cc823",
+    "observations": [
+      [
+        "baseline",
+        true,
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        "body old permit",
+        false,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        "title old permit",
+        false,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        "url old permit",
+        false,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        "start old permit",
+        false,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        "end old permit",
+        false,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        "body plus recomputed eventSha",
+        true,
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        "missing eventSha",
+        false,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        "revoked",
+        false,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        "expired",
+        false,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        "normal body mutation",
+        true,
+        "changed text present in English HTML"
+      ]
+    ]
+  },
+  "interpretation": [
+    "Narrow special event row hash binding works under unchanged permit. Caller recomputing eventSha can still authorize modified body; synthetic trust boundary, no actual authenticated authority bypass demonstrated.",
+    "Normal event approvals still reminted in compose via events.issue(rows,cal) and local anchor; changed regular body emitted. Base facts still select precomputed ready/empty; DOM oracle still compares observed booleans to themselves in ready checks. Both latter R10 findings remain by source inspection, not new adversarial replay.",
+    "Do not require another special eventSha-only patch; require independent fixed approval inputs for all event/calendar rows and complete composition regression."
+  ],
+  "reproduction": [
+    "Extract exact attachment to fresh directory and exact input archives into r06/r07/r08. python composition.py independent-run; diff -qr run2 independent-run.",
+    "Reuse R10 dom-offline.py (system Chromium, set_content). python dom-offline.py independent-run independent-dom; cmp dom-run2/report.json independent-dom/report.json.",
+    "Construct same qa-special row as composition.main; now 2030-01-06 12:00 JST; special_issue date 2030-01-06,1080,1320,row. Mutate body/title/url/start/end separately retaining old permit, remove eventSha, revoke, expire at T1. Recompute eventSha for modified body and observe acceptance. At 2030-01-05 17:00 JST mutate normal row body EN to QA changed regular body and observe output."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01–O08 unanswered carried forward"
+  },
+  "gates": "G01–G05 HOLD",
+  "notRun": [
+    "371 same-candidate complete regression; all required runner and inputs not reconstructed",
+    "original browser executable and file navigation retry; real HTTP/Range/Worker/D1/CDN",
+    "actual independent authority/clock and compound recomputation",
+    "raw archive and additional raw report individual GitHub preservation",
+    "Notion sync",
+    "billing/auto CI"
+  ],
+  "next": "R109-F55-R02-R12-FIXED-APPROVAL-COMPOSITION-REGRESSION: bind independent fixed approvals for all event/calendar rows, actual compound recomputation and fixed DOM oracle; same-candidate 371 plus R11 regression; isolated only."
+}

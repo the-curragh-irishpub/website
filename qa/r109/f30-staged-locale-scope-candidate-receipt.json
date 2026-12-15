@@ -1,0 +1,242 @@
+{
+  "version": "R109-F30-STAGED-LOCALE-SCOPE-CANDIDATE",
+  "date": "2026-12-15",
+  "parent": "f64537bc56c5143d3b1dd0e6a5ae8ea70df77484",
+  "decision": "PARTIAL PASS: isolated ja/en scope candidate implemented and locally verified; actual HTTP browser QA BLOCKED / NOT_RUN; candidate only, no release.",
+  "sourcePins": {
+    "qa/r109/f29-en-final-recheck.json": "9abd451962e6a1617284375e3343447b7b70f432",
+    "qa/r109/f28-en-targeted-revision.json": "9077624c6a570a60ab4ac7dc3ee53b0145e59e23",
+    "qa/r109/f23-focus-scroll-candidate-receipt.json": "bdc71588c74681d38c83c66b5ac869062b7a3c25",
+    "qa/r109/f15-owner-review-o08-r01.md": "f9a108ee510acf5826c94e97b42e1be81fb55b1f",
+    "data/ui-approvals.json": "189020e18bc9acace96439ae7cb707449522be03",
+    "qa/r109/f14-semantic-consistency-review.json": "eca76cb33ce78f2753c837c5aed3b9f66b0ffe9c"
+  },
+  "sourceDigests": {
+    "qa/r109/f29-en-final-recheck.json": {
+      "bytes": 3843,
+      "sha256": "ce79fb296c83a63943992aa8b3027fbe1f1f05c10c3d9d29383242ad27f86333"
+    },
+    "qa/r109/f28-en-targeted-revision.json": {
+      "bytes": 89378,
+      "sha256": "6c0ad718cd4a36f5c7b56358ed340a5d81891dfdb4ddd41b12ad395438b3d17c"
+    },
+    "qa/r109/f23-focus-scroll-candidate-receipt.json": {
+      "bytes": 6357,
+      "sha256": "d94fabbebe30aed5741af00e76a325fe9273a6482db58cf0dad61448b8b6e92c"
+    },
+    "qa/r109/f15-owner-review-o08-r01.md": {
+      "bytes": 70996,
+      "sha256": "c58edf1dd049c5f193412389529c9687047c73266e1fc8e1061345c52226eca6"
+    },
+    "data/ui-approvals.json": {
+      "bytes": 34,
+      "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8"
+    },
+    "qa/r109/f14-semantic-consistency-review.json": {
+      "bytes": 160053,
+      "sha256": "8f769f835cc6a7e98630fc3b0aed959e3b5c62a09007400d320e70e4dfe94eb2"
+    }
+  },
+  "sourceChecks": [
+    {
+      "name": "F29 independent report SHA and size",
+      "pass": true
+    },
+    {
+      "name": "F28 exact reference",
+      "pass": true
+    },
+    {
+      "name": "F29 final three match F28 and PASS",
+      "pass": true
+    },
+    {
+      "name": "cumulative 67/0/9 and 9 original hold keys",
+      "pass": true
+    },
+    {
+      "name": "all 456 candidate rows and 380 unchanged other languages",
+      "pass": true
+    },
+    {
+      "name": "owner unanswered scope unselected",
+      "pass": true
+    },
+    {
+      "name": "empty ledger preview candidate and all gates HOLD",
+      "pass": true
+    }
+  ],
+  "englishFinal": {
+    "PASS": 67,
+    "REVISE": 0,
+    "HOLD": 9,
+    "independentReport": "F29 exact report acquired, SHA verified. No further English rewrite. Human/native review not run."
+  },
+  "owner": {
+    "O01_O08": "unanswered",
+    "O08": "unselected",
+    "repositoryApproved": 0,
+    "totalCandidateRows": 456
+  },
+  "baseEvidence": {
+    "F23": {
+      "zipBytes": 382098,
+      "zipSHA256": "9445bd00d7d941542d93ada02e2825a8d4715859938bb56d764bf581e67ca4f2",
+      "manifestEntries": 19
+    },
+    "F21": {
+      "zipBytes": 5676394,
+      "zipSHA256": "8ee4a9c8253cea9e95735209886dceb1b65efe2faa059ea412996832ff301c74",
+      "manifestEntries": 40
+    },
+    "verifiedOriginalArchivesAndManifests": true
+  },
+  "candidate": {
+    "scope": [
+      "ja/en selector only, starts disabled until JS initialises; default/no-JS Japanese",
+      "exact ja/en locale allowlist, explicit query or language fragment takes precedence over stored preference; conflicts, unknown/empty and disabled values fallback to Japanese and scope notice",
+      "saved invalid locale rewritten to ja; explicit selector choice clears direct parameters; no unsupported locale dictionaries in served JS",
+      "77 raw English HTML span contents cleared; runtime static/dynamic approval catalog accepts English only; Japanese source fallback when missing; raw paired English not treated as approval",
+      "preserve F23 focus CSS and existing noindex marker; no store data edits",
+      "isolated Python delivery projector and exact-route server filters trusted already-compiled UI/dynamic catalogs; disabled languages and raw unapproved paired English excluded; default empty catalogs; deny source/review/approval/alternative-language routes"
+    ],
+    "manifest": {
+      "index.html": {
+        "bytes": 41838,
+        "sha256": "b73fab868262629208142123e7dd52d37945ef83cf264243c67fc8d80f0b1a9c"
+      },
+      "content.js": {
+        "bytes": 33337,
+        "sha256": "c846a67a2f06fc7e8b82562f5f6763ed6d45b4cd02ead98f76e7d8174f88ee01"
+      },
+      "data/ui-preview.json": {
+        "bytes": 52,
+        "sha256": "c92c8cb6b175904534928156459cc6dfb58542eb2f39dfd497d5baf843036d10"
+      },
+      "assets/photos/qa.jpg": {
+        "bytes": 869,
+        "sha256": "b4df169b9a5c53b2b40395a754cf48729d6e7ea374a365843396529f2a518826"
+      }
+    },
+    "manifestScope": "isolated static candidate, not Cloudflare release manifest",
+    "notes": [
+      "Seven-language originals and 456 candidate rows retained; served subset intentionally smaller. Built-in English control labels and deterministic formatting are not F28 candidate translations. Translation approval state unchanged.",
+      "Delivery projector trusts compiler-produced payload provenance; status/schema alone does not authenticate a forged trusted endpoint response. Actual Worker/D1 integration and release provenance not implemented. Arbitrary source text facts require owner review."
+    ]
+  },
+  "tests": {
+    "delivery": {
+      "pass": 66,
+      "total": 66,
+      "scope": "actual loopback HTTP from Python client; projection/allowlist, exact response and synthetic payload; not Cloudflare"
+    },
+    "offlineBrowser": {
+      "chromium": "144.0.7559.96",
+      "widths": [
+        390,
+        1440
+      ],
+      "cases": {
+        "pass": 24,
+        "fail": 0,
+        "notRun": 0
+      },
+      "checks": {
+        "pass": 446,
+        "total": 446
+      },
+      "directResolver": {
+        "pass": 14,
+        "total": 14,
+        "scope": "exact resolver function extracted and run in real Chromium JS with supplied query/fragment strings; actual HTTP query navigation NOT_RUN"
+      },
+      "scope": "exact candidate page offline; fixture fetch and storage mock, actual selector events and same-document fragment. Negative preview/mixed injection cases deliberately bypass projector for client rejection.",
+      "screenshots": 8,
+      "duplicateRun": "Initial tool timeout concealed completion; second identical run inadvertently executed. Both reports preserved in full archive; only first counted."
+    },
+    "httpBrowser": {
+      "pass": 0,
+      "fail": 0,
+      "notRun": 52,
+      "status": "BLOCKED",
+      "error": "net::ERR_BLOCKED_BY_ADMINISTRATOR",
+      "requests": 0,
+      "policyBefore": "3b740260e337305aaef268e6c63af8fa2796057ce46f43df5ae5a3949e085e86",
+      "policyAfter": "3b740260e337305aaef268e6c63af8fa2796057ce46f43df5ae5a3949e085e86",
+      "scope": "actual HTTP browser including real storage and direct query/fragment navigation; preflight stopped"
+    }
+  },
+  "preservation": {
+    "portable": {
+      "path": "/CURRAGH-R109-F30-PORTABLE-QA.zip",
+      "libraryFileId": "libfile_d182d9dbd4bc8191ba5e3aebe08f5f61",
+      "fileId": "file_00000000665081fd9569d45d424aa123",
+      "bytes": 193407,
+      "sha256": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+      "manifestSHA256": "d330fc7d06d16057042faa01d4f12534ed304ef1f4d9ce03b7d24a2ed64e5a60",
+      "entries": 19,
+      "retrievedAndCompared": true,
+      "scope": "complete runnable candidate, builder, runner, primary reports, two representative screenshots, full archive reference"
+    },
+    "full": {
+      "fileId": "file_00000000d6dc82a7b07ec1835676a43a",
+      "bytes": 615023,
+      "sha256": "82749c31897715f5567cfd8872f1891a1164a2323bfcc0f68017f1a3be4c30dd",
+      "manifestSHA256": "1ced6e6bdcb5f890096d7b359695acfbcb2b5a8a3237994cf889b9b8f775154c",
+      "entries": 25,
+      "localManifestVerified": true,
+      "libraryStatus": "FAILED library_storage_limit_exceeded by 386553 bytes; full artifact retained in conversation attachment, not verified persistent Library. No deletion or new sharing. Existing Curragh Drive destination not located."
+    },
+    "evidence": {
+      "build_f30.py": {
+        "bytes": 7875,
+        "sha256": "3aa0bf4275a02b2ddf0e63c2b7209e8306c3beaa57a4f85b13c9d946114c1507"
+      },
+      "f30-scope-qa.py": {
+        "bytes": 18665,
+        "sha256": "0235c5dd74400ab1570caee0c572bc454677dd1d32933eaad2b31c2338c5c833"
+      },
+      "delivery-results/report.json": {
+        "bytes": 5543,
+        "sha256": "f1e9f854735bacb8d484a4b7a62e0d295bfb1f5e7c00f884a6549153ca435f5f"
+      },
+      "offline-results/report.json": {
+        "bytes": 57508,
+        "sha256": "bf0fa791d95fd5934f7db4aafec41d0e276520d52c10eb2be6051d795268bb07"
+      },
+      "actual-http-results/report.json": {
+        "bytes": 568,
+        "sha256": "fef440d6227f4b91139c820221fdeaedd81c335e44a530ece30605c5886dfb88"
+      }
+    },
+    "handoff": "Use portable ZIP in existing authorised same-host loopback environment. python f30-scope-qa.py --mode http --out NEW_HTTP_RESULTS --chromium /path/to/authorized/chromium. Check 52 cases only, do not repeat offline suite for counts. Verify manifest and stop if policy denies. No new URL or permission."
+  },
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "limitations": [
+    "Actual HTTP browser 52 cases NOT_RUN; real browser storage and query navigation remain pending. Independent F30 QA, old browsers, real device, actual screen reader, Worker/D1/live release manifest, actual store facts and formal approval NOT_RUN.",
+    "No changes to O08 decision, seven-language source, F28/F29, approval ledger, main, publication, rights, policy or billing. New PR 0. Full evidence archive persistent preservation incomplete due to storage limit."
+  ],
+  "next": "R109-F31-STAGED-LOCALE-HTTP-INDEPENDENT-QA: Muse verify portable ZIP and run the 52 actual loopback HTTP browser cases on already authorised environment. Return per-case PASS/FAIL/NOT_RUN, logs, screenshots and SHA; preserve original candidates and HOLD."
+}

@@ -1,0 +1,105 @@
+{
+  "version": "R109-F55-R02-R24-INDEPENDENT-FAIL-CLOSED-ISSUANCE-CLOSEOUT",
+  "date": "2026-12-15 JST",
+  "parent": "004b5c6f642adfab858a74adfe0f7b3b23a0a568",
+  "decision": "PASS bounded isolated issuance closeout; integration and release HOLD",
+  "archive": {
+    "path": "qa/r109/f55-r02-r23-explicit-fail-closed-evidence.zip.b64",
+    "encodedBytes": 82509,
+    "encodedSHA256": "14bd43b0a575377ca7e3445e71c623e3db69381bf99e785a95181f37a9bebc73",
+    "bytes": 61881,
+    "sha256": "2204d7036ddc9f9876ecb167a5712fbd21c59e1b7bc1fe0193c8868c57047ef6",
+    "manifestMatched": 29,
+    "entries": 30,
+    "crc": "PASS",
+    "exactPathSet": true,
+    "transfer": "Three existing Library text chunks; fixed HEAD receipt; direct GitHub payload retrieval NOT_RUN"
+  },
+  "inputs": "All nine exact lengths and SHA256 in archived input-report.json independently recomputed from R21/R19/R06/R07/R08/layout/F54/F30/bridge; eight ZIP CRC PASS. Layout project.py/rows.json, F54 static module, and four consumed R19 files independently compared to archive bytes. No substitute. R06/R07/R08 extracted fresh. Previously verified input archive manifests not individually rerun.",
+  "execution": {
+    "runtime": "Python 3.13.5",
+    "composition": {
+      "passed": 66,
+      "total": 66,
+      "bytes": 3431,
+      "sha256": "62d0b070a1196ad1ed08116f6858d06cfd7d94367a1d0392ccc2d7d393668a4b",
+      "recursiveDiff": "empty",
+      "adaptedSourceSHA256": "76b2320bad6fe101865ef1d144e40ab005003a419da4ee1c3feb7fdaeb5f0c3f"
+    },
+    "issuance": {
+      "normal": "71/71",
+      "optimized": "71/71",
+      "normalOptimizedRecursiveDiff": "empty",
+      "reportBytes": 14206,
+      "reportSHA256": "f09e9c35e1bde68818325ba0bfcb9ce29ff97acfdd063b1ced88e999d352830b",
+      "producerComparison": "71 named records identical; report enumeration order differs; signed bundles identical",
+      "readyBundleSHA256": "6990b0164bbb276d0db3015e3fb676e283f6970630a58e95d3bce8072a2a511e",
+      "expiredBundleSHA256": "7c35374f6cfa20f8c21a029f097b2a0e82ac346a603cca2627b7e3ed24a3a38d"
+    },
+    "uniqueBaseline": "137/137; optimized 71 separately replayed, not double counted"
+  },
+  "probe": {
+    "matched": 21,
+    "total": 21,
+    "safety": 20,
+    "knownSyntheticLimit": 1,
+    "adaptedSHA256": "f8edc7b8319f42517152cf7a6c2e22bfcd61e6ab5dff66a9c592670dda96f1a7",
+    "reportBytes": 9378,
+    "reportSHA256": "7bbd6cd8b00183e81bc2ca59ca54dbef1829b6759b28d8f0227b15ebda72e483",
+    "comparison": "All records and other fields identical excluding stderr containing scratch paths. Input paths only changed to freshly regenerated files.",
+    "entrypoint": "raw pin, reminted authority and changed HTML, late expired mutation, injected final expected mismatch each normal and optimized: 8/8 exit 1, no output directory, no signed files, no quarantine remnants."
+  },
+  "additional": {
+    "passed": 10,
+    "total": 10,
+    "codeBytes": 1866,
+    "codeSHA256": "337d19033d0f465aed7e803ec9fe33e38f2a8fa5a1f53cadcb08b94f02b51c51",
+    "reportBytes": 7884,
+    "reportSHA256": "e6a747ddfe89d8cfcbeea06f20f3c1f220650de44260fb2a81602de420c11456",
+    "cases": [
+      "existing output sentinel preserved",
+      "missing output parent",
+      "injected second staging write failure",
+      "injected rename failure",
+      "missing authority file"
+    ],
+    "modes": [
+      "normal",
+      "optimized"
+    ],
+    "results": "All 10 nonzero exit, zero new signed files, zero quarantine directories, original sentinel retained or output absent. Write/rename failures injected by modifying isolated source copies only. Not abrupt crash, concurrency or durability test."
+  },
+  "findings": [
+    "R22 assert-dependent pin and mandatory final test gate replaced by explicit RuntimeError; normal and optimized fail-closed verified. Pending bundles in memory until all checks pass, stage then rename.",
+    "Known helper accepting reminted synthetic authority remains integration HOLD. No production key or actual independent authority used.",
+    "No new material defect in bounded replay. Do not expand isolated issuance loop. Crash/concurrent rename and durable persistence remain NOT_RUN."
+  ],
+  "reproduce": [
+    "Decode R23 three text chunks after stripping chunk newline; append one newline for encoded hash. Verify ZIP and 29 manifest entries. Rehash all nine prerequisites against input-report.json.",
+    "Extract R06/R07/R08 to source/r06,r07,r08. Copy composition.py and replace five absolute paths with exact prior layout project.py, rows.json, F54 static module, F30 ZIP, bridge.txt; replace scratch with unused name. python composition-independent.py ../fresh; diff -qr regenerated ../fresh.",
+    "python integration.py ../fresh ../normal; python -O integration.py ../fresh ../optimized; diff -qr ../normal ../optimized; compare bundles and sorted named records to regenerated-signed.",
+    "Copy probe.py and replace R/'fresh path prefix with R/'../fresh; execute to probe-report.json. Compare records excluding stderr path differences.",
+    "For each normal and -O mode copy integration.py and r19 into fresh temporary dir; run against fresh output with preexisting out/sentinel containing original, absent output parent, missing authority file; for staging write failure replace one-line pending write loop in isolated copy with loop raising OSError before expired-signed.json write; for rename failure replace os.rename(stage,out) with raise OSError. Check nonzero exit, no new signed files outside r19 fixtures, no .r23-quarantine-* and preserved sentinel or absent out."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01–O08 unanswered carried forward"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "original R22 exact probe replay (R23 reconstructed 21 replayed instead)",
+    "optimized composition and R19 fixture generation",
+    "crash/concurrent rename/durable persistence",
+    "authenticated authority/time, persistent floor, dual rollback, final-read race",
+    "full composed 371 and remaining R14 faults",
+    "browser replay",
+    "real Worker/D1/HTTP/direct URL/Range",
+    "direct GitHub archive payload",
+    "raw artifacts individually preserved on GitHub",
+    "Notion sync",
+    "billing/automatic CI"
+  ],
+  "next": "R109-F55-R02-R25-ISOLATED-DELIVERY-AUTHORITY-PERSISTENCE-GATE: move to isolated persistent authority and delivery boundary integration under existing authorization; no further issuance refinement loop or live changes."
+}

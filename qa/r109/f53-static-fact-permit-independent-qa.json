@@ -1,0 +1,141 @@
+{
+  "version": "R109-F53-I1-STATIC-FACT-PERMIT-INDEPENDENT-QA",
+  "date": "2026-12-15",
+  "parent": "a0746d5bc80658109da4e691e66ba96397313a3f",
+  "decision": "REVISE candidate; static source verification HOLD; all gates HOLD",
+  "archive": {
+    "path": "qa/r109/f52-evidence.zip.b64",
+    "encodedBytes": 29529,
+    "encodedSHA256": "dab4918ad13733a2cdb0170b972d74f095e6bdcb47c7570dfac5f2b0b6ee35fa",
+    "decodedBytes": 22145,
+    "decodedSHA256": "f9771ec2db2cc53d1b04edfb214e561c907e13cbec81badffc32ac441ede8b7d",
+    "manifestMatched": 19,
+    "totalEntries": 20,
+    "crc": "PASS",
+    "transfer": "Fixed GitHub encoded hash matched exact Library intermediate, locally decoded."
+  },
+  "execution": {
+    "static": {
+      "scriptOutput": "122/122",
+      "credited": "121/122 conditional",
+      "sourcePinCheck": "NOT_RUN",
+      "reason": "F30 Library raw-byte materialization denied; monkeypatched only load() with archived report sourceSections and 63 placeholder keys, four placeholder file keys. This is NOT independent proof of original asset pins or HTML inventory.",
+      "reportSHA256": "7667544b7e557e4b0787a1aafd245c771711ad9b1f6824c64d4c5638675b9df2",
+      "reportExact": true,
+      "outputHashesExact": true
+    },
+    "dom": {
+      "passed": 60,
+      "total": 60,
+      "runtime": "system Chromium, Playwright offline set_content on archived outputs",
+      "sha256": "7dc27934fa05b56428b6a83775940ee0b95cd0ca45c19163b4e4d6652d4786e3",
+      "exact": true
+    }
+  },
+  "additional": {
+    "count": 29,
+    "dependencyChecks": 21,
+    "dependencyPassed": 21,
+    "other": [
+      [
+        "fixed anchor copy mutation",
+        "HOLD snapshot",
+        "PASS"
+      ],
+      [
+        "recomputed anchor copy mutation",
+        "QA_UNVERIFIED_PHONE emitted",
+        "HOLD synthetic trust boundary"
+      ],
+      [
+        "fact and copy remint",
+        "QA_UNVERIFIED_ADDRESS emitted",
+        "HOLD synthetic trust boundary"
+      ],
+      [
+        "missing JA",
+        "EN excluded",
+        "PASS"
+      ],
+      [
+        "whitespace copy",
+        "three spaces accepted",
+        "REVISE"
+      ],
+      [
+        "time rollback",
+        "0 -> 48 entries",
+        "HOLD external clock/current authority"
+      ],
+      [
+        "sections omitted",
+        "48 catalog entries vs 6 HTML keys",
+        "REVISE"
+      ],
+      [
+        "unknown section injection",
+        "no script emitted",
+        "PASS"
+      ]
+    ],
+    "counts": {
+      "PASS": 24,
+      "REVISE": 2,
+      "HOLD": 3
+    },
+    "probeReportSHA256": "e34a2b0825c98fde22331594d2d1f184969e0c9fdeecbcfe7f13618fc82b6bae",
+    "probeCodeSHA256": "c64385e113dcfd0e6095b2392921396f4b69c23a2a25ac81216cb2a4cec79936",
+    "reproduction": "Import archived script, fixture(), use archived sourceSections. Remove each fact permit in turn and compare eligible keys against POL. Modify ui-00 EN and matching copySha, compare original/recomputed anchor. Modify address fact and fact valueSha, all dependent hashes and ui-08 EN/copySha, recompute anchor. Remove ui-08 JA permit. Set ui-00 EN to spaces and update copySha. Run at 2000 then 1000. Pass empty sections list and unknown section containing script markup."
+  },
+  "semanticReview": {
+    "source": "F28 rows retrieved at fixed F52 HEAD; no actual translation execution",
+    "issues": [
+      "ui-15 explicitly says Sakae but policy only identity, missing address dependency; should be tested with actual text and address absent.",
+      "ui-58 combines seating and budget but only seating dependency; ui-62 entry and smoking only admission. Need explicit semantic evidence coverage; not necessarily separate fields if compound fact covers both.",
+      "Synthetic strings and aggregate facts do not prove actual F28 copy semantics or factual completeness. 21 dependency checks validate declared mapping, not correctness of mapping."
+    ]
+  },
+  "requirements": [
+    "Verify actual F30 ZIP and four pins, actual 76-key dependency map against Japanese originals including compound facts; bind exact approved text to authenticated current authority.",
+    "Validate nonblank copy; bind sections to fixed verified template, reject catalog/HTML mismatches; no caller supplied section list.",
+    "Reuse prior persistent epoch and trusted time contract; no local hash remint as production permission. Preserve strict no-fallback behaviour."
+  ],
+  "ledger": {
+    "version": 1,
+    "items": [],
+    "approved": 0,
+    "total": 456
+  },
+  "ownerAnswers": "O01–O08 unanswered carried forward",
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "notRun": [
+    "exact F30 original retrieval and source-dependent test",
+    "actual F28 compiler and full semantic approval",
+    "F50/F51 composition",
+    "live authority, Worker/D1/HTTP, file navigation, visual parity",
+    "Notion sync",
+    "billing and auto CI audit"
+  ],
+  "next": "R109-F54-I1-STATIC-DEPENDENCY-BOUNDARY-REVISION: recover exact F30, fix semantic mapping and projection boundary, bind authenticated authority/time in isolation, rerun original and added tests."
+}

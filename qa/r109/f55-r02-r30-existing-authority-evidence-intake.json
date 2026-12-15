@@ -1,0 +1,128 @@
+{
+  "version": "R109-F55-R02-R30-EXISTING-AUTHORITY-EVIDENCE-INTAKE",
+  "date": "2026-12-15 JST",
+  "base": "18a916fb27e30dd5b16fbfa8b0f8426d4aa9babd",
+  "decision": "I0 HOLD; A retained, B not authorized; no new owner receipts received",
+  "sourceR29": {
+    "path": "qa/r109/f55-r02-r29-independent-authority-trust-boundary-plan.json",
+    "blob": "f31102a919ff57249d9a7a2a33a30333a70073de",
+    "bytes": 6205,
+    "sha256": "cabd433f34581476d10f9d2b10d6532eda25e33c46b47af88a14cd7603666372"
+  },
+  "sources": [
+    {
+      "path": "qa/r109/f40-persistent-epoch-authority-receipt.json",
+      "blob": "acdf049508bf76767d7af9cc1c185cefd21b5e49",
+      "bytes": 13476,
+      "sha256": "abf0d8dfe13f65be0b8eac38f85a9e2dacf9985cb35639db9060fec370fc34b5"
+    },
+    {
+      "path": "qa/r109/f41-persistent-epoch-independent-qa.json",
+      "blob": "f02cd80d3bbb69df2f9e8d66d74bde023dd93720",
+      "bytes": 6269,
+      "sha256": "c8fa1a7f57965d9cb6b2aa99263c2671f341cf5727428feeb479b8bd22405d9c"
+    },
+    {
+      "path": "qa/r109/f42-minimum-independent-anchor-feasibility.md",
+      "blob": "107d5c248498d32cfa456efcfcff161762004aea",
+      "bytes": 27567,
+      "sha256": "fb5514902c4b881257a75d59e78c332b886d2ecbb594105e74a2f5d802c71fed"
+    },
+    {
+      "path": "qa/r109/f43-minimum-release-boundary-decision.md",
+      "blob": "05fa99a3da9908182263c6d8bcb1ee13e7c76104",
+      "bytes": 34533,
+      "sha256": "3a30739050f7c1fec7f3973ce3513c49eb93fade5b17c7bc438c95739dc8d2ef"
+    },
+    {
+      "path": "qa/r109/f55-r02-r16-pre-integration-gate-inventory.json",
+      "blob": "bb8c03055b6ccb99c854eb445825a9f3b41b6999",
+      "bytes": 2077,
+      "sha256": "39df680116068b95a21530139bebcb53fb62273bf9607eed1bc653faba09a27a"
+    },
+    {
+      "path": "qa/r109/f55-r02-r25-persistent-delivery-receipt.json",
+      "blob": "030811ae5d178c0aee9bf522ed03d173360833aa",
+      "bytes": 3007,
+      "sha256": "7d184ce18dc7dff3b54126f53df09e4fe28ad1df06a9fbb31bee25b112cc67ae"
+    },
+    {
+      "path": "qa/r109/f55-r02-r28-independent-byte-identity-closeout-qa.json",
+      "blob": "947e603b154e45a9aab17defc6869f8db7c513ba",
+      "bytes": 5122,
+      "sha256": "9798769480a01e8f34d2c0ee6bf9bc8e5dbee35728041f942eee288a04f16997"
+    }
+  ],
+  "scope": "Read-only fixed repository evidence comparison; only authorized QA receipt addition. No new administrator response, account dashboard, actual role, runtime authority or billing read. Prior F42 negative evidence reused, not represented as a current measurement. No retries of prior denied billing endpoints.",
+  "intake": [
+    {
+      "id": "P01",
+      "status": "BLOCKED prior; new evidence NOT_RUN",
+      "owner": "Existing Cloudflare billing/account administrator; user identify who holds existing rights",
+      "request": "Existing dashboard Billing/Subscriptions and Workers & Pages plan: account alias, plan Free/Paid, period, current charges, JST/UTC observed time. Redact payment and identity data."
+    },
+    {
+      "id": "P02",
+      "status": "UNVERIFIED",
+      "owner": "Existing Cloudflare usage administrator",
+      "request": "Current account-wide Workers requests/CPU and D1 billed rows read/write/storage, limits, remaining quota, reset window, actual overage rejection/hard stop and applicability; other workload included. Empty analytics is unknown, not zero."
+    },
+    {
+      "id": "P03",
+      "status": "UNVERIFIED",
+      "owner": "Existing GitHub organization owner/billing manager",
+      "request": "Billing and licensing usage and budgets: plan, Actions monthly included and remaining minutes/storage, charges, reset, enforced stop applicability; notification alone insufficient. No Actions run."
+    },
+    {
+      "id": "P04/TB01",
+      "status": "HOLD",
+      "owner": "Existing Cloudflare administrator plus existing independently authorized approval operator (unverified)",
+      "request": "Identify existing approval/fresh-read service locator, owner and consumer roles; anonymized issue/revoke/read/restore permission matrix; separate restore domain outside both databases and Worker; existing authentication and currentness evidence, nonce/replay rule. Do not create or share credentials."
+    },
+    {
+      "id": "TB02",
+      "status": "HOLD",
+      "owner": "Existing approval and recovery administrators",
+      "request": "Existing independently durable current checkpoint locator, monotonic epoch/digest/tombstone and restore procedure, evidence it survives both-store/Worker rollback. Same-generation changed digest, missing state and recovery stop. Existing historical evidence only; no new restore test."
+    },
+    {
+      "id": "TB03",
+      "status": "HOLD",
+      "owner": "Existing runtime/authority administrator",
+      "request": "Existing trusted time source and runtime read path, UTC/uncertainty/freshness contract, durable time lower bound across restart/restore; outage stops and cost. Caller-supplied time not accepted."
+    },
+    {
+      "id": "TB04",
+      "status": "HOLD",
+      "owner": "Existing publisher/runtime operator and user as policy decision owner",
+      "request": "Existing cancellation authority and durable tombstone evidence; precise ordering of revocation commit vs response commitment; existing direct asset/HEAD/Range/cache restrictions and failure behavior. User decides permissible already-committed/in-flight boundary; no arbitrary grace. Actual tests separately authorized."
+    },
+    {
+      "id": "P05",
+      "status": "WAITING",
+      "owner": "User/使い魔 and Muse",
+      "request": "Confirm who is existing account administrator/independent operator, review P01-P04/TB01-TB04 evidence, accept or reject I0. No automatic B or integration approval."
+    }
+  ],
+  "master": "Master only confirms existing CMS content and factual publication/withdrawal intent, and identifies who receives urgent withdrawal requests if known. No technical account administration, secrets, or O01-O08 answers requested in R30; existing unanswered state preserved.",
+  "evidenceFormat": "Each answer includes observed date JST/UTC, scope/account alias, existing role, exact source locator or redacted screenshot, observed value, uncertainty; preserve original evidence and hash/size/readback on receipt. Unknown/unavailable explicit. No credentials.",
+  "newOwnerReceipts": 0,
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-05 HOLD",
+  "notRun": [
+    "administrator responses and authenticated dashboard reads",
+    "actual independent authority/time/floor",
+    "live revocation/HTTP/Worker/D1/Range/cache",
+    "actual contract/quota/hard stop",
+    "full composed 371",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R30 continuation: receive existing administrator evidence for P01-P04/TB01-TB04 and perform I0 decision; no new synthetic implementation or new service."
+}

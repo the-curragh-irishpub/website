@@ -1,0 +1,303 @@
+{
+  "version": "R109-F51-R02",
+  "runtime": "v22.16.0",
+  "source": {
+    "f40": {
+      "bytes": 13429,
+      "sha256": "43ac259180e836ee815b71a911ef433bacb1259cf39e1f04f7fda7ee8c2ffeaf"
+    },
+    "bridge": {
+      "bytes": 17955,
+      "sha256": "2948df0cbd96a42ad89f5c9c05cb7b48fea9500d02378759ed1d3d18dffcac18"
+    },
+    "inputSha": "5fe6f721ca0ef896844b5e6a27416d6b3de4aee924e8e267e07b6c6e07e4bab2",
+    "manifestSha": "6c7ea7c1bae909ac365960619f5f7643846d65af2a5c3a7ffcaeb1eda43c821b"
+  },
+  "cases": [
+    {
+      "id": "D01_baseline",
+      "limitation": false,
+      "checks": [
+        {
+          "name": "14 projected files",
+          "actual": 14,
+          "expected": 14,
+          "pass": true
+        },
+        {
+          "name": "15 raw input docs",
+          "actual": 15,
+          "expected": 15,
+          "pass": true
+        },
+        {
+          "name": "exact F50 bundle signed and delivered",
+          "actual": "PASS",
+          "expected": "PASS",
+          "pass": true
+        },
+        {
+          "name": "same generation after verifier recreation",
+          "actual": "PASS",
+          "expected": "PASS",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D02_input_digest",
+      "limitation": false,
+      "checks": [
+        {
+          "name": "raw byte mutation",
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "pass": true
+        },
+        {
+          "name": "caller recomputed raw hashes",
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "pass": true
+        },
+        {
+          "name": "caller reminted input digest",
+          "actual": "FAIL",
+          "expected": "FAIL",
+          "pass": true
+        },
+        {
+          "name": "permit provenance change",
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D03_output_digest",
+      "limitation": false,
+      "checks": [
+        {
+          "name": "output byte mutation",
+          "actual": "FAIL",
+          "expected": "FAIL",
+          "pass": true
+        },
+        {
+          "name": "caller recomputed manifest",
+          "actual": "FAIL",
+          "expected": "FAIL",
+          "pass": true
+        },
+        {
+          "name": "missing file",
+          "actual": "FAIL",
+          "expected": "FAIL",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D04_generation_withdrawal",
+      "limitation": false,
+      "checks": [
+        {
+          "name": "withdrawal",
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "pass": true
+        },
+        {
+          "name": "tombstone persisted",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "recreated verifier",
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "pass": true
+        },
+        {
+          "name": "fresh signature from older generation",
+          "actual": "ROLLBACK_DENIED",
+          "expected": "ROLLBACK_DENIED",
+          "pass": true
+        },
+        {
+          "name": "watermark retained",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D05_freshness",
+      "limitation": false,
+      "checks": [
+        {
+          "name": "authority unavailable",
+          "actual": "BLOCKED",
+          "expected": "BLOCKED",
+          "pass": true
+        },
+        {
+          "name": "fresh recovery",
+          "actual": "PASS",
+          "expected": "PASS",
+          "pass": true
+        },
+        {
+          "name": "nonce replay",
+          "actual": "AUTH_DENIED",
+          "expected": "AUTH_DENIED",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D06_expiry",
+      "limitation": false,
+      "checks": [
+        {
+          "name": "last valid instant",
+          "actual": "PASS",
+          "expected": "PASS",
+          "pass": true
+        },
+        {
+          "name": "exact expiry",
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "pass": true
+        },
+        {
+          "name": "time checkpoint",
+          "actual": 2000,
+          "expected": 2000,
+          "pass": true
+        },
+        {
+          "name": "clock rollback",
+          "actual": "CLOCK_ROLLBACK",
+          "expected": "CLOCK_ROLLBACK",
+          "pass": true
+        },
+        {
+          "name": "expired after restart",
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D07_authentication",
+      "limitation": false,
+      "checks": [
+        {
+          "name": "foreign signer",
+          "actual": "AUTH_DENIED",
+          "expected": "AUTH_DENIED",
+          "pass": true
+        },
+        {
+          "name": "high water unpoisoned",
+          "actual": "985e4f1cace28ba0540c4b24112a616943454426e2d8018e1eef0e654fb8e2d5",
+          "expected": "985e4f1cace28ba0540c4b24112a616943454426e2d8018e1eef0e654fb8e2d5",
+          "pass": true
+        },
+        {
+          "name": "authentic recovery",
+          "actual": "PASS",
+          "expected": "PASS",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D08_final_read",
+      "limitation": false,
+      "checks": [
+        {
+          "name": "withdrawal between signed reads",
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "pass": true
+        },
+        {
+          "name": "tombstone recorded",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "generation change between reads",
+          "actual": "INVALID",
+          "expected": "INVALID",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D09_dual_restore_residual",
+      "limitation": true,
+      "checks": [
+        {
+          "name": "withdrawal seen",
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "pass": true
+        },
+        {
+          "name": "both restored: residual acceptance",
+          "actual": "PASS",
+          "expected": "PASS",
+          "pass": true
+        },
+        {
+          "name": "isolated independent floor denies old generation",
+          "actual": "BLOCKED",
+          "expected": "BLOCKED",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D10_post_read_race_residual",
+      "limitation": true,
+      "checks": [
+        {
+          "name": "withdraw after final signed response: residual acceptance",
+          "actual": "PASS",
+          "expected": "PASS",
+          "pass": true
+        },
+        {
+          "name": "next request denied",
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "checksPassed": 35,
+  "checks": 35,
+  "scope": "Native Node exact F40 authority core with exact F50 captured input/output bytes; F50 projection executed separately in V8. No native F50 recomputation or HTTP/D1. Synthetic authority, clock and keys. Residual tests reproduce limitations, not defences."
+}

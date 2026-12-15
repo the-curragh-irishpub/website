@@ -1,0 +1,131 @@
+{
+  "version": "R109-F55-R02-R13-MANDATORY-FIXED-APPROVAL-GATE-INDEPENDENT-QA",
+  "date": "2026-12-15",
+  "parent": "058a5d50e5e8b14d16b2b10ad7d76a8e6a9445ce",
+  "decision": "PASS R12 three direct fixes; REVISE special calendar binding; composition closeout not yet acceptable; publication HOLD",
+  "archive": {
+    "name": "CURRAGH-R109-F55-R13-MANDATORY-FIXED.zip",
+    "bytes": 174298,
+    "sha256": "3c47af321217609989e4e81288b6406906a5222ec5e5e64b946b558135110731",
+    "entries": 23,
+    "manifestMatched": 22,
+    "crc": "PASS"
+  },
+  "inputs": [
+    [
+      "r06.zip",
+      561242,
+      "10d24235a7c59aef1a78eba99f3e288e52c7ae537e605546dd2db0b3c0f8970a"
+    ],
+    [
+      "r07.zip",
+      141181,
+      "0fc2c86ed2ffdc7a75535899358247ea5e1afb3530b629755ee37aed5e340ec9"
+    ],
+    [
+      "r08.zip",
+      132302,
+      "a97a13474c535d930e9ed0f2e0547108cee7b4d05e2772282f1c181389cadfe4"
+    ]
+  ],
+  "execution": {
+    "logic": {
+      "passed": 63,
+      "total": 63,
+      "bytes": 3250,
+      "sha256": "e83096d5d24551eacc3cd8d34fcc1a0c0b90e709035e03c871fa6406131f59a5",
+      "recursiveDiff": "empty"
+    },
+    "dom": {
+      "passed": 8,
+      "total": 8,
+      "bytes": 1147,
+      "sha256": "a2b937c0933310a28a21fcd07cf65908f467a6c3595eb45f6c0baa9b322591fa",
+      "reportExact": true,
+      "mode": "prior system Chromium offline runner reused; original file navigation NOT_RUN"
+    }
+  },
+  "additional": {
+    "passed": 9,
+    "total": 11,
+    "reportBytes": 1696,
+    "reportSHA256": "3e87fa6a7a36474a0eebf334d3618475a517c2a43062e2b8e8e01f56f44cb20f",
+    "observations": [
+      [
+        "missing snapshot",
+        "HOLD fixed approval required"
+      ],
+      [
+        "normal special",
+        [
+          "qa-special"
+        ]
+      ],
+      [
+        "missing special",
+        []
+      ],
+      [
+        "revoked",
+        []
+      ],
+      [
+        "allow false",
+        []
+      ],
+      [
+        "end at now",
+        []
+      ],
+      [
+        "start after now",
+        []
+      ],
+      [
+        "valueSha mismatch",
+        []
+      ],
+      [
+        "duplicate permit",
+        []
+      ],
+      [
+        "calendar hash mismatch",
+        [
+          "qa-special"
+        ]
+      ],
+      [
+        "wrong original calendar hash",
+        [
+          "qa-special"
+        ]
+      ]
+    ],
+    "bothLanguageDOMMatches": true
+  },
+  "finding": "compose special branch overwrites esnapshot.calendarSha with H(J(cal2)) before checking original calendar binding. Both a changed calendar (closedDays [5,6]) under unchanged fixed snapshot and a snapshot with calendarSha all zeros under unchanged calendar produce qa-special in JA/EN. Normal branch validates original calendar hash in events.project, special branch does not. This is not merely external authentication limitation; original binding is ignored. Validate original binding before deriving special calendar, never allow exception to authorize unbound calendar fields.",
+  "reproduce": [
+    "Verify exact attachment and inputs, extract inputs into r06/r07/r08; python composition.py independent-run; diff -qr run4 independent-run.",
+    "Reuse offline DOM runner from R12: system Chromium and set_content instead of file navigation. Compare dom-run4/report.json.",
+    "Import composition as c. Build qa-special row exactly as composition.main, append to fx rows, t=2030-01-06T12:00:00+09:00, sp=special_issue('2030-01-06',1080,1320,row), s=events.issue(rows,CAL). compose(t,rows=rows,special=sp,esnapshot=s,cal={**CAL,'closedDays':[5,6]}); separately copy s and set calendarSha='0'*64 and call with original CAL. Inspect allowed IDs and both HTML data-event-news-id. Both emit qa-special. For normal special permit mutate revoked/allow/end/start/valueSha and duplicate, expect exclusion; remove snapshot expect HOLD."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01–O08 unanswered carried forward"
+  },
+  "gates": "G01–G05 HOLD",
+  "notRun": [
+    "371 full regression",
+    "original navigation and real HTTP/Range/Worker/D1/CDN",
+    "actual independent authority/clock",
+    "compound recomputation",
+    "fixed ready DOM oracle repair",
+    "individual raw archive/report GitHub preservation",
+    "Notion sync",
+    "billing/auto CI"
+  ],
+  "next": "R109-F55-R02-R14-ORIGINAL-CALENDAR-BINDING-GATE: validate original calendar hash before special exception derivation, preserve 71 baseline and 11 probes, require both mismatch cases excluded, isolated only."
+}

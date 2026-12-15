@@ -1,0 +1,55 @@
+{
+  "version": "R109-F55-R02-R06-R02-DUPLICATE-ROW-FAIL-CLOSED",
+  "date": "2026-12-15 JST",
+  "base": "9866da7341be2f1c6ad3c2067911b269e5c5e4d0",
+  "decision": "PASS bounded duplicate menu row correction and affected regression; candidate only; no formal adoption",
+  "archive": {
+    "path": "qa/r109/f55-r02-r06-r02-evidence.zip.b64",
+    "commit": "a6aa54a9a4059438900a2fb9ca6ae3f84e547845",
+    "blob": "e452739a7a75b7cc1781ec8b8ab9c2ebb0b8fbb1",
+    "encodedBytes": 748325,
+    "encodedSHA256": "8f1b843c7e29d7f89cf235b43ab37f2bac3137572a95fd284e3b73c17c02c847",
+    "decodedBytes": 561242,
+    "decodedSHA256": "10d24235a7c59aef1a78eba99f3e288e52c7ae537e605546dd2db0b3c0f8970a",
+    "readbackExact": true,
+    "manifestEntries": 36
+  },
+  "source": {
+    "path": "compound.py",
+    "bytes": 9268,
+    "sha256": "a1de47d5574cba84e2c247b9d3ae7619c731df70c18602cb3116ad047262813e"
+  },
+  "tests": {
+    "menu": 42,
+    "compound": 36,
+    "DOM": 64,
+    "issueRender": 4,
+    "allCategoryDOM": 8,
+    "total": 154,
+    "passed": 154,
+    "screenshots": 8,
+    "prior371": "Muse reported PASS on prior candidate; affected regression only authorized, full updated 371 NOT_RUN",
+    "note": "extra runner repeats baseline 36, not counted. menu_probe inherited scope text says unchanged but tested patched compound. Invalid ID shape guard implemented; separate invalid-shape fault injection NOT_RUN. Chromium normal category and ready/empty views; duplicate input rejected before rendering, no duplicate error-page DOM tested."
+  },
+  "changes": "Global exact menu ID uniqueness at synthetic issue and render entrypoints; reject empty/non-string/outer whitespace. No mutation to original compound. No actual F50 fresh issuance or production authority.",
+  "reproduce": "See archive README; run menu_probe.py compound.py PROJECT ROWS F54 F30 BRIDGE run; browser.py run/baseline; extra.py compound.py PROJECT ROWS F54 F30 BRIDGE extra-run. Python and Chromium paths as archived. All inputs synthetic.",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "full same updated 371 regression",
+    "independent QA",
+    "real F50 issuance",
+    "actual media/news/events",
+    "signed HTML integration",
+    "live HTTP Worker D1 CDN",
+    "Notion sync",
+    "billing and automatic CI"
+  ],
+  "next": "R109-F55-R02-R07-MEDIA-RIGHTS-BOUND-SLOT-PROJECTION: isolated logo/photo/video slots with exact content digest and rights permit, no production publication."
+}

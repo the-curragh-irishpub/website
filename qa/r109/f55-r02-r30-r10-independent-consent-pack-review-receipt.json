@@ -1,0 +1,19 @@
+{
+  "id": "R30-R10-INDEPENDENT-QA-PRESERVATION-RECEIPT",
+  "dateJST": "2026-12-16",
+  "repo": "the-curragh-irishpub/website",
+  "visibility": "private",
+  "branch": "qa/r109-r30-r08-independent-0e4923c8",
+  "priorBranchHead": "b1a15af7509d438513f905b8311288ca81dae8b7",
+  "report": {
+    "path": "qa/r109/f55-r02-r30-r10-independent-consent-pack-review.json",
+    "ref": "2891b9bf5acb8093e7f99ef3f0396483a3b56327",
+    "bytes": 9584,
+    "sha256": "8ae81129b23eb1c716ba00b7ca411aeeb1cb0ff01eb59917a62a895e3d329118",
+    "blob": "b44b79e8aabe6838f51a7c4325114482c9867650",
+    "readback": "PASS exact text, bytes and SHA-256"
+  },
+  "decision": "HOLD; send-readiness NO-GO; 7 PARTIAL; consent absent",
+  "scope": "Append-only QA artifacts on existing independent branch. No ledger edits, no master contact, no main merge, no publishing, no permission expansion, no billing or Actions launch. No workflow files were present in checked prior branch tree. [skip ci] used. Operational TB01-04 and synthetic replay NOT_RUN.",
+  "next": "R109-F55-R02-R30-R11-CONSENT-PACK-RESIDUAL-GAP-CLOSURE-AND-SEND-READINESS-RECHECK (proposed)"
+}

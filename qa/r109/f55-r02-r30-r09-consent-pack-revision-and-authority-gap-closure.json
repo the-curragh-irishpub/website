@@ -1,0 +1,92 @@
+{
+  "version": "R109-F55-R02-R30-R09-CONSENT-PACK-REVISION-AND-AUTHORITY-GAP-CLOSURE",
+  "date": "2026-12-16 JST",
+  "base": "0e4923c85c6d6dfd2f91afed74bcf30d31135b2d",
+  "decision": "Revised candidate pack and bounded incremental probes preserved; independent acceptance and I0 HOLD; no sending or consent",
+  "source": {
+    "path": "qa/r109/f55-r02-r30-r08-trust-boundary-and-remaining-cost-evidence-intake.json",
+    "blob": "d80f96bf5a2478c983f94490057de31c98a867b5",
+    "bytes": 4567,
+    "sha256": "d43318868c301de7914eb6b2fcc7c2dd940d8af01cad0b87ef6796b9696f1725",
+    "R08zipSHA256": "755ec513c7975ed01f5ad1fd8ca12fe645e82cd4b098c45d9884c9c6293cfb03",
+    "R08zipBytes": 5451,
+    "localManifestMatches": 4,
+    "CRC": "PASS",
+    "independentQA": "User supplied findings; full independent QA record locator not recovered, independent review of revision NOT_RUN"
+  },
+  "archive": {
+    "path": "qa/r109/f55-r02-r30-r09-evidence.zip.b64",
+    "commit": "c74d0e893823077c832d2a0fc0f4ccc6ad670755",
+    "blob": "2841fb2dd0a9fab1b77683f0930d91ba92f2d8b4",
+    "bytes": 7379,
+    "sha256": "da863c2bc6dd198f4dac5f3fc9964affeee478952ec7cc9103bfcadc07d4fc6c",
+    "encodedBytes": 9841,
+    "encodedSHA256": "4583d4d9289cae56d639c38a1c22949063f81a57c14a38fa5794657bd860ee5a",
+    "manifestEntries": 5,
+    "crc": "PASS",
+    "readback": "PASS"
+  },
+  "files": {
+    "master-consent-r09.md": {
+      "bytes": 5455,
+      "sha256": "cf730a43cf7a0acf54e3e472f24ebb7d5a5977aaf95e752c2624c8786a215481"
+    },
+    "appendix-a-r09.md": {
+      "bytes": 1609,
+      "sha256": "dfa43535ef76eef3a60ee01789a58984140dc1244efda166765dd243a0baa1eb"
+    },
+    "probe.py": {
+      "bytes": 3696,
+      "sha256": "1bd01c2dcd296d04b30b698da297a0701826a97fcb70ee41a716de806ff82f71"
+    },
+    "report.json": {
+      "bytes": 1560,
+      "sha256": "c43f0da08fcddbff4250220c3252614deed3885cfc3c03accbd2adfae93d37ed"
+    },
+    "assessment.json": {
+      "bytes": 1881,
+      "sha256": "d4dec642f1f356a8104ecb354e4f367830749494f0a1018a5e428b2c4c9e8d95"
+    }
+  },
+  "coverage": "Seven user-specified areas addressed in main sections 1–5 and appendix A; pending actual contact/identity/retention/access details and agreement. Proposed retention 12 months after end and maximum 12 months validity not approved. No deletion permission. Sending decision Hirano only.",
+  "tests": {
+    "command": "python probe.py > replay.json; cmp report.json replay.json",
+    "matched": 11,
+    "total": 11,
+    "replay": "byte-exact",
+    "TB01": 3,
+    "TB02": 4,
+    "TB03": 3,
+    "TB04": 1,
+    "scope": "synthetic exact anchor and signer, SQLite CAS/tombstone/reopen, synthetic clock tolerance 2 units not policy, deterministic synchronized thread order; no real independent authority/restore/clock/HTTP guarantee"
+  },
+  "assessment": {
+    "P01": "PASS carried forward",
+    "P02": "PARTIAL PASS paid features/CPU/cost scope NOT_RUN",
+    "P03": "PARTIAL PASS target scope zero budgets and Usage blocked carried forward; detailed stop/remaining minutes NOT_RUN; no Actions launch",
+    "P04": "Revised draft; consent and sending NOT_RUN",
+    "TB01": "HOLD real independently authenticated current source and roles",
+    "TB02": "HOLD independent durable checkpoint outside joint restore",
+    "TB03": "HOLD real trusted source and durable floor",
+    "TB04": "HOLD actual HTTP/cache/Range and approved response commitment ordering",
+    "I0": "HOLD"
+  },
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-05 HOLD",
+  "notRun": [
+    "full independent QA record locator and independent R09 QA",
+    "sending or master consent",
+    "operational TB01-TB04",
+    "P02/P03 remaining dashboard evidence",
+    "actual Worker/D1/HTTP integration",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R109-F55-R02-R30-R10-INDEPENDENT-CONSENT-PACK-REVIEW-AND-OPERATIONAL-AUTHORITY-EVIDENCE-INTAKE; no sending without Hirano decision"
+}

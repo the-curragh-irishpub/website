@@ -1,0 +1,393 @@
+{
+  "repo": "the-curragh-irishpub/website",
+  "sources": {
+    "arc": {
+      "path": "qa/r109/f55-r02-r30-r08-evidence.zip.b64",
+      "ref": "bfaea588012f29d6a37e5f005b96b71c72f6ae08",
+      "blob": "0b23976e39f391bee5f983042c2fcba9bb45dc75",
+      "bytes": 7269,
+      "sha256": "35e81661b31a34a7f1247fcd194a5bb04995b9fdbc335ac0eb9cb2376a0d8d47"
+    },
+    "f40": {
+      "path": "qa/r109/f40-persistent-epoch-authority-receipt.json",
+      "ref": "f971aff148026a74f7b2424979a1e9aed5d33e45",
+      "blob": "acdf049508bf76767d7af9cc1c185cefd21b5e49",
+      "bytes": 13476,
+      "sha256": "abf0d8dfe13f65be0b8eac38f85a9e2dacf9985cb35639db9060fec370fc34b5"
+    },
+    "f41": {
+      "path": "qa/r109/f41-persistent-epoch-independent-qa.json",
+      "ref": "798edb49c5504a603639071ae6cac2da42fa8465",
+      "blob": "f02cd80d3bbb69df2f9e8d66d74bde023dd93720",
+      "bytes": 6269,
+      "sha256": "c8fa1a7f57965d9cb6b2aa99263c2671f341cf5727428feeb479b8bd22405d9c"
+    },
+    "f42": {
+      "path": "qa/r109/f42-minimum-independent-anchor-feasibility.md",
+      "ref": "798edb49c5504a603639071ae6cac2da42fa8465",
+      "blob": "107d5c248498d32cfa456efcfcff161762004aea",
+      "bytes": 27567,
+      "sha256": "fb5514902c4b881257a75d59e78c332b886d2ecbb594105e74a2f5d802c71fed"
+    },
+    "f43": {
+      "path": "qa/r109/f43-minimum-release-boundary-decision.md",
+      "ref": "798edb49c5504a603639071ae6cac2da42fa8465",
+      "blob": "05fa99a3da9908182263c6d8bcb1ee13e7c76104",
+      "bytes": 34533,
+      "sha256": "3a30739050f7c1fec7f3973ce3513c49eb93fade5b17c7bc438c95739dc8d2ef"
+    },
+    "ledger": {
+      "blob": "189020e18bc9acace96439ae7cb707449522be03",
+      "bytes": 34,
+      "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8"
+    },
+    "r16": {
+      "path": "qa/r109/f55-r02-r16-pre-integration-gate-inventory.json",
+      "ref": "f971aff148026a74f7b2424979a1e9aed5d33e45",
+      "blob": "bb8c03055b6ccb99c854eb445825a9f3b41b6999",
+      "bytes": 2077,
+      "sha256": "39df680116068b95a21530139bebcb53fb62273bf9607eed1bc653faba09a27a"
+    },
+    "r2": {
+      "path": "qa/r109/f55-r02-r30-r02-authority-evidence-reassessment.json",
+      "ref": "2d49f9343ca8047881f3c7b94fbae5ee0a0220aa",
+      "blob": "90abe0ec15ab56078f36b9844dc72307da394a3f",
+      "bytes": 4734,
+      "sha256": "203309c248a6fb956282724f962a89216f70d1f3055efd00baf1ac6ecc16300e"
+    },
+    "r25": {
+      "path": "qa/r109/f55-r02-r25-persistent-delivery-receipt.json",
+      "ref": "f971aff148026a74f7b2424979a1e9aed5d33e45",
+      "blob": "030811ae5d178c0aee9bf522ed03d173360833aa",
+      "bytes": 3007,
+      "sha256": "7d184ce18dc7dff3b54126f53df09e4fe28ad1df06a9fbb31bee25b112cc67ae"
+    },
+    "r28": {
+      "path": "qa/r109/f55-r02-r28-independent-byte-identity-closeout-qa.json",
+      "ref": "798edb49c5504a603639071ae6cac2da42fa8465",
+      "blob": "947e603b154e45a9aab17defc6869f8db7c513ba",
+      "bytes": 5122,
+      "sha256": "9798769480a01e8f34d2c0ee6bf9bc8e5dbee35728041f942eee288a04f16997"
+    },
+    "r29": {
+      "path": "qa/r109/f55-r02-r29-independent-authority-trust-boundary-plan.json",
+      "ref": "798edb49c5504a603639071ae6cac2da42fa8465",
+      "blob": "f31102a919ff57249d9a7a2a33a30333a70073de",
+      "bytes": 6205,
+      "sha256": "cabd433f34581476d10f9d2b10d6532eda25e33c46b47af88a14cd7603666372"
+    },
+    "r3": {
+      "path": "qa/r109/f55-r02-r30-r03-remaining-i0-evidence-intake.json",
+      "ref": "b41a43413f44f84a1c843f6f99900e8563b7aa0d",
+      "blob": "f10b98cdcd28cd32b6a775ff62efc3e22789d8f4",
+      "bytes": 4439,
+      "sha256": "f5642105c03c3f0950da85a3d808078a33cb9d2cccfe19db9c9351e5e54badcb"
+    },
+    "r30": {
+      "path": "qa/r109/f55-r02-r30-existing-authority-evidence-intake.json",
+      "ref": "965ed41f35dcc2958afcfefd6dea4f5c20231ee6",
+      "blob": "49d8f4d0a0243e748dbfe6dadfe1790c61dfe925",
+      "bytes": 7043,
+      "sha256": "89301778c989b38a160d850c92ab74eaf1c32fec2bb31f5462e776988ad51cc6"
+    },
+    "r4": {
+      "path": "qa/r109/f55-r02-r30-r04-remaining-i0-evidence-intake.json",
+      "ref": "40581849ca350881d4c61738a1122ddafb6e43b6",
+      "blob": "61dbf7e3bee3f2731ce8ffe8df2e7eeb578726a5",
+      "bytes": 4977,
+      "sha256": "18bd139fa4ee3187a11c5cd425a59ee531a36391cb9e708f6f136c903dfb1386"
+    },
+    "r5": {
+      "path": "qa/r109/f55-r02-r30-r05-remaining-i0-evidence-intake.json",
+      "ref": "62b99d4c788ce44dd944863547e0d15799ce53d7",
+      "blob": "4b87df37f0e40d5c71375a59df13c7f3068ab3a6",
+      "bytes": 6016,
+      "sha256": "e43372e268ba33dbd9bdf1e3df9b2a3faba7283f0d7e886007c1b58037ec34b7"
+    },
+    "r6": {
+      "path": "qa/r109/f55-r02-r30-r06-target-scope-and-authority-evidence-intake.json",
+      "ref": "8543fcda0c2650d5bbd60039b2db13da53b657e0",
+      "blob": "d8c1e04a4da38cc4941ed866e61f6651692dd3a9",
+      "bytes": 4212,
+      "sha256": "bbad9d5a468081d05aa012669ca076140e34546084b245c5b76a48addd2e6fba"
+    },
+    "r7": {
+      "path": "qa/r109/f55-r02-r30-r07-remaining-cost-scope-and-trust-evidence-intake.json",
+      "ref": "798edb49c5504a603639071ae6cac2da42fa8465",
+      "blob": "b4794df717f1b4d401ee3c46009a9162a61d13d3",
+      "bytes": 5933,
+      "sha256": "f6f1e636a07a7788460b1d274d703da1e0c54126ccb6b3b9877b7757db8b6aad"
+    },
+    "r8": {
+      "path": "qa/r109/f55-r02-r30-r08-trust-boundary-and-remaining-cost-evidence-intake.json",
+      "ref": "0e4923c85c6d6dfd2f91afed74bcf30d31135b2d",
+      "blob": "d80f96bf5a2478c983f94490057de31c98a867b5",
+      "bytes": 4567,
+      "sha256": "d43318868c301de7914eb6b2fcc7c2dd940d8af01cad0b87ef6796b9696f1725"
+    }
+  },
+  "archiveClaims": {
+    "path": "qa/r109/f55-r02-r30-r08-evidence.zip.b64",
+    "commit": "bfaea588012f29d6a37e5f005b96b71c72f6ae08",
+    "blob": "0b23976e39f391bee5f983042c2fcba9bb45dc75",
+    "bytes": 5451,
+    "sha256": "755ec513c7975ed01f5ad1fd8ca12fe645e82cd4b098c45d9884c9c6293cfb03",
+    "encodedBytes": 7269,
+    "encodedSHA256": "35e81661b31a34a7f1247fcd194a5bb04995b9fdbc335ac0eb9cb2376a0d8d47",
+    "manifestEntries": 4,
+    "crc": "PASS",
+    "readback": "PASS"
+  },
+  "decoded": {
+    "bytes": 5451,
+    "sha256": "755ec513c7975ed01f5ad1fd8ca12fe645e82cd4b098c45d9884c9c6293cfb03"
+  },
+  "entries": {
+    "master-consent.md": {
+      "bytes": 2542,
+      "sha256": "5235ed75af5ead03589dce2b7c1902637a55be950be071f01b93d4c1d2c244ac",
+      "crc32": "1517cce4",
+      "reference": "manifest + record MATCH"
+    },
+    "probe.py": {
+      "bytes": 3667,
+      "sha256": "bd8ddc97f239792a33b82d31baf31da8e0ddb9c929bc10bc840485ca2b953c08",
+      "crc32": "057e2858",
+      "reference": "manifest + record MATCH"
+    },
+    "report.json": {
+      "bytes": 2443,
+      "sha256": "8b5e26cda6a954b5b7f09e3daaad1ab830929d58ef9df7282657e8a3ba4d57ec",
+      "crc32": "82f37414",
+      "reference": "manifest + record MATCH"
+    },
+    "assessment.json": {
+      "bytes": 2498,
+      "sha256": "6dc1c66e9d79e224676c248b98e14d1cebaeeddccda1035046ec2f94a9f92202",
+      "crc32": "8dedf0ed",
+      "reference": "manifest + record MATCH"
+    },
+    "manifest.json": {
+      "bytes": 506,
+      "sha256": "ebf9d7a772639313393cdc39bfb525e248acaf9e1b41c86ad47e468fa5977f88",
+      "crc32": "18ab80c1",
+      "reference": "self excluded, measured only"
+    }
+  },
+  "entryCount": 5,
+  "unsafe": [],
+  "extra": [],
+  "missing": [],
+  "crc": "PASS",
+  "sourceChecks": "PASS Git blob and recorded byte/hash checks; shared R29 references compared by identity, not separately fetched at every historical base",
+  "replay": {
+    "runs": [
+      {
+        "bytes": 2444,
+        "sha256": "75e22080c10278d9570f14e794129615d70a18ca6c6d475e0cc0b4ead9e33b66"
+      },
+      {
+        "bytes": 2444,
+        "sha256": "75e22080c10278d9570f14e794129615d70a18ca6c6d475e0cc0b4ead9e33b66"
+      }
+    ],
+    "exitCodes": [
+      0,
+      0
+    ],
+    "byteExact": false,
+    "differences": {
+      "python": [
+        "3.13.5",
+        "3.12.16"
+      ],
+      "sqlite": [
+        "3.46.1",
+        "3.55.0"
+      ]
+    },
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "cryptography": "50.0.0",
+    "checks": [
+      {
+        "name": "TB01 authenticated current fixture",
+        "actual": true,
+        "expected": true,
+        "match": true,
+        "kind": "bounded"
+      },
+      {
+        "name": "TB01 old nonce",
+        "actual": false,
+        "expected": false,
+        "match": true,
+        "kind": "bounded"
+      },
+      {
+        "name": "TB01 tampered payload",
+        "actual": false,
+        "expected": false,
+        "match": true,
+        "kind": "bounded"
+      },
+      {
+        "name": "TB01 unavailable",
+        "actual": false,
+        "expected": false,
+        "match": true,
+        "kind": "bounded"
+      },
+      {
+        "name": "TB01 fresh signature over old state without independent floor",
+        "actual": true,
+        "expected": true,
+        "match": true,
+        "kind": "known_limit"
+      },
+      {
+        "name": "TB02 reopen retains floor",
+        "actual": 2,
+        "expected": 2,
+        "match": true,
+        "kind": "bounded"
+      },
+      {
+        "name": "TB02 restored pair at epoch 1 vs independent floor",
+        "actual": false,
+        "expected": false,
+        "match": true,
+        "kind": "bounded"
+      },
+      {
+        "name": "TB03 retained lower bound rejects caller rewind",
+        "actual": false,
+        "expected": false,
+        "match": true,
+        "kind": "bounded"
+      },
+      {
+        "name": "TB03 equal floor accepted",
+        "actual": true,
+        "expected": true,
+        "match": true,
+        "kind": "bounded"
+      },
+      {
+        "name": "TB03 caller future time passes lower bound only",
+        "actual": true,
+        "expected": true,
+        "match": true,
+        "kind": "known_limit"
+      },
+      {
+        "name": "TB02 missing floor fails without recreation",
+        "actual": true,
+        "expected": true,
+        "match": true,
+        "kind": "bounded"
+      },
+      {
+        "name": "TB04 revoke before commitment",
+        "actual": true,
+        "expected": true,
+        "match": true,
+        "kind": "bounded"
+      },
+      {
+        "name": "TB04 committed bytes cannot be recalled",
+        "actual": true,
+        "expected": true,
+        "match": true,
+        "kind": "known_limit"
+      },
+      {
+        "name": "TB04 next commitment denied",
+        "actual": true,
+        "expected": true,
+        "match": true,
+        "kind": "bounded"
+      }
+    ]
+  },
+  "project": "起業計画",
+  "id": "CURRAGH-R30-R08-independent-qa-0e4923c8",
+  "dateJST": "2026-12-16",
+  "candidateOnly": true,
+  "verdict": "Integrity PASS. Synthetic replay qualified MATCH. P04 incomplete. I0 HOLD. No integration or release.",
+  "consentObtained": false,
+  "integrity": "GitHub private repository, fixed revisions. All six R08 source triples and the encoded blob match. Strict Base64 plus one LF. Four payloads match both lists, five ZIP members including the manifest itself. No independent manifest self-hash in the record. CRC and current retrieval corroborate integrity. Historical transfer, original replay and original runtime cannot be witnessed retrospectively. R08 itself has a measured hash with Git blob validation, no prior SHA-256 supplied. Assessment aligns on base, date, version, gates, HOLD and unsent draft. It omits P01 and P05, supplies no live proof and has no independent member list.",
+  "qualification": "14/14 synthetic expected outcomes matched in two runs. Eleven bounded assertions and three known limitations. Zero operational boundaries cleared. Identical local stdout across runs, semantic reproduction of every check and count. Archived stdout differs only in Python 3.13.5 to 3.12.16 and SQLite 3.46.1 to 3.55.0. Archived cryptography 46.0.4 is a record claim. Local version 50.0.0. No false equality flags. Exit 0 counts expected unsafe outcomes too. Fixed inputs and sequential execution do not establish scheduling determinism.",
+  "boundaries": [
+    {
+      "id": "TB01",
+      "name": "independent current authority",
+      "status": "HOLD",
+      "required": "Existing separately authorized principal and current epoch/digest/tombstone source beyond both DB/Worker restoration scope; authenticated fresh read, nonce/replay and issuance authority; locator and role/restore matrix. Old SHA or signature alone insufficient.",
+      "observed": "1–4 accept fixture, reject nonce mismatch, changed bytes and None. 5 accepts freshly signed stale epoch when minimum drops. Real Ed25519, public fixture seed, same signer and verifier process. No digest-to-delivery comparison, nonce consumption or actual outage. F41 modeled floor, F42 common account and mutable refs. A fixed commit proves content only.",
+      "missingAndRequiredToLift": "Identify an existing current source and independent issuer. Supply sanitized issuance, revocation, read and restore rights, locator, authenticated nonce-bound reads of epoch/digest/tombstones and evidence of replay and outage denial outside joint recovery.",
+      "risk": "An old approval can be signed again or replayed after rollback."
+    },
+    {
+      "id": "TB02",
+      "name": "persistent generation floor",
+      "status": "HOLD",
+      "required": "Independent current checkpoint, monotonic CAS, same-generation different digest rejection, missing state no auto-init, recovery only after external current comparison. Dual restore and split-write/crash tests after separately authorized integration.",
+      "observed": "6, 7, 11 reopen one local SQLite row, compare epoch 1 with 2 and fail read-only open after rename. Any OperationalError satisfies the exception test. No real pair restored. R25/R28 describe local persistence and joint rollback limits.",
+      "missingAndRequiredToLift": "Show separately recoverable durable checkpoint, monotonic compare-and-swap, equal-epoch digest conflict rejection and persistent tombstones. Demonstrate missing-state stop, externally reconciled recovery, dual restore, split writes and crash tests under separate authorization.",
+      "risk": "Joint rollback or conflicting writes could reinstate withdrawn content."
+    },
+    {
+      "id": "TB03",
+      "name": "trusted time",
+      "status": "HOLD",
+      "required": "Existing authenticated or independently trusted current time source, uncertainty and freshness bound, durable monotonic lower bound surviving reboot/restore, reject caller rewind and unavailable time; actual source and cost unverified.",
+      "observed": "8–9 compare constants below and at 1001. 10 accepts 999999. Clock supplied by caller, equality in auth is not freshness. No advancement or reboot evidence. R28 also reports caller-time limits.",
+      "missingAndRequiredToLift": "Identify authenticated clock, bound age and uncertainty, show advancing lower bound outside restore scope and tests for restart, rollback, unavailable time and future skew.",
+      "risk": "Expired information could appear current or valid service could stop prematurely."
+    },
+    {
+      "id": "TB04",
+      "name": "revocation and delivery boundary",
+      "status": "HOLD",
+      "required": "Monotonic tombstones and final fresh check, verified immutable bytes, define linearization/commit point for cancellation versus response, reject new delivery after confirmed revocation including direct URL/HEAD/Range/cache; in-flight already sent bytes cannot be recalled. No stale fallback; no arbitrary tolerated seconds.",
+      "observed": "12 and 14 deny commitments after revoke. 13 preserves already returned fixture bytes. A lock in one thread gives two scripted orders. No transport, authenticated final read or durable cancellation. R28 reports local byte checks and outstanding race.",
+      "missingAndRequiredToLift": "Approve the exact ordering of response commitment and cancellation, including in-flight limits. Show durable tombstones, fresh final immutable byte verification, concurrent interleavings and post-confirmation denial on Worker/D1, GET, direct assets, HEAD, Range, CDN/cache and stale fallback paths without grace.",
+      "risk": "New deliveries could escape after cancellation. Already delivered copies cannot be recalled."
+    }
+  ],
+  "P04": {
+    "Status": "Unsent, unfilled draft only. The role options allow refusal or consultation. No owner response, master consent, fact approval, authority provisioning or release follows. R05 is policy only. F43 and R29 separately require technical independence even after role consent.",
+    "Parties and scope": "Master reviews facts, publication eligibility and withdrawal per item. Translation and photo rights may be held. Identify shop, authorized representative, named operator and deputy, delegation limits and conflict handling. Define or remove the exception for routine changes under agreed rules. No such rules are attached. Bind any reuse to approved values, context, channels, language, media rights, revision and expiry. Otherwise require fresh review.",
+    "Data and privacy": "Draft names private GitHub, version, time, choices and withdrawal, existing access and minimal personal data. Specify repository, custodian, reader roles, minimum identity evidence, retention and history/backups, correction and withdrawal effects. Exclude credentials, keys, customer details and unnecessary personal data from replies and logs. Separate permission to keep the audit record from permission to publish.",
+    "Cost and permissions": "No GitHub work, passwords, keys, administration, restoration, billing setup or routine technical release requested. Make explicit that no spending, paid features, contract, new access, deployment, disclosure, deletion, rights transfer or irreversible operation is authorized. No guarantee of zero cost follows.",
+    "Duration and withdrawal": "No start, expiry, renewal or revalidation terms. Distinguish withdrawal of the role from withdrawal of a specific fact or asset. Define authenticated contact, backup, emergency stop, acknowledgement, effective boundary, pending suspension, receipt and escalation before assent. No promised latency. Saved copies, caches and audit history need separate treatment.",
+    "Delivery and capture": "Blank date and choices do not bind respondent or version. Specify private delivery and return channel, identity check, dated pack ID/hash, explicit choice, timestamp and zone, conditions, operator receipt and copy for master. Silence, edits and conditional replies grant nothing. Keep O01–O08, individual approvals and site launch separate. Future-tense CMS controls are unverified."
+  },
+  "assessmentReview": {
+    "P01": "R02 relays Free plan identity only. PASS must be limited to reported identity. No raw screenshot or independent current contract, billing period and additional charge verification.",
+    "P02": "Partial reported headroom and R06 workers.dev topology only. No zone route reported does not prove stop behavior. Require current account-wide aligned usage, reset, CPU, paid inventory, exceptions and effective cost limits.",
+    "P03": "R07 names the correct organization. Four zero budgets and Usage blocked are relayed, no raw captures. 100% of a zero cap does not prove exhaustion. 2000 included minutes and 500 MB are not remaining balances. R05 stop belongs to another account. Verify actual period, remaining minutes/storage, detailed stop, applicability and exceptions. Exclude AI credits. Tool-name discovery proves no billing condition.",
+    "P04 and P05": "Role consent absent. Technical P04 unsatisfied. P05 still waiting for explicit versioned decision and cancellation scope. A remains conditional. No automatic B.",
+    "I0": "HOLD under F43. Contract, residual quota, cost stop, independent fresh read and restoration evidence incomplete. No new validation of deployed code, schema, Access or same-version C01–C12.",
+    "Related": "IQ01–03 PARTIAL and G01–05 HOLD carried only. R16 IG01–05 remain HOLD for composed 371 replay, signing/currentness, restore/races, live HTTP and costs respectively. No prior suite re-certified.",
+    "Ledger": "Direct blob verified with zero items. No approvals evidenced there. 0/456, sports 0/6 and O01–O08 unanswered are historical reports. Denominators, current binding and answers were not independently inventoried."
+  },
+  "originalNotRun": [
+    "master consent or sending consent pack",
+    "actual independent authority/time/restore domain",
+    "real concurrent revocation/HTTP/cache",
+    "P02 actual paid feature and CPU inventory",
+    "P03 actual detail/remaining minutes",
+    "independent QA",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "notRun": [
+    "Master contact, delivery, consent or approval capture",
+    "Live authority, clock, restore, concurrency, cancellation, Worker/D1, HTTP and cache",
+    "Billing, quota enforcement, Actions launch, dashboard or raw screenshot verification",
+    "Full regression, prior probe suites, release, ledger modifications, Notion sync"
+  ],
+  "scopeNote": "Independent QA applies only to this review. Original NOT_RUN remains historical. No production conversation used. Prior records verified as bytes, not their underlying operational assertions."
+}

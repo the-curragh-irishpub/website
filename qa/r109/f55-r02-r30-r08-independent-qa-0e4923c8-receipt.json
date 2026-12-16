@@ -1,0 +1,71 @@
+{
+  "repo": "the-curragh-irishpub/website",
+  "candidateOnly": true,
+  "source": {
+    "path": "qa/r109/f55-r02-r30-r08-trust-boundary-and-remaining-cost-evidence-intake.json",
+    "ref": "0e4923c85c6d6dfd2f91afed74bcf30d31135b2d",
+    "blob": "d80f96bf5a2478c983f94490057de31c98a867b5",
+    "bytes": 4567,
+    "sha256": "d43318868c301de7914eb6b2fcc7c2dd940d8af01cad0b87ef6796b9696f1725"
+  },
+  "decision": "Independent QA integrity PASS, 11 bounded + 3 known limits, consent absent, I0 HOLD",
+  "files": {
+    "qa.zip.b64": {
+      "path": "qa/r109/f55-r02-r30-r08-independent-qa-0e4923c8-qa.zip.b64",
+      "ref": "a8258dd16a8c9804b31c8ba46c2977415d05c69f",
+      "blob": "7f96fdafc40b81a50f7bd2a19a377dd3cbd1e045",
+      "bytes": 28609,
+      "sha256": "e3b8f420a7eb60f26153cf23fcd7a6c9866ca242603c5da29dd12294eec74095",
+      "readback": "PASS"
+    },
+    "report.json": {
+      "path": "qa/r109/f55-r02-r30-r08-independent-qa-0e4923c8-report.json",
+      "ref": "a8258dd16a8c9804b31c8ba46c2977415d05c69f",
+      "blob": "a5b75280b1854ce916ca3d132da955ddfb0e2b28",
+      "bytes": 21232,
+      "sha256": "d68c8aa2644695830a12229ddcefcbc73c9a008682fcefb89f02ff8ca5bcf638",
+      "readback": "PASS"
+    },
+    "summary.md": {
+      "path": "qa/r109/f55-r02-r30-r08-independent-qa-0e4923c8-summary.md",
+      "ref": "a8258dd16a8c9804b31c8ba46c2977415d05c69f",
+      "blob": "33068a42adf9d6e5fdf5df810b77a71cf78bd628",
+      "bytes": 14066,
+      "sha256": "c54a43481b24e6e94ea79caccd0aafdd97983fc2655e3f119777e2df61ceff59",
+      "readback": "PASS"
+    }
+  },
+  "decoded": {
+    "bytes": 21455,
+    "sha256": "de3e3851476c3784438aab2900d2dbad6abae6bc5df74f9a2212a5b32acb56dd"
+  },
+  "manifest": {
+    "report.json": {
+      "bytes": 21232,
+      "sha256": "d68c8aa2644695830a12229ddcefcbc73c9a008682fcefb89f02ff8ca5bcf638",
+      "blob": "a5b75280b1854ce916ca3d132da955ddfb0e2b28"
+    },
+    "summary.md": {
+      "bytes": 14066,
+      "sha256": "c54a43481b24e6e94ea79caccd0aafdd97983fc2655e3f119777e2df61ceff59",
+      "blob": "33068a42adf9d6e5fdf5df810b77a71cf78bd628"
+    },
+    "verify.py": {
+      "bytes": 4372,
+      "sha256": "e18103a254e90c99ec398cc9278ace058714405140200d3fcbb9ed354b0b350f",
+      "blob": "c536118dff27043184e182799eb82523fe14484a"
+    },
+    "rerun.json": {
+      "bytes": 2444,
+      "sha256": "75e22080c10278d9570f14e794129615d70a18ca6c6d475e0cc0b4ead9e33b66",
+      "blob": "167ab9bd4014c2c6dd58614bbedce49f0b473a0a"
+    },
+    "log.json": {
+      "bytes": 10505,
+      "sha256": "a029c3aea1f9a918cb5c773a08208438cab55f9e3fcedefbd39e1e3025fd7efb",
+      "blob": "d8ddf4643cbb0281c7beb408bfa8e4cc1ca42f56"
+    }
+  },
+  "crc": "PASS",
+  "decodedReadback": "PASS"
+}

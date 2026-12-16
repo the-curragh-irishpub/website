@@ -1,0 +1,80 @@
+{
+  "version": "R109-F55-R02-R30-R12-DECISION-INTAKE-AND-FIXED-PACK-INDEPENDENT-SEND-READINESS-QA",
+  "date": "2026-12-16 JST",
+  "base": "241234034ce0ddc1c9c8645d24ea0ea231b9c91e",
+  "sourceR11": {
+    "path": "qa/r109/f55-r02-r30-r11-consent-pack-residual-gap-closure-and-send-readiness-recheck.json",
+    "blob": "f94bb17712063422e12298ec49cad29040c40ce7",
+    "bytes": 3361,
+    "sha256": "5c7bef4003b69b940842ad99bf17adf50f1254eb228b72d7e04b0bc81031b77e",
+    "zipBytes": 7961,
+    "zipSHA256": "dba37ced2031b2ba62c27ca6affa7f6ffcded099eb7c2cca15f51fa12d31f938",
+    "packManifestMatches": 3
+  },
+  "decision": "Production-side fixed candidate complete; D01-D07 operator policy decided by explicit user instruction; D08 send NO-GO; independent QA NOT_RUN; consent NOT_RUN; I0 HOLD",
+  "archive": {
+    "path": "qa/r109/f55-r02-r30-r12-evidence.zip.b64",
+    "commit": "ffe3ee22695e56dc21db503c35de45459c4f282a",
+    "blob": "03917adf0faed2fc907e276f47f519786c8d06e4",
+    "bytes": 8413,
+    "sha256": "2ba99da244afa61c05963f199748c79529453e0e11b4d6c78caef87189cffc65",
+    "encodedBytes": 11221,
+    "encodedSHA256": "a499a1ffd8ed0f4a66428653ef5afcf77e27e60200603ccbc3eb2d2d6e57f8f3",
+    "manifestEntries": 5,
+    "crc": "PASS",
+    "readback": "PASS"
+  },
+  "files": {
+    "master-consent-r12.md": {
+      "bytes": 9442,
+      "sha256": "d79be5bc37fdc2c880f549049430acf8dd11cc8c1bd9e261e44dc185dfa43794"
+    },
+    "appendix-a-r12.md": {
+      "bytes": 2782,
+      "sha256": "58e14092b1b9053f152273cc1cda880c76fd17731ac36845c51f7d52ab3f6efb"
+    },
+    "decision-sheet-r12.md": {
+      "bytes": 2060,
+      "sha256": "2859db8fb90266fb0d4df8ed2275dbef7ae6fb80012e69c7f6ef806aff4ad4ac"
+    },
+    "pack-manifest.json": {
+      "bytes": 507,
+      "sha256": "f5233d404c10081a547f695c22eeb9611fb69ef9fa3018013fa14a395cd83954"
+    },
+    "review.json": {
+      "bytes": 571,
+      "sha256": "f5023890b6f604058cc7390fbe5659ff647511224887a3893b6a0547c61a00e0"
+    }
+  },
+  "interpretations": "Witnessed response also requires registered email OTP under D01; role term begins at confirmed consent timestamp, actual operational commencement separately gated; no invented contact details, no actual OTP or stop authority proof. Immediate stop is requirement, not measured guarantee.",
+  "assessment": {
+    "P01": "PASS carried forward",
+    "P02": "PARTIAL PASS",
+    "P03": "PARTIAL PASS",
+    "P04": "fixed candidate; independent review and D08 pending; consent NOT_RUN",
+    "TB01": "HOLD",
+    "TB02": "HOLD",
+    "TB03": "HOLD",
+    "TB04": "HOLD",
+    "I0": "HOLD"
+  },
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-05 HOLD",
+  "notRun": [
+    "independent R12 QA",
+    "D08 sending authorization",
+    "master delivery/consent/OTP",
+    "actual access/contact/stop capability verification",
+    "operational TB01-TB04",
+    "P02/P03 residual evidence",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R109-F55-R02-R30-R13-INDEPENDENT-FIXED-PACK-SEND-READINESS-QA; no sending without Hirano explicit decision"
+}

@@ -1,0 +1,171 @@
+{
+  "id": "R109-F55-R02-R30-R10-INDEPENDENT-CONSENT-PACK-REVIEW",
+  "dateJST": "2026-12-16",
+  "candidateOnly": true,
+  "verdict": "HOLD",
+  "sendReadiness": "NO-GO for requesting operative consent",
+  "consentObtained": false,
+  "method": "Independent read of fixed GitHub records and actual inflated ZIP members; no production conclusions relied on. SHA-256 implementation checked against abc; CRC on all six entries. R08 independent QA report re-fetched and verified against its receipt.",
+  "source": {
+    "record": {
+      "ref": "16bd48aa9f5dda459bfd20f7ba1b8e153c221aac",
+      "path": "qa/r109/f55-r02-r30-r09-consent-pack-revision-and-authority-gap-closure.json",
+      "bytes": 4120,
+      "sha256": "101369d390f2a9dcae2eac4adfa4ffadddaa67153402eb772c68383c9c2bd207",
+      "gitBlob": "02c2ad6bb57acb8947110efc0d801e69c3de20e7",
+      "gitBlobRecomputedMatch": true,
+      "metadataSizeMatch": true,
+      "utf8AndBase64Match": true,
+      "priorSHA256Comparison": "NOT_RUN: no separate R09 record SHA-256 located"
+    },
+    "archive": {
+      "ref": "c74d0e893823077c832d2a0fc0f4ccc6ad670755",
+      "path": "qa/r109/f55-r02-r30-r09-evidence.zip.b64",
+      "encodedBytes": 9841,
+      "encodedSHA256": "4583d4d9289cae56d639c38a1c22949063f81a57c14a38fa5794657bd860ee5a",
+      "bytes": 7379,
+      "sha256": "da863c2bc6dd198f4dac5f3fc9964affeee478952ec7cc9103bfcadc07d4fc6c",
+      "match": true,
+      "crc": "6/6",
+      "manifest": "5/5 match record and manifest"
+    },
+    "r08Independent": {
+      "ref": "b1a15af7509d438513f905b8311288ca81dae8b7",
+      "path": "qa/r109/f55-r02-r30-r08-independent-qa-0e4923c8-report.json",
+      "receiptPath": "qa/r109/f55-r02-r30-r08-independent-qa-0e4923c8-receipt.json",
+      "bytes": 21232,
+      "sha256": "d68c8aa2644695830a12229ddcefcbc73c9a008682fcefb89f02ff8ca5bcf638",
+      "match": true
+    }
+  },
+  "members": {
+    "master-consent-r09.md": [
+      5455,
+      "cf730a43cf7a0acf54e3e472f24ebb7d5a5977aaf95e752c2624c8786a215481"
+    ],
+    "appendix-a-r09.md": [
+      1609,
+      "dfa43535ef76eef3a60ee01789a58984140dc1244efda166765dd243a0baa1eb"
+    ],
+    "probe.py": [
+      3696,
+      "1bd01c2dcd296d04b30b698da297a0701826a97fcb70ee41a716de806ff82f71"
+    ],
+    "report.json": [
+      1560,
+      "c43f0da08fcddbff4250220c3252614deed3885cfc3c03accbd2adfae93d37ed"
+    ],
+    "assessment.json": [
+      1881,
+      "d4dec642f1f356a8104ecb354e4f367830749494f0a1018a5e428b2c4c9e8d95"
+    ],
+    "manifest.json": [
+      640,
+      "eec7115f7f59360451ad929f8e6cbc7beeeb30c5f37aa1c99519e239d281bdfb"
+    ]
+  },
+  "areas": [
+    {
+      "id": 1,
+      "area": "日常変更例外",
+      "verdict": "PARTIAL",
+      "evidence": "main §1; Appendix A paragraphs 2–5: attached narrow exception, active per-item approval ID/version/value/scope/expiry/no revocation and appendix assent; zero eligible now.",
+      "gap": "Explicit channel/context/media-rights binding; exhaustive allowed operations and reproducible equivalence test for line breaks/spacing, especially mobile; main-rule priority and fail-closed for uncertainty. Exact regeneration must not become publication/deployment."
+    },
+    {
+      "id": 2,
+      "area": "代理人・指定操作者",
+      "verdict": "PARTIAL",
+      "evidence": "main §§1,5 and Appendix A: default none, named role/object/period/limit, entry-only operator, no redelegation, separate explicit proxy grant.",
+      "gap": "Identify shop/legal or authorized representative, existing operator/custodian and backup; define conflict/self-approval and proxy revocation verification; no real appointment presumed. Separate operator from approver."
+    },
+    {
+      "id": 3,
+      "area": "記録管理・プライバシー",
+      "verdict": "PARTIAL",
+      "evidence": "main §§2,5: private GitHub, minimum fields, no credentials, limited access, proposed end+12 months, append corrections, history remains, new publication stop.",
+      "gap": "Exact repository, custodian/reader list, minimum identity evidence and no customer data, retention-end handling including backups/Git, access review and explicit separate audit-record permission. Proposed duration not agreed; no deletion right."
+    },
+    {
+      "id": 4,
+      "area": "除外操作",
+      "verdict": "PARTIAL",
+      "evidence": "main §4 and Appendix A: spending/paid features/contract changes/deploy/production release/authority expansion/deletion/replacement/irreversible operations excluded.",
+      "gap": "R08 additionally requires explicit exclusion of new contracts, external disclosure, rights transfer and no zero-cost guarantee. Main wording '契約変更' narrower than '契約' in Appendix."
+    },
+    {
+      "id": 5,
+      "area": "有効期限・更新・再確認",
+      "verdict": "PARTIAL",
+      "evidence": "main §5: proposed maximum 12 months, start/end, no auto-renew, change-triggered re-consent, expired/unclear/revoked hold; Appendix change re-consent.",
+      "gap": "Start/end and actual agreed duration remain blank. Specify timezone, expiry cutover and reconfirmation evidence; distinguish role expiry from per-item approval and proxy expiry. No operation before agreement."
+    },
+    {
+      "id": 6,
+      "area": "撤回・緊急時・連絡不能",
+      "verdict": "PARTIAL",
+      "evidence": "main §3 and §5: authenticated receipt time, separate acknowledgement/reflection, pending hold, no automatic fallback, already delivered copies not recoverable, no implied consent.",
+      "gap": "Distinguish role withdrawal vs item/asset withdrawal; actual normal/emergency/backup contact and escalation, stop authority and response commitment/cache/Range boundaries; current '停止を求めます' is request not verified stop. Define interim safe behavior and evidence. No guaranteed latency."
+    },
+    {
+      "id": 7,
+      "area": "本人確認・文書版・回答受領",
+      "verdict": "PARTIAL",
+      "evidence": "main §5: unfilled explicit choices, identity/date, both version IDs, authenticated return, verifier and receipt number/time/version/hash or fixed record, unresolved conditions hold.",
+      "gap": "Exact shop/respondent authority, private delivery/return route, fixed full pack hash/manifest and time zone; conditional reply and silence explicitly non-consent; copy/receipt for master and separate audit consent. No actual response or receipt."
+    }
+  ],
+  "counts": {
+    "pass": 0,
+    "partial": 7,
+    "fail": 0
+  },
+  "appendix": {
+    "verdict": "NARROW IN TEXT / PARTIAL",
+    "scope": "Already individually approved same value, meaning and publication scope only; zero current eligible items.",
+    "triggers": "All active approval prerequisites and Appendix consent; no use on missing/expired/revoked/unverified or different value/scope.",
+    "exclusions": "Facts, translations, photos/video/rights, language, visibility, value-changing typo, new approval, revocation release, costs, contracts, deploy/publication, privilege, deletion/replacement.",
+    "duration": "Main §5 draft expiry and Appendix original approval expiry/withdrawal; explicit earliest-expiry and termination of in-flight work still needed.",
+    "authority": "Input/record only, no redelegation, separate explicit proxy grant; practical conflict and operator verification incomplete.",
+    "stressCases": [
+      [
+        "mobile wrapping hides price/conditions",
+        "HOLD until rendering equivalent"
+      ],
+      [
+        "same wording moved to new channel or context",
+        "fresh approval unless exact scope proven"
+      ],
+      [
+        "exact regeneration to production",
+        "not permitted by this consent"
+      ],
+      [
+        "withdrawal or expiry during operation",
+        "stop/hold; operational fence not proven"
+      ],
+      [
+        "role revoked but item remains",
+        "role exception stops; item lifecycle independently resolved"
+      ],
+      [
+        "conditional answer or no answer",
+        "no authority"
+      ]
+    ],
+    "assessment": "No textual blanket authorization found; residual interpretive and operational gaps could allow exception creep if 'same' is judged by operator alone."
+  },
+  "mandatoryBeforeSending": [
+    "Fill and verify intended shop/authorized party, operational contact/backup/custodian/access roles and private return route; do not fabricate blanks.",
+    "Clarify all seven residual textual issues, especially role vs item revocation, no rights transfer/disclosure/contracts/cost guarantee, conditional/silent replies, exact Appendix equivalence and precedence.",
+    "Freeze master-facing pack + Appendix and fixed digest/manifest, explain proposed retention/duration and choices as proposals, provide recipient copy and receipt process; independent review same bytes.",
+    "Confirm workable authenticated withdrawal/stop workflow and explicitly communicate unproven technical boundaries; do not promise immediate stopping or commence release.",
+    "Obtain Hirano separate sending decision; actual assent, identity and receipt remain NOT_RUN."
+  ],
+  "scopeLimits": [
+    "Synthetic probe was read, not independently replayed in R10; no operational TB01–TB04, cost dashboard, Worker/D1/HTTP, approval ledger or actual consent tested.",
+    "No legal sufficiency opinion; no release or implementation acceptance.",
+    "No sending, no ledger changes, no main merge, no publication, no billing, no access changes, no replacement/deletion."
+  ],
+  "next": "R109-F55-R02-R30-R11-CONSENT-PACK-RESIDUAL-GAP-CLOSURE-AND-SEND-READINESS-RECHECK (proposed, candidate only)"
+}

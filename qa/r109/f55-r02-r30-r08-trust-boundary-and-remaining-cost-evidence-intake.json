@@ -1,0 +1,113 @@
+{
+  "version": "R109-F55-R02-R30-R08-TRUST-BOUNDARY-AND-REMAINING-COST-EVIDENCE-INTAKE",
+  "date": "2026-12-16 JST",
+  "base": "798edb49c5504a603639071ae6cac2da42fa8465",
+  "decision": "Requested bounded deliverables generated and preserved; I0 HOLD; A retained, no automatic B",
+  "sources": [
+    {
+      "path": "qa/r109/f55-r02-r30-r07-remaining-cost-scope-and-trust-evidence-intake.json",
+      "blob": "b4794df717f1b4d401ee3c46009a9162a61d13d3",
+      "bytes": 5933,
+      "sha256": "f6f1e636a07a7788460b1d274d703da1e0c54126ccb6b3b9877b7757db8b6aad"
+    },
+    {
+      "path": "qa/r109/f55-r02-r29-independent-authority-trust-boundary-plan.json",
+      "blob": "f31102a919ff57249d9a7a2a33a30333a70073de",
+      "bytes": 6205,
+      "sha256": "cabd433f34581476d10f9d2b10d6532eda25e33c46b47af88a14cd7603666372"
+    },
+    {
+      "path": "qa/r109/f55-r02-r28-independent-byte-identity-closeout-qa.json",
+      "blob": "947e603b154e45a9aab17defc6869f8db7c513ba",
+      "bytes": 5122,
+      "sha256": "9798769480a01e8f34d2c0ee6bf9bc8e5dbee35728041f942eee288a04f16997"
+    },
+    {
+      "path": "qa/r109/f41-persistent-epoch-independent-qa.json",
+      "blob": "f02cd80d3bbb69df2f9e8d66d74bde023dd93720",
+      "bytes": 6269,
+      "sha256": "c8fa1a7f57965d9cb6b2aa99263c2671f341cf5727428feeb479b8bd22405d9c"
+    },
+    {
+      "path": "qa/r109/f42-minimum-independent-anchor-feasibility.md",
+      "blob": "107d5c248498d32cfa456efcfcff161762004aea",
+      "bytes": 27567,
+      "sha256": "fb5514902c4b881257a75d59e78c332b886d2ecbb594105e74a2f5d802c71fed"
+    },
+    {
+      "path": "qa/r109/f43-minimum-release-boundary-decision.md",
+      "blob": "05fa99a3da9908182263c6d8bcb1ee13e7c76104",
+      "bytes": 34533,
+      "sha256": "3a30739050f7c1fec7f3973ce3513c49eb93fade5b17c7bc438c95739dc8d2ef"
+    }
+  ],
+  "archive": {
+    "path": "qa/r109/f55-r02-r30-r08-evidence.zip.b64",
+    "commit": "bfaea588012f29d6a37e5f005b96b71c72f6ae08",
+    "blob": "0b23976e39f391bee5f983042c2fcba9bb45dc75",
+    "bytes": 5451,
+    "sha256": "755ec513c7975ed01f5ad1fd8ca12fe645e82cd4b098c45d9884c9c6293cfb03",
+    "encodedBytes": 7269,
+    "encodedSHA256": "35e81661b31a34a7f1247fcd194a5bb04995b9fdbc335ac0eb9cb2376a0d8d47",
+    "manifestEntries": 4,
+    "crc": "PASS",
+    "readback": "PASS"
+  },
+  "files": {
+    "master-consent.md": {
+      "bytes": 2542,
+      "sha256": "5235ed75af5ead03589dce2b7c1902637a55be950be071f01b93d4c1d2c244ac"
+    },
+    "probe.py": {
+      "bytes": 3667,
+      "sha256": "bd8ddc97f239792a33b82d31baf31da8e0ddb9c929bc10bc840485ca2b953c08"
+    },
+    "report.json": {
+      "bytes": 2443,
+      "sha256": "8b5e26cda6a954b5b7f09e3daaad1ab830929d58ef9df7282657e8a3ba4d57ec"
+    },
+    "assessment.json": {
+      "bytes": 2498,
+      "sha256": "6dc1c66e9d79e224676c248b98e14d1cebaeeddccda1035046ec2f94a9f92202"
+    }
+  },
+  "tests": {
+    "command": "python probe.py > report.json",
+    "runtime": "Python 3.13.5 SQLite 3.46.1 cryptography 46.0.4",
+    "matched": 14,
+    "bounded": 11,
+    "knownLimits": 3,
+    "replay": "byte-exact",
+    "scope": "Synthetic signature, modeled independent local floor, caller time comparison and sequential lock order; no actual independent authority, dual restore, trusted time, concurrent network or HTTP proof; no production implementation change; independent QA NOT_RUN"
+  },
+  "assessment": {
+    "P01": "PASS carried forward",
+    "P02": "PARTIAL PASS; actual paid feature inventory, CPU/cost scope unverified; no new dashboard reads",
+    "P03": "PARTIAL PASS; no dedicated GitHub billing/usage/budget tool found by name discovery; detailed stop and remaining minutes NOT_RUN; no Actions launch",
+    "P04": "Draft consent pack created; master consent and delivery NOT_RUN",
+    "TB01": "HOLD",
+    "TB02": "HOLD",
+    "TB03": "HOLD",
+    "TB04": "HOLD",
+    "I0": "HOLD"
+  },
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-05 HOLD",
+  "notRun": [
+    "master consent or sending consent pack",
+    "actual independent authority/time/restore domain",
+    "real concurrent revocation/HTTP/cache",
+    "P02 actual paid feature and CPU inventory",
+    "P03 actual detail/remaining minutes",
+    "independent QA",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R30-R09 master consent and existing independently authenticated authority evidence intake; no live changes or synthetic loop"
+}

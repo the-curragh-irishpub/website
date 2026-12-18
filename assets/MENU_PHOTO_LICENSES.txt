@@ -1,0 +1,20 @@
+Menu category photos (image only, not actual dishes served)
+License: Pexels License (free for commercial use, attribution not required)
+Recorded: 2026-12-18
+
+- beer (樽生ビール・サイダー): Eva Bronzini, "A Glass of Stout Beer"
+  https://www.pexels.com/photo/a-glass-of-stout-beer-5659753/
+- beercocktail (ビアカクテル): Fernando B M, "Photograph of Glasses with Beer"
+  https://www.pexels.com/photo/photograph-of-glasses-with-beer-14356408/
+- cocktail (カクテル): Szymon Shields, "Elegant Cocktail Arrangement at Tokyo Bar"
+  https://www.pexels.com/photo/elegant-cocktail-arrangement-at-tokyo-bar-33013718/
+- whiskey (アイリッシュウイスキー): Marcelo Verfe, "Elegant Display of Whiskey and Glass in Bar"
+  https://www.pexels.com/photo/elegant-display-of-whiskey-and-glass-in-bar-29557017/
+- shooter (シューター・ワイン): Büşra Yurt, "Close-up of Whiskey Shot Glass on Bar Mat"
+  https://www.pexels.com/photo/close-up-of-whiskey-shot-glass-on-bar-mat-31682861/
+- soft (ノンアルコール): Szymon Shields, "Refreshing Lemon Cocktail in Tokyo Bar Setting"
+  https://www.pexels.com/photo/refreshing-lemon-cocktail-in-tokyo-bar-setting-36189459/
+- food (フード): Yelena from Pexels, "Close-Up Shot of a Dish on a Plate"
+  https://www.pexels.com/photo/close-up-shot-of-a-dish-on-a-plate-10289301/
+
+Images served from images.pexels.com CDN with width parameter.

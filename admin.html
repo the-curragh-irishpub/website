@@ -16,65 +16,17 @@ a.bigbtn{display:inline-block;background:#123528;color:#fff;text-decoration:none
 button:disabled{opacity:.5;cursor:wait}details{margin-top:14px;line-height:1.7}summary{cursor:pointer;font-weight:700}
 .hint{font-size:14px;color:#555;line-height:1.6}</style></head>
 <body><header><h1>THE CURRAGH 管理画面</h1><p>金額・ゲストビール・商品の表示／非表示・追加・削除</p></header><main>
-<section class="card"><h2>1. はじめの設定（保存用キー）</h2>
-<p class="note"><b>保存用キーとは？</b>　変更内容を公開サイトへ保存するための「合言葉」です。<b>最初に1回だけ</b>作れば、この端末では次から入力不要です。キーを持つ人だけが保存できるので、<b>他の人に送ったり、チャットやメールに貼ったりしないでください。</b></p>
-<p id="tokenState" class="status ng">確認中…</p>
-<ol class="steps">
-<li><span class="num">1</span><div><b>キーを作るページを開く</b><br>下のボタンを押すと、GitHub（サイトの保管場所）のキー作成ページが新しいタブで開きます。名前や権限は入力済みの状態で開きます。<br>
-<a class="bigbtn" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=THE+CURRAGH+%E7%AE%A1%E7%90%86%E7%94%A8%E3%82%AD%E3%83%BC&amp;target_name=the-curragh-irishpub&amp;expires_in=365&amp;contents=write">① GitHubでキーを作る（新しいタブ）</a>
-<p class="hint">GitHubへのログインを求められたら、管理者のアカウントでログインしてください。</p></div></li>
-<li><span class="num">2</span><div><b>開いたページで、この3つだけ確認する</b>
-<div class="setbox">
-・<b>Resource owner</b>（所有者）→ <code>the-curragh-irishpub</code><br>
-・<b>Repository access</b>（対象）→ <code>Only select repositories</code> を選び、<code>website</code> にチェック<br>
-・<b>Permissions → Contents</b>（権限）→ <code>Read and write</code>（他はそのままでOK）
-</div>
-<p class="hint">有効期限（Expiration）はそのままで大丈夫です。期限が切れたら、またこの手順で作り直します。</p></div></li>
-<li><span class="num">3</span><div><b>ページ下の緑のボタン「Generate token」を押して、キーをコピーする</b><br>
-<code>github_pat_</code> で始まる長い文字が表示されます。<b>表示されるのはこの1回だけ</b>なので、その場でコピーしてください。</div></li>
-<li><span class="num">4</span><div><b>この画面に戻って、下の欄に貼り付ける</b><br>
-<label for="token" style="font-size:15px;font-weight:700">ここにキーを貼り付け（github_pat_ で始まる文字）</label>
-<div class="row"><input id="token" type="password" autocomplete="off" placeholder="github_pat_…" style="flex:1;min-width:220px">
-<button class="sub" id="toggleToken" type="button">表示</button></div>
-<p class="hint">貼り付けたキーは、この端末のブラウザの中だけに保存されます。公開サイトに表示されることはありません。</p></div></li>
-<li><span class="num">5</span><div><b>「この端末に保存して確認」を押す</b><br>
-<div class="row"><button id="saveToken">⑤ この端末に保存して確認</button>
-<button class="sub" id="checkToken">保存済みキーを確認</button>
-<button class="sub" id="clearToken">キーを削除</button></div>
-<p class="hint">「✅ 設定できました」と出れば完了です。あとは下のメニューを編集して、最後に「変更を保存して公開」を押すだけです。</p></div></li>
-</ol>
-<details><summary>うまくいかないとき・キーを作り直したいとき</summary>
-<ul>
-<li><b>「権限がありません」と出る</b> → 手順2の3つ（所有者・website・Contents: Read and write）を確認して、キーを作り直してください。</li>
-<li><b>キーをなくした／期限が切れた</b> → 手順1から作り直して貼り直せばOKです。古いキーは使えなくなります。</li>
-<li><b>端末を替えた</b> → 新しい端末でこの設定をもう一度行ってください（キーは端末ごとに保存されます）。</li>
-<li><b>この端末から消したい</b> → 「キーを削除」を押してください。</li>
-</ul></details>
-</section>
-<section class="card"><h2>2. ゲストビール</h2><label>銘柄名<input id="gName" style="width:100%"></label><label>説明<textarea id="gDesc" rows="2" style="width:100%"></textarea></label><label>金額（円・0で金額なし）<input id="gPrice" type="number" min="0" step="10"></label></section>
-<section class="card"><h2>3. メニュー</h2><div class="row"><select id="cat"></select><button class="sub" id="add">＋ 商品を追加</button></div><div id="items"></div></section>
-<section class="card"><h2>4. 保存</h2><p>保存すると公開サイトへ反映されます（反映まで1〜2分ほど）。イベント情報はInstagramを更新してください。サイトへ自動で表示されます。</p><button id="publish">変更を保存して公開</button><p id="msg" role="status"></p></section>
+<section class="card" id="loginCard"><h2>ログイン</h2>
+<p class="note">この管理画面は<b>メール認証／Googleアカウント</b>でログインして使います。保存用キーは不要です。下のボタンを押すとログイン画面が開きます。ブックマークしておけば、いつでもここから開けます。</p>
+<a class="bigbtn" href="https://the-curragh-admin.kyosuke2121.workers.dev/">ログインして管理画面を開く</a>
+<p class="hint">許可されたメールアドレス／Googleアカウントだけが入れます。ログイン状態は一定期間保持されるので、毎回の入力は不要です。</p></section>
+<section class="card"><h2>1. ゲストビール</h2><label>銘柄名<input id="gName" style="width:100%"></label><label>説明<textarea id="gDesc" rows="2" style="width:100%"></textarea></label><label>金額（円・0で金額なし）<input id="gPrice" type="number" min="0" step="10"></label></section>
+<section class="card"><h2>2. メニュー</h2><div class="row"><select id="cat"></select><button class="sub" id="add">＋ 商品を追加</button></div><div id="items"></div></section>
+<section class="card"><h2>3. 保存</h2><p>保存すると公開サイトへすぐに反映されます。イベント情報はInstagramを更新してください。サイトへ自動で表示されます。</p><button id="publish">変更を保存して公開</button><p id="msg" role="status"></p></section>
 </main><script>
 'use strict';const $=s=>document.querySelector(s);let data=null;
-const REPO='the-curragh-irishpub/website',PATH='data/menu.json';
-function token(){return localStorage.getItem('curraghAdminToken')||''}
-function state(ok){const el=$('#tokenState');if(token()){el.className='status ok';el.textContent='✅ 保存用キーは設定済みです。このまま下のメニューを編集できます。'}else{el.className='status ng';el.textContent='⚠️ まだ設定できていません。下の手順1〜5を1回だけ行ってください（編集はできますが、保存はできません）。'}}
+const ADMIN_API='/api/menu';const ON_ADMIN=location.hostname.endsWith('.workers.dev');
 function showMsg(kind,text){const m=$('#msg');m.className=kind;m.textContent=text;m.scrollIntoView({behavior:'smooth',block:'center'})}
-async function checkKey(t){const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${PATH}?ref=main`,{headers:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'}});return r}
-function keyError(status){if(status===401)return 'キーが正しくないか、期限が切れています。手順1からキーを作り直して貼り直してください。';if(status===403)return 'キーに保存の権限がありません。手順2の「Contents: Read and write」を確認して作り直してください。';if(status===404)return 'このキーではサイト（website）にアクセスできません。手順2の所有者と対象（website）を確認して作り直してください。';return '確認できませんでした（エラー '+status+'）。少し待ってからもう一度お試しください。'}
-$('#toggleToken').onclick=()=>{const i=$('#token');const show=i.type==='password';i.type=show?'text':'password';$('#toggleToken').textContent=show?'隠す':'表示'};
-$('#saveToken').onclick=async()=>{const v=$('#token').value.trim();if(!v)return showMsg('ng','❌ キーが貼られていません。手順3でコピーした github_pat_ で始まる文字を、手順4の欄に貼り付けてください。');
- if(!v.startsWith('github_pat_')&&!confirm('貼られた文字が github_pat_ で始まっていません。コピーが途中で切れていませんか？このまま保存しますか？'))return;
- showMsg('busy','⏳ キーを確認しています…');try{const r=await checkKey(v);
- if(!r.ok)return showMsg('ng','❌ 設定できませんでした。'+keyError(r.status));
- localStorage.setItem('curraghAdminToken',v);$('#token').value='';state();
- showMsg('ok','✅ 設定できました！この端末では次から入力不要です。下のメニューを編集して、最後に「変更を保存して公開」を押してください。');
- }catch(e){showMsg('ng','❌ 通信できませんでした。インターネット接続を確認して、もう一度お試しください。')}};
-$('#checkToken').onclick=async()=>{const t=token();if(!t)return showMsg('ng','❌ まだキーが保存されていません。手順1〜5を行ってください。');
- showMsg('busy','⏳ 保存済みキーを確認しています…');try{const r=await checkKey(t);
- if(r.ok)showMsg('ok','✅ キーは使えます。このまま編集して保存できます。');else showMsg('ng','❌ キーが使えません。'+keyError(r.status));
- }catch(e){showMsg('ng','❌ 通信できませんでした。インターネット接続を確認してください。')}};
-$('#clearToken').onclick=()=>{if(!token())return showMsg('ng','削除するキーはありません。');if(confirm('この端末から保存用キーを削除しますか？次に保存するときは再設定が必要です。')){localStorage.removeItem('curraghAdminToken');state();showMsg('ok','キーを削除しました。')}};
 function guest(){for(const c of data.categories){const g=c.items.find(x=>/guest beer/i.test(x.name));if(g)return g}return null}
 function fillGuest(){const g=guest();if(!g)return;$('#gName').value=g.name;$('#gDesc').value=g.desc||'';$('#gPrice').value=g.price||0}
 function syncGuest(){const g=guest();if(!g)return;g.name=$('#gName').value.trim()||"Today's Guest Beer";g.desc=$('#gDesc').value;g.price=Number($('#gPrice').value)||0;g.hidden=false}
@@ -92,23 +44,17 @@ function render(){const c=data.categories[Number($('#cat').value)];const box=$('
   box.append(d)});}
 $('#cat').onchange=render;
 $('#add').onclick=()=>{data.categories[Number($('#cat').value)].items.push({name:'新しい商品',kana:'',desc:'',price:0,hidden:false});render();window.scrollTo(0,document.body.scrollHeight)};
-async function publish(){syncGuest();const t=token();if(!t)return showMsg('ng','❌ まだ保存用キーが設定されていません。画面上部の手順1〜5を先に行ってください。編集した内容はこの画面に残っています。');
+async function publish(){syncGuest();
  if(!confirm('この内容で公開サイトを更新しますか？'))return;
  const btn=$('#publish');btn.disabled=true;btn.textContent='保存中…';showMsg('busy','⏳ 保存しています。そのままお待ちください…');
- const api=`https://api.github.com/repos/${REPO}/contents/${PATH}`;
- const head={'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'};
- try{const cur=await fetch(api+'?ref=main',{headers:head});
-  if(!cur.ok)throw new Error(keyError(cur.status));
-  const sha=(await cur.json()).sha;
-  const content=btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2)+'\n')));
-  const res=await fetch(api,{method:'PUT',headers:{...head,'Content-Type':'application/json'},body:JSON.stringify({message:'Update menu via admin',content,sha,branch:'main'})});
-  if(res.status===409)throw new Error('他の人が先に更新したようです。画面を再読み込みして、もう一度編集・保存してください。');
-  if(!res.ok)throw new Error(keyError(res.status));
-  showMsg('ok','✅ 保存しました！1〜2分ほどで公開サイトに反映されます。反映後は公開サイトを開いて確認してください。');
+ try{const res=await fetch(ADMIN_API,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(res.status===401||res.status===403)throw new Error('ログインの有効期限が切れているか、許可されていないアカウントです。画面を再読み込みしてログインし直してください。');
+  if(!res.ok)throw new Error('エラー '+res.status);
+  showMsg('ok','✅ 保存しました！公開サイトに反映されています。公開サイトを開いて確認してください。');
  }catch(e){showMsg('ng','❌ 保存できませんでした。'+e.message+' 編集した内容はこの画面に残っています。')}
  finally{btn.disabled=false;btn.textContent='変更を保存して公開'}}
 $('#publish').onclick=publish;
-state();fetch('data/menu.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{data=d;
+if(!ON_ADMIN){document.querySelectorAll('main section:not(#loginCard)').forEach(e=>e.style.display='none')}else{document.getElementById('loginCard').style.display='none';fetch(ADMIN_API,{cache:'no-cache'}).then(r=>r.json()).then(d=>{data=d;
  data.categories.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.label;$('#cat').append(o)});
- fillGuest();render();state()}).catch(e=>{showMsg('ng','❌ メニューを読み込めませんでした。画面を再読み込みしてください。')});
+ fillGuest();render()}).catch(e=>{showMsg('ng','❌ メニューを読み込めませんでした。画面を再読み込みしてください。')});}
 </script></body></html>

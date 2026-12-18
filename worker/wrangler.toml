@@ -1,0 +1,26 @@
+# THE CURRAGH 管理画面 Worker（無課金・Workers Free / KV Free / Zero Trust Free）
+# 同じコードを2つデプロイする:
+#   the-curragh-admin … 管理画面。Cloudflare Access（メールPIN / Google）で保護する
+#   the-curragh-menu  … 公開メニュー読み取り専用（保存はAccess認証ヘッダーが無いため常に拒否）
+name = "the-curragh-admin"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "MENU_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+# 保存できる人のメールアドレス（カンマ区切り）。マスターと管理者のみ。
+ALLOWED_EMAILS = "REPLACE_WITH_MASTER_EMAIL"
+
+[env.menu]
+name = "the-curragh-menu"
+
+[[env.menu.kv_namespaces]]
+binding = "MENU_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[env.menu.vars]
+ALLOWED_EMAILS = ""

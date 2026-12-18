@@ -1,0 +1,48 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>THE CURRAGH 管理画面</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f6f1e7;color:#17352a}header{background:#123528;color:#fff;padding:16px}main{max-width:900px;margin:auto;padding:16px}.card{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 6px #0002}input,select,textarea{font-size:16px;padding:9px;border:1px solid #aaa;border-radius:8px;box-sizing:border-box}button{font-size:16px;padding:10px 16px;border:0;border-radius:9px;background:#176044;color:#fff;cursor:pointer}.sub{background:#e8dfca;color:#17352a}.danger{background:#a33}.item{border-top:1px solid #ddd;padding:12px 0;display:grid;grid-template-columns:1fr 110px;gap:8px}.item .wide{grid-column:1/-1}label{font-size:13px;display:block}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#msg{white-space:pre-wrap;font-weight:700}.off{opacity:.45}</style></head>
+<body><header><h1>THE CURRAGH 管理画面</h1><p>金額・ゲストビール・商品の表示／非表示・追加・削除</p></header><main>
+<section class="card"><h2>1. ログイン（保存用キー）</h2><p>初回だけ、案内に従って作成した保存用キーを貼ってください。キーはこの端末のブラウザ内だけに保存され、サイトには送信されません（保存先GitHubへの通信にのみ使用）。</p>
+<div class="row"><input id="token" type="password" placeholder="保存用キーを貼る" style="flex:1;min-width:220px"><button id="saveToken">この端末に保存</button><button class="sub" id="clearToken">削除</button></div><p id="tokenState"></p></section>
+<section class="card"><h2>2. ゲストビール</h2><label>銘柄名<input id="gName" style="width:100%"></label><label>説明<textarea id="gDesc" rows="2" style="width:100%"></textarea></label><label>金額（円・0で金額なし）<input id="gPrice" type="number" min="0" step="10"></label></section>
+<section class="card"><h2>3. メニュー</h2><div class="row"><select id="cat"></select><button class="sub" id="add">＋ 商品を追加</button></div><div id="items"></div></section>
+<section class="card"><h2>4. 保存</h2><p>保存すると公開サイトへ反映されます（反映まで1〜2分ほど）。イベント情報はInstagramを更新してください。サイトへ自動で表示されます。</p><button id="publish">変更を保存して公開</button><p id="msg"></p></section>
+</main><script>
+'use strict';const $=s=>document.querySelector(s);let data=null;
+const REPO='the-curragh-irishpub/website',PATH='data/menu.json';
+function token(){return localStorage.getItem('curraghAdminToken')||''}
+function state(){$('#tokenState').textContent=token()?'保存用キーはこの端末に保存済みです。':'保存用キーは未保存です（閲覧・編集はできますが保存できません）。'}
+$('#saveToken').onclick=()=>{const v=$('#token').value.trim();if(!v)return alert('キーを貼ってください');localStorage.setItem('curraghAdminToken',v);$('#token').value='';state();alert('保存しました')};
+$('#clearToken').onclick=()=>{localStorage.removeItem('curraghAdminToken');state()};
+function guest(){for(const c of data.categories){const g=c.items.find(x=>/guest beer/i.test(x.name));if(g)return g}return null}
+function fillGuest(){const g=guest();if(!g)return;$('#gName').value=g.name;$('#gDesc').value=g.desc||'';$('#gPrice').value=g.price||0}
+function syncGuest(){const g=guest();if(!g)return;g.name=$('#gName').value.trim()||"Today's Guest Beer";g.desc=$('#gDesc').value;g.price=Number($('#gPrice').value)||0;g.hidden=false}
+function render(){const c=data.categories[Number($('#cat').value)];const box=$('#items');box.innerHTML='';
+ c.items.forEach((x,i)=>{const d=document.createElement('div');d.className='item'+(x.hidden?' off':'');
+  d.innerHTML=`<label>商品名<input data-k="name" value=""></label><label>金額（円）<input data-k="price" type="number" min="0" step="10"></label>
+  <label class="wide">カタカナ<input data-k="kana" style="width:100%"></label>
+  <label class="wide">説明<textarea data-k="desc" rows="2" style="width:100%"></textarea></label>
+  <div class="row wide"><label><input data-k="hidden" type="checkbox"> 非表示にする（オフ）</label><button class="danger" type="button">削除</button></div>`;
+  d.querySelector('[data-k=name]').value=x.name;d.querySelector('[data-k=price]').value=x.price||0;
+  d.querySelector('[data-k=kana]').value=x.kana||'';d.querySelector('[data-k=desc]').value=x.desc||'';
+  d.querySelector('[data-k=hidden]').checked=!!x.hidden;
+  d.querySelectorAll('[data-k]').forEach(el=>el.oninput=()=>{const k=el.dataset.k;x[k]=k==='price'?Number(el.value)||0:k==='hidden'?el.checked:el.value;if(k==='hidden')render()});
+  d.querySelector('.danger').onclick=()=>{if(confirm('「'+x.name+'」を削除しますか？')){c.items.splice(i,1);render()}};
+  box.append(d)});}
+$('#cat').onchange=render;
+$('#add').onclick=()=>{data.categories[Number($('#cat').value)].items.push({name:'新しい商品',kana:'',desc:'',price:0,hidden:false});render();window.scrollTo(0,document.body.scrollHeight)};
+async function publish(){syncGuest();const t=token();if(!t)return alert('先に保存用キーを保存してください');
+ if(!confirm('この内容で公開サイトを更新しますか？'))return;$('#msg').textContent='保存中…';
+ const api=`https://api.github.com/repos/${REPO}/contents/${PATH}`;
+ const head={'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'};
+ try{const cur=await fetch(api+'?ref=main',{headers:head});if(!cur.ok)throw new Error('現在のデータ取得に失敗（'+cur.status+'）。キーの権限を確認してください');
+  const sha=(await cur.json()).sha;
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2)+'\n')));
+  const res=await fetch(api,{method:'PUT',headers:{...head,'Content-Type':'application/json'},body:JSON.stringify({message:'Update menu via admin',content,sha,branch:'main'})});
+  if(!res.ok)throw new Error('保存に失敗（'+res.status+'）');
+  $('#msg').textContent='保存しました。1〜2分ほどで公開サイトへ反映されます。';
+ }catch(e){$('#msg').textContent='エラー: '+e.message}}
+$('#publish').onclick=publish;
+fetch('data/menu.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{data=d;
+ data.categories.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.label;$('#cat').append(o)});
+ fillGuest();render();state()}).catch(e=>{$('#msg').textContent='メニューを読み込めませんでした: '+e.message});
+</script></body></html>

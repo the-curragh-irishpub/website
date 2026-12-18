@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "beer",
+      "label": "樽生ビール・サイダー",
+      "sub": "BEER/CIDER on tap",
+      "items": [
+        {
+          "name": "GUINNESS pint",
+          "kana": "ギネス",
+          "desc": "樽ごと冷やして温度管理を徹底！しっかりと待つことで泡もクリーミー！",
+          "price": 1150,
+          "hidden": false
+        },
+        {
+          "name": "GUINNESS half",
+          "kana": "ギネス",
+          "desc": "樽ごと冷やして温度管理を徹底！しっかりと待つことで泡もクリーミー！",
+          "price": 750,
+          "hidden": false
+        },
+        {
+          "name": "BLACKISLE ORGANIC pint",
+          "kana": "ブラックアイル",
+          "desc": "オーガニック原材料のみを使用した最高品質ビール。スタイルはオススメメニューをご覧ください！",
+          "price": 1450,
+          "hidden": false
+        },
+        {
+          "name": "BLACKISLE ORGANIC half",
+          "kana": "ブラックアイル",
+          "desc": "オーガニック原材料のみを使用した最高品質ビール。スタイルはオススメメニューをご覧ください！",
+          "price": 900,
+          "hidden": false
+        },
+        {
+          "name": "MAGNERS IRISH CIDER pint",
+          "kana": "マグナーズ",
+          "desc": "新鮮なリンゴを17種類使用し、絶妙なバランスでブレンドしています！全世界のパブの定番中の定番です！",
+          "price": 1350,
+          "hidden": false
+        },
+        {
+          "name": "MAGNERS IRISH CIDER half",
+          "kana": "マグナーズ",
+          "desc": "新鮮なリンゴを17種類使用し、絶妙なバランスでブレンドしています！全世界のパブの定番中の定番です！",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "HEARTLAND pint",
+          "kana": "ハートランド",
+          "desc": "素材の良さを100％引き出したピルスナー！",
+          "price": 1000,
+          "hidden": false
+        },
+        {
+          "name": "HEARTLAND 3/4pint",
+          "kana": "ハートランド",
+          "desc": "素材の良さを100％引き出したピルスナー！",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "HEARTLAND Half",
+          "kana": "ハートランド",
+          "desc": "素材の良さを100％引き出したピルスナー！",
+          "price": 650,
+          "hidden": false
+        },
+        {
+          "name": "Today's Guest Beer",
+          "kana": "ゲストビール",
+          "desc": "おすすめビールを樽がわりで選んでいます！銘柄、スタイル、値段は店頭でご確認ください！",
+          "price": 0,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "beercocktail",
+      "label": "ビアカクテル",
+      "sub": "BEERCOCKTAIL",
+      "items": [
+        {
+          "name": "RED EYE",
+          "kana": "レッドアイ",
+          "desc": "ビール＋トマトジュース",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "SHANDY GAFF",
+          "kana": "シャンディガフ",
+          "desc": "ビール＋ジンジャーエール",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "HALF&HALF",
+          "kana": "ハーフ＆ハーフ",
+          "desc": "ギネスとハートランドのハーフ＆ハーフです",
+          "price": 1150,
+          "hidden": false
+        },
+        {
+          "name": "SNAKEBITE",
+          "kana": "スネークバイト",
+          "desc": "シードルとラガーのハーフ＆ハーフです",
+          "price": 1350,
+          "hidden": false
+        },
+        {
+          "name": "SNAKEBITE&BLACK",
+          "kana": "スネークバイト＆ブラック",
+          "desc": "シードルとラガー＆カシスです",
+          "price": 1400,
+          "hidden": false
+        },
+        {
+          "name": "THISTLY CROSS TRADITIONAL CIDER",
+          "kana": "シスリークロス トラディショナル サイダー",
+          "desc": "クリアでフルーティな香りと、もぎたてのリンゴをかじったような爽やかな味わいに仕上がっています！",
+          "price": 1400,
+          "hidden": false
+        },
+        {
+          "name": "LEMON VODKA TONIC",
+          "kana": "丸ごとレモンサワー",
+          "desc": "レモンを丸ごと贅沢に使っています！果実のおいしさをギュッと詰め込み、香りに包まれ爽やかにゴクゴク飲めます！",
+          "price": 950,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "cocktail",
+      "label": "カクテル",
+      "sub": "COCKTAIL",
+      "items": [
+        {
+          "name": "ORGANIC GIN&TONIC",
+          "kana": "オーガニックジントニック",
+          "desc": "スコットランドのオーガニックジンを使ったジントニック！",
+          "price": 950,
+          "hidden": false
+        },
+        {
+          "name": "GIN RICKEY",
+          "kana": "ジンリッキー",
+          "desc": "生ライムを使ってさっぱりカクテル！",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "BEWLEY'S GINTONIC",
+          "kana": "ビューリーズジントニック",
+          "desc": "アイルランドの紅茶つけたジンをトニックで割りました！",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "SMIRNOFF MOSCOW MULE",
+          "kana": "モスコミュール",
+          "desc": "専用マグで最後のひと口までひんやり！",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "JACK DANIEL'S APPLETEA",
+          "kana": "ジャックアップティ",
+          "desc": "アップルバーボンウイスキーを紅茶で飲みやすく！",
+          "price": 950,
+          "hidden": false
+        },
+        {
+          "name": "CUBA LIBRE",
+          "kana": "キューバリブレ",
+          "desc": "ハバナクラブを使ったラムコーク＋ライム",
+          "price": 800,
+          "hidden": false
+        },
+        {
+          "name": "MOJITO",
+          "kana": "モヒート",
+          "desc": "フレッシュミントをふんだんに使った爽やかカクテル！",
+          "price": 1050,
+          "hidden": false
+        },
+        {
+          "name": "TEQUILA SUNRISE",
+          "kana": "テキーラサンライズ",
+          "desc": "日の出をイメージした、見た目もかわいいカクテル！",
+          "price": 800,
+          "hidden": false
+        },
+        {
+          "name": "HPNOTIQ SPUMONI",
+          "kana": "ヒプノティックスプモーニ",
+          "desc": "フランスのトロピカルリキュールを使ったスプモーニ！",
+          "price": 900,
+          "hidden": false
+        },
+        {
+          "name": "Framboise Peach Calpis",
+          "kana": "フランボワーズピーチカルピス",
+          "desc": "カクテル名そのままです！甘くて飲みやすい！",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "JAGER BOMB",
+          "kana": "イエガーボム",
+          "desc": "レッドブル＋イエガーマイスター！",
+          "price": 1150,
+          "hidden": false
+        },
+        {
+          "name": "BAILEYS CHOCOLAT",
+          "kana": "ベイリーズショコラ",
+          "desc": "ベイリーズ＋チョコ＋ミルク",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "GODFATHER HIGHBALL",
+          "kana": "ゴッドファザーハイボール",
+          "desc": "ウイスキー＋アマレット（杏仁のリキュール）をソーダで！",
+          "price": 900,
+          "hidden": false
+        },
+        {
+          "name": "AUGUSTA 7",
+          "kana": "オーガスタ セブン",
+          "desc": "パッションフルーツ＋パイナップルジュース！トロピカル！",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "MISTY NAIL",
+          "kana": "ミスティネイル",
+          "desc": "アイリッシュミストとアイリッシュウイスキーで甘い香り！",
+          "price": 950,
+          "hidden": false
+        },
+        {
+          "name": "FIVEWAYS GINGER",
+          "kana": "ファイブウェイズジンジャー",
+          "desc": "スコッチウイスキーにジンジャー、ハチミツ、オレンジなどをブレンドしたリキュールを使ってます！",
+          "price": 900,
+          "hidden": false
+        },
+        {
+          "name": "CHINA BLUE",
+          "kana": "チャイナブルー",
+          "desc": "鮮やかな青が美しいカクテル！ライチベースでさっぱり",
+          "price": 850,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "whiskey",
+      "label": "アイリッシュウイスキー（ロック+100円、ソーダ割り+100円、ジュース割り+200円）",
+      "sub": "IRISH WHISKEY",
+      "items": [
+        {
+          "name": "KILBEGGAN",
+          "kana": "キルベガン",
+          "desc": "アイルランド最古の蒸留所の味が復活！スムースでライトな風味",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "JAMESON",
+          "kana": "ジェムソン",
+          "desc": "3回蒸留！ソフトな味わいが人気！",
+          "price": 650,
+          "hidden": false
+        },
+        {
+          "name": "TULLAMORE DEW",
+          "kana": "タラモアデュー",
+          "desc": "ライトでスムースな味わい！アイリッシュミストと一緒に！",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "BUSHMILLS",
+          "kana": "ブッシュミルズ",
+          "desc": "モルトとグレーンを1対2の比率でブレンド！スムース！",
+          "price": 750,
+          "hidden": false
+        },
+        {
+          "name": "BUSHMILLS BLACK BUSH",
+          "kana": "ブラックブッシュ",
+          "desc": "オロロソシェリーの古樽で長期熟成モルト原酒を80％使用",
+          "price": 950,
+          "hidden": false
+        },
+        {
+          "name": "MICIL EARLS ISLAND",
+          "kana": "ミシル アールズ",
+          "desc": "バーボン樽で熟成したシングルポットスチルウイスキーをボルドー産赤ワイン樽でフィニッシュ！",
+          "price": 1750,
+          "hidden": false
+        },
+        {
+          "name": "CONNEMARA SINGLEMALT",
+          "kana": "カネマラ",
+          "desc": "アイリッシュでは珍しくピートきいてます！",
+          "price": 1100,
+          "hidden": false
+        },
+        {
+          "name": "ROE&CO",
+          "kana": "ローアンドコー",
+          "desc": "ディアジオのマスターブレンダーとアイルランドをリードする5人のバーテンダーのコラボで生まれた口あたりの良いウイスキー",
+          "price": 900,
+          "hidden": false
+        },
+        {
+          "name": "BAN POITIN",
+          "kana": "バン ポチーン",
+          "desc": "長年アイルランドで違法だった、悪名高いスピリッツ！",
+          "price": 1300,
+          "hidden": false
+        },
+        {
+          "name": "RED BREAST 12YEARS",
+          "kana": "レッドブレスト12年",
+          "desc": "12年以上オーク樽で熟成！",
+          "price": 1500,
+          "hidden": false
+        },
+        {
+          "name": "PADDY",
+          "kana": "パディ",
+          "desc": "南部コークで造られた名門ウイスキー。ソフトタイプ",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "TYRCONNELL",
+          "kana": "ターコネル",
+          "desc": "2回蒸留モルト本来の甘さで、丸みがある味わい！",
+          "price": 1100,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "shooter",
+      "label": "シューター・ワイン",
+      "sub": "SHOOTER / WINE",
+      "items": [
+        {
+          "name": "BABY GUINNESS",
+          "kana": "ベイビーギネス",
+          "desc": "ちっちゃいギネスです！味は飲んでのお楽しみ！",
+          "price": 750,
+          "hidden": false
+        },
+        {
+          "name": "IRISH CAR BOMB",
+          "kana": "アイリッシュカーボム",
+          "desc": "ギネスにベイリーズとアイリッシュウイスキー！ヤミツキ！",
+          "price": 1300,
+          "hidden": false
+        },
+        {
+          "name": "KING CRIMSOM",
+          "kana": "キングクリムゾン",
+          "desc": "飲んだら時間が一瞬ぶっとびます！",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "CUERVO「G」",
+          "kana": "クエルボのG",
+          "desc": "ガッツがないと飲めません！",
+          "price": 600,
+          "hidden": false
+        },
+        {
+          "name": "RED WINE mini bottle",
+          "kana": "おすすめ赤ワイン ミニボトル",
+          "desc": "フルボトルもご用意しております！赤、白、スパークリングなどスタッフにお尋ねください！",
+          "price": 1100,
+          "hidden": false
+        },
+        {
+          "name": "WHITE WINE mini bottle",
+          "kana": "おすすめ白ワイン ミニボトル",
+          "desc": "フルボトルもご用意しております！赤、白、スパークリングなどスタッフにお尋ねください！",
+          "price": 1100,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "soft",
+      "label": "ノンアルコール",
+      "sub": "NON ALCOHOLIC",
+      "items": [
+        {
+          "name": "CHAMPAGNE ORANGE",
+          "kana": "シャンパンオレンジ",
+          "desc": "オレンジ＋ジンジャー さっぱり爽やか！",
+          "price": 800,
+          "hidden": false
+        },
+        {
+          "name": "SHIRLEY TEMPLE",
+          "kana": "シャーリーテンプル",
+          "desc": "定番ノンアルカクテル ジンジャー＋ザクロ",
+          "price": 800,
+          "hidden": false
+        },
+        {
+          "name": "OOLONG TEA",
+          "kana": "ウーロン茶",
+          "desc": "",
+          "price": 600,
+          "hidden": false
+        },
+        {
+          "name": "ORANGE JICE",
+          "kana": "オレンジ",
+          "desc": "",
+          "price": 600,
+          "hidden": false
+        },
+        {
+          "name": "GINGER ALE",
+          "kana": "ジンジャーエール",
+          "desc": "",
+          "price": 600,
+          "hidden": false
+        },
+        {
+          "name": "PINEAPPLE JUICE",
+          "kana": "パイナップル",
+          "desc": "",
+          "price": 650,
+          "hidden": false
+        },
+        {
+          "name": "ALL FREE",
+          "kana": "ノンアルコールビール",
+          "desc": "",
+          "price": 650,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "label": "フード",
+      "sub": "FOOD MENU",
+      "items": [
+        {
+          "name": "Fish&Chips",
+          "kana": "フィッシュアンドチップス",
+          "desc": "パブの定番！国産マダラに、ビールを入れたバッターを使って揚げてます。モルトビネガー＆タルタルが相性バツグン！",
+          "price": 1200,
+          "hidden": false
+        },
+        {
+          "name": "Cottage Pie",
+          "kana": "コテージパイ",
+          "desc": "アイルランドの家庭の味！玉ねぎと肉の旨味が凝縮されたミンチとチーズとマッシュポテトを重ねて焼いてます！ミンチは国産の粗挽き牛肉をふんだんに使用し、マッシュポテトは自家菜園で採れたポテトを使用しています！",
+          "price": 1150,
+          "hidden": false
+        },
+        {
+          "name": "Sausage Platter",
+          "kana": "ソーセージ盛り合わせ",
+          "desc": "",
+          "price": 1150,
+          "hidden": false
+        },
+        {
+          "name": "Nachos",
+          "kana": "ナチョス",
+          "desc": "",
+          "price": 1100,
+          "hidden": false
+        },
+        {
+          "name": "Chicken&Chips",
+          "kana": "チキンアンドチップス",
+          "desc": "",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "Four-Cheese Pizza",
+          "kana": "4種チーズピザ",
+          "desc": "",
+          "price": 1250,
+          "hidden": false
+        },
+        {
+          "name": "Seasonal Special Pizza",
+          "kana": "季節のおすすめピザ",
+          "desc": "季節のおすすめピザです。内容は店頭でご確認ください",
+          "price": 1200,
+          "hidden": false
+        },
+        {
+          "name": "Fried Jalapeños",
+          "kana": "ハラペーニョフライ",
+          "desc": "",
+          "price": 650,
+          "hidden": false
+        },
+        {
+          "name": "Onion Rings",
+          "kana": "オニオンリング",
+          "desc": "",
+          "price": 750,
+          "hidden": false
+        },
+        {
+          "name": "Chips",
+          "kana": "フライドポテト（チップス）",
+          "desc": "・ウエッジカット ― 塩（くし形でホクホク）\n・シューストリング（細切りでカリッと）\n　-バター醤油\n　-チリガーリック",
+          "price": 550,
+          "hidden": false
+        },
+        {
+          "name": "Edamame",
+          "kana": "枝豆",
+          "desc": "",
+          "price": 500,
+          "hidden": false
+        },
+        {
+          "name": "Doritos&Salsa",
+          "kana": "ドリトス＆サルサソース",
+          "desc": "",
+          "price": 650,
+          "hidden": false
+        },
+        {
+          "name": "Mixed Cheese Platter",
+          "kana": "チーズ盛り合わせ",
+          "desc": "",
+          "price": 1000,
+          "hidden": false
+        },
+        {
+          "name": "Belcube",
+          "kana": "ベルキューブチーズおすすめセレクト",
+          "desc": "",
+          "price": 650,
+          "hidden": false
+        },
+        {
+          "name": "Calpas",
+          "kana": "カルパス",
+          "desc": "",
+          "price": 500,
+          "hidden": false
+        },
+        {
+          "name": "Pork Jerky",
+          "kana": "ポークジャーキー",
+          "desc": "",
+          "price": 800,
+          "hidden": false
+        },
+        {
+          "name": "Mixed Nuts",
+          "kana": "ミックスナッツ",
+          "desc": "",
+          "price": 500,
+          "hidden": false
+        },
+        {
+          "name": "Spicy Garlic Olives",
+          "kana": "スパイシーガーリックオリーブ",
+          "desc": "",
+          "price": 750,
+          "hidden": false
+        },
+        {
+          "name": "Hershey's Kisses",
+          "kana": "キスチョコレート",
+          "desc": "",
+          "price": 500,
+          "hidden": false
+        },
+        {
+          "name": "Chocolate（フルーツフレーバー）",
+          "kana": "チョコレート（フルーツフレーバー）",
+          "desc": "",
+          "price": 700,
+          "hidden": false
+        },
+        {
+          "name": "Vanilla Ice Cream&Coffee Jameson",
+          "kana": "バニラアイス＆コーヒージェムソン",
+          "desc": "コーヒーアイリッシュウイスキー",
+          "price": 850,
+          "hidden": false
+        },
+        {
+          "name": "Vanilla Ice Cream&Sheridan's",
+          "kana": "バニラアイス＆シェリダンズ",
+          "desc": "ミルク＆コーヒーリキュール",
+          "price": 850,
+          "hidden": false
+        }
+      ]
+    }
+  ]
+}

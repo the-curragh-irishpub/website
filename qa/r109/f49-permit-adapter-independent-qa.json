@@ -1,0 +1,133 @@
+{
+  "version": "R109-F49-I1-PERMIT-ADAPTER-INDEPENDENT-QA",
+  "date": "2026-12-15",
+  "parent": "5fbba8d223d33c60bf57540980cbcee4717c29e0",
+  "decision": "REVISE isolated candidate; original 22/22 PASS; production and all gates HOLD",
+  "sources": [
+    {
+      "path": "qa/r109/f48-permit-adapter-candidate.mjs",
+      "bytes": 14310,
+      "sha256": "efa6a77954593fb15a0828eadec0eea178ccf2d461096b69375c46c2599881f0"
+    },
+    {
+      "path": "qa/r109/f48-permit-adapter-receipt.json",
+      "bytes": 6061,
+      "sha256": "7421cea0a1a627e889760c46cbdc7f413262cb31880e4b5d1a52f05702034015"
+    },
+    {
+      "path": "tools/r99/worker-r109-f01-qa.mjs",
+      "head": "c2b78899f3baf0ad1dd830e37afa1c4564071603",
+      "bytes": 202787,
+      "sha256": "3e6825acab6c9fa5e829990f7d6735831c217112bf8d4d637529c9961765d362"
+    }
+  ],
+  "execution": "Exact fetched core V8, UTF8 Buffer/SHA256 shim; first attempt stack overflow in shim, corrected array concat, candidate unchanged. Native Node NOT_RUN.",
+  "original": {
+    "passed": 22,
+    "total": 22,
+    "receiptExact": true,
+    "modulePins": 6
+  },
+  "additional": [
+    [
+      "A01",
+      "holiday omitted",
+      "hours QA hours retained; holiday empty and hidden",
+      "REVISE"
+    ],
+    [
+      "A02",
+      "hours omitted",
+      "hours empty; QA holiday retained",
+      "REVISE"
+    ],
+    [
+      "A03",
+      "hidden row same source",
+      "QA drink English retained",
+      "REVISE conservative ambiguity policy; no hidden row disclosure shown"
+    ],
+    [
+      "A04",
+      "visible duplicate omitted",
+      "empty translation entries",
+      "PASS"
+    ],
+    [
+      "A05",
+      "reorder raw rows old permits",
+      "BLOCKED invalid/duplicate evidence",
+      "PASS"
+    ],
+    [
+      "A06",
+      "confirmed false -> true and arbitrary synthetic evidenceRef",
+      "menu count 0 -> 1",
+      "HOLD synthetic authority not authenticated"
+    ],
+    [
+      "A07",
+      "review and approval both changed, hashes recomputed, same revision and old permits",
+      "QA UNVERIFIED PHONE 000 emitted in English",
+      "REVISE"
+    ],
+    [
+      "A08",
+      "phone copied to menu, locally minted permits, phone permit removed",
+      "phone empty; menu name 000",
+      "HOLD synthetic provenance not independently authorised"
+    ]
+  ],
+  "counts": {
+    "PASS": 2,
+    "REVISE": 4,
+    "HOLD": 2
+  },
+  "probeCode": "const probes=[];const probe=(name,fn)=>{try{probes.push({name,observed:fn()})}catch(e){probes.push({name,observed:\"REJECT: \"+e.message})}};\nprobe(\"holiday omitted while hours retained\",()=>{const x=setup();x.permitContext.permits=x.permitContext.permits.filter(p=>p.id!==\"data/store-fields.json#holiday\");const o=run(x);return {hours:get(o,\"content.json\").hours,holiday:get(o,\"content.json\").holiday,config:get(o,\"data/store-fields.json\")}});\nprobe(\"hours omitted while holiday retained\",()=>{const x=setup();x.permitContext.permits=x.permitContext.permits.filter(p=>p.id!==\"data/store-fields.json#hours\");const o=run(x);return {hours:get(o,\"content.json\").hours,holiday:get(o,\"content.json\").holiday}});\nprobe(\"hidden duplicate source\",()=>{const d=clone(docs);d[beer].items[1].name.ja=\"QA drink\";const o=run(setup(d));return get(o,\"data/i18n-public.json\").entries});\nprobe(\"visible duplicate with omitted permit\",()=>{const d=clone(docs);d[\"data/news.json\"].notice.ja=\"QA drink\";const x=setup(d);x.permitContext.permits=x.permitContext.permits.filter(p=>p.id!==\"data/news.json#notice\");return get(run(x),\"data/i18n-public.json\").entries});\nprobe(\"row reorder old permits\",()=>{const d=clone(docs);d[beer].items.reverse();const x=setup(d);x.permitContext.permits=input.permitContext.permits;return get(run(x),beer)});\nprobe(\"locally rewritten approval record\",()=>{const x=setup();const p=menuPermit(x);p.confirmed=false;const before=get(run(x),beer).items.length;p.confirmed=true;p.evidenceRef=\"SYNTHETIC_ONLY:forged\";return {before,after:get(run(x),beer).items.length}});\nprobe(\"changed translation ledgers with old permits\",()=>{const d=clone(docs);for(const p of [\"data/translation-reviews.json\",\"data/translation-approvals.json\"])d[p].items[0].translation=\"QA UNVERIFIED PHONE 000\";const x=setup(d);x.permitContext.permits=input.permitContext.permits;return get(run(x),\"data/i18n-public.json\").entries});\nprobe(\"unapproved source copied to approved row with locally minted permit\",()=>{const d=clone(docs);d[beer].items[0].name.ja=d[\"content.json\"].phone;const x=setup(d);x.permitContext.permits=x.permitContext.permits.filter(p=>p.id!==\"content.json#phone\");const o=run(x);return {phone:get(o,\"content.json\").phone,menu:get(o,beer).items}});\nreturn probes;",
+  "reproduce": "Insert probeCode immediately before return {version:\"F48\",pins,tests,pass: in isolated copy of runner core; execute with pinned worker. No candidate modification.",
+  "requirements": [
+    "Atomic hours/holiday/special dependency group: omit whole group or HOLD when any necessary permit missing; no implied all-days operation.",
+    "Use document-bound row IDs and preserve rejection on reordering. Define hidden duplicate policy; conservatively reject source ambiguity across full raw inventory or bind translation to exact field/row/context.",
+    "Bind review/approval digests, complete source hashes, policy and fixed template identity to authenticated current authority generation; do not trust caller supplied revision or expected hashes alone.",
+    "Authenticate permit issuance and origin; never accept synthetic evidence as production proof. A06/A08 demonstrate fixture trust boundary, not bypass of genuine external authority."
+  ],
+  "ledger": {
+    "version": 1,
+    "items": [],
+    "approved": 0,
+    "total": 456
+  },
+  "ownerAnswers": "O01–O08 unanswered carried forward",
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "notRun": [
+    "native Node CLI",
+    "actual Worker/D1/HTTP/DOM",
+    "live authority or owner proof",
+    "full static UI and media composition",
+    "actual cache and revocation latency",
+    "Notion sync",
+    "automatic CI or billing audit"
+  ],
+  "next": "R109-F50-I1-PERMIT-ADAPTER-BOUNDARY-REVISION: fix calendar group and source/translation binding, integrate only isolated authority contract, regression 22 plus 8 probes; no deployment."
+}

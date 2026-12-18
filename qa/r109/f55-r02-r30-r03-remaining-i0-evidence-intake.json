@@ -1,0 +1,99 @@
+{
+  "version": "R109-F55-R02-R30-R03-REMAINING-I0-EVIDENCE-INTAKE",
+  "date": "2026-12-15 JST",
+  "base": "2d49f9343ca8047881f3c7b94fbae5ee0a0220aa",
+  "sourceR30R02": {
+    "path": "qa/r109/f55-r02-r30-r02-authority-evidence-reassessment.json",
+    "blob": "90abe0ec15ab56078f36b9844dc72307da394a3f",
+    "bytes": 4734,
+    "sha256": "203309c248a6fb956282724f962a89216f70d1f3055efd00baf1ac6ecc16300e"
+  },
+  "decision": "I0 HOLD; P03 PARTIAL PASS on owner report; A retained, no automatic B",
+  "evidence": {
+    "source": "User message relayed by Muse reporting owner dashboard screenshot observations; original screenshot not supplied, raw screenshot locator/hash/size/readback NOT_RUN",
+    "observedJST": "2026-12-15 20:13",
+    "observedUTC": "2026-12-15 11:13",
+    "P03": {
+      "githubPlan": "Free ($0/month)",
+      "copilotPlan": "Free ($0/month)",
+      "period": "2026-12-01 through 2026-12-31",
+      "meteredUSD": "52.80",
+      "discountUSD": "52.80",
+      "billableUSD": "0",
+      "nextPaymentDue": "none",
+      "actions": {
+        "billableUSD": "0",
+        "reportedConsumptionUSD": "52.80",
+        "reportedDiscountUSD": "52.80",
+        "reportedComputeUSD": "0.02",
+        "reportedIncludedUSD": "12.00",
+        "storageGB": "0",
+        "includedStorageGB": "0.5",
+        "resetDisplay": "17 days"
+      },
+      "usageAlerts": "ON",
+      "budgets": [
+        "Packages",
+        "Git LFS",
+        "Actions",
+        "All AI Credit SKUs",
+        "Codespaces"
+      ]
+    },
+    "unknown": [
+      "individual budget caps and enforced stop behavior",
+      "actual Actions remaining execution minutes, usage scope and units of compute display",
+      "P04/TB01-TB04",
+      "Cloudflare overage stop"
+    ]
+  },
+  "assessment": {
+    "P01": "PASS contract identity, carried forward R30-R02; not cost guarantee",
+    "P02": "PARTIAL PASS carried forward; overage stop/reset/CPU evidence incomplete",
+    "P03": "PARTIAL PASS: owner-reported Free plans, current net billed amount zero, usage and budgets exist; no proof of future zero charges or enforced stop; no conversion to minutes",
+    "P04": "HOLD",
+    "TB01": "HOLD independent authenticated latest authority",
+    "TB02": "HOLD independent durable floor",
+    "TB03": "HOLD trusted time",
+    "TB04": "HOLD revocation and delivery ordering",
+    "P05": "WAITING",
+    "I0": "HOLD"
+  },
+  "remaining": [
+    {
+      "owner": "Existing GitHub organization/account billing administrator",
+      "request": "Read existing budget details for relevant Actions, storage/LFS/Packages and any other used SKU: scope, exact cap, period, enforced Stop usage when budget limit is reached or equivalent, exceptions and overlap; confirm Actions remaining execution minutes and compute display units. Do not edit or run Actions."
+    },
+    {
+      "owner": "Existing Cloudflare administrator",
+      "request": "Confirm existing Free plan overage behavior and enforced stop, paid add-ons or automatic upgrade/charge, reset and CPU limits. Reuse R30-R02 reported plan and snapshot; no change."
+    },
+    {
+      "owner": "Existing Cloudflare administrator and independent approval operator (existence unverified)",
+      "request": "Provide P04/TB01-TB04 existing source locator, role/restore separation, authenticated freshness, independent checkpoint, trusted clock and durable cancellation/response commitment ordering per R29/R30."
+    },
+    {
+      "owner": "User/使い魔",
+      "request": "Provide redacted original screenshot evidence or fixed locator if available; review P05 only when I0 evidence sufficient. No master technical work or O01-O08 response required."
+    }
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "original screenshot acquisition and byte verification",
+    "new dashboard/API or invoice reads",
+    "budget hard stop verification",
+    "Cloudflare hard stop verification",
+    "P04/TB01-TB04 actual evidence",
+    "actual Worker/D1/HTTP integration",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R109-F55-R02-R30-R04-REMAINING-I0-EVIDENCE-INTAKE: collect existing budget hard-stop and independent trust evidence; reassess I0, no new implementation or live change"
+}

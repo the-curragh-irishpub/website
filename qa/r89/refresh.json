@@ -1,0 +1,30 @@
+{
+  "version": "R89",
+  "date": "2026-12-13",
+  "parent": "2b33cb92bad61a434c35ee0c283e1bf1388ea1a1",
+  "generatorBlob": "0aebb508d12213daee18f8b43c1635727798f14e",
+  "sourceBlobs": {
+    "data/menu-beer.json": "b72a60875caeed2cee4141ba150e4c63d26e6d43",
+    "data/events.json": "be7d8d5c21d9f4d09160abbaf9aaf3abd4b1ba2d"
+  },
+  "templateSHA256": "08c64fad76111178ebbbc3932a127cb11509115ce78f0b14a35b3193917870c6",
+  "outputSHA256": "f54cc33b8bd1a2febd16e60585a5c76d3ec6a1d3bbd6c4d729132430a408c32e",
+  "package": {
+    "name": "CURRAGH-R89-owner-refresh.zip",
+    "bytes": 22158,
+    "sha256": "ac120025f3d0ac2719b974bdc9e8bf78280f3d748480221004b13a39fb5bca41",
+    "library": "libfile_a34448e1f1e88191a1eeadeb848a7f45",
+    "file": "file_000000004d0882069ff3eec74e6e2dd5",
+    "restore": "exact cmp and SHA256, ZIP CRC and manifest hashes verified"
+  },
+  "qa": {
+    "pass": 50,
+    "total": 50,
+    "scope": "Node 22.16.0, Chromium set_content 320/390/768/1440, synthetic copies",
+    "failure": "First fixture ended in U+2028; R85 trim validation rejected it. Fixture corrected to internal separator, separate browser page per version. No validation weakened.",
+    "qaSHA256": "0e64ed6f41a1f9e9aafd44d3de227f9786caf63cbb02a301cd15ee10b5ba39ae",
+    "testSHA256": "c2261b8eeaa0201923d11e553863c6edb93ae30a1f8a238a98ae6141cb41b673"
+  },
+  "limitations": "Offline generation and review only, no live authenticated snapshot endpoint, direct save, actual AI invocation, Android or HTTPS QA. No production source, preview, SEO, billing, permission or main changes.",
+  "next": "Implement authenticated common snapshot/prepare/commit service contract and isolated integration test; R87 save remains authoritative; no browser token or preview-password write authorization."
+}

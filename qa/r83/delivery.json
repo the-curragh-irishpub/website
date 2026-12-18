@@ -1,0 +1,53 @@
+{
+  "version": "R83",
+  "date": "2026-12-13",
+  "parent": "6181c163cb4026cd4226d8a7c793cf37ef0bfb36",
+  "scope": "Private offline preview; existing CMS schema unchanged; manual draft editing and export only",
+  "archive": {
+    "name": "CURRAGH-R83-delivery.zip",
+    "size": 3632950,
+    "sha256": "5115e38c4f00d2b1b12157be5f4373c63d9b261e7c3ae9656c428f68decb8aa1",
+    "libraryFileId": "libfile_8047ae0fb15c8191affb3f7606310b83",
+    "fileId": "file_00000000357882068962343408c95786",
+    "members": 13,
+    "restore": "raw materialization, cmp byte identical, SHA256 match; ZIP CRC and member hashes verified"
+  },
+  "html": {
+    "name": "CURRAGH-R83-preview.html",
+    "size": 4543391,
+    "sha256": "064a96091ccbc9a0fc2f77d58bd3771b980a215c9bd185f197f6bf0c0ec3c56b",
+    "reproduced": true
+  },
+  "manifestSHA256": "ec272e9ab21941728a5426cb507d765b21793be3992bf7b38c14eba6ee668e77",
+  "qa": {
+    "passed": 221,
+    "total": 221,
+    "sha256": "d767a4563cf669e9a4f8bb82ef3f373052be9bd0be67ced568b604fd6b527212",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "languages": 7,
+    "errors": 0,
+    "network": 0
+  },
+  "cms": {
+    "commit": "3852890576461aa799409050b7ca119cba01a9ae",
+    "blob": "074c137583b54caa5be248928952189bf11a1f7a",
+    "changed": "labels and descriptions only; existing paths, types, controls unchanged",
+    "convention": "ゲストビール： prefix; hidden=true for pause; blank event dates remain pending"
+  },
+  "deployment": {
+    "checked": "Connected Cloudflare account Pages=0, Access=1, Workers=1, Curragh matches=0 on list results",
+    "status": "not deployed; existing authorized access-controlled preview not found; no ACL change, public upload or additional cost"
+  },
+  "limitations": [
+    "Guest/event editor is local draft only; export is review delta not safe direct replacement of original records.",
+    "No actual guest beer or event date supplied; original data unchanged, no fictional entries in delivered HTML.",
+    "R82 manual projection and incomplete translations inherited; native CMS connection, device QA, rights and independent QA pending.",
+    "GitHub stores manifest/config only; archive actual bytes verified in Library."
+  ],
+  "next": "Integrate existing CMS native projection with calendar and guest convention, test authenticated live save on authorized branch, establish protected preview hosting with verified scope/plan before upload."
+}

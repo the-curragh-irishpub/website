@@ -1,0 +1,107 @@
+{
+  "version": "R109-F54-R07-BOUNDARY-CLOSEOUT-AND-INTEGRATION-GATE-REVIEW",
+  "date": "2026-12-15",
+  "parent": "d7c58e83dfaeeb9eea102da8e0fa2c42b85315b5",
+  "decision": "PASS bounded isolated closeout; candidate only; integration and publication HOLD; no further isolated revision requested",
+  "archives": [
+    {
+      "path": "qa/r109/f54-r06-evidence.zip.b64",
+      "encodedBytes": 111817,
+      "encodedSHA256": "3bcf932b331cd8436a2ebc3649401e7fa004f75a73e741e6877f8e28f1ef69bf",
+      "bytes": 83862,
+      "sha256": "c7ee7318814861ef70a553b66aa7061a01a689b559cd472ce69a3917caebd213",
+      "manifestMatched": 50
+    },
+    {
+      "path": "qa/r109/f30-portable-original.zip.b64",
+      "encodedBytes": 257877,
+      "encodedSHA256": "783a91df0975079884e069909a0239687174caba00df993524e118d8850c2fc0",
+      "bytes": 193407,
+      "sha256": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+      "manifestMatched": 19
+    }
+  ],
+  "transfer": "Fixed HEAD metadata and receipt; existing previously materialized Library chunks 4+10 reassembled; encoded and decoded SHA match; ZIP CRC and exact manifest path sets verified. Direct GitHub archive payload retrieval NOT_RUN.",
+  "execution": {
+    "runtime": "Python, Playwright/system Chromium, Node v22.16.0 experimental native SQLite/Ed25519",
+    "total": 327,
+    "passed": 327,
+    "reports": [
+      [
+        "static",
+        122,
+        11829,
+        "19ccfc3dfa22eb80bfc6b7aff23f363e677ef432a863f31edde03ddd58ccdc72"
+      ],
+      [
+        "DOM",
+        60,
+        4069,
+        "7dc27934fa05b56428b6a83775940ee0b95cd0ca45c19163b4e4d6652d4786e3"
+      ],
+      [
+        "local",
+        40,
+        2405,
+        "ac5e763cbf6720e317e51b09f0fe46ce7fb29ae38042c03486ab307f5bf40370"
+      ],
+      [
+        "targetedR04",
+        62,
+        4950,
+        "8df6fdf424a3b86777fc80f7814244a600bb332564dcdeb6c8a833403e81b2e7"
+      ],
+      [
+        "native",
+        28,
+        2674,
+        "c9b2ba1936bf0618c59df98854ddd406eb8a1bb8fa1c3f77070a97f2ba128be6"
+      ],
+      [
+        "targetedR06",
+        15,
+        1183,
+        "2b53feb06960e14350ac9fe11f36e3bd8a2d2e577bd380bf8083b6c4a766d98c"
+      ]
+    ],
+    "allReportsByteExact": true,
+    "fixture": {
+      "bytes": 340764,
+      "sha256": "6c8502b09f2cb80b207b8468fecf67caff1d056f6d74ae0986da26daa2a958a7",
+      "exact": true
+    },
+    "all14RunFilesExact": true,
+    "sourceModified": false
+  },
+  "closeout": "R05 controls and transition deadline corresponding tests passed including DOM text parity and signed boundary HOLD. No new fault injection or implementation change requested. No new material security defect established in this bounded replay.",
+  "integrationRequired": {
+    "quality": [
+      "Actual locale/grapheme joiner rules with approved multilingual copy",
+      "Real F30 design/DOM and F28 compiler parity",
+      "Transition calculation performance at actual inventory scale"
+    ],
+    "securityHOLD": [
+      "Actual state detector and F28/F50/F51 composition",
+      "Authenticated independent current authority and trusted clock, actual owner evidence",
+      "Dual DB rollback prevention and post-final-read withdrawal race, explicit cache and in-flight boundary",
+      "Actual HTTP/Worker/D1/CDN integration and P01-P04",
+      "Existing permissions, free quota and overage stop conditions"
+    ]
+  },
+  "ledger": {
+    "items": 0,
+    "approved": 0,
+    "total": 456
+  },
+  "owner": "O01–O08 unanswered carried forward",
+  "gates": "G01–G05 HOLD",
+  "notRun": [
+    "direct GitHub archive payload download",
+    "additional independent fault injection beyond 327",
+    "actual integration and security gates listed above",
+    "billing/auto CI",
+    "individual raw report GitHub preservation",
+    "Notion write/sync; guide read and search returned no dedicated destination; enabled skills call rejected instructions_version"
+  ],
+  "next": "User decision on transition to isolated integration gate review (F55); no transition executed, no F54 revision proposed."
+}

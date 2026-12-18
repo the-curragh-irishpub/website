@@ -1,0 +1,117 @@
+{
+  "version": "R109-F51-R02-EXACT-BYTE-RECOVERY-AND-COMPOSITION",
+  "date": "2026-12-15 JST",
+  "base": "7c955c3e83cd9fb972c90833fadcefe4fd975054",
+  "decision": "PARTIAL PASS: exact F40 native core connected to exact F50 captured projection; F50 native recomputation, production authority and two residuals HOLD",
+  "artifacts": [
+    {
+      "path": "qa/r109/f51-r02-projection-bridge.json",
+      "commit": "198b28de2df0f3d27b397e1ffa9345d7ca71e6c7",
+      "blob": "c1d95151fb5a11b62900cbd460265ce833e6c599",
+      "bytes": 17955,
+      "sha256": "2948df0cbd96a42ad89f5c9c05cb7b48fea9500d02378759ed1d3d18dffcac18",
+      "base64Exact": true
+    },
+    {
+      "path": "qa/r109/f51-r02-native-composition.mjs",
+      "commit": "c6cb951708574f2ac0ecd6b252e6a7cf101bc408",
+      "blob": "14a533a718e6a7d318c501b57b46b4540950b14a",
+      "bytes": 8834,
+      "sha256": "bc233b2b74a3e186d379633939d275b81a5016dca551632622f8c808b6d4c42e",
+      "base64Exact": true
+    },
+    {
+      "path": "qa/r109/f51-r02-native-composition-report.json",
+      "commit": "38d735adaa8683355839d0b834b8717fd1387f11",
+      "blob": "9b3756ba555b7cc992991490397802b393129710",
+      "bytes": 7349,
+      "sha256": "4dea53a944f0e0c36bbe7beb8fa7838cd37ebba9ba4747bf7f487cb870462a60",
+      "base64Exact": true
+    }
+  ],
+  "sources": {
+    "f40Archive": {
+      "path": "qa/r109/f40-persistent-epoch-evidence.zip.b64",
+      "encodedBytes": 27533,
+      "encodedSHA256": "57baa499de78ed86e992da8fd5a1188d83fabef1c33e85d3348f55d7b4c782c9",
+      "firstEntryOffset": 64,
+      "compressedBytes": 4659,
+      "runnerBytes": 13429,
+      "runnerSHA256": "43ac259180e836ee815b71a911ef433bacb1259cf39e1f04f7fda7ee8c2ffeaf",
+      "fullArchiveNativeTransfer": "NOT_RUN"
+    },
+    "f50": {
+      "path": "qa/r109/f50-permit-adapter-boundary-revision-r02.mjs",
+      "bytes": 19534,
+      "sha256": "1bd07a1cd56cf6e238d6ebf95687842256d501f2906c9b37b2377d37e00d0610"
+    },
+    "worker": {
+      "path": "tools/r99/worker-r109-f01-qa.mjs",
+      "sha256": "3e6825acab6c9fa5e829990f7d6735831c217112bf8d4d637529c9961765d362"
+    },
+    "f38": {
+      "path": "qa/r109/f38-trusted-authority-freshness.mjs",
+      "sha256": "8bba18d2b7cb2e6e3358170644ce3bfe45b03a63c2daddc79f1d63d114dbad86"
+    }
+  },
+  "execution": {
+    "native": "Node v22.16.0, SQLite 3.49.1, Ed25519, exact F40 core. F40 full original suite 8/8 cases, 41/41 checks; replay report 8274 bytes SHA256 ce4549f976f0300c05d1565bf90593047af73f8b84477e4c2386d31e87b3f029 exactly matches preserved F40 report.",
+    "f50": "Exact fixed F50/Worker/F38 in V8 with UTF8 Buffer/SHA shim, 22/22 original, 8/8 F49 equivalent, 2/2 extra. One capture hook before final return obtains project(input). Native F50 NOT_RUN.",
+    "composition": "10/10 cases, 35/35 checks; D09/D10 expected residual acceptance reproduced, not defence. Exact bridge reconstructed from captured values and verified byte-for-byte via SHA; 15 raw inputs, 14 projected outputs. Native F40 verification uses capture pin, input digest, input hashes, manifest/bytes and earliest permit expiry. No native recompile of F50 at delivery."
+  },
+  "boundary": {
+    "inputSha": "5fe6f721ca0ef896844b5e6a27416d6b3de4aee924e8e267e07b6c6e07e4bab2",
+    "manifestSha": "6c7ea7c1bae909ac365960619f5f7643846d65af2a5c3a7ffcaeb1eda43c821b",
+    "inputBytes": 10992,
+    "fixtureExpiry": 2000
+  },
+  "transferFailures": [
+    "Original old attachment file_00000000756c82a784eec8230a1cf73d not visible to files.materialize. Used authorized GitHub b64 instead.",
+    "Initial 6300-character prefix copied as 6299 characters, invalid padding; padded attempt failed deflate invalid distance too far back. 1000-character chunk SHA comparison found first differing chunk 2000-2999; restored missing X in H9Xzx5Aw, exact runner decompressed and SHA verified before execution. Failed local transfer retained, no source mutation.",
+    "Full Worker/F50 source to native transfer not completed; fallback exact capture bridge split runtime. Native bridge exact SHA verified, not inferred from manifest alone."
+  ],
+  "reproduce": [
+    "Fetch exact F40 base64 archive, F51 bridge and native runner at pinned GitHub commits; verify SHA and sizes. base64 -d f40-persistent-epoch-evidence.zip.b64 > F40.zip; verify ZIP SHA 75570bafc9f8a9386f593db5dafc70b3ccf90151f1d14015cab5bacbb8fefd1b; unzip F40.zip f40-persistent-epoch-authority.mjs; verify runner SHA.",
+    "node --experimental-sqlite f40-persistent-epoch-authority.mjs run NEW_F40_DIR",
+    "node --experimental-sqlite f51-r02-native-composition.mjs f40-persistent-epoch-authority.mjs f51-r02-projection-bridge.json NEW_COMPOSITION_DIR",
+    "F50 reproduction: node qa/r109/f50-permit-adapter-boundary-revision-r02.mjs tools/r99/worker-r109-f01-qa.mjs qa/r109/f38-trusted-authority-freshness.mjs (native NOT_RUN); V8 exact core + SHA/Buffer shim as F50 receipt. Insert capture immediately before return {version:\"F50\",pins,templatePins,original:regression,extra,pass: ; project(input), capture input revision/raw UTF8 strings/expectedHashes/permitContext and output files UTF8 strings/receipt, compute bundle inputSha SHA256(JSON.stringify(fixture)), manifest.files SHA256 of actual output strings, releaseId SHA256(JSON.stringify(manifest))."
+  ],
+  "limitations": [
+    "Dual DB rollback with trusted signer accepted; isolated independent floor blocks but P04 actual nonrollback authority unproven. Final signed read then withdrawal can accept in-flight request; next denied.",
+    "F50 native recompile and continuous one-process composition NOT_RUN. Full raw F40 ZIP local transfer NOT_RUN; only exact runner recovered. F51 local fixture DBs and failed transfer are local-only, not new durable GitHub artifacts; runner/report/bridge exact preservation is sufficient for deterministic reproduction but DB exact-byte preservation NOT_RUN.",
+    "Independent QA, actual trusted clock/key/owner proof, runtime Worker/D1/HTTP/DOM, complete static/media, actual P01-P04 evidence, billing/auto CI, Notion sync NOT_RUN. No new services or store owner workflow, no changes to live settings, original files, approval ledger, main, permissions, policy, publication; no manual Actions. O08 remains unselected."
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "bytes": 34,
+    "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8",
+    "items": 0,
+    "approved": 0,
+    "total": 456,
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "gates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "next": "R109-F51-R03-NATIVE-PROJECTION-RECOMPUTE: transfer exact F50/F38 and pinned Worker source to native runtime, recompile the actual input in same process before signed delivery; compare with R02 byte hashes, rerun 32+35 checks; no actual deployment."
+}

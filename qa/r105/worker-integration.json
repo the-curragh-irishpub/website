@@ -1,0 +1,60 @@
+{
+  "version": "R105",
+  "date": "2026-12-14",
+  "parent": "cf7b83a67bd818173c81663a34ea3f2d2dc5f358",
+  "sourceCommit": "ef865a6160960dc81ff7531a17660611ecb657b4",
+  "sourceBlobs": {
+    "release-r105.cjs": "d27ba5e48ff8890a8b2cec0f0390af1dccd554ea",
+    "schema-r105.sql": "0b450af7e0e50bed91e22df2f1c3c2a432d7e9a0",
+    "store-interface-r105.cjs": "5ecc2ece4ff26b9d05dfbe3cf4f4cb13392fb9a1",
+    "build-r105.cjs": "6cf5dc58e420f1934173fa6685a681fa484058d8",
+    "gateway-r105.mjs": "9ca9663b26af42015cec1fbada1ad003728ba977",
+    "admin-r105.html": "a0342c8e8d894a38e636c3bf74d3354551afb3a5",
+    "admin-r105.js": "f2bcf85c58577c4eef9a57c1434903294870ae6f",
+    "test-r105.mjs": "b8fdaf15eb5511fe07b5f9b216c3e1d3989589d6",
+    "test-r105-browser.py": "faaba9ff1d8d33e72244763599b44e416577f239"
+  },
+  "design": "Owner-only isolated QA module. R95 Access verification, R104 admin/archive, R102 projection, R103 release generation. D1 append-only single INSERT SELECT compare-and-swap current revision + active pointer, no BEGIN/COMMIT via binding. Explicit prepare and confirm activate. Fixed input manifest embedded in build, pin changes or revision changes retire old QA releases; no-store, release-relative assets. 750000B row cap. Actual previously acquired bytes cannot be recalled.",
+  "qa": {
+    "integrated": {
+      "pass": 26,
+      "total": 26,
+      "scope": "Node 22.16.0 actual bundled ESM Request/Response, synthetic RSA/JWKS, actual local migrated SQLite and D1-shaped adapter. No actual Worker/D1 runtime.",
+      "bundleBytes": 91815,
+      "bundleSHA256": "3a5a29304a4c5caa5e7d50c1d9e7ceef7680ea0b542ebf68c4ab0081e6086438",
+      "testSHA256": "34d6622314d1961e2a70ea44f8a401731f462272c6013da22538634f8acf2790",
+      "reportSHA256": "643fdf50dedf90f8159c0ef33d2209e404c31064bce5cde7440f9b8e42ed6514"
+    },
+    "browser": {
+      "pass": 14,
+      "total": 14,
+      "scope": "Chromium actual R105 admin HTML/JS, explicit fetch/sessionStorage doubles to actual local HTTP handler and synthetic identity, SQLite. 320/390/768/1440 widths; not native network or canonical visitor DOM.",
+      "testSHA256": "9401bf2c36b0edb3552792f50d27a0e3cacac9c40cd29f5d18bc44740a9ec65f",
+      "reportSHA256": "c56d67847c8a5ebf168ee6bc82148842092b86399bbc4ad3c8b32402783486c7"
+    },
+    "initial": "24/24 before pinned fixed source retirement and migrated fixture added; initial files/report retained. Static UI generation found duplicate connect handler insertion and corrected before executable QA. No failed executed tests claimed."
+  },
+  "package": {
+    "name": "CURRAGH-R105-worker-integration.zip",
+    "bytes": 234378,
+    "sha256": "0e10b6327e4e3788194b11f855d5dc4d2da964d510e01c5ec39de63b8c1ef7b1",
+    "manifestEntries": 46,
+    "manifestSHA256": "23a9ab86e7eee973ca2a5f3da1d352aaab07dda81cd4de9fb8afe0b76b0afbab",
+    "library": "libfile_ad753c588e64819181f35ca44a25f86b",
+    "file": "file_00000000c0408206b1744eff5f22cd50",
+    "restore": "materialized Library and cmp byte identical; CRC/manifest verified original"
+  },
+  "references": [
+    "https://developers.cloudflare.com/d1/sql-api/sql-statements/",
+    "https://developers.cloudflare.com/d1/platform/limits/",
+    "https://developers.cloudflare.com/workers/platform/limits/",
+    "https://developers.cloudflare.com/workers/platform/pricing/"
+  ],
+  "limitations": [
+    "Canonical GitHub visitor full DOM and actual media not tested; only synthetic visitor HTML/JS. R104 migration remains SQLite-only. D1/Workers runtime/CPU, free account entitlements, real Access, Muse, automatic public reflection not tested. Free CPU/resource limits may require changes; no paid upgrade.",
+    "R104 expired anomalous QA draft acknowledgment pending; do not migrate actual R96 or replace originals. Preview stops after save until explicit activation, deliberately conservative QA policy, not production availability design.",
+    "No Cloudflare operations performed this round, no public deployment/main merge/permissions/billing changes."
+  ],
+  "reproduce": "cd tools/r99; node build-r105.cjs fixture-r105.json worker-r105.mjs; node build-r105.cjs fixture-r105-alt.json worker-r105-alt.mjs; node test-r105.mjs; python test-r105-browser.py (fresh checkout, Node 22.16.0 and Playwright/Chromium)",
+  "next": "R106: canonical visitor site full DOM integration, actual asset budget / Worker Free CPU and D1 resource preflight, D1-compatible isolated initialization/migration plan. Prepare separate explicit approval for new owner-only isolated QA; actual R96 anomaly and migration separate gate."
+}

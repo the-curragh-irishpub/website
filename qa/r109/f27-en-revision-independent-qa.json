@@ -1,0 +1,121 @@
+{
+  "version": "R109-F27-EN-REVISION-INDEPENDENT-QA",
+  "date": "2026-12-15",
+  "source": {
+    "head": "f716da5f652b836c9a956f397f2eef4a8bb88e29",
+    "path": "qa/r109/f26-en-candidate-revision.json",
+    "bytes": 88624,
+    "sha256": "22e740e212a76a00bbab24a07297209bfc05f0387e50629ba45e762b26587511"
+  },
+  "baseline": {
+    "head": "3d0b644ac7cf49b7c608e02afb0da126a742c30b",
+    "path": "qa/r109/f25-independent-en-qa.json",
+    "sha256": "5109251d7d94c3981b69c72f418db424c507fe56cbd5f39fff978bd7171aad68"
+  },
+  "checks": {
+    "exactRevisions": 9,
+    "retainedPass": 58,
+    "retainedHold": 9,
+    "mismatches": 0,
+    "uniqueKeys": 76,
+    "approvalLedgerUnchanged": true,
+    "approved": 0
+  },
+  "counts": {
+    "PASS": 6,
+    "REVISE": 3,
+    "HOLD": 0
+  },
+  "cumulative": {
+    "PASS": 64,
+    "REVISE": 3,
+    "HOLD": 9
+  },
+  "decision": "REVISE candidate only",
+  "rows": [
+    {
+      "key": "ui-01",
+      "source": "非公開開発版 · 店主確認用 / 公開前",
+      "applied": "PRIVATE DEVELOPMENT VERSION · FOR OWNER REVIEW / PRE-PUBLICATION",
+      "exactF25Suggestion": true,
+      "verdict": "PASS",
+      "reason": "開発版・店主確認・公開前を保持。非公開候補限定。"
+    },
+    {
+      "key": "ui-14",
+      "source": "定休日・電話・地図",
+      "applied": "Days closed, phone & map",
+      "exactF25Suggestion": true,
+      "verdict": "PASS",
+      "reason": "短いナビゲーションラベルとして意味が通る。"
+    },
+    {
+      "key": "ui-22",
+      "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+      "applied": "The introductory text, photos and business details will be finalised once the owner has confirmed them.",
+      "exactF25Suggestion": true,
+      "verdict": "PASS",
+      "reason": "紹介文・写真・営業内容と確定条件を保持。"
+    },
+    {
+      "key": "ui-25",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "applied": "The proposed selection includes Guinness on draught, Irish whiskey and craft beer, subject to confirmation by the pub.",
+      "exactF25Suggestion": true,
+      "verdict": "PASS",
+      "reason": "仮の品揃えであることを明示。実取扱の承認ではない。"
+    },
+    {
+      "key": "ui-37",
+      "source": "現行のお食事メニュー・提供条件を確認予定。",
+      "applied": "The current food menu and any conditions of service are yet to be confirmed.",
+      "exactF25Suggestion": true,
+      "verdict": "PASS",
+      "reason": "現行メニューと提供条件が未確認という意味を保持。やや事務的だが開発用として許容。"
+    },
+    {
+      "key": "ui-40",
+      "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+      "applied": "Photos of the interior, bar counter, drinks and upstairs entrance will be added with the pub’s permission.",
+      "exactF25Suggestion": true,
+      "verdict": "REVISE",
+      "reason": "upstairs は2階を一意に指さず、実写真の明示も弱まった。原文の階数は既知なので翻訳上の修正は店主回答なしで可能。実際の入口・掲載許可は別途店主確認。",
+      "suggestion": "Photos of the actual interior, bar counter, drinks and entrance one floor above ground level will be added with the pub’s permission."
+    },
+    {
+      "key": "ui-52",
+      "source": "定休日",
+      "applied": "Regular days closed",
+      "exactF25Suggestion": true,
+      "verdict": "REVISE",
+      "reason": "Regular days closed は語順が不自然。ui-14と用語を揃える。",
+      "suggestion": "Days closed"
+    },
+    {
+      "key": "ui-67",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "applied": "View a map of the publicly listed address for reference only. Official directions will be provided once the address is approved by the pub.",
+      "exactF25Suggestion": true,
+      "verdict": "PASS",
+      "reason": "参照用の地図と正式案内の条件を区別。実住所・承認は未確認。"
+    },
+    {
+      "key": "ui-75",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "applied": "A closing time marked “next day” refers to the day after the trading day begins. If opening hours extend into a regular day of closure, please confirm the arrangements with the pub.",
+      "exactF25Suggestion": true,
+      "verdict": "REVISE",
+      "reason": "regular day of closure は硬く、翌暦日が明示されない。営業実態を断定せず暦日を明示。",
+      "suggestion": "A closing time marked “next day” means the calendar day after the date on which the pub opens. If opening hours extend into a regular closing day, please check the arrangements with the pub."
+    }
+  ],
+  "ownerAnswers": "O01–O08 unanswered",
+  "notRun": [
+    "human/native QA",
+    "owner factual verification",
+    "legal compliance",
+    "runtime/browser QA",
+    "full re-review of unchanged 67 rows"
+  ],
+  "next": "R109-F28-EN-TARGETED-REVISION: apply only three suggestions; retain original nine HOLD; no approval or publication."
+}

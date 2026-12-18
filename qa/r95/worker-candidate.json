@@ -1,0 +1,40 @@
+{
+  "version": "R95",
+  "date": "2026-12-13",
+  "parent": "b6a9e29ad474fd6d28c16558971f709f30a0c94b",
+  "implementation": "27402707af389ecdeca3121654c6ccb72e764737",
+  "sourceBlobs": {
+    "tools/gateway-r95.mjs": "1b7aec062d03ce327b0399411f3b0f96875cc576",
+    "tools/build-r95.cjs": "34ee9ca3f76a37294aa4bfa627370e7f0b45bc88"
+  },
+  "bundle": {
+    "file": "worker-r95.mjs",
+    "bytes": 33641,
+    "sha256": "e15e25247d15b28de0125883d51ad09d8793aece5fa484546571c582052a0b44",
+    "rebuild": "same byte output, node --check PASS; exact R94 UI and hash-gated R85/R92/R93 source transforms"
+  },
+  "decision": "Prioritize actual connectivity. Isolated owner-only candidate, explicit QA mode, trusted issuer fixed to operator configuration, JWKS fetched each request without fallback, signature/claims/subject, owner-only routes/assets and CSRF; no default credentials. AI bearer disabled until approved OAuth and actual client test. No new canonical store.",
+  "qa": {
+    "pass": 31,
+    "total": 31,
+    "scope": "Node v22.16.0 Request/Response invoking actual generated module, synthetic RSA/JWKS fetch, local SQLite D1-shaped adapter. No actual Workers/workerd/D1, Access or browser network test.",
+    "testSHA256": "828b64703499aa6a46248975c5d48c153528b6e95fdff0920665465e1fef6a8c",
+    "reportSHA256": "4c0bacf2f8c638aade06c6d778e9785d7a7e101fe470e9832d1ab762ec1842dd",
+    "prior": "R94 35/35 existing evidence reused, not counted",
+    "keyRotation": "Both advertised keys accepted; removed key rejected at next synthetic fetch. Does not implement individual session revocation."
+  },
+  "package": {
+    "name": "CURRAGH-R95-worker-candidate.zip",
+    "bytes": 49494,
+    "sha256": "a184ac957cb63885a3ec0cb1c05999d04fe16573df2acd4c96a9592928383657",
+    "library": "libfile_81baa85baeb48191b4a9369e91db64ad",
+    "file": "file_00000000947c8206b664e9c5d2cb6e12",
+    "restore": "cmp and SHA match; ZIP CRC and manifest verified on original"
+  },
+  "blockers": [
+    "R92 subscriptions API 403, actual account plan not proven; D1 list then empty. Reused existing evidence rather than repeat.",
+    "cf, Wrangler, workerd/Miniflare not present in local runtime, no actual Cloudflare runtime qualification. Cloudflare docs tool query returned no results; official docs via web confirmed supported Node compatibility and Access JWKS route.",
+    "Need explicit isolated resource and Access permission scope plus user Free-plan confirmation before any creation. Actual claims/key availability, CPU, D1 SQL and quota, session revocation, browser QA, AI OAuth, public reflection, backups and canonical migration pending."
+  ],
+  "next": "R96 only after actual Free-plan confirmation and explicit approval: create dedicated QA-only D1 + Worker + owner-only Access, no existing resource changes or paid features; use synthetic data, no public access; verify live runtime, security headers, usage, and owner workflow. If not approved, do not create resources."
+}

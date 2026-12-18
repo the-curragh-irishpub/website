@@ -1,0 +1,181 @@
+{
+  "version": "R109-F55-R02-R14-ORIGINAL-CALENDAR-BINDING-GATE-INDEPENDENT-QA",
+  "date": "2026-12-15",
+  "parent": "4ed586263f40e2c240efe816e360b44de936d78f",
+  "decision": "PASS bounded isolated approval boundary closeout; full composition and release HOLD. Duplicate special row defect is mandatory integration fix, not evidence of unauthorized content.",
+  "archive": {
+    "name": "CURRAGH-R109-F55-R14-CALENDAR-BINDING.zip",
+    "bytes": 174381,
+    "sha256": "6c14d3b81622be2dbba4186afd93c372d53578d0618d3c4e2b2d0881cf146ed4",
+    "entries": 23,
+    "manifestMatched": 22,
+    "exactPathSet": true,
+    "crc": "PASS"
+  },
+  "inputs": [
+    [
+      "r06.zip",
+      561242,
+      "10d24235a7c59aef1a78eba99f3e288e52c7ae537e605546dd2db0b3c0f8970a"
+    ],
+    [
+      "r07.zip",
+      141181,
+      "0fc2c86ed2ffdc7a75535899358247ea5e1afb3530b629755ee37aed5e340ec9"
+    ],
+    [
+      "r08.zip",
+      132302,
+      "a97a13474c535d930e9ed0f2e0547108cee7b4d05e2772282f1c181389cadfe4"
+    ]
+  ],
+  "execution": {
+    "logic": {
+      "passed": 65,
+      "total": 65,
+      "bytes": 3372,
+      "sha256": "24b6147b70d9838af5a10584c9062a5d642093b04957cb725d6cc3fa6a768b36",
+      "recursiveDiff": "empty"
+    },
+    "dom": {
+      "passed": 8,
+      "total": 8,
+      "bytes": 1147,
+      "sha256": "a2b937c0933310a28a21fcd07cf65908f467a6c3595eb45f6c0baa9b322591fa",
+      "reportExact": true,
+      "mode": "previous R13 system Chromium offline runner reused; direct file navigation not rerun",
+      "actualCounts": {
+        "readyJA": [
+          12,
+          3,
+          2,
+          true
+        ],
+        "readyEN": [
+          6,
+          3,
+          2,
+          true
+        ],
+        "expired": [
+          0,
+          0,
+          0,
+          true
+        ]
+      }
+    }
+  },
+  "additional": {
+    "passed": 14,
+    "total": 15,
+    "codeBytes": 2097,
+    "codeSHA256": "4a2a61721907511223370f4bee22b9f545beca35f123b3612632a629585ced64",
+    "reportBytes": 2313,
+    "reportSHA256": "5228c9c163b827a01f02486f7c000e74df62d2a2483a401b521741f6e5f53f62",
+    "observations": [
+      [
+        "missing snapshot",
+        "HOLD fixed approval required"
+      ],
+      [
+        "normal special",
+        [
+          "qa-special"
+        ]
+      ],
+      [
+        "missing special",
+        []
+      ],
+      [
+        "revoked",
+        []
+      ],
+      [
+        "allow false",
+        []
+      ],
+      [
+        "end at now",
+        []
+      ],
+      [
+        "start after now",
+        []
+      ],
+      [
+        "valueSha mismatch",
+        []
+      ],
+      [
+        "duplicate permit",
+        []
+      ],
+      [
+        "changed calendar closedDays",
+        []
+      ],
+      [
+        "wrong original calendar hash",
+        []
+      ],
+      [
+        "missing original calendar hash",
+        []
+      ],
+      [
+        "changed calendar closeMinute",
+        []
+      ],
+      [
+        "changed calendar carryAllowed",
+        []
+      ],
+      [
+        "duplicate special row",
+        [
+          "qa-special"
+        ],
+        [
+          "qa-special",
+          "qa-special"
+        ],
+        [
+          "qa-special",
+          "qa-special"
+        ]
+      ]
+    ],
+    "lastExpected": "HOLD invalid/duplicate ID",
+    "lastPass": false
+  },
+  "findings": [
+    "R13 both failures resolved. Special branch checks original calendarSha before deriving calendar; missing hash and other calendar mutations also rejected. Fixed snapshot mandatory, fixed event permit missing/revoked/expired/duplicate denied; normal special accepted.",
+    "New integrity defect: duplicate identical approved special row is removed from normal list and special rows projected one at a time. events.ids sees only single rows; allowed dictionary deduplicates but HTML has duplicate articles in both languages. No unapproved content observed. Require input-wide events.ids(rows) before splitting and fixed DOM ID multiplicity checks during integration. This is not a blanket PASS for composition.",
+    "Existing synthetic anchor authenticity, compound ready/empty selection and DOM ready self-comparison remain integration HOLD. No new production security bypass demonstrated in bounded tests."
+  ],
+  "reproduce": [
+    "Extract exact attachment and three exact inputs into r06/r07/r08. python composition.py independent-run; diff -qr run5 independent-run.",
+    "Reuse R13 dom-offline.py: /usr/bin/chromium and set_content instead of file navigation. python dom-offline.py independent-run independent-dom; cmp dom-run5/report.json independent-dom/report.json.",
+    "Construct qa-special row exactly as composition.main, append to fx rows, now=2030-01-06T12:00:00+09:00, sp=special_issue('2030-01-06',1080,1320,row), s=events.issue(rows,CAL). Call compose with original inputs and each mutation in observations separately. For duplicate row, use rows+[copy.deepcopy(row)] with unchanged sp and s; compare allowed IDs and both HTML data-event-news-id lists. For missing calendar hash, delete key. For altered calendar use closedDays=[5,6], closeMinute=1440, carryAllowed=False separately. For permit mutations edit the last permit only; end=now.isoformat(), start=2030-01-06T13:00:00+09:00, valueSha='0'*64."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01–O08 unanswered carried forward"
+  },
+  "gates": "G01–G05 HOLD",
+  "notRun": [
+    "371 full same-candidate regression",
+    "original navigation and real HTTP/Range/Worker/D1/CDN",
+    "actual independent authority/clock",
+    "compound recomputation",
+    "fixed DOM oracle repair and duplicate row repair",
+    "raw archive and reports individually preserved in GitHub",
+    "Notion sync",
+    "billing/auto CI"
+  ],
+  "next": "R109-F55-R02-R15-INTEGRATED-SAME-CANDIDATE-REGRESSION-GATE: reconstruct all exact inputs and single runner; enforce global row ID uniqueness and fixed DOM expectations; integrate compound and rerun 371 plus current composition regressions; isolated only, no new approval refinement loop."
+}

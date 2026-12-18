@@ -1,0 +1,655 @@
+{
+  "version": "R109-F25-INDEPENDENT-EN-QA",
+  "date": "2026-12-15",
+  "source": {
+    "repository": "the-curragh-irishpub/website",
+    "path": "qa/r109/f25-en-quality-review.json",
+    "head": "3489c41174d9ef9a8f6e2ee195688544be55eb05",
+    "bytes": 87064,
+    "sha256": "c6854ad9a9276f916792fbe5e1101926ba565f7237a87ba067e406668d18b7c5",
+    "integrity": "PASS"
+  },
+  "decision": "REVISE; independent AI linguistic QA, candidate only; publication and adoption HOLD",
+  "counts": {
+    "PASS": 58,
+    "REVISE": 9,
+    "HOLD": 9
+  },
+  "changedCounts": {
+    "PASS": 5,
+    "REVISE": 6,
+    "HOLD": 1
+  },
+  "ownerAnswers": "O01–O08 unanswered",
+  "notRun": [
+    "human/native review",
+    "legal compliance",
+    "actual website rendering",
+    "owner factual verification"
+  ],
+  "rows": [
+    {
+      "key": "ui-00",
+      "source": "本文へ",
+      "before": "Skip to content",
+      "proposed": "Skip to content",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-01",
+      "source": "非公開開発版 · 店主確認用 / 公開前",
+      "before": "PRIVATE DEVELOPMENT · OWNER REVIEW / NOT LIVE",
+      "proposed": "PRIVATE DEVELOPMENT · OWNER REVIEW / PRE-PUBLICATION",
+      "verdict": "REVISE",
+      "reason": "開発版であることを明示",
+      "suggestion": "PRIVATE DEVELOPMENT VERSION · FOR OWNER REVIEW / PRE-PUBLICATION"
+    },
+    {
+      "key": "ui-02",
+      "source": "お店について",
+      "before": "About",
+      "proposed": "About",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-03",
+      "source": "楽しみ方",
+      "before": "Experience",
+      "proposed": "Experience",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-04",
+      "source": "メニュー",
+      "before": "Menu",
+      "proposed": "Menu",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-05",
+      "source": "イベント",
+      "before": "Events",
+      "proposed": "Events",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-06",
+      "source": "店内",
+      "before": "The interior",
+      "proposed": "The interior",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-07",
+      "source": "アクセス",
+      "before": "Find us",
+      "proposed": "Find us",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-08",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "Raise a glass in Sakae.",
+        "A taste of Ireland, right here."
+      ],
+      "proposed": [
+        "Raise a glass in Sakae.",
+        "A taste of Ireland, right here."
+      ],
+      "verdict": "HOLD",
+      "reason": "所在地・ブランド表現"
+    },
+    {
+      "key": "ui-09",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "Enjoy a draught beer or an Irish whiskey and make yourself at home. An Irish pub in Sakae since 2013.",
+      "proposed": "Enjoy a draught beer or an Irish whiskey and make yourself at home. An Irish pub in Sakae since 2013.",
+      "verdict": "HOLD",
+      "reason": "営業歴・取扱商品"
+    },
+    {
+      "key": "ui-10",
+      "source": "お店へのアクセス",
+      "before": "Find us",
+      "proposed": "Find us",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-11",
+      "source": "メニューを見る",
+      "before": "View menu",
+      "proposed": "View menu",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-12",
+      "source": "営業時間",
+      "before": "OPENING HOURS",
+      "proposed": "OPENING HOURS",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-14",
+      "source": "定休日・電話・地図",
+      "before": "Regular closing days, phone & map",
+      "proposed": "Regular closing days, phone & map",
+      "verdict": "REVISE",
+      "reason": "見出しが冗長",
+      "suggestion": "Days closed, phone & map"
+    },
+    {
+      "key": "ui-15",
+      "source": "栄のアイリッシュパブ",
+      "before": "An Irish pub in Sakae",
+      "proposed": "An Irish pub in Sakae",
+      "verdict": "HOLD",
+      "reason": "所在地・店舗形態"
+    },
+    {
+      "key": "ui-16",
+      "source": "移転先のご案内（確認用）",
+      "before": "New location · pending confirmation",
+      "proposed": "New location · pending confirmation",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-18",
+      "source": "お知らせ",
+      "before": "News",
+      "proposed": "News",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-20",
+      "source": "街の中の、くつろぎの場所。",
+      "before": "A place to unwind in the heart of the city.",
+      "proposed": "A place to unwind in the heart of the city.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-21",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "Opened in 2013, the pub moved to a new location in Nishiki in 2026. Deep-green windows, a bar counter and time with friends. Even in a new location, bringing people together remains at the heart of the pub.",
+      "proposed": "The pub opened in 2013 and moved to a new location in Nishiki in 2026. Deep-green windows, a bar counter and time with friends. Even after the move, bringing people together remains at the heart of the pub.",
+      "verdict": "HOLD",
+      "reason": "開業・移転年次・所在地・内装"
+    },
+    {
+      "key": "ui-22",
+      "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+      "before": "All copy, photos and business details are subject to owner approval.",
+      "proposed": "The introduction, photos and business details will be finalised after confirmation by the owner.",
+      "verdict": "REVISE",
+      "reason": "直訳調を改善",
+      "suggestion": "The introductory text, photos and business details will be finalised once the owner has confirmed them."
+    },
+    {
+      "key": "ui-23",
+      "source": "カーラで過ごす夜",
+      "before": "A night at THE CURRAGH",
+      "proposed": "A night at THE CURRAGH",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-24",
+      "source": "アイリッシュパブの一杯",
+      "before": "A drink at an Irish pub",
+      "proposed": "A drink at an Irish pub",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-25",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "Guinness on draught, Irish whiskey and craft beer. The selection is subject to confirmation by the pub.",
+      "proposed": "Guinness on draught, Irish whiskey and craft beer. The selection is subject to confirmation by the pub.",
+      "verdict": "REVISE",
+      "reason": "取扱未確認を冒頭から明示",
+      "suggestion": "The proposed selection includes Guinness on draught, Irish whiskey and craft beer, subject to confirmation by the pub."
+    },
+    {
+      "key": "ui-26",
+      "source": "気ままに過ごすひととき",
+      "before": "Time to unwind",
+      "proposed": "Time to unwind",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-27",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "before": "A drink at the bar, a chat with friends. Enjoy the pub at your own pace.",
+      "proposed": "A drink at the bar, a chat with friends. Enjoy the pub at your own pace.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-28",
+      "source": "仲間と楽しむ時間",
+      "before": "Good times with friends",
+      "proposed": "Good times with friends",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-29",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "before": "Watch rugby, football and other sports with friends. Screening schedules will be announced once confirmed by the pub.",
+      "proposed": "Watch rugby, football and other sports with friends. Screening schedules will be announced once confirmed by the pub.",
+      "verdict": "HOLD",
+      "reason": "放映実態・取扱競技"
+    },
+    {
+      "key": "ui-30",
+      "source": "お品書き",
+      "before": "Food & drink",
+      "proposed": "Food & drink",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-31",
+      "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "before": "The menu and prices will be added after receiving the owner’s materials.",
+      "proposed": "The menu and prices will be published once the relevant information has been received from the owner.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-32",
+      "source": "仮メニュー・移転前の税込価格",
+      "before": "Provisional menu · prices before relocation (tax included)",
+      "proposed": "Provisional menu · pre-relocation prices (tax included)",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-33",
+      "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+      "before": "Provisional listings based on the menu at the former location. Current items and prices have not been confirmed. They will be updated after owner confirmation.",
+      "proposed": "This provisional menu is based on listings from the former location. Current items and prices are unconfirmed and will be updated after confirmation by the owner.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-36",
+      "source": "フード",
+      "before": "Food",
+      "proposed": "Food",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-37",
+      "source": "現行のお食事メニュー・提供条件を確認予定。",
+      "before": "The current food menu and serving arrangements are to be confirmed.",
+      "proposed": "Current food menu and serving conditions to be confirmed.",
+      "verdict": "REVISE",
+      "reason": "提供条件の直訳調",
+      "suggestion": "The current food menu and any conditions of service are yet to be confirmed."
+    },
+    {
+      "key": "ui-38",
+      "source": "カーラの空間",
+      "before": "Inside THE CURRAGH",
+      "proposed": "Inside THE CURRAGH",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-39",
+      "source": "深緑の窓辺と、バーカウンター。",
+      "before": "Deep-green windows and a bar counter.",
+      "proposed": "Deep-green windows and a bar counter.",
+      "verdict": "HOLD",
+      "reason": "実際の内装"
+    },
+    {
+      "key": "ui-40",
+      "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+      "before": "Actual photos of the interior, bar counter, drinks and entrance one level above the ground floor will be added with the pub’s permission.",
+      "proposed": "Photos of the actual interior, bar counter, drinks and entrance on the floor above ground level will be added with the pub’s permission.",
+      "verdict": "REVISE",
+      "reason": "階数と写真の表現を簡潔化",
+      "suggestion": "Photos of the interior, bar counter, drinks and upstairs entrance will be added with the pub’s permission."
+    },
+    {
+      "key": "ui-41",
+      "source": "店内・カウンター",
+      "before": "Interior / bar",
+      "proposed": "Interior / bar",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-42",
+      "source": "ドリンク",
+      "before": "Drinks",
+      "proposed": "Drinks",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-43",
+      "source": "入口・看板",
+      "before": "Entrance / signage",
+      "proposed": "Entrance / signage",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-44",
+      "source": "イベント・スポーツ放映",
+      "before": "Events & sports screenings",
+      "proposed": "Events & sports screenings",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-45",
+      "source": "関連リンク",
+      "before": "Related links",
+      "proposed": "Related links",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-46",
+      "source": "お店へのアクセス",
+      "before": "Find us",
+      "proposed": "Find us",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-47",
+      "source": "所在地（確認用）",
+      "before": "Address · provisional",
+      "proposed": "Address · provisional",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-49",
+      "source": "営業時間",
+      "before": "Opening hours",
+      "proposed": "Opening hours",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-51",
+      "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
+      "before": "Opening hours on the current official website need to be confirmed following the relocation.",
+      "proposed": "Opening hours on the current official website need to be confirmed following the relocation.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-52",
+      "source": "定休日",
+      "before": "Regular closing days",
+      "proposed": "Regular closing days",
+      "verdict": "REVISE",
+      "reason": "自然な営業案内表現",
+      "suggestion": "Regular days closed"
+    },
+    {
+      "key": "ui-54",
+      "source": "電話（掲載情報・確認用）",
+      "before": "Phone (listed information · provisional)",
+      "proposed": "Listed phone number (provisional)",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-55",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "before": "The details below are provisional, based on listings for the new location.",
+      "proposed": "The details below are provisional, based on listings for the new location.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-56",
+      "source": "最寄り駅",
+      "before": "Nearest station",
+      "proposed": "Nearest station",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-58",
+      "source": "席数・予算の目安",
+      "before": "Number of seats & estimated budget",
+      "proposed": "Number of seats & estimated budget",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-60",
+      "source": "お支払い",
+      "before": "Payment",
+      "proposed": "Payment",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-62",
+      "source": "入店条件・喫煙",
+      "before": "Entry requirements & smoking",
+      "proposed": "Entry requirements & smoking",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-64",
+      "source": "団体利用・貸切",
+      "before": "Groups & private hire",
+      "proposed": "Groups & private hire",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-66",
+      "source": "栄・錦エリア",
+      "before": "Sakae / Nishiki",
+      "proposed": "Sakae / Nishiki",
+      "verdict": "HOLD",
+      "reason": "所在地"
+    },
+    {
+      "key": "ui-67",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "View a map of the publicly listed address. It will be used for official visitor directions once approved by the pub.",
+      "proposed": "View a map of the publicly listed address. This will be used for visitor directions only after approval by the pub.",
+      "verdict": "REVISE",
+      "reason": "仮地図の用途明確化",
+      "suggestion": "View a map of the publicly listed address for reference only. Official directions will be provided once the address is approved by the pub."
+    },
+    {
+      "key": "ui-68",
+      "source": "地図で確認する",
+      "before": "View map",
+      "proposed": "View map",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-69",
+      "source": "非公開開発 · 公開前確認中",
+      "before": "Private development · pre-publication review",
+      "proposed": "Private development · pre-publication review",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "menu-active",
+      "source": "掲載内容は店主確認用です。",
+      "before": "Content for owner review.",
+      "proposed": "Content for owner review.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "photo-error",
+      "source": "写真を表示できません",
+      "before": "Unable to display photo",
+      "proposed": "Unable to display photo",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-70",
+      "source": "樽生ビール・サイダー",
+      "before": "Draught beer & cider",
+      "proposed": "Draught beer & cider",
+      "verdict": "HOLD",
+      "reason": "実際の取扱"
+    },
+    {
+      "key": "ui-71",
+      "source": "アイリッシュウイスキー",
+      "before": "Irish whiskey",
+      "proposed": "Irish whiskey",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-72",
+      "source": "カクテル",
+      "before": "Cocktails",
+      "proposed": "Cocktails",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-73",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "Alcohol-free & soft drinks",
+      "proposed": "Alcohol-free & soft drinks",
+      "verdict": "HOLD",
+      "reason": "商品区分・アルコール含有量"
+    },
+    {
+      "key": "ui-74",
+      "source": "現在の品揃えは店舗確認後にご案内します。",
+      "before": "The current selection will be listed after confirmation by the pub.",
+      "proposed": "The current selection will be listed after confirmation by the pub.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-75",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "A closing time marked “next day” means the calendar day after the day of opening. If the previous day’s opening hours extend into a regular closing day, please check with the pub.",
+      "proposed": "A closing time marked “next day” falls on the calendar day after the date that trading begins. If opening hours from the previous day extend into a regular closing day, please check with the pub.",
+      "verdict": "REVISE",
+      "reason": "日跨ぎ営業の明確化",
+      "suggestion": "A closing time marked “next day” refers to the day after the trading day begins. If opening hours extend into a regular day of closure, please confirm the arrangements with the pub."
+    },
+    {
+      "key": "ui-76",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "before": "Some pub information could not be loaded. Please contact the pub for any missing details.",
+      "proposed": "Some pub information could not be loaded. Please contact the pub for any missing details.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-77",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "before": "Pub information could not be loaded. Please reload the page or contact the pub.",
+      "proposed": "Pub information could not be loaded. Please reload the page or contact the pub.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-78",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "before": "JavaScript is required to display pub information. Please enable it and reload the page.",
+      "proposed": "JavaScript is required to display pub information. Please enable it and reload the page.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-79",
+      "source": "所在地は店舗にご確認ください",
+      "before": "Please contact the pub for its address.",
+      "proposed": "Please contact the pub for its address.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-80",
+      "source": "店舗にご確認ください",
+      "before": "Please contact the pub.",
+      "proposed": "Please contact the pub.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-81",
+      "source": "イベント詳細",
+      "before": "Event details",
+      "proposed": "Event details",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-82",
+      "source": "店舗確認後に掲載",
+      "before": "To be listed after confirmation by the pub",
+      "proposed": "To be listed after confirmation by the pub",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-83",
+      "source": "アイリッシュパブ",
+      "before": "Irish pub",
+      "proposed": "Irish pub",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-84",
+      "source": "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+      "before": "Some content is displayed in Japanese because translations are not available.",
+      "proposed": "Some content is displayed in Japanese because translations are not available.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-85",
+      "source": "THE CURRAGH | 非公開開発・店舗確認用",
+      "before": "THE CURRAGH | Private development · owner review",
+      "proposed": "THE CURRAGH | Private development · owner review",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    },
+    {
+      "key": "ui-86",
+      "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+      "before": "Private development version of THE CURRAGH. For owner review before publication.",
+      "proposed": "Private development version of THE CURRAGH’s website, for owner review before publication.",
+      "verdict": "PASS",
+      "reason": "原文の意味・用途に適合し、候補英文に追加の誤認リスクを認めない。仮情報は非公開用途限定。"
+    }
+  ]
+}

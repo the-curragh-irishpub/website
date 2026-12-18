@@ -1,0 +1,99 @@
+{
+  "version": "R109",
+  "date": "2026-12-14",
+  "parent": "3d3cfa8d4ff4e7245ec0ff21088d5bbd4a283408",
+  "sourceCommit": "5145e5f0cd8df80dff65b5c72afe195240f61753",
+  "authorization": "User ok R109 following request to verify Free plans. Treated as confirmation of that scope; API plan verification remains unavailable (R106/R108 403). No upgrade, paid product or billing setting changes.",
+  "init": {
+    "database": "the-curragh-r109-qa",
+    "id": "76fc0929-9c88-434d-8c41-46d43e98fe50",
+    "replication": "disabled",
+    "locationHint": "apac",
+    "planSHA256": "5c11a8cff7dcc1ca949ce6351ad0a87c4688ffba0d357d79ffb0189e68aec0f7",
+    "initialReconstructionFailure": {
+      "computedSHA256": "d5d9609410dba1d49db4996d845bd1fdab72715d330a025d2f8b362e1247affa",
+      "steps": 27,
+      "targetEmpty": true,
+      "write": false
+    },
+    "recovery": "Transferred exact locally tested R106 plan via file snapshot, SHA verified before batch. Actual D1 REST batch success 27/27, exact ten document hashes, receipt and legacy row digest matched.",
+    "seed": "3dcbcb6c42a369f3c9419a9002170301889eec45082cd51e059aa2a7ad5e6d34",
+    "legacySeed": "89629135caefbb002e9e8995dd7ba3d635321b8301da23f3377660bb78d36dd8",
+    "counts": {
+      "revisions": 1,
+      "drafts": 0,
+      "legacy_revisions": 1,
+      "legacy_drafts": 0,
+      "publications": 0
+    },
+    "triggers": 14,
+    "bytes": 102400,
+    "syntheticOnly": true,
+    "planTransferLibrary": "libfile_bbd22295cca48191bf6d6959e7f24303"
+  },
+  "worker": {
+    "name": "the-curragh-r109-qa",
+    "sourcePath": "tools/r99/worker-r109-qa.mjs",
+    "sourceBlob": "d72705199c91270e36f16e1ba2f3d3e47416d834",
+    "bytes": 202832,
+    "sha256": "c85c896c7ef520ce698bc0e1451e5981a62c2355dd553056ee36a7ddcb543979",
+    "baseBundleSHA256": "7b71c69d476bcc80f679b6ea51fd31249b88de1017d444e269ee5e2b90c09ae5",
+    "baseTransferLibrary": "libfile_5db80bf2ef188191827328e423ff54c6",
+    "pinnedSHA256": "3b6fbf4947d8dd1a6e598f883557d50d9f1bac646fa356059ac6941a0c4fa5e9",
+    "version": "66fcd6b0-b756-4703-a165-d64d8bd0d85c",
+    "deployment": "6631a32a-b50e-483f-96c1-1418dc00a36e",
+    "percentage": 100,
+    "compatibilityDate": "2026-12-13",
+    "flags": [
+      "nodejs_compat",
+      "fetch_redirect_error"
+    ],
+    "bindings": [
+      "ACCESS_AUD",
+      "ACCESS_ISSUER",
+      "CSRF_SECRET",
+      "DB",
+      "ORIGIN",
+      "OWNER_SUBJECTS",
+      "R105_MODE"
+    ],
+    "observability": false,
+    "routeEnabled": true,
+    "previewsEnabled": false,
+    "canonical": {
+      "htmlSourceBlob": "2d338ebfebf2e67e2513a5d15383217853fb1d4a",
+      "htmlSHA256": "5664e30bfd5138a849040c2cad97b2e172f8652ef326e8b8479816b0057faaeb",
+      "rendererSourceBlob": "1e70770650606d9cebbd45d3513155fa9f578549",
+      "rendererRelativePathSHA256": "a43261222e9dec4fd0e8f2bc86100af866bd901d0e21ea4da1c9f6a953843042",
+      "uiReviewRows": 390,
+      "approvedUI": 0,
+      "photo": "synthetic QA only",
+      "video": "none"
+    },
+    "assetDecision": "Native asset uploads require dedicated JWT Authorization per Cloudflare docs. Current connector request schema has no custom header/token support. Avoided token/session creation and bypass attempts; QA-only module asset binding adapter uses exactly pinned 4 assets. All HTTP routes enter gateway; no native static asset router or native static binding. This is a deliberately limited fallback for real auth/D1/canonical DOM; native static assets/video performance remains untested."
+  },
+  "access": {
+    "appId": "e6b062b4-39b3-497e-9026-df0a2f1f60f9",
+    "policyId": "471e25da-3de5-4d4b-85c7-e6c6b9aec94a",
+    "aud": "01eb1b9a8d9b456269fb0a73f3fe9c5661b55a9eb04c376075de80c15d8a7f59",
+    "otpId": "5f0d1938-1766-4d5d-9455-a8e994e06573",
+    "ownerOnly": true,
+    "session": "1h",
+    "sameSite": "lax",
+    "domain": "the-curragh-r109-qa.kyosuke2121.workers.dev"
+  },
+  "validation": {
+    "sourceSyntax": "PASS, import/export stripped for JS parser; not runtime",
+    "deployment": "API success; source upload exact SHA; deployment and binding readback",
+    "externalHttp": "curl exit 6 DNS failure for root, internal asset, snapshot; web open unavailable for root/internal. No actual unauth HTTP response, authenticated login, preview, save, CPU, Range or Muse result confirmed.",
+    "baseline": {
+      "r96Seq": 6,
+      "r96Revision": "cfa3c6d2c76324bd05ca893143146b95024ada2ddf95759c21252781480dfb5d",
+      "r96Version": "f7011343-8a59-4deb-a296-ca57240e063a",
+      "workers": 4,
+      "databases": 2,
+      "accessApps": 3
+    }
+  },
+  "next": "User incognito: open root and internal asset probe before login, confirm Access email gate; after legitimate OTP, internal URL must be rejected, then root load. Confirm initial revision, prepare/activate current QA preview; open and test canonical DOM and language switch. Actual save, history, old release retirement and Muse operation next. Obtain real Worker metrics within Free scope; native Static Assets upload needs authorized supported client/CLI, no admin credential or billing expansion. No R96 actual data migration or anomaly acceptance, master grant, production changes or main merge."
+}

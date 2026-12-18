@@ -1,0 +1,159 @@
+{
+  "version": "R109-F37-FACT-APPROVAL-BINDING-INDEPENDENT-QA",
+  "date": "2026-12-15",
+  "parent": "df7a086521bcf346a4f1f5fd1b460a0fed31b286",
+  "decision": "PASS original isolated suite; REVISE expanded isolation boundary; G04 integration HOLD",
+  "sources": [
+    {
+      "path": "qa/r109/f36-fact-approval-binding.mjs",
+      "bytes": 21925,
+      "sha256": "bdaa3842cfca00c46f8a7f518a22752f8bd0c87befebe076f5640a264cc7ba06"
+    },
+    {
+      "path": "qa/r109/f36-fact-approval-binding-receipt.json",
+      "bytes": 15534,
+      "sha256": "97a14f5bbaad6de04548abc01d2536e989396e6aa2986cce126a356346a94eef"
+    },
+    {
+      "path": "tools/r99/worker-r109-f01-qa.mjs",
+      "head": "c2b78899f3baf0ad1dd830e37afa1c4564071603",
+      "bytes": 202787,
+      "sha256": "3e6825acab6c9fa5e829990f7d6735831c217112bf8d4d637529c9961765d362"
+    }
+  ],
+  "execution": "V8 isolated JS; exact fetched core executed with pinned compiler modules; separate instrumented copy adds probes before return; no source edits",
+  "original": {
+    "cases": 12,
+    "passed": 12,
+    "checks": 63,
+    "checksPassed": 63,
+    "receiptResultsExact": true,
+    "receiptFixtureExact": true,
+    "perCase": [
+      2,
+      5,
+      5,
+      4,
+      2,
+      3,
+      4,
+      3,
+      14,
+      4,
+      6,
+      11
+    ]
+  },
+  "additional": [
+    [
+      "A01",
+      "expiry minus one",
+      true,
+      "PASS"
+    ],
+    [
+      "A02",
+      "expiry boundary",
+      "HOLD",
+      "PASS"
+    ],
+    [
+      "A03",
+      "confirmedAt minus one",
+      "HOLD",
+      "PASS"
+    ],
+    [
+      "A04",
+      "revoked required fact",
+      "HOLD",
+      "PASS"
+    ],
+    [
+      "A05",
+      "source+evidence+bundle changed with original anchor",
+      "HOLD",
+      "PASS"
+    ],
+    [
+      "A06",
+      "same changes with newly minted anchor",
+      true,
+      "LIMITATION: no independent authority"
+    ],
+    [
+      "A07",
+      "stale complete snapshot replay after revocation elsewhere",
+      true,
+      "LIMITATION: no external freshness observation"
+    ],
+    [
+      "A08",
+      "unverified phone value copied into approved menu with newly issued evidence and anchor",
+      {
+        "verified": true,
+        "leak": true
+      },
+      "LIMITATION: field binding not semantic provenance; requires reissued fixture authority"
+    ],
+    [
+      "A09",
+      "unknown field with new anchor",
+      "BLOCKED",
+      "PASS"
+    ],
+    [
+      "A10",
+      "unverified phone value copied into approved UI translation with updated approval and new anchor",
+      {
+        "verified": true,
+        "leak": true
+      },
+      "LIMITATION: translation approval not semantic provenance; requires reissued fixture authority"
+    ]
+  ],
+  "additionalCounts": {
+    "PASS": 6,
+    "LIMITATION": 4
+  },
+  "interpretation": "A06/A08/A10 use newly minted synthetic authority, not a bypass of a fixed authentic anchor. A07 models stale caller inputs, not actual remote revocation. No real store data. Trust anchor shares builder and fixture authority; SHA alone cannot authenticate or prove freshness. Require independently administered authority and current revocation/epoch, provenance and full field/template inventory before integration.",
+  "ledger": {
+    "version": 1,
+    "items": [],
+    "approved": 0,
+    "total": 456
+  },
+  "ownerAnswers": "O01–O08 unanswered carried forward",
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "notRun": [
+    "Node CLI wrapper",
+    "actual HTTP/Worker/D1 integration",
+    "browser/cache/CDN",
+    "real concurrent transactions",
+    "real external anchor signing or revocation service",
+    "owner fact or rights verification",
+    "Notion sync"
+  ],
+  "next": "R109-F38-TRUSTED-AUTHORITY-FRESHNESS-CANDIDATE: isolated external authority/epoch and revocation boundary with provenance tests, no deployment or new permissions."
+}

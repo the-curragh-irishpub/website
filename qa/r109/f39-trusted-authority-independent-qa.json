@@ -1,0 +1,156 @@
+{
+  "version": "R109-F39-TRUSTED-AUTHORITY-INDEPENDENT-QA",
+  "date": "2026-12-15",
+  "parent": "c87cf2c4de7e3f2e898acfe5812641c38f225c42",
+  "decision": "PARTIAL PASS isolated; G04 and all publication gates HOLD",
+  "sources": [
+    {
+      "path": "qa/r109/f38-trusted-authority-freshness.mjs",
+      "bytes": 17109,
+      "sha256": "8bba18d2b7cb2e6e3358170644ce3bfe45b03a63c2daddc79f1d63d114dbad86"
+    },
+    {
+      "path": "qa/r109/f38-trusted-authority-freshness-receipt.json",
+      "bytes": 23384,
+      "sha256": "31522583a010e87ddd0736ab8df4a47f065092c9fd01db85091fbb1f09054fec"
+    },
+    {
+      "path": "qa/r109/f36-fact-approval-binding.mjs",
+      "bytes": 21925,
+      "sha256": "bdaa3842cfca00c46f8a7f518a22752f8bd0c87befebe076f5640a264cc7ba06"
+    },
+    {
+      "path": "tools/r99/worker-r109-f01-qa.mjs",
+      "head": "c2b78899f3baf0ad1dd830e37afa1c4564071603",
+      "bytes": 202787,
+      "sha256": "3e6825acab6c9fa5e829990f7d6735831c217112bf8d4d637529c9961765d362"
+    }
+  ],
+  "execution": "V8 isolated JS exact core; additional in-memory hook before return; actual pinned F36 and compiler modules",
+  "original": {
+    "cases": 12,
+    "passed": 12,
+    "checks": 63,
+    "checksPassed": 63
+  },
+  "regression": {
+    "A06": 5,
+    "A07": 7,
+    "A08": 5,
+    "A10": 5,
+    "B01": 13,
+    "B02": 5,
+    "totalChecks": 103,
+    "passedChecks": 103,
+    "receiptExact": [
+      "original",
+      "additional",
+      "fixture",
+      "provenance"
+    ],
+    "knownResidualB02": "PASS means stale acceptance reproduced, not mitigated"
+  },
+  "probes": [
+    [
+      "C01",
+      "restart stale after withdrawal",
+      "PASS",
+      "GAP01"
+    ],
+    [
+      "C02",
+      "live withdrawal",
+      "HOLD",
+      "PASS"
+    ],
+    [
+      "C03",
+      "authority restart resets epoch",
+      1,
+      "GAP02"
+    ],
+    [
+      "C04",
+      "expired then clock rollback",
+      [
+        "HOLD",
+        "PASS"
+      ],
+      "GAP03"
+    ],
+    [
+      "C05",
+      "untrusted high epoch poisons watermark",
+      [
+        "HOLD",
+        "ROLLBACK_DENIED"
+      ],
+      "GAP04"
+    ],
+    [
+      "C06",
+      "same epoch different record after restart",
+      [
+        "PASS",
+        "PASS"
+      ],
+      "GAP02"
+    ],
+    [
+      "C07",
+      "read unavailable",
+      "BLOCKED",
+      "PASS"
+    ]
+  ],
+  "requirements": [
+    "Persist authoritative monotonic epoch and record digest plus withdrawal tombstone atomically in existing authorised durable store; never initialise missing state to zero on serving path.",
+    "Persist verifier high-water epoch and digest across restarts; authenticate and validate full record before advancing; same epoch different digest denied; durable commit before emitting response.",
+    "Fresh authenticated authoritative read independent of release payload, no stale cache fallback; new verifier must bootstrap against trusted live state, not merely a stored checkpoint. If unavailable, fail closed.",
+    "Use authenticated channel and existing identity separation; hash alone is not identity. Verify actual existing permissions; if no separation possible within authorisation, HOLD.",
+    "Trusted clock and nondecreasing observed time, reject rollback or uncertainty; expiry/withdrawal checked at response boundary.",
+    "Atomic compare-and-set epoch, digest and state; test concurrent updates, crash before/after commit, restore of old snapshots, cold start, same-epoch conflict, cache/CDN bypass and revocation latency.",
+    "Existing D1/Worker only as candidate if already authorised, primary/consistent reads and free quota verified; no new service, rights, or charges. Durable checkpoint alone cannot detect rollback of both authority and checkpoint."
+  ],
+  "ledger": {
+    "version": 1,
+    "items": [],
+    "approved": 0,
+    "total": 456
+  },
+  "ownerAnswers": "O01–O08 unanswered carried forward",
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "notRun": [
+    "Node CLI",
+    "actual D1/Worker persistent writes",
+    "actual authenticated authority or permission audit",
+    "actual concurrent transactions and crash recovery",
+    "trusted clock integration",
+    "HTTP/browser/CDN",
+    "owner verification",
+    "Notion sync",
+    "standalone probe script preservation"
+  ],
+  "next": "R109-F40-PERSISTENT-EPOCH-AUTHORITY-CANDIDATE: isolated durable monotonic state, authenticated freshness and rollback tests within existing authorisation; no deployment."
+}

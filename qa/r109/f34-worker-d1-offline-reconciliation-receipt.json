@@ -1,0 +1,426 @@
+{
+  "version": "R109-F34-WORKER-D1-OFFLINE-RECONCILIATION-REHEARSAL",
+  "date": "2026-12-15",
+  "parent": "4d71436fd143adf95be956f8942bdbbaf0286142",
+  "decision": "PASS offline rehearsal expected decisions 17/17, targeted exact-module probes 14/14; two integration gaps verified, release and live reconciliation HOLD.",
+  "sourcePins": [
+    {
+      "path": "qa/r109/f33-worker-d1-reconciliation-design.md",
+      "commit": "4d71436fd143adf95be956f8942bdbbaf0286142",
+      "blob": "cf61897dba1765dec970798a2dae8c0f8c38e1a8"
+    },
+    {
+      "path": "qa/r109/f32-en-owner-review-pack.md",
+      "commit": "4d71436fd143adf95be956f8942bdbbaf0286142",
+      "blob": "8db3e75952ec02bc1340f773ed568f34d9059b67"
+    },
+    {
+      "path": "qa/r109/f30-staged-locale-scope-candidate-receipt.json",
+      "commit": "4d71436fd143adf95be956f8942bdbbaf0286142",
+      "blob": "2574da9f0c7d6e567f56c339d63a10ec33997f50"
+    },
+    {
+      "path": "data/ui-approvals.json",
+      "commit": "4d71436fd143adf95be956f8942bdbbaf0286142",
+      "blob": "189020e18bc9acace96439ae7cb707449522be03"
+    },
+    {
+      "path": "tools/r99/worker-r109-f01-qa.mjs",
+      "commit": "c2b78899f3baf0ad1dd830e37afa1c4564071603",
+      "blob": "bf98e5860b37367d6f235acacc5bebf8759f4cc8"
+    }
+  ],
+  "sourceDigests": {
+    "qa/r109/f33-worker-d1-reconciliation-design.md": {
+      "bytes": 39444,
+      "sha256": "29eda75f5d7d1d0285bf827bfefdf199ba5a9cdfd554d604b242a13495af47a7"
+    },
+    "qa/r109/f32-en-owner-review-pack.md": {
+      "bytes": 30831,
+      "sha256": "e8154d584f2e63c6340bf6a278c8de1fa8c671b300c2a14ae82fe5e48d5b51bc"
+    },
+    "qa/r109/f30-staged-locale-scope-candidate-receipt.json": {
+      "bytes": 10387,
+      "sha256": "2130aa63775aa380a14f36333be1dcf189c22aabfdd88988d2e5abaf6faea291"
+    },
+    "data/ui-approvals.json": {
+      "bytes": 34,
+      "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8"
+    },
+    "tools/r99/worker-r109-f01-qa.mjs": {
+      "bytes": 202787,
+      "sha256": "3e6825acab6c9fa5e829990f7d6735831c217112bf8d4d637529c9961765d362"
+    }
+  },
+  "modulePins": {
+    "prior/plan-r85.cjs": {
+      "bytes": 4818,
+      "sha256": "4170f32b1c38661a071e3d389a6d6054e043d13d2b32d84164730d16ba8ccd8e"
+    },
+    "plan-r99.cjs": {
+      "bytes": 4613,
+      "sha256": "0d55fe2799a55dc3c67924539c6c6f183b3dfaa8112af50509396a49abf28c08"
+    },
+    "plan-r101.cjs": {
+      "bytes": 6591,
+      "sha256": "df42d5294488dc2586cd5f077abd8069db7976a35ae48c6cd920109ce5afd209"
+    },
+    "store-r101.cjs": {
+      "bytes": 4788,
+      "sha256": "b0720d0a8e9fe5b02a62666d859b943aa36698c16d8076bc67b68a8cc9fbfd0a"
+    },
+    "sanitize-preview-data.cjs": {
+      "bytes": 6234,
+      "sha256": "458a09a401a2ffe49e1c134b4635c583abba3ea3534ae56d33b92b13210d207f"
+    },
+    "translation-approval.cjs": {
+      "bytes": 2452,
+      "sha256": "e8a82a26ef1a775a273d0a0b15c3d7409ab0a8c196dd961c053c6d6ee8eb7186"
+    },
+    "ui-approval.cjs": {
+      "bytes": 3108,
+      "sha256": "b7e2d2af2566cd161c1e760a34a9ec5c5b04e548e4b2a65525f2f9724791727c"
+    },
+    "project-r102.cjs": {
+      "bytes": 6632,
+      "sha256": "62f93e198a8803beb7a03790de0b97fd640cfa62e46255e1aac16428fceea8b5"
+    },
+    "release-r103.cjs": {
+      "bytes": 6263,
+      "sha256": "6187ca5f575748e731898bdcca5e93255fd5a45a2694c0767a262efa48b07571"
+    },
+    "store-interface-r105.cjs": {
+      "bytes": 184,
+      "sha256": "1e463a2ede1e4a9618efc521c6fd3cfa8df32fde44cd0ae3a17f178039c69293"
+    },
+    "release-r108.cjs": {
+      "bytes": 12828,
+      "sha256": "05c11bef01aa1eaace11d51b934c147670ab2d178381afedd87e09890f23a605"
+    },
+    "video-r108.cjs": {
+      "bytes": 3982,
+      "sha256": "0bd9f792ab9751382afc3b7c73c1bf485029b6d30bd36e401689193dad700b9b"
+    }
+  },
+  "environment": {
+    "node": "22.16.0",
+    "nodeSQLite": "3.49.1",
+    "python": "3.13.5",
+    "credentials": 0,
+    "cloudflareRequests": 0,
+    "liveSQL": 0,
+    "networkRequests": 0,
+    "scope": "new local synthetic SQLite DBs only; actual pinned module functions + simulated Request/Response, not actual HTTP or deployed Worker"
+  },
+  "input": {
+    "F30Portable": {
+      "bytes": 193407,
+      "sha256": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+      "manifestVerified": 19,
+      "library": "libfile_d182d9dbd4bc8191ba5e3aebe08f5f61"
+    },
+    "moduleRecovery": "Original local core transfer contains exact eight modules. Recovered release-r108 by replacing single old route regex with pinned source's explicit allowlist; SHA/length exact, two further dependencies and video module verified. All 12 match pinned source; no repo source edited."
+  },
+  "rehearsal": {
+    "pass": 17,
+    "fail": 0,
+    "notRun": 0,
+    "checks": 60,
+    "checksPassed": 60,
+    "decisions": {
+      "PASS": 1,
+      "FAIL": 7,
+      "INVALID": 1,
+      "BLOCKED": 3,
+      "PASS_DENIAL": 5
+    },
+    "cases": [
+      {
+        "id": "E01",
+        "expected": "PASS",
+        "actual": "PASS",
+        "checks": 12,
+        "passed": 12,
+        "match": true
+      },
+      {
+        "id": "E02",
+        "expected": "BLOCKED",
+        "actual": "BLOCKED",
+        "checks": 1,
+        "passed": 1,
+        "match": true
+      },
+      {
+        "id": "E03",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "checks": 1,
+        "passed": 1,
+        "match": true
+      },
+      {
+        "id": "E04",
+        "expected": "INVALID",
+        "actual": "INVALID",
+        "checks": 2,
+        "passed": 2,
+        "match": true
+      },
+      {
+        "id": "E05",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "checks": 2,
+        "passed": 2,
+        "match": true
+      },
+      {
+        "id": "E06",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "checks": 2,
+        "passed": 2,
+        "match": true
+      },
+      {
+        "id": "E07",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "checks": 1,
+        "passed": 1,
+        "match": true
+      },
+      {
+        "id": "E08",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "checks": 6,
+        "passed": 6,
+        "match": true
+      },
+      {
+        "id": "E09",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "checks": 2,
+        "passed": 2,
+        "match": true
+      },
+      {
+        "id": "E10",
+        "expected": "PASS_DENIAL",
+        "actual": "PASS_DENIAL",
+        "checks": 4,
+        "passed": 4,
+        "match": true
+      },
+      {
+        "id": "E11",
+        "expected": "PASS_DENIAL",
+        "actual": "PASS_DENIAL",
+        "checks": 2,
+        "passed": 2,
+        "match": true
+      },
+      {
+        "id": "E12",
+        "expected": "PASS_DENIAL",
+        "actual": "PASS_DENIAL",
+        "checks": 3,
+        "passed": 3,
+        "match": true
+      },
+      {
+        "id": "E13",
+        "expected": "PASS_DENIAL",
+        "actual": "PASS_DENIAL",
+        "checks": 7,
+        "passed": 7,
+        "match": true
+      },
+      {
+        "id": "E14",
+        "expected": "PASS_DENIAL",
+        "actual": "PASS_DENIAL",
+        "checks": 5,
+        "passed": 5,
+        "match": true
+      },
+      {
+        "id": "E15",
+        "expected": "BLOCKED",
+        "actual": "BLOCKED",
+        "checks": 5,
+        "passed": 5,
+        "match": true
+      },
+      {
+        "id": "E16",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "checks": 2,
+        "passed": 2,
+        "match": true
+      },
+      {
+        "id": "E17",
+        "expected": "BLOCKED",
+        "actual": "BLOCKED",
+        "checks": 3,
+        "passed": 3,
+        "match": true
+      }
+    ],
+    "operationCounts": {
+      "allowedSQL": 16,
+      "deniedSQL": 1,
+      "modeledReadHTTP": 11,
+      "modeledDeniedHTTP": 1,
+      "nativeReadonlyWriteAttemptDenied": 1
+    },
+    "dbUnchanged": true,
+    "dbBeforeAfterIdentical": {
+      "normal": "9daff6ebc903901266abca213187e39ae13924e8541e3a76b067c7f119ce8080",
+      "legacy": "e125d5ce274a4612191921e186b2161a6ec4a49dfe63e63a51dc0960d9736abf",
+      "stale": "d57f2e94e1fa24dd899c0bd65a9c5fb52e3060b1f95e6f7e2333f10913322086",
+      "changed": "948bd270d5e2b3392e371548b35614905e3907f3828204f846b403e58d8a04d9"
+    },
+    "note": "E04 uses separate observed fixture generations, no concurrent mutation. E15 simulated transport error. All expected-negative outcomes mean successful detection; not production PASS. Synthetic approval catalog two keys, not actual full 456 entries."
+  },
+  "supplement": {
+    "pass": 14,
+    "total": 14,
+    "dbUnchanged": true,
+    "dbHashes": [
+      "d8b98ac59774bbd278ecdc7add4f70312d98e506e358b40c354138f744667e47",
+      "7f9235fa9fb225dcc2ae4e860bb4d86136c4a56d3f568ef60688ecf2e5476a62"
+    ],
+    "sqlReads": 16,
+    "checks": [
+      "E01 exact GET body SHA and HEAD length",
+      "E01 HEAD no body",
+      "E03 status current=false",
+      "E03 stale preview 503",
+      "E03 stale release 410",
+      "E05 same-size corruption 503",
+      "E05 missing asset 503",
+      "E14 retired release 410",
+      "E14 UI ledger 404",
+      "E14 dynamic review ledger 404",
+      "E14 disabled-language file 404",
+      "E14 candidate review file 404",
+      "E08/E13 diagnostic unconfirmed fact accepted by source projection",
+      "E09 diagnostic schema-valid forged catalog accepted by scope projector"
+    ],
+    "scope": "Exact releaseAPI functions with mock asset binding and synthetic owner role, no auth or network; last two PASS mean diagnostic gaps reproduced, not safe production behavior."
+  },
+  "gaps": [
+    {
+      "id": "F34-GAP01",
+      "severity": "release blocker",
+      "evidence": "Synthetic UNCONFIRMED_QA_PHONE survives actual source projection; fixture-marker rehearsal gate detects it but is not general fact verification.",
+      "needed": "Version-bound verified fact and publication field allowlist; exclude unconfirmed facts regardless of locale, no fictitious source values."
+    },
+    {
+      "id": "F34-GAP02",
+      "severity": "release blocker",
+      "evidence": "F30 project_static accepts schema-valid forged approved-only English input. Empty real compiler output comparison catches mismatch.",
+      "needed": "Bind exact trusted compiler results to review/approval snapshots and release identity; no trust from status label alone."
+    }
+  ],
+  "initialFailure": {
+    "status": "preflight aborted before DB or case execution",
+    "message": "TypeError: crypto.createHash is not a function; prior/plan-r85 requires enclosing crypto binding",
+    "correction": "loader injects crypto; original pinned modules unchanged",
+    "evidence": "initial runner and failure summary, not counted in 17-case result"
+  },
+  "preservation": {
+    "full": {
+      "fileId": "file_00000000361481fd987d6f6687e06262",
+      "name": "CURRAGH-R109-F34-OFFLINE-REHEARSAL.zip",
+      "bytes": 70167,
+      "sha256": "3c0ed722fbcca73135a23459703799d27c945c37519154273f96467149db126f",
+      "manifestSHA256": "80ad5255ba1caa92804c252de072faeeda14fc1da67462537a230c6d528b9f63",
+      "entries": 32,
+      "conversationReadbackExact": true,
+      "library": "FAILED library_storage_limit_exceeded by 60102 bytes; full ZIP retained in conversation, no verified permanent Library/GitHub copy",
+      "scope": "all 12 exact modules, main+supplement scripts, six SQLite fixtures, both reports and failure evidence"
+    },
+    "compact": {
+      "fileId": "file_00000000cfa882a78d63908dcef2ba50",
+      "libraryFileId": "libfile_1ce76a2e5b6c819189f0a2d1ea2b954e",
+      "path": "/CURRAGH-R109-F34-COMPACT-REHEARSAL.tar.gz",
+      "bytes": 9941,
+      "sha256": "3d140da0b603325874fb1f8917d605582a3c594f093f21b11b176d57d9cbd413",
+      "manifestSHA256": "87efed23c8edd320108a968dcf4296f07d567ccddc8d7c443c2d8b9881dff5aa",
+      "entries": 5,
+      "retrievedAndCompared": true,
+      "scope": "main 17-case runner, exact module pins, module recovery script, F30 bridge and instructions; needs exact pinned Worker and F30 ZIP; excludes supplementary runner and raw evidence. Compact recovery script itself not executed."
+    },
+    "evidence": {
+      "f34-rehearsal.mjs": {
+        "bytes": 20559,
+        "sha256": "32c4ae8729c74fd4f3eb3847671ffd4815b0329839faf81605c0d63e6074e71d"
+      },
+      "f34-release-probe.mjs": {
+        "bytes": 7960,
+        "sha256": "7969638aa580a3dd4775415fdb6ad8a207f62d9fb839d915051f738e34845166"
+      },
+      "run-02/report.json": {
+        "bytes": 17048,
+        "sha256": "4759ed6b4c3044a4d20098efc3cfd9908439f2cb8da1be24862701f6549f3223"
+      },
+      "release-probe-01/report.json": {
+        "bytes": 16341,
+        "sha256": "952588b41e4e8104101f2ab44d8e0608a32ab1bac75deab73bdee710519c4709"
+      },
+      "run-01-failure.txt": {
+        "bytes": 252,
+        "sha256": "3b9f24e7ee68b6c9090f5782c057959f21bb31ee028a97a40e8c266322b1a509"
+      },
+      "run-02/evidence-corrupt.json": {
+        "bytes": 1725,
+        "sha256": "cbc45758d383f05739f4e016694854a59c4ff00908472bb8c118d62688a1e45c"
+      }
+    },
+    "commands": [
+      "node --experimental-sqlite f34-rehearsal.mjs F30-PORTABLE-QA.zip NEW_REHEARSAL_OUTPUT",
+      "node --experimental-sqlite f34-release-probe.mjs F30-PORTABLE-QA.zip NEW_REHEARSAL_OUTPUT NEW_PROBE_OUTPUT"
+    ],
+    "note": "Full persistent archive preservation incomplete; no deletion, sharing expansion or charges. Repo receipt and compact persistent pack verified; full conversation attachment readback verified."
+  },
+  "owner": {
+    "O01_O08": "unanswered",
+    "O08": null,
+    "repositoryApproved": 0,
+    "total": 456
+  },
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "limitations": [
+    "Live Cloudflare Worker/D1, actual HTTP/Access/CDN, actual concurrency, real browser notice/render, native/physical device/screen reader, actual owner facts, production authority and current plan/permissions NOT_RUN.",
+    "No need to repeat F31 browser suite; prior F31 remains reported PASS. Test fixture setup local only; no SQL mutations during reads other than rejected attempts. F34 harness is not production integration. No main merge, publication, formal adoption, approval, permissions, policy, charges, original deletion or new PR."
+  ],
+  "next": "R109-F35-RECONCILIATION-INDEPENDENT-QA: Muse independently verify full F34 artifact and reproducibility, particularly two integration gaps and read-only evidence, then retain HOLD; no real cloud access."
+}

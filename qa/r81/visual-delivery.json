@@ -1,0 +1,62 @@
+{
+  "version": "R81",
+  "date": "2026-12-13",
+  "scope": "Private standalone visual sample. Not the integrated R72 CMS/multilingual site.",
+  "source": {
+    "archive": "CURRAGH-R80-originals-and-preview.zip",
+    "sha256": "219a4b6e89213fa853124801004ea534ac2dcfa4cac406598fc3024814160093",
+    "libraryFileId": "libfile_38505069830c8191b73e102824d1ccee",
+    "originalsVerified": 9
+  },
+  "delivery": {
+    "archive": "CURRAGH-R81-visual-delivery.zip",
+    "size": 7140410,
+    "sha256": "2c9d9a4d65c21653a2189fd9a6c59b73d103947047976e04efadfe58c1c263b0",
+    "libraryFileId": "libfile_a71ed6c1b5fc8191994a9f87183c6391",
+    "fileId": "file_00000000bacc820681d19666609e396b",
+    "members": 15,
+    "restore": "Raw file re-materialized from Library; byte-identical cmp, SHA256 and ZIP CRC passed"
+  },
+  "html": {
+    "name": "CURRAGH-R81-visual-preview.html",
+    "size": 4507116,
+    "sha256": "10312ca5b73267383b9d7c9f88af54694ff93a8e7a19a8da5ba5fd31d71ec487"
+  },
+  "build": {
+    "name": "build_r81.py",
+    "sha256": "93e0554d0ffad464158ead61826dc81763b4696db758a28fd1a1cd9ddfe56cf1"
+  },
+  "qa": {
+    "name": "qa-r81.json",
+    "sha256": "b465554d6b0a03ca1c19d76493f1879fd98705b1317499e9ebbb5f86602b9e0b",
+    "passed": 46,
+    "total": 46,
+    "browser": "Chromium 144.0.7559.96 embedded set_content",
+    "widths": [
+      320,
+      360,
+      390,
+      700,
+      701,
+      768,
+      1024,
+      1440
+    ],
+    "errors": 0,
+    "externalRequests": 0
+  },
+  "changes": [
+    "4 exact supplied store JPEGs, AI-derived full-color logo PNG (1000x368), unchanged R79 three-video loop, approved Japanese introduction unchanged, 57 menu items, photographic gallery and food feature, mobile/desktop first-fold playback controls, reduced-motion and pause to real photo"
+  ],
+  "failures": [
+    "Initial test predicate violated CSP unsafe-eval; replaced test with direct function polling without weakening CSP.",
+    "Mobile fixed nav concealed video control and desktop control below first fold; adjusted layout and verified.",
+    "Tall gallery element screenshot omitted offscreen image; scrolled individual storefront screenshots confirmed actual rendering."
+  ],
+  "remaining": [
+    "R72/R73 integrated site archive remains unrecovered; live CMS/multilingual/Android/independent QA not done.",
+    "GitHub binary duplication remains unfinished; verified Library recovery, not GitHub-only recovery.",
+    "All media and store information pending owner/rights confirmation. No publication, main merge or new charges."
+  ],
+  "next": "Use R81 as visual target; recover R72/R73 complete source or authorized rebuild before integrating CMS and seven languages. Keep R80/R81 Library ZIPs protected."
+}

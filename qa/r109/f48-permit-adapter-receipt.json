@@ -1,0 +1,167 @@
+{
+  "version": "R109-F48",
+  "date": "2026-12-15 JST",
+  "decision": "PASS scoped synthetic dynamic projection adapter; release HOLD",
+  "base": "daadeeb20a1642ebb218bd451175fe3087a10c8d",
+  "runner": {
+    "path": "qa/r109/f48-permit-adapter-candidate.mjs",
+    "commit": "8ecb98f0d462bce6300fa01c6be101c190ee127f",
+    "blob": "0b290e4f5ccb4efa1f27bd90f1a117bbbd04d7cb",
+    "bytes": 14310,
+    "sha256": "efa6a77954593fb15a0828eadec0eea178ccf2d461096b69375c46c2599881f0",
+    "base64Exact": true
+  },
+  "worker": {
+    "path": "tools/r99/worker-r109-f01-qa.mjs",
+    "blob": "bf98e5860b37367d6f235acacc5bebf8759f4cc8",
+    "bytes": 202787,
+    "sha256": "3e6825acab6c9fa5e829990f7d6735831c217112bf8d4d637529c9961765d362"
+  },
+  "execution": "Two V8 connector isolate executions, exact pinned modules, UTF8-only Buffer and SHA256 compatibility shim; second execution from re-fetched runner. Node CLI NOT_RUN. Same-author repeat, not independent QA.",
+  "report": {
+    "version": "F48",
+    "pins": {
+      "project-r102.cjs": "62f93e198a8803beb7a03790de0b97fd640cfa62e46255e1aac16428fceea8b5",
+      "sanitize-preview-data.cjs": "458a09a401a2ffe49e1c134b4635c583abba3ea3534ae56d33b92b13210d207f",
+      "plan-r101.cjs": "df42d5294488dc2586cd5f077abd8069db7976a35ae48c6cd920109ce5afd209",
+      "plan-r99.cjs": "0d55fe2799a55dc3c67924539c6c6f183b3dfaa8112af50509396a49abf28c08",
+      "prior/plan-r85.cjs": "4170f32b1c38661a071e3d389a6d6054e043d13d2b32d84164730d16ba8ccd8e",
+      "translation-approval.cjs": "e8a82a26ef1a775a273d0a0b15c3d7409ab0a8c196dd961c053c6d6ee8eb7186"
+    },
+    "tests": [
+      {
+        "name": "actual original projector executed and contains unpermitted phone",
+        "pass": true
+      },
+      {
+        "name": "permitted menu and English, hidden and Korean excluded",
+        "pass": true
+      },
+      {
+        "name": "missing optional permit omitted and translation removed",
+        "pass": true
+      },
+      {
+        "name": "unconfirmed",
+        "pass": true
+      },
+      {
+        "name": "publication denied",
+        "pass": true
+      },
+      {
+        "name": "revoked",
+        "pass": true
+      },
+      {
+        "name": "expired",
+        "pass": true
+      },
+      {
+        "name": "not yet valid",
+        "pass": true
+      },
+      {
+        "name": "revision mismatch",
+        "pass": true
+      },
+      {
+        "name": "fixed mismatch",
+        "pass": true
+      },
+      {
+        "name": "policy mismatch",
+        "pass": true
+      },
+      {
+        "name": "value/context mismatch",
+        "pass": true
+      },
+      {
+        "name": "missing required address holds",
+        "pass": true
+      },
+      {
+        "name": "duplicate permit blocked",
+        "pass": true
+      },
+      {
+        "name": "unknown permit blocked",
+        "pass": true
+      },
+      {
+        "name": "wrong context fixed pin holds",
+        "pass": true
+      },
+      {
+        "name": "raw hash mismatch blocked by original",
+        "pass": true
+      },
+      {
+        "name": "media excluded even with synthetic permit",
+        "pass": true
+      },
+      {
+        "name": "duplicate source purposes excluded",
+        "pass": true
+      },
+      {
+        "name": "changed menu document cannot reuse old row id",
+        "pass": true
+      },
+      {
+        "name": "unpermitted calendar exception holds",
+        "pass": true
+      },
+      {
+        "name": "input bytes and permits unchanged",
+        "pass": true
+      }
+    ],
+    "pass": 22,
+    "total": 22,
+    "scope": "actual pinned project-r102 in-memory patch, synthetic data only; no HTTP/D1/DOM, media excluded; F30 HTML pin only, not full generation identity; fixture permits not owner proof"
+  },
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "bytes": 34,
+    "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8",
+    "items": 0,
+    "formalApproved": 0,
+    "total": 456,
+    "sportsApproved": 0,
+    "sportsTotal": 6,
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "gates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "limitations": [
+    "Synthetic permit source and time only; caller authentication, external latest authority, actual owner evidence, durable generation and expiry at response NOT_RUN.",
+    "F30 HTML SHA used as fixture fixedSha, not composite template/JS/catalog/manifest pin; actual F30 static facts and no-JS, all 76 UI keys, UI compiler and static build NOT_RUN.",
+    "Actual project-r102 original validation and compilation executed, single in-memory hook before source extraction, no source files modified. All rows tested are synthetic; photos always omitted. Tax status, sports and video excluded from scope. Fixture required address only, actual required set not adopted.",
+    "Potential residual: unpermitted regular holiday can alter hours interpretation; require atomic hours/holiday/special dependency group before integration. Source uniqueness across hidden rows and complete context/row mapping need independent fault testing. Actual revision authority not verified.",
+    "No live writes, deployment, new PR, main merge, deletion, permission/policy changes, manual Actions, or ledger writes. Actual billing/automatic CI unverified. P01-P04/I0 HOLD. F30/F34 full preservation outstanding. Notion no write; prior guide/skill failure carried forward."
+  ],
+  "reproduce": "Fetch runner at its fixed commit and worker at base; verify SHA256; node f48-permit-adapter-candidate.mjs /path/to/worker-r109-f01-qa.mjs > NEW_REPORT.json (Node CLI not executed here).",
+  "next": "R109-F49-I1-PERMIT-ADAPTER-INDEPENDENT-QA: independently execute fixed runner with native Node, test cross-field calendar dependency, row ID and ambiguity, permit binding and raw/hash mismatches; no release."
+}

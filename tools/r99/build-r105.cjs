@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),crypto=require('node:crypto');
+const [input,output]=process.argv.slice(2);if(!input||!output)throw Error('Usage: node build-r105.cjs PINNED_INPUT_JSON NEW_WORKER_FILE');
+const read=p=>fs.readFileSync(p,'utf8'),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+const once=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Anchor mismatch '+a);return s.replace(a,()=>b)};
+const strip=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+1);if(i<0||j<i)throw Error('Section mismatch');return s.slice(0,i)+s.slice(j)};
+let legacy=read('prior/plan-r85.cjs');legacy=strip(legacy,'const fs=require(','const P=');legacy=legacy.slice(0,legacy.indexOf('function read(root)'))+'module.exports={P,snapshot,plan};\n';
+let api=read('api-r104.cjs');api=strip(api,'const decode=','function api(');api=once(api,'{origin,owner,ai,csrfSecret,now=Date.now,ttl=300000}','{origin,authenticate,csrfSecret,now=Date.now,ttl=300000}');api=once(api,'||owner.issuer===ai.issuer||owner.audience===ai.audience||owner.publicKey===ai.publicKey',"||typeof authenticate!=='function'");api=once(api,'const verifyOwner=verifier(owner),verifyAI=verifier(ai),s=store','const s=store');api=strip(api,' const auth=req=>',' const body=');api=once(api,'const p=auth(req),m=req.method','const p=await authenticate(req),m=req.method');
+const names=['plan-r99.cjs','plan-r101.cjs','store-r101.cjs','sanitize-preview-data.cjs','translation-approval.cjs','ui-approval.cjs','project-r102.cjs','release-r103.cjs','store-interface-r105.cjs','release-r105.cjs'];
+const modules=Object.fromEntries([['prior/plan-r85.cjs',legacy],...names.map(n=>[n,read(n)]),['api-r104.cjs',api]]);
+const assets=Object.fromEntries([['/','admin-r105.html','text/html; charset=utf-8'],['/admin-r101.css','admin-r101.css','text/css; charset=utf-8'],['/admin-r105.js','admin-r105.js','application/javascript; charset=utf-8']].map(([r,p,t])=>[r,[t,read(p)]]));
+const fixed=read(input);if(Buffer.byteLength(fixed)>750000)throw Error('Pinned QA input too large');
+const out="import crypto from 'node:crypto';\nimport {Buffer} from 'node:buffer';\nconst modules=Object.create(null);\nconst cache=Object.create(null);\nfunction req(name){if(name==='node:crypto')return crypto;name=name.replace(/^\\.\\//,'');if(!Object.hasOwn(modules,name))throw Error('Unknown module');if(!Object.hasOwn(cache,name)){const m={exports:{}};cache[name]=m;modules[name](m,m.exports,req);}return cache[name].exports;}\n"+Object.entries(modules).map(([n,s])=>'modules['+JSON.stringify(n)+']=(module,exports,require)=>{\n'+s+'\n};').join('\n')+'\nconst {api}=req("api-r104.cjs"),{releaseAPI}=req("release-r105.cjs"),{store}=req("store-r101.cjs"),{P}=req("plan-r101.cjs");\nconst ASSETS='+JSON.stringify(assets)+';\nconst PINNED='+JSON.stringify({text:fixed,sha:sha(fixed)})+';\n'+read('gateway-r105.mjs');
+fs.writeFileSync(output,out,{flag:'wx'});console.log(sha(out));

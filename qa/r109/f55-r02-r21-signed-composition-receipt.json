@@ -1,0 +1,71 @@
+{
+  "version": "R109-F55-R02-R21-ISOLATED-SIGNED-COMPOSITION-INTEGRATION-GATE",
+  "date": "2026-12-15 JST",
+  "base": "76b2b4a691236625503e2273dfa637eda0c29f5c",
+  "decision": "PASS bounded fresh composition and fixed synthetic authority signing; actual integration HOLD",
+  "archive": {
+    "path": "qa/r109/f55-r02-r21-signed-composition-evidence.zip.b64",
+    "commit": "a46dcde65f2577e3528a2fd110e722a821c6fe63",
+    "blob": "ae9dd5f621aecff9c86dc44d24396d3e62cda48c",
+    "encodedBytes": 68937,
+    "encodedSHA256": "f94298acd7cb1934b79c91c24096b4678309aa3c99c7af0f8a8f83f74cc74190",
+    "decodedBytes": 51700,
+    "decodedSHA256": "aa22fc035517b2621a1a898547ecd5c5c6b8b71079690ae07872b6cecf8bfee2",
+    "manifestEntries": 20,
+    "readbackExact": true
+  },
+  "inputs": {
+    "R15R02": {
+      "bytes": 134447,
+      "sha256": "ed8f723e19f7f14e714ba5e9902a35c77781fc28352db13a79097c2ba3dbe4c2",
+      "manifestMatched": 28
+    },
+    "R15": "c7c29dc5791a903154fea8a1651d5441c8ad2df4af52dad1e86b441e29237e1e",
+    "R19": "9948f02d967637bb85eda91b3471af7ec99e38740adee50401ccf479f47f2f7e",
+    "R06": "10d24235a7c59aef1a78eba99f3e288e52c7ae537e605546dd2db0b3c0f8970a",
+    "R07": "0fc2c86ed2ffdc7a75535899358247ea5e1afb3530b629755ee37aed5e340ec9",
+    "R08": "a97a13474c535d930e9ed0f2e0547108cee7b4d05e2772282f1c181389cadfe4",
+    "layout": "eca70c4b88fc59d48d1e28d2be47202468a1d68efdf9928cca46c80792ad84b1",
+    "fixedAuthoritySHA256": "29755199669b2b1eeeec2212aa1d33ba4b4be5be3ecf68d0be55c76777ae3f18"
+  },
+  "source": {
+    "composition": {
+      "bytes": 10766,
+      "sha256": "2a4d57e9a818a70b99f80f1c0ed94f28e3a16bc8841929c05db419605e538866"
+    },
+    "integration": {
+      "bytes": 4500,
+      "sha256": "30929b273ce5fcb2c0114ef2ed7c520993a31e5bb0efa1e3d6d0f8b11514418f"
+    }
+  },
+  "tests": {
+    "freshComposition": "66/66",
+    "signatureGate": "71/71",
+    "freshDistributionByteMatch": "11/11",
+    "signedBundleMatch": "2/2",
+    "scope": "composition logic and separate fresh output issuance runner; no browser replay; issuance gate rejects reminted manifest against unchanged fixed authority, strict schema integer and state/epoch/time policy. Authority fixture file is pinned before use in main; helper accepts caller authority for fault injection. No claim of authenticated authority or public delivery."
+  },
+  "initialErrors": [
+    "FileNotFoundError project.py: restored exact project.py and rows.json from layout ZIP",
+    "FileExistsError compound-scratch-r3: new scratch path, original preserved"
+  ],
+  "reproduce": "README-R21.txt; extract exact prerequisites; python composition.py fresh; python integration.py fresh signed-run",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "independent R21 QA",
+    "full composed 371 and remaining R14 fault replay",
+    "browser replay in R21",
+    "authenticated authority/time/persistent floor/dual rollback/final-read race",
+    "live Worker/D1/HTTP/direct URL/Range",
+    "Notion sync",
+    "billing/automatic CI"
+  ],
+  "next": "R109-F55-R02-R22-INDEPENDENT-SIGNED-COMPOSITION-CLOSEOUT: exact R21 evidence replay with fixed authority, independent additional probes, verify integration limits; no further schema refinement loop"
+}

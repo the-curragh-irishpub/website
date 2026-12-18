@@ -1,0 +1,64 @@
+{
+  "version": "R109-F02",
+  "date": "2026-12-14",
+  "parent": "e5f2d51c41dbf61755d15110ab9d1289afd90bfc",
+  "sourceBlob": "bf98e5860b37367d6f235acacc5bebf8759f4cc8",
+  "local": {
+    "pass": 22,
+    "total": 22,
+    "scope": "Actual admin DOM in Chromium, hash-verified R108 core reconstructed to R109-F01 pin, synthetic RSA JWT, local SQLite, explicit fetch double to loopback server. Fresh page reopen, not native reload. No live CSP/OTP/visitor DOM/CPU claim.",
+    "viewports": [
+      390,
+      1440
+    ],
+    "overflow": 0,
+    "jsErrors": 0,
+    "syntheticPrice": 1234,
+    "reportSHA256": "5ef6288bbff35f973b4935c4871210c42f46c4df587c1452ef57be1fa4f65349",
+    "browserSHA256": "682907c80f4332f0af8ee25666a13b86eaea832713772467ce375da4a7682128",
+    "serverSHA256": "5c474927220052c5c34a3ae6d60594210b8dbb4ff5ddebed950ed544677bca86",
+    "failures": [
+      "Direct fake-origin and loopback browser navigation ERR_BLOCKED_BY_ADMINISTRATOR",
+      "Initial explicit fetch wrapper incorrectly invoked by evaluate; fixed in local harness only"
+    ]
+  },
+  "staticVisitor": {
+    "languageOptions": [
+      "ja",
+      "en",
+      "zh-Hans",
+      "ko",
+      "pt",
+      "fr",
+      "de"
+    ],
+    "changeHandler": true,
+    "localeMap": true,
+    "publicI18nLoader": true,
+    "scope": "GitHub exact source embedded static asset inspection only, no visitor runtime test"
+  },
+  "liveReadOnly": {
+    "worker": "3ea0ba07-7101-41de-a732-42690688000f",
+    "deployment": "43c9f798-6bb3-4844-9d7a-bc49c02fa6d7",
+    "access": "one allow policy, one email selector, 1h session",
+    "qaHead": "ee37a2f4595b9958096b20e108889da33cee1c6a154846e19a6b4123cde46edc",
+    "revisions": 2,
+    "drafts": 1,
+    "publications": 1,
+    "r96Head": "cfa3c6d2c76324bd05ca893143146b95024ada2ddf95759c21252781480dfb5d"
+  },
+  "package": {
+    "name": "CURRAGH-R109-F02-admin-browser-qa.zip",
+    "bytes": 675957,
+    "sha256": "1846fd9dfc10cdc9115dfa4511093d84d0544283eaae19d156c260b3691b5fc7",
+    "library": "libfile_af4347043e9c81918cd98644d7e7df82",
+    "file": "file_000000000388820698d40b6468bb884a",
+    "manifestEntries": 13,
+    "restore": "byte-identical, CRC and manifest checked"
+  },
+  "limitations": [
+    "Browser connector lacks originating context. Native browser navigation blocked by local policy. No live authenticated HTTP, OTP, seven-language operation, actual video/Range or Workers CPU tested.",
+    "No Cloudflare mutations, production, R96, Access, main or billing changes. No new production implementation."
+  ],
+  "next": "R109-F03: obtain authorized existing browser session, verify live visitor release and seven locale operations; exact visitor assets local transfer if live remains unavailable. No duplicate save/activation."
+}

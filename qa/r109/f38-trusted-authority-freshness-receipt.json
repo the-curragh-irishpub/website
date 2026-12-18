@@ -1,0 +1,785 @@
+{
+  "version": "R109-F38-TRUSTED-AUTHORITY-FRESHNESS-CANDIDATE",
+  "original": {
+    "passed": 12,
+    "failed": 0,
+    "checks": 63,
+    "checksPassed": 63,
+    "results": [
+      {
+        "id": "T01",
+        "pass": true,
+        "checks": [
+          {
+            "name": "unverified phone and intro omitted",
+            "pass": true
+          },
+          {
+            "name": "required address without permit HOLD",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T02",
+        "pass": true,
+        "checks": [
+          {
+            "name": "value",
+            "pass": true
+          },
+          {
+            "name": "context",
+            "pass": true
+          },
+          {
+            "name": "visible",
+            "pass": true
+          },
+          {
+            "name": "revision",
+            "pass": true
+          },
+          {
+            "name": "required value changed",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T03",
+        "pass": true,
+        "checks": [
+          {
+            "name": "sport",
+            "pass": true
+          },
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "cancelled",
+            "pass": true
+          },
+          {
+            "name": "draft",
+            "pass": true
+          },
+          {
+            "name": "rights expiry",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T04",
+        "pass": true,
+        "checks": [
+          {
+            "name": "ja",
+            "pass": true
+          },
+          {
+            "name": "en",
+            "pass": true
+          },
+          {
+            "name": "ko",
+            "pass": true
+          },
+          {
+            "name": "confirmed Japanese fallback",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T05",
+        "pass": true,
+        "checks": [
+          {
+            "name": "schema-valid forged output fails",
+            "pass": true
+          },
+          {
+            "name": "empty UI ledger => zero",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T06",
+        "pass": true,
+        "checks": [
+          {
+            "name": "attacker bundle internally self-consistent",
+            "pass": true
+          },
+          {
+            "name": "independent anchor differs",
+            "pass": true
+          },
+          {
+            "name": "combined change rejected",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T07",
+        "pass": true,
+        "checks": [
+          {
+            "name": "revision",
+            "pass": true
+          },
+          {
+            "name": "approval",
+            "pass": true
+          },
+          {
+            "name": "policy",
+            "pass": true
+          },
+          {
+            "name": "pointer unchanged",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T08",
+        "pass": true,
+        "checks": [
+          {
+            "name": "static only approved en and no cancelled sport",
+            "pass": true
+          },
+          {
+            "name": "dynamic only current visible approved en",
+            "pass": true
+          },
+          {
+            "name": "ambiguous same-source purposes excluded",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T09",
+        "pass": true,
+        "checks": [
+          {
+            "name": "data/ui-approvals.json",
+            "pass": true
+          },
+          {
+            "name": "data/translation-reviews.json",
+            "pass": true
+          },
+          {
+            "name": "qa/f35.md",
+            "pass": true
+          },
+          {
+            "name": "data/i18n-ko.json",
+            "pass": true
+          },
+          {
+            "name": "assets/photos/old.jpg",
+            "pass": true
+          },
+          {
+            "name": "../data/facts.json",
+            "pass": true
+          },
+          {
+            "name": "data/facts.json?lang=ko",
+            "pass": true
+          },
+          {
+            "name": "old release",
+            "pass": true
+          },
+          {
+            "name": "changed index.html",
+            "pass": true
+          },
+          {
+            "name": "changed content.js",
+            "pass": true
+          },
+          {
+            "name": "changed data/facts.json",
+            "pass": true
+          },
+          {
+            "name": "changed data/ui-approved.json",
+            "pass": true
+          },
+          {
+            "name": "changed data/i18n-public.json",
+            "pass": true
+          },
+          {
+            "name": "no unsafe literals in valid files",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T10",
+        "pass": true,
+        "checks": [
+          {
+            "name": "mid-read change",
+            "pass": true
+          },
+          {
+            "name": "revocation invalidates old anchor",
+            "pass": true
+          },
+          {
+            "name": "expired trusted release",
+            "pass": true
+          },
+          {
+            "name": "media expired excluded",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T11",
+        "pass": true,
+        "checks": [
+          {
+            "name": "missing anchor",
+            "pass": true
+          },
+          {
+            "name": "missing observations",
+            "pass": true
+          },
+          {
+            "name": "unknown input blocked",
+            "pass": true
+          },
+          {
+            "name": "unknown route denied",
+            "pass": true
+          },
+          {
+            "name": "POST denied",
+            "pass": true
+          },
+          {
+            "name": "duplicate fact evidence blocked",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "T12",
+        "pass": true,
+        "checks": [
+          {
+            "name": "exact independent anchor and recompile",
+            "pass": true
+          },
+          {
+            "name": "exact permitted fields",
+            "pass": true
+          },
+          {
+            "name": "English value",
+            "pass": true
+          },
+          {
+            "name": "Japanese valid",
+            "pass": true
+          },
+          {
+            "name": "invalid locale safe",
+            "pass": true
+          },
+          {
+            "name": "exact route index.html",
+            "pass": true
+          },
+          {
+            "name": "exact route content.js",
+            "pass": true
+          },
+          {
+            "name": "exact route data/facts.json",
+            "pass": true
+          },
+          {
+            "name": "exact route data/ui-approved.json",
+            "pass": true
+          },
+          {
+            "name": "exact route data/i18n-public.json",
+            "pass": true
+          },
+          {
+            "name": "fixture unchanged",
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "fixture": {
+      "inputShaBefore": "f0b6912961c9dfaac6934fef120c95f52a40ef67c4ac98ba8120297a93a21785",
+      "inputShaAfter": "f0b6912961c9dfaac6934fef120c95f52a40ef67c4ac98ba8120297a93a21785",
+      "generation": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fixedSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policy": {
+          "id": "F36-stage1-fixture",
+          "locales": [
+            "ja",
+            "en"
+          ]
+        },
+        "approvalSha": "da067b87c0fa1a043e30c014f409629856bad6c038b3fca97ee8817bcbd6467f",
+        "factSha": "529c987fc36392fffed2ff4c1295c99ae848584d86b2f9489f7d7199de98b2b8",
+        "sourceSha": "44a7ae7135972fa57c03c98fda40dfdaa504eff3daed2fab1f3b2b0ff045e5bd",
+        "compilerPins": {
+          "ui-approval.cjs": {
+            "bytes": 3108,
+            "sha256": "b7e2d2af2566cd161c1e760a34a9ec5c5b04e548e4b2a65525f2f9724791727c"
+          },
+          "translation-approval.cjs": {
+            "bytes": 2452,
+            "sha256": "e8a82a26ef1a775a273d0a0b15c3d7409ab0a8c196dd961c053c6d6ee8eb7186"
+          }
+        }
+      },
+      "anchor": {
+        "inputSha": "f0b6912961c9dfaac6934fef120c95f52a40ef67c4ac98ba8120297a93a21785",
+        "manifestSha": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+        "releaseId": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+        "generationSha": "9947df83b266cc4de3c2bda0a741fbf8b54e5e7b7cb0240f16d640b99ffdb9c5",
+        "expiresAt": 2000
+      },
+      "manifest": {
+        "version": "F36-fixture-v1",
+        "generation": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fixedSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "policy": {
+            "id": "F36-stage1-fixture",
+            "locales": [
+              "ja",
+              "en"
+            ]
+          },
+          "approvalSha": "da067b87c0fa1a043e30c014f409629856bad6c038b3fca97ee8817bcbd6467f",
+          "factSha": "529c987fc36392fffed2ff4c1295c99ae848584d86b2f9489f7d7199de98b2b8",
+          "sourceSha": "44a7ae7135972fa57c03c98fda40dfdaa504eff3daed2fab1f3b2b0ff045e5bd",
+          "compilerPins": {
+            "ui-approval.cjs": {
+              "bytes": 3108,
+              "sha256": "b7e2d2af2566cd161c1e760a34a9ec5c5b04e548e4b2a65525f2f9724791727c"
+            },
+            "translation-approval.cjs": {
+              "bytes": 2452,
+              "sha256": "e8a82a26ef1a775a273d0a0b15c3d7409ab0a8c196dd961c053c6d6ee8eb7186"
+            }
+          }
+        },
+        "expiresAt": 2000,
+        "files": {
+          "index.html": {
+            "bytes": 138,
+            "sha256": "db8380f8d8e0d725ca0201256039f0efeea73ce5501c0dca2d58543a380d57fc"
+          },
+          "content.js": {
+            "bytes": 101,
+            "sha256": "609c45d5e8bcfbaf2b60fd9749ae263512eb16db4a39d2daf08b87a1bd32832c"
+          },
+          "data/facts.json": {
+            "bytes": 200,
+            "sha256": "466e28b60727dffd963aa5e91f0b55ab278a629ed69e1475038d5bc9d397ff03"
+          },
+          "data/ui-approved.json": {
+            "bytes": 139,
+            "sha256": "d3db83748ba197c747de76bec8f2fa85a839b0892f854ebdd37aac166605543b"
+          },
+          "data/i18n-public.json": {
+            "bytes": 59,
+            "sha256": "4deb78084c18729bb80b06cf6d6c306ce005e7d5e92fb4c6ecc4e9b3aa049b41"
+          }
+        }
+      },
+      "releaseId": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+      "omitted": {
+        "phone": "not confirmed/permitted",
+        "intro": "not confirmed/permitted",
+        "hidden": "hidden"
+      },
+      "permittedFields": [
+        "address",
+        "menu",
+        "sports",
+        "photo"
+      ],
+      "staticEnglish": [
+        "ui-01"
+      ],
+      "dynamicEnglish": [
+        "架空QA品"
+      ]
+    }
+  },
+  "additional": [
+    {
+      "id": "A06",
+      "pass": true,
+      "checks": [
+        {
+          "name": "F36 local mint succeeds (original limitation reproduced)",
+          "pass": true
+        },
+        {
+          "name": "public interface cannot issue or install",
+          "pass": true
+        },
+        {
+          "name": "attacker's local anchor not accepted",
+          "pass": true
+        },
+        {
+          "name": "operator requires independently expected input digest",
+          "pass": true
+        },
+        {
+          "name": "failed issue leaves epoch and release unchanged",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "pass": true,
+      "checks": [
+        {
+          "name": "initial authorised bundle accepted",
+          "pass": true
+        },
+        {
+          "name": "latest epoch observed, old complete snapshot denied",
+          "pass": true
+        },
+        {
+          "name": "new authorised restricted release accepted",
+          "pass": true
+        },
+        {
+          "name": "operator cannot roll back epoch",
+          "pass": true
+        },
+        {
+          "name": "withdrawn authority blocks previous complete state",
+          "pass": true
+        },
+        {
+          "name": "old read replay after watermark observed",
+          "pass": true
+        },
+        {
+          "name": "unavailable fresh state fails closed",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "pass": true,
+      "checks": [
+        {
+          "name": "F36 original limitation reproduced",
+          "pass": true
+        },
+        {
+          "name": "even reissued local fact evidence fails independent field origin",
+          "pass": true
+        },
+        {
+          "name": "privileged install cannot substitute candidate digest for provenance",
+          "pass": true
+        },
+        {
+          "name": "public verification denies changed field",
+          "pass": true
+        },
+        {
+          "name": "current release unchanged",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "pass": true,
+      "checks": [
+        {
+          "name": "F36 original limitation reproduced",
+          "pass": true
+        },
+        {
+          "name": "updated ledger does not satisfy independent translation origin",
+          "pass": true
+        },
+        {
+          "name": "operator cannot approve unknown exact translation",
+          "pass": true
+        },
+        {
+          "name": "public verification denies changed translation",
+          "pass": true
+        },
+        {
+          "name": "dynamic translated value substitution also denied",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "pass": true,
+      "checks": [
+        {
+          "name": "normal release with separate authority",
+          "pass": true
+        },
+        {
+          "name": "GET/HEAD index.html",
+          "pass": true
+        },
+        {
+          "name": "GET/HEAD content.js",
+          "pass": true
+        },
+        {
+          "name": "GET/HEAD data/facts.json",
+          "pass": true
+        },
+        {
+          "name": "GET/HEAD data/ui-approved.json",
+          "pass": true
+        },
+        {
+          "name": "GET/HEAD data/i18n-public.json",
+          "pass": true
+        },
+        {
+          "name": "unconfirmed ja/en/ko omitted",
+          "pass": true
+        },
+        {
+          "name": "language fallback notice",
+          "pass": true
+        },
+        {
+          "name": "no unapproved locale",
+          "pass": true
+        },
+        {
+          "name": "combined manifest and catalog forgery denied",
+          "pass": true
+        },
+        {
+          "name": "unknown route",
+          "pass": true
+        },
+        {
+          "name": "write denied",
+          "pass": true
+        },
+        {
+          "name": "expiry boundary denied",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "pass": true,
+      "checks": [
+        {
+          "name": "authority changes during verification",
+          "pass": true
+        },
+        {
+          "name": "new epoch accepted",
+          "pass": true
+        },
+        {
+          "name": "replayed lower authority epoch",
+          "pass": true
+        },
+        {
+          "name": "same epoch equivocation",
+          "pass": true
+        },
+        {
+          "name": "known residual: a newly started verifier with compromised stale authority channel can accept old full state",
+          "pass": true,
+          "detail": "PASS"
+        }
+      ]
+    }
+  ],
+  "additionalPassed": 6,
+  "additionalChecks": 40,
+  "additionalChecksPassed": 40,
+  "provenance": {
+    "facts": {
+      "address": "0229e899f6798cf8765473d7531aa7472ea22e0781448f6f176426860fc6634c",
+      "menu": "146faeaab470738bd0ab877ad3bd4da6f0cf350b9d4c95e2a5b24b479d19fe3a",
+      "sports": "232c34fa1d2edee0dd2127a5028293b6127ea6d6a9248a1fceaa7e72c565f4cd",
+      "photo": "ffe26729003fc3bc5d385dedd1f80cf729bc98ba5cfbdc0a0dd34d8aed502512"
+    },
+    "ui": [
+      "92e628df60c4645202d4ae8958f73b37ba4ae128831f1388add5a56a1807d59d",
+      "8df893b493815fe8f4d32c1c9358f00b40e36f3c74ade05865aa890ce1bb759f"
+    ],
+    "dynamic": [
+      "df98d100c5fd2a6e5fcf698080f43451ed4e46c7af36bf1a1c3f918c333f09c6",
+      "bcba21431513d319e3a383405ddaf1aa5995fb9cf1662d0e6275f9c93913859b"
+    ]
+  },
+  "fixture": {
+    "inputBefore": "f0b6912961c9dfaac6934fef120c95f52a40ef67c4ac98ba8120297a93a21785",
+    "inputAfter": "f0b6912961c9dfaac6934fef120c95f52a40ef67c4ac98ba8120297a93a21785",
+    "initialAuthority": {
+      "epoch": 1,
+      "inputSha": "f0b6912961c9dfaac6934fef120c95f52a40ef67c4ac98ba8120297a93a21785",
+      "generationSha": "9947df83b266cc4de3c2bda0a741fbf8b54e5e7b7cb0240f16d640b99ffdb9c5",
+      "manifestSha": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+      "releaseId": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+      "expiresAt": 2000,
+      "anchor": {
+        "inputSha": "f0b6912961c9dfaac6934fef120c95f52a40ef67c4ac98ba8120297a93a21785",
+        "manifestSha": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+        "releaseId": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+        "generationSha": "9947df83b266cc4de3c2bda0a741fbf8b54e5e7b7cb0240f16d640b99ffdb9c5",
+        "expiresAt": 2000
+      }
+    },
+    "authorityAfter": {
+      "epoch": 1,
+      "inputSha": "f0b6912961c9dfaac6934fef120c95f52a40ef67c4ac98ba8120297a93a21785",
+      "generationSha": "9947df83b266cc4de3c2bda0a741fbf8b54e5e7b7cb0240f16d640b99ffdb9c5",
+      "manifestSha": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+      "releaseId": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+      "expiresAt": 2000,
+      "anchor": {
+        "inputSha": "f0b6912961c9dfaac6934fef120c95f52a40ef67c4ac98ba8120297a93a21785",
+        "manifestSha": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+        "releaseId": "92ce0bc9db2224eeb778f2babc8311d73bf198be480196fe09cbe55769f83fa6",
+        "generationSha": "9947df83b266cc4de3c2bda0a741fbf8b54e5e7b7cb0240f16d640b99ffdb9c5",
+        "expiresAt": 2000
+      }
+    }
+  },
+  "limitations": [
+    "Capability-separated in-memory simulated authority only. Not an actual independent administrator, process, key, signing service, authenticated transport or persistent monotonic register. Public verifier cannot mint, but a caller with privileged closure, source, runtime or authority channel compromise can bypass. SHA does not prove truth or identity.",
+    "A07 protection assumes live authentic current authority; in-process watermark detects observed rollback. Fresh process with stale/compromised authority channel accepts stale complete state, as explicitly reproduced in B02. Persistent monotonic checkpoint and authenticated fresh read/revocation required before integration. No guarantee against TOCTOU after final read or clock rollback; real atomicity and trusted time NOT_RUN.",
+    "Per-field and exact translation provenance allowlist uses independently authored synthetic records, not semantic detection of arbitrary misinformation. If legitimate authority records approve wrong facts/translations, this cannot determine truth; owner/rights/translation review still required. Closed fixture only; full F30 inventory, hero arrays, real HTML, Worker/D1/CDN and HTTP NOT_RUN.",
+    "F36 original 12 executed unchanged inside instrumented in-memory copy; wrapper has targeted additional tests only. Node CLI wrapper NOT_RUN in this environment; independent QA pending."
+  ],
+  "date": "2026-12-15",
+  "parent": "33a3be7c53de08dec056f831437613d002f603ef",
+  "decision": "PASS scoped boundary regression; residual external authority freshness limitation reproduced; G04 HOLD",
+  "sourcePins": {
+    "qa/r109/f37-fact-approval-binding-independent-qa.json": "55755a9043eac12c599303cb85999c8c297e38d6",
+    "qa/r109/f36-fact-approval-binding.mjs": "a4322c4eb03e891e27f7903a5ba8bd5832c404f9",
+    "qa/r109/f36-fact-approval-binding-receipt.json": "5c7c64ad2e98765ffbae454bcf899fccd44e839b",
+    "qa/r109/f35-sports-section-candidate.md": "0d3e74130fbe65e159a827209be1794a2552ec1e",
+    "data/ui-approvals.json": "189020e18bc9acace96439ae7cb707449522be03",
+    "qa/r109/f32-en-owner-review-pack.md": "8db3e75952ec02bc1340f773ed568f34d9059b67",
+    "qa/r109/f28-en-targeted-revision.json": "9077624c6a570a60ab4ac7dc3ee53b0145e59e23"
+  },
+  "sourceDigests": {
+    "qa/r109/f37-fact-approval-binding-independent-qa.json": {
+      "bytes": 4111,
+      "sha256": "c62ce7588d880cc8bbdd2e541523aded3a619661851e58aa61db9c22e8b70876"
+    },
+    "qa/r109/f36-fact-approval-binding.mjs": {
+      "bytes": 21925,
+      "sha256": "bdaa3842cfca00c46f8a7f518a22752f8bd0c87befebe076f5640a264cc7ba06"
+    },
+    "qa/r109/f36-fact-approval-binding-receipt.json": {
+      "bytes": 15534,
+      "sha256": "97a14f5bbaad6de04548abc01d2536e989396e6aa2986cce126a356346a94eef"
+    },
+    "qa/r109/f35-sports-section-candidate.md": {
+      "bytes": 26459,
+      "sha256": "17e21299c7830f6135f12da67aa47fa66025994e17bb93389e17fc6cee5df8e6"
+    },
+    "data/ui-approvals.json": {
+      "bytes": 34,
+      "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8"
+    },
+    "qa/r109/f32-en-owner-review-pack.md": {
+      "bytes": 30831,
+      "sha256": "e8154d584f2e63c6340bf6a278c8de1fa8c671b300c2a14ae82fe5e48d5b51bc"
+    },
+    "qa/r109/f28-en-targeted-revision.json": {
+      "bytes": 89378,
+      "sha256": "6c0ad718cd4a36f5c7b56358ed340a5d81891dfdb4ddd41b12ad395438b3d17c"
+    }
+  },
+  "worker": {
+    "path": "tools/r99/worker-r109-f01-qa.mjs",
+    "commit": "c2b78899f3baf0ad1dd830e37afa1c4564071603",
+    "blob": "bf98e5860b37367d6f235acacc5bebf8759f4cc8",
+    "bytes": 202787,
+    "sha256": "3e6825acab6c9fa5e829990f7d6735831c217112bf8d4d637529c9961765d362"
+  },
+  "runner": {
+    "path": "qa/r109/f38-trusted-authority-freshness.mjs",
+    "commit": "91eb50d753448259c88eb704193c6daede4c6d9b",
+    "blob": "4901eecf539453987bc57cf38c8618e9f6f9dfef",
+    "bytes": 17109,
+    "sha256": "8bba18d2b7cb2e6e3358170644ce3bfe45b03a63c2daddc79f1d63d114dbad86",
+    "readbackExact": true
+  },
+  "owner": {
+    "unanswered": "O01-O08",
+    "O08": null,
+    "existingApproved": 0,
+    "total": 456,
+    "sportsApproved": 0,
+    "sportsTotal": 6
+  },
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "reproduction": "Node 22: node f38-trusted-authority-freshness.mjs f36-fact-approval-binding.mjs worker-r109-f01-qa.mjs NEW_REPORT.json (exact pinned files). This run used V8 isolated JS; CLI NOT_RUN.",
+  "next": "R109-F39-TRUSTED-AUTHORITY-INDEPENDENT-QA: reproduce F38 including B02 residual, review authenticated fresh source/persistent checkpoint requirements; no production or additional permission."
+}

@@ -1,0 +1,105 @@
+{
+  "version": "R109-F55-R02-R05-R02-COMPOUND-CALENDAR-REGRESSION-AND-PRESERVATION",
+  "date": "2026-12-15 JST",
+  "base": "6b68d1aed950652f457df5334f3f55471d6e2f63",
+  "decision": "PARTIAL PASS new synthetic integration candidate 100/100; original baseline 371/371 and prior binding20/20 independently rerun on original sources, not counted as final candidate regression; same-final 371 regression NOT_RUN",
+  "archive": {
+    "path": "qa/r109/f55-r02-r05-r02-evidence.zip.b64",
+    "commit": "48a0dc5fe0c45e88ce0d15a9c7afca2fadef24ef",
+    "blob": "5ce9a962969d696005c6198e1651c4817f80c986",
+    "encoded": {
+      "bytes": 663269,
+      "sha256": "590f067faefd4babf40aebf433a186828411dad0eea1d70f65fc0e2f488d7353"
+    },
+    "decoded": {
+      "bytes": 497449,
+      "sha256": "63e1f24909d7a5aa25992e59e7ce11e493953f8a8e8cc3f58117fc43385969e7"
+    },
+    "base64ReadbackExact": true,
+    "manifestEntries": 39,
+    "zipEntries": 40
+  },
+  "source": {
+    "compound": {
+      "bytes": 8921,
+      "sha256": "96fa897ef9ac9d768cc1ac0ce2744b5c4b4a734e42b9dee4af6eec62105240ea"
+    },
+    "browser": {
+      "bytes": 2223,
+      "sha256": "af860f73803cb83712d68f0a55226c2a90dd0a8a61b480efcc9d789ebe07c706"
+    },
+    "priorPartial": {
+      "bytes": 23499,
+      "sha256": "7531ade1b5a7067219ba62896a49235e8a862098180e03204447355b2da7e72b"
+    },
+    "F50bridge": "2948df0cbd96a42ad89f5c9c05cb7b48fea9500d02378759ed1d3d18dffcac18",
+    "F54": "0cf9e3dc9a0af3b07112598f9da2573e3cd1de156e98c07fd7cf3ea4ddb71795",
+    "F30": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+    "layout": "66365b0787098b2bf1a9954273c1c2365613bede01f24ab8234165212efdaef5",
+    "rows": "b5ec41f2f59372a425a94f9ebad4208b4ea32b50aa801cf240a1f628abcc4f11"
+  },
+  "tests": {
+    "final": {
+      "projection": 36,
+      "DOM": 64,
+      "total": 100,
+      "passed": 100
+    },
+    "baseline": {
+      "layout": 96,
+      "layoutDOM": 192,
+      "dynamic": 19,
+      "dynamicDOM": 64,
+      "priorBinding": 20,
+      "allPassed": true,
+      "notFinal": true
+    },
+    "DOMScope": "ready/expired empty x ja/en x pc/mobile x8; state variants static only; no HTTP. Browser report identical test labels and successful booleans to old browser report; actual run regenerated screenshots.",
+    "finalReport": "52894526f83adac9a6e1677850494ce71ba28ba128a6e800cd7b1007ae7b5a99",
+    "finalDOMReport": "e1e3c0efc704bb47269e81f66dd1d92290ea6e772788cb2da1c7e44e93b6e6a9"
+  },
+  "implementation": "R05 envelope pattern extended to canonical collections and actual F54 build. Exact F50 captured eight base values; additional synthetic QA_ONLY row and compounds are not newly issued F50 output. Two beer rows, seat/budget, admission/smoking, one structured day-crossing calendar with explicit carry flag, three state fixtures; mutated dependency collections withheld. General calendar semantics, duplicate IDs, actual same-value authenticated authority, menu other categories not established. Synthetic fixture issuer can mint local snapshots, not production trust. Free-text hours remains separate from calendar fixture. Initial hardcoded example time replaced with computed time; initial code retained.",
+  "screenshots": [
+    [
+      "final/pc-ja.jpg",
+      147384,
+      "71821f800112befdbb22ac1e8d843e852aab078be05b73e6083afe4052fad858"
+    ],
+    [
+      "final/pc-en.jpg",
+      157163,
+      "84bb294c212a6d6507e74b29920e7f075f5045cc491590ec5fa3f6bdd5d5cf0f"
+    ],
+    [
+      "final/mobile-ja.jpg",
+      95819,
+      "5714206a49280f6200e7251c1f217badb67a5553d177772147c7838d4341e48f"
+    ],
+    [
+      "final/mobile-en.jpg",
+      105982,
+      "6bc3a7a7517d356ae3485c0ae39d61a22c766f5bacde9b393cd1a339b62224b6"
+    ]
+  ],
+  "reproduce": [
+    "Verify archive and manifest; recover fixed F30/F54/layout/rows/bridge using earlier receipts.",
+    "python compound.py /path/project.py /path/rows.json /path/f54-static-fact-permit.py /path/F30.zip /path/bridge.json NEW_RUN",
+    "python browser.py NEW_RUN",
+    "Run prior original layout/dynamic/bind scripts separately as recorded in README and logs."
+  ],
+  "transfer": "24 existing-method Base64 chunks; first upload validation rejected >20 operations, split into 12+12 succeeded; no original deletion.",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "bytes": 34,
+    "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "Same final candidate 371 regression, actual F50 fresh projection for extended fixtures, complete calendar consistency, all menu categories, signed final HTML and F51 composition, independent QA, Notion sync, live Worker/D1/CDN/HTTP, actual billing/auto CI."
+  ],
+  "next": "R109-F55-R02-R05-R03-SAME-CANDIDATE-REGRESSION: adapt prior regression assertions to a single final projection entrypoint, verify compound/calendar semantics and state DOM, keep evidence separation; no new feature scope or transfer-method development."
+}

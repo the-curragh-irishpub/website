@@ -1,0 +1,49 @@
+{
+  "version": "R109-F55-R02-R15-INTEGRATED-SAME-CANDIDATE-REGRESSION-GATE",
+  "base": "aed1ef4d606f9b579e334950c5595cd0439fd16c",
+  "date": "2026-12-15 JST",
+  "decision": "HOLD",
+  "r14": {
+    "record": "qa/r109/f55-r02-r14-independent-calendar-closeout-qa.json",
+    "blob": "81bd65c93bf08dd705e2457025b503201d774db5",
+    "reportedLogic": "65/65",
+    "reportedDOM": "8/8",
+    "reportedAdditional": "14/15",
+    "IC01": "duplicate special event row; enforce events.ids(rows) before splitting"
+  },
+  "blocker": {
+    "operation": "raw_file materialization",
+    "error": "This Project file does not have an authorized raw-byte materialization path.",
+    "inputs": [
+      {
+        "name": "CURRAGH-R109-F55-R14-CALENDAR-BINDING.zip",
+        "fileId": "file_00000000836c82a7a7fe9808a7ca3db2",
+        "bytes": 174381,
+        "expectedSHA256": "6c14d3b81622be2dbba4186afd93c372d53578d0618d3c4e2b2d0881cf146ed4"
+      },
+      {
+        "name": "CURRAGH-R109-F55-R13-MANDATORY-FIXED.zip",
+        "fileId": "file_000000007eb082a7b4f76a10f44c4928",
+        "bytes": 174298
+      }
+    ],
+    "actualBytesRetrieved": 0
+  },
+  "notRun": [
+    "IC01 implementation",
+    "fixed DOM oracle",
+    "compound recomputation",
+    "371 same-candidate regression",
+    "65+8 integrated regression",
+    "candidate artifact preservation"
+  ],
+  "next": "Continue R15 after direct attachment of exact R14 archive and original 371 runner archive; no substitute inputs; retain original evidence.",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "5/5 HOLD"
+}

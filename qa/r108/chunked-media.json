@@ -1,0 +1,67 @@
+{
+  "version": "R108",
+  "date": "2026-12-14",
+  "parent": "7890b46b3ba85f1d0a4450642b8e3b8f1964aa5e",
+  "sourceCommit": "4f749876b31657ad774dce162a17026d9ebb1a22",
+  "sourceBlobs": {
+    "tools/r99/video-r108.cjs": "ba01aec11e75a29a96b634bc67169cea1a255290",
+    "tools/r99/build-r108.py": "35411b382dfa191e77d1fa4c258c796351e7b56a",
+    "tools/r99/make-test-r108.py": "92648e62d83f5fda45889104ec1fa28ca0560468",
+    "tools/r99/test-r108-media.mjs": "d8f55e36ef49eb127a0e015ec53b630d7ab2f071",
+    "tools/r99/README-R108.md": "84301cf2b8251f6b748e4ffc2daef072f318637c",
+    "qa/r108/qa-r108.json": "b7c82d78fb13dc1bf490e12573f51baa4719d634",
+    "qa/r108/qa-r108-media.json": "4a2195bc6ba9254ac520c522d823fa3899064be3"
+  },
+  "design": "Approved video split into 512KiB SHA-pinned immutable parts, isolated cap 16MiB (32 parts); full SHA pinned, no full duplicate in asset folder or D1. Authenticate and revision-check before route; verify each requested chunk before enqueue. HEAD metadata and invalid range require zero chunk reads. Single chunk uses fixed byte buffer; multiple chunks use Workers FixedLengthStream when available, ordinary ReadableStream in Node. Later chunk corruption aborts stream; previously transmitted valid bytes cannot be recalled. Existing R107 authentication, CSRF, active version checks maintained.",
+  "qa": {
+    "integration": {
+      "pass": 40,
+      "total": 40,
+      "scope": "R107 regression 35 plus 5 chunk checks, bundled Node ESM synthetic RSA/SQLite D1-shaped adapter and filesystem binding",
+      "reportSHA256": "6b913539448ea6eb93bc97f6766b54f1236e060f1e1a102ea38fff4bef91fb7a"
+    },
+    "media": {
+      "pass": 13,
+      "total": 13,
+      "scope": "Synthetic 8 MiB H264 with padding, build approval and chunk helper, actual FFmpeg loopback HTTP frame decode; no real Worker or native Chromium HTTP. FixedLengthStream length-enforcing local test double.",
+      "reportSHA256": "efc94c81a1613cfaba83e3134250ef56e89c278dfefe69c7718b2753e0073a1a",
+      "frameSHA256": "32dfe79aed755423de005d3276b8832a18b204f514f589a941c90691b9ad2e2f",
+      "videoBytes": 8388608,
+      "chunkBytes": 524288,
+      "smallRangeBytes": 100,
+      "readBytes": 524288,
+      "reductionPercent": 93.75,
+      "rangeHTTP": "206"
+    },
+    "bundleVideoSHA256": "f2a62d6f3ba8f2d24dbc466f406c4bf724fa8d791e56be607b44b71ce4fceb71",
+    "priorSuccessfulRuns": "40+12 before fixed length improvement, final 40+13. Initial source, bundles and reports preserved; no failed executable tests this round."
+  },
+  "preflight": {
+    "billingUsage": "HTTP403",
+    "r96UsageModel": "HTTP415",
+    "previousR106Subscriptions": "HTTP403",
+    "actualFreePlan": "unconfirmed; no creation or deployment",
+    "canonicalBrowser": "NOT RUN; R106 exact fixture remains in GitHub, no authorized local file transfer path; existing harness not treated as PASS"
+  },
+  "references": [
+    "https://developers.cloudflare.com/workers/platform/limits/",
+    "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/",
+    "https://developers.cloudflare.com/workers/static-assets/binding/",
+    "https://developers.cloudflare.com/workers/runtime-apis/response/"
+  ],
+  "package": {
+    "name": "CURRAGH-R108-chunked-media.zip",
+    "bytes": 367967,
+    "sha256": "2bb1e38b9d18b944c01728566893a5c2bffd416689e81e4a9fcb13769062eb5b",
+    "manifestEntries": 65,
+    "manifestSHA256": "d9e26d4b56a12f0741aa9b8adb921b9e42fbd471d3947a9e2acd436f4af90e1f",
+    "library": "libfile_81c17771f04881918798612733bd46b3",
+    "file": "file_000000004f9082069118d014668900c2",
+    "restore": "Library materialize cmp byte-identical SHA; CRC and all 65 manifest hashes verified original"
+  },
+  "limitations": [
+    "Actual Cloudflare binding, Content-Length/HEAD, CPU/subrequest behavior, browser-native Range, canonical full DOM, actual Muse not tested. Full open-ended video still may exceed Free CPU even though small ranges improved. No approval or upload of real media.",
+    "No changes to R96 or other live resources, original data, main, billing or permissions; R104 actual migration anomaly not acknowledged."
+  ],
+  "next": "R109: explicit user confirmation of Workers Free / D1 free quota / Zero Trust Free and authorization for one new owner-only isolated QA Worker+D1+Access app with synthetic data, reuse existing OTP IdP. No changes to R96, existing IdP, TWO, preview, official site; run_worker_first true all routes, html_handling=none and not_found_handling=none, preview URLs disabled; verify auth/asset direct denial before any authenticated tests. Stop on paid requirement or quota/CPU failure. Actual R96 migration, master access, publication separate approval."
+}

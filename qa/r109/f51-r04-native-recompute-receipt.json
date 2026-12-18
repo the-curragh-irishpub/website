@@ -1,0 +1,197 @@
+{
+  "version": "R109-F51-R04-NATIVE-MODULE-TRANSFER-AND-RECOMPUTE",
+  "date": "2026-12-15 JST",
+  "base": "434711cc03bf3ddcf1eca69b2fff678c26dd5269",
+  "decision": "PARTIAL PASS recovery and candidate preparation only; native integrated measurement NOT_RUN, defer to authorized integration checkout gate, stop transfer-method iteration per instruction",
+  "artifacts": [
+    {
+      "path": "qa/r109/f51-r03-source-module-transfer.deflate.b64",
+      "blob": "dc492f783670e05374531cc8f5d966d40809a651",
+      "bytes": 33817,
+      "sha256": "0b67503562a35951f2da89e63808bc272084dedf9063c9a1c9b4f7e31326d1ea",
+      "base64Exact": true
+    },
+    {
+      "path": "qa/r109/f51-r04-native-recompute.mjs",
+      "blob": "d54e5b69b5dbc22b79da5940eb01a270a88ad9fb",
+      "bytes": 4792,
+      "sha256": "a6e504804ae2487872daf0174ef7b0acc5d04531cb50cad17687c31604119d80",
+      "base64Exact": true
+    }
+  ],
+  "transfer": {
+    "chunks": [
+      {
+        "index": 0,
+        "bytes": 2000,
+        "sha256": "8edcfdf77dd765c241834ffe86e0a40f9e5c869a530dbf23729ddb079ebcff45"
+      },
+      {
+        "index": 1,
+        "bytes": 2000,
+        "sha256": "74217df2d0627cf372e19a16a255786cd05877ff4d8f27f96bb08d0591636c53"
+      },
+      {
+        "index": 2,
+        "bytes": 2000,
+        "sha256": "43b9891c8538935d64bdaaecd71493a8d555bb5b1fb28f7fc4a019a2af6638a2"
+      },
+      {
+        "index": 3,
+        "bytes": 2000,
+        "sha256": "d09f83b0e19b4b05ce404636ee511aad2bc27b0b0972d9be9b57a1593d1d0dc6"
+      },
+      {
+        "index": 4,
+        "bytes": 2000,
+        "sha256": "f03d0f0bf2ee06785d94a7a5f0db6ab0258b696889dfea728c9eefc273d61f98"
+      },
+      {
+        "index": 5,
+        "bytes": 2000,
+        "sha256": "8f54c12497118bd5bc90a4c27192f946809f858d089b89d4e6e23a26e9f0cb47"
+      },
+      {
+        "index": 6,
+        "bytes": 2000,
+        "sha256": "800f2cf81bd69b40a0c88721d942c116347b4c384727f09676dba666c60e5620"
+      },
+      {
+        "index": 7,
+        "bytes": 2000,
+        "sha256": "eb26308061a709594389fc42d63f3305e32d85d9ac935dbe98f0f9ec6fe63d00"
+      },
+      {
+        "index": 8,
+        "bytes": 2000,
+        "sha256": "c69d7393b6029c10ab76454b10cf54c0cd52ea4fa6ec0e2d3868cfb82d48ae23"
+      },
+      {
+        "index": 9,
+        "bytes": 2000,
+        "sha256": "3e3fc3cbb32d476130b10963b794f9fb8fba7e1c800d8e5b56d82486b3506058"
+      },
+      {
+        "index": 10,
+        "bytes": 2000,
+        "sha256": "63c0621d18c3c6cc8630451bc8057790f2c4d889c8586792a4a01fa33b046b30"
+      },
+      {
+        "index": 11,
+        "bytes": 2000,
+        "sha256": "0ce128b5ce2d1d09a8a164349782c8aab2f66968e4e503323c69d87b5137a52b"
+      },
+      {
+        "index": 12,
+        "bytes": 2000,
+        "sha256": "e4c7e39642ff091f0363c2020c7f1776b90c4a9dc7b992003de9fe6fce3588c6"
+      },
+      {
+        "index": 13,
+        "bytes": 2000,
+        "sha256": "e2af3ace73e19af71e918335825e7eee5d3c0f819ff193fe5f068717253007a9"
+      },
+      {
+        "index": 14,
+        "bytes": 2000,
+        "sha256": "85af0dc20c83ae4ec35d5323c2a7df354a4a8bbc714cf3f372033da58041fd85"
+      },
+      {
+        "index": 15,
+        "bytes": 2000,
+        "sha256": "8867429a0384a02f937c3da04d61125fda2eb3ff5a6175e6fe4a41924e00fd23"
+      },
+      {
+        "index": 16,
+        "bytes": 1800,
+        "sha256": "a7b19654f7a83472eb3c99e96c1858f05f03683d679e5a632a73fcdb63efa088"
+      }
+    ],
+    "compressedBytes": 25350,
+    "expandedBytes": 69917,
+    "expandedSHA256": "e898170e8aeb0e064137546939fd7d0722d3c2189f36137e12ce0cac676d54a2",
+    "execution": "Connector isolated V8 fixed Huffman DEFLATE decoding of existing envelope; full SHA matches R03; all 17 chunk hashes match R03. No new transport. Native filesystem has no checkout/envelope/F50/F38/Worker. Local existing R02 F40 runner, bridge and composition runner SHA verified."
+  },
+  "sources": [
+    {
+      "name": "F50-R02",
+      "bytes": 19534,
+      "sha256": "1bd07a1cd56cf6e238d6ebf95687842256d501f2906c9b37b2377d37e00d0610",
+      "match": true
+    },
+    {
+      "name": "F38",
+      "bytes": 17109,
+      "sha256": "8bba18d2b7cb2e6e3358170644ce3bfe45b03a63c2daddc79f1d63d114dbad86",
+      "match": true
+    },
+    {
+      "name": "project-r102.cjs",
+      "bytes": 6632,
+      "sha256": "62f93e198a8803beb7a03790de0b97fd640cfa62e46255e1aac16428fceea8b5",
+      "match": true
+    },
+    {
+      "name": "sanitize-preview-data.cjs",
+      "bytes": 6234,
+      "sha256": "458a09a401a2ffe49e1c134b4635c583abba3ea3534ae56d33b92b13210d207f",
+      "match": true
+    },
+    {
+      "name": "plan-r101.cjs",
+      "bytes": 6591,
+      "sha256": "df42d5294488dc2586cd5f077abd8069db7976a35ae48c6cd920109ce5afd209",
+      "match": true
+    },
+    {
+      "name": "plan-r99.cjs",
+      "bytes": 4613,
+      "sha256": "0d55fe2799a55dc3c67924539c6c6f183b3dfaa8112af50509396a49abf28c08",
+      "match": true
+    },
+    {
+      "name": "prior/plan-r85.cjs",
+      "bytes": 4818,
+      "sha256": "4170f32b1c38661a071e3d389a6d6054e043d13d2b32d84164730d16ba8ccd8e",
+      "match": true
+    },
+    {
+      "name": "translation-approval.cjs",
+      "bytes": 2452,
+      "sha256": "e8a82a26ef1a775a273d0a0b15c3d7409ab0a8c196dd961c053c6d6ee8eb7186",
+      "match": true
+    }
+  ],
+  "native": {
+    "runtime": "v22.16.0",
+    "candidateSyntax": "PASS node --check",
+    "attempt": "BLOCKED ENOENT /mnt/data/f51-r04/qa/r109/f51-r03-source-module-transfer.deflate.b64; stopped before execution of F50 or F40 callback",
+    "f50Regression": "NOT_RUN 32",
+    "compositionRegression": "NOT_RUN 35",
+    "priorEvidence": "F51 R02 separate V8 projection 32/32 and native captured-bundle 35/35; R03 split regression 35/35; not R04 results",
+    "candidate": "Requires existing authorized full repository checkout; verifies envelope, original F50/F38/full Worker, module equality, R02 bridge and F40/composition source pins. Captures existing F50 project function, requires native 22+10 checks, recomputes exact bytes inside F40 check callback before second authenticated read, asserts 35 checks. Candidate syntax only, functionality unverified. Fixture context time remains signed input time; current clock expiry checked by F40. No live runtime claim."
+  },
+  "reproduce": [
+    "Use already-authorized private repository checkout containing fixed sources and this candidate; no new access or transport system.",
+    "Recover exact F40 runner from qa/r109/f40-persistent-epoch-evidence.zip.b64 with existing base64/unzip procedure; verify SHA 43ac259180e836ee815b71a911ef433bacb1259cf39e1f04f7fda7ee8c2ffeaf.",
+    "node --experimental-sqlite qa/r109/f51-r04-native-recompute.mjs . /absolute/path/f40-persistent-epoch-authority.mjs NEW_DIR",
+    "Acceptance: native regression JSON 22+10 and report 10 cases/35 checks; baseline F50 15 input documents, 14 output files; inputSha 5fe6f721ca0ef896844b5e6a27416d6b3de4aee924e8e267e07b6c6e07e4bab2; manifestSha 6c7ea7c1bae909ac365960619f5f7643846d65af2a5c3a7ffcaeb1eda43c821b; D09/D10 limitations reproduced. Independent review before production. No actual execution until authorized isolated checkout available."
+  ],
+  "limits": [
+    "Dual DB rollback still permits old generation under trusted signer; actual independent nonrollback anchor P04 unverified.",
+    "Withdrawal after last authenticated read can allow in-flight delivery; next request denied, not instant revocation.",
+    "Full native composition, 32+35 checks, live Worker/D1/HTTP/DOM, actual P01-P04, independent QA, actual billing/auto CI, Notion sync NOT_RUN. No changes to original CMS, ledger, settings, permissions, policies, main, publication, no new paid service or owner workflow; no manual Actions.",
+    "Deferral is proposed, not formal adoption; native gate must not be waived."
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "bytes": 34,
+    "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8",
+    "items": 0,
+    "approved": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "gates": "G01-G05 HOLD",
+  "next": "R109-F52-I1-STATIC-FACT-PERMIT-CANDIDATE: independent isolated static F30 fact-bearing-byte elimination and 76-key dependencies; native recompute deferred as mandatory pre-integration gate pending approved checkout; no live integration."
+}

@@ -1,0 +1,51 @@
+{
+  "version": "R91",
+  "date": "2026-12-13",
+  "parent": "757df7e1bd82bd8f72ece4d389196525aa515564",
+  "scope": "One screen owner administration connected to R90 local HTTP API. No paste/import workflow. Synthetic isolated data only.",
+  "sourceBlobs": {
+    "tools/admin-r91.cjs": "14dfc744a08a5dda12a116f022e0a638badde9b8",
+    "tools/admin.html": "390389a56c452057a2fbf28f28092ca4a7c399eb",
+    "tools/admin.css": "86862ba20a8265672935e5c3a71380303465208e",
+    "tools/admin.js": "db391fe5c90299e02453d4cbd85bfdeddf6f4750",
+    "tools/service-r90.cjs": "ae37172d9a16b7e5133d1bda6b9a261bbbe72fdc"
+  },
+  "implementationCommit": "4deec4cfc326113846c5cc08c833cd78fc13c4eb",
+  "qa": {
+    "realHTTP": {
+      "pass": 28,
+      "total": 28,
+      "baseline": "dd9a32834557f61f16aa3ccdf30f9377497951fe",
+      "final": "2db0907fcb3cc5f51ca6639a8ea4df66f192310f",
+      "sha256": "967d862713829319c7a4fe5c33283ed7b644a0671fa2b472b1a6d89dfbad0cf8"
+    },
+    "mockedDOM": {
+      "pass": 12,
+      "total": 12,
+      "widths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "sha256": "a253fbfd1268b817c11149a3ee08cfa2b43b8ac947396078e2300adeb5d01aaf"
+    },
+    "failure": "Real Chromium loopback navigation ERR_BLOCKED_BY_ADMINISTRATOR; no policy change. Split into direct HTTP and explicit mocked fetch DOM tests; actual browser network/session E2E not tested. Screenshot revealed sticky notification overlapped review; changed layout and reran tests."
+  },
+  "package": {
+    "name": "CURRAGH-R91-admin-integration.zip",
+    "bytes": 134546,
+    "sha256": "735176049f3d0978f0143db806f8c12e06241d730af26472e344562f5f791458",
+    "library": "libfile_08096c3d7d08819185677a8d455efe6e",
+    "file": "file_000000000c508206b70b8548b7dea33a",
+    "restore": "exact cmp and SHA256, ZIP CRC and manifest hashes verified",
+    "contents": "all source, test scripts, failure evidence, QA reports, screenshot, baseline copies, manifest, README"
+  },
+  "limitations": [
+    "R91 gateway test login and cookie only loopback; no HTTPS/Secure cookie or production identity; do not deploy.",
+    "No actual ChatGPT/Gemini connection, production persistence, live site reflection, owner final setup ZIP, or mobile real-device test.",
+    "AI client prepares draft; owner confirms and saves in same screen. Production permission and plan verification pending.",
+    "Existing preview, official site, main and billing unchanged; no public deployment."
+  ],
+  "next": "R92: choose production persistent storage and authenticated hosting path under existing free limits; read-only entitlement and cost checks, build deployable isolated adapter, preserve existing Git data and history. Then MCP/OAuth onboarding and actual end-to-end QA. No permission expansion or deployment without existing authorization."
+}

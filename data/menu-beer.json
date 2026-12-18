@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "name": {
+        "ja": "ギネス（パイント）",
+        "en": "Guinness (pint)"
+      },
+      "price": 950
+    },
+    {
+      "name": {
+        "ja": "ギネス（ハーフ）",
+        "en": "Guinness (half)"
+      },
+      "price": 600
+    },
+    {
+      "name": {
+        "ja": "ブリュードッグ パンクIPA（パイント）",
+        "en": "BrewDog Punk IPA (pint)"
+      },
+      "price": 1150
+    },
+    {
+      "name": {
+        "ja": "ブリュードッグ パンクIPA（ハーフ）",
+        "en": "BrewDog Punk IPA (half)"
+      },
+      "price": 700
+    },
+    {
+      "name": {
+        "ja": "ブラックアイル（パイント）",
+        "en": "Black Isle (pint)"
+      },
+      "price": 1250
+    },
+    {
+      "name": {
+        "ja": "ブラックアイル（ハーフ）",
+        "en": "Black Isle (half)"
+      },
+      "price": 750
+    },
+    {
+      "name": {
+        "ja": "マグナーズ（パイント）",
+        "en": "Magners (pint)"
+      },
+      "price": 1050
+    },
+    {
+      "name": {
+        "ja": "マグナーズ（ハーフ）",
+        "en": "Magners (half)"
+      },
+      "price": 650
+    },
+    {
+      "name": {
+        "ja": "ハートランド（パイント）",
+        "en": "Heartland (pint)"
+      },
+      "price": 850
+    }
+  ]
+}

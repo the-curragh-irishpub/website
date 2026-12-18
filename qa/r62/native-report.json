@@ -1,0 +1,29 @@
+{
+  "node": "v22.16.0",
+  "plannerBlob": "2a1f73a2824c106becd7e7979d926419fb34fbdb",
+  "scope": "exact builder; native filesystem with synthetic dependency stubs",
+  "tests": {
+    "shaExact": true,
+    "candidate18": true,
+    "strict18": true,
+    "hashes": true,
+    "audit": true,
+    "modeMismatch": true,
+    "privateExcluded": true,
+    "hero": true,
+    "strictEmpty": true,
+    "noOverwrite": true,
+    "inside": true,
+    "extra": true,
+    "extraDir": true,
+    "missing": true,
+    "changed": true,
+    "symlink": true,
+    "rootSymlink": true,
+    "sourceUnchanged": true,
+    "fakeRobots": true
+  },
+  "passed": 19,
+  "total": 19,
+  "failed": []
+}

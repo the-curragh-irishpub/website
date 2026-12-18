@@ -1,0 +1,61 @@
+{
+  "version": "R109-F54-R04-R02-FINAL-AUTHORITY-REGRESSION-AND-PRESERVATION",
+  "date": "2026-12-15 JST",
+  "base": "d553cec9758a5248be4cb50cd683819a6f126ff5",
+  "decision": "PASS final isolated regression and exact preservation; candidate only, actual semantic/authority integration HOLD, independent QA pending",
+  "archive": {
+    "path": "qa/r109/f54-r04-r02-evidence.zip.b64",
+    "commit": "d52a218832618978b76394ecdcd88cf0f9231136",
+    "blob": "4c3713a7e2d91133cc5800524b8a8bcabce5f81a",
+    "encoded": {
+      "bytes": 91385,
+      "sha256": "ab5aba04d80bc0d8861ecba4062a05e79664632fe731366208da7df1909b6e40"
+    },
+    "decoded": {
+      "bytes": 68538,
+      "sha256": "eb8cb2a997d29d9093e7f54071cfb0c806a68aae7c95f6af8fc66f0c648ddce8"
+    },
+    "base64ReadbackExact": true,
+    "manifestEntries": 27,
+    "zipEntries": 28
+  },
+  "sources": {
+    "static": "c8572dea9c14c8fc82694af0864f3946dd8b0d9bea4708f4b5eca58044d57a5b",
+    "authority": "cf878eadffb2949a7266369c751a1ad7bb0b782813a7e493663dc92e9f46512b",
+    "fixture": "c86445d0388eb51be18cd45fa8291a72a8ca506c5d448b8eb06895efa3410f09",
+    "F40": "43ac259180e836ee815b71a911ef433bacb1259cf39e1f04f7fda7ee8c2ffeaf",
+    "F30": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88"
+  },
+  "tests": {
+    "static": 122,
+    "DOM": 60,
+    "local": 40,
+    "targeted": 62,
+    "nativeAuthority": 23,
+    "total": 307,
+    "passed": 307,
+    "original226": "122+60+35+9 corresponding baseline checks; expected ready output count 43 rather than 48, state messages now conditional. Intermediate 22 excluded. All suites rerun on same final sources; fixture SHA unchanged after regeneration."
+  },
+  "transfer": "Existing Library text intermediate 4 chunks retained; no new transport implementation or deletion.",
+  "reproduce": [
+    "Decode archive, verify SHA and size, unzip and verify manifest; obtain exact F30 portable original from qa/r109/f30-portable-original.zip.b64.",
+    "python f54-static-fact-permit.py F30.zip NEW_RUN",
+    "python f52-offline-browser-qa.py NEW_RUN",
+    "python f54-probes.py F30.zip",
+    "python f54-r04-targeted-probes.py F30.zip",
+    "node --experimental-sqlite f54-authority.mjs f40-persistent-epoch-authority.mjs F30.zip NEW_AUTH"
+  ],
+  "limits": [
+    "Synthetic category/state/time/authority; actual state detector, F28 compiler, full design parity, live Worker/D1/HTTP, P01-P04, F51 deferred integration, independent QA, Notion sync, billing/auto CI NOT_RUN. Dual DB rollback and post-final-read withdrawal race remain. No actual runtime writes or manual Actions."
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "bytes": 34,
+    "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8",
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "gates": "5/5 HOLD",
+  "next": "R109-F54-R05-INDEPENDENT-FINAL-BOUNDARY-QA: reproduce same final 307 checks and adversarial review in independent QA, no F55 transition."
+}

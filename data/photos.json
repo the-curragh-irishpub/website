@@ -1,0 +1,29 @@
+{
+  "interior": {
+    "path": "",
+    "alt": {
+      "ja": "",
+      "en": ""
+    },
+    "credit": "",
+    "approved": false
+  },
+  "drinks": {
+    "path": "",
+    "alt": {
+      "ja": "",
+      "en": ""
+    },
+    "credit": "",
+    "approved": false
+  },
+  "entrance": {
+    "path": "",
+    "alt": {
+      "ja": "",
+      "en": ""
+    },
+    "credit": "",
+    "approved": false
+  }
+}

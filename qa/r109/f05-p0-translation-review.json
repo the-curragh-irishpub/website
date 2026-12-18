@@ -1,0 +1,1547 @@
+{
+  "version": "R109-F05",
+  "date": "2026-12-14",
+  "parent": "e708d3bec1549dcfa8fad3df507af57dd77d27c3",
+  "scope": "AI linguistic first-pass against pinned Japanese source and six existing translations, P0 only; review artifact, not approved catalog or import payload",
+  "source": {
+    "candidateBlob": "8f292efacd1be7a5ef216ce13ac4462a3635f951",
+    "inventoryBlob": "c7fefc9d2827c2ed7b6260005d245226c012b7b0"
+  },
+  "counts": {
+    "reviewed": 144,
+    "keys": 24,
+    "retain": 100,
+    "revise": 44,
+    "approved": 0,
+    "perLanguage": {
+      "en": {
+        "reviewed": 24,
+        "revise": 8
+      },
+      "zh-Hans": {
+        "reviewed": 24,
+        "revise": 7
+      },
+      "ko": {
+        "reviewed": 24,
+        "revise": 4
+      },
+      "pt": {
+        "reviewed": 24,
+        "revise": 9
+      },
+      "fr": {
+        "reviewed": 24,
+        "revise": 9
+      },
+      "de": {
+        "reviewed": 24,
+        "revise": 7
+      }
+    }
+  },
+  "checks": {
+    "rowCount": true,
+    "unique": true,
+    "keyCount": true,
+    "allLanguages": true,
+    "exactOriginal": true,
+    "plainText": true,
+    "noApproval": true,
+    "changeMapping": true
+  },
+  "reviewNotes": {
+    "ui-00": "本文へのスキップリンク。既存訳は操作目的を保持。",
+    "ui-01": "非公開・店主確認・未公開の状態を保持。公開版への流用前に原文の状態を再確認。",
+    "ui-12": "営業時間のラベル。時刻や営業日を追加しない。",
+    "ui-14": "定休日・電話・地図の三要素。リンク先や電話番号は追加しない。",
+    "ui-16": "移転先が確認用であるという限定。実住所を保証しない。",
+    "ui-22": "紹介文・写真・営業情報の確定は店主確認後。",
+    "ui-31": "資料受領後という条件。価格や品揃えを確定しない。",
+    "ui-32": "仮メニュー、移転前の価格、税込の三要素。",
+    "ui-33": "旧店舗ベース・現在未確認・店主確認後更新の三条件。",
+    "ui-47": "所在地は確認用。確定住所の追加なし。",
+    "ui-49": "営業時間ラベル。ui-12と意味整合。",
+    "ui-51": "現行公式サイトの時間を移転後に確認する条件。",
+    "ui-52": "店舗の定期休業日。個人の休日と区別。",
+    "ui-54": "掲載情報・確認用の電話ラベル。",
+    "ui-55": "移転後の掲載情報を基にした仮情報。確定情報と区別。",
+    "ui-60": "支払いラベル。利用可能な決済手段は追加しない。",
+    "ui-62": "入店条件・喫煙ラベル。年齢や喫煙可否を追加しない。",
+    "ui-67": "地図を確認可能、店舗承認後に正式案内として使用。",
+    "ui-69": "非公開・公開前確認中。公開済みと混同しない。",
+    "menu-active": "店主確認用であり正式公開用とは扱わない。",
+    "photo-error": "画像表示失敗。原因や不存在は断定しない。",
+    "ui-73": "ノンアルコールとソフトドリンク。商品やアルコール度数を追加しない。",
+    "ui-74": "現在の品揃えは店舗確認後に案内。",
+    "ui-75": "翌日閉店の基準日と定休日への日跨ぎ。判断は店舗確認。"
+  },
+  "ownerGate": {
+    "required": true,
+    "reason": "The source includes provisional/pre-publication statements. Confirm applicability and operational facts on current authoritative revision before any linguistic approval. For source changes, re-review all six translations; never promote this proposal directly.",
+    "items": [
+      "移転後の現行所在地・電話・営業時間・定休日",
+      "日跨ぎ営業と定休日の実運用",
+      "価格・税込・現行取扱商品",
+      "入店条件・喫煙・決済手段",
+      "写真・紹介文・公開前表示の状態"
+    ]
+  },
+  "languagePolicy": {
+    "en": "International English",
+    "zh-Hans": "Simplified Chinese",
+    "ko": "Korean",
+    "pt": "Brazilian-leaning existing terminology retained provisionally; regional variant not owner-approved",
+    "fr": "French",
+    "de": "German"
+  },
+  "rows": [
+    {
+      "key": "ui-00",
+      "language": "en",
+      "source": "本文へ",
+      "before": "Skip to content",
+      "proposed": "Skip to content",
+      "disposition": "retain-candidate",
+      "reason": "本文へのスキップリンク。既存訳は操作目的を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-00",
+      "language": "zh-Hans",
+      "source": "本文へ",
+      "before": "跳至正文",
+      "proposed": "跳至正文",
+      "disposition": "retain-candidate",
+      "reason": "本文へのスキップリンク。既存訳は操作目的を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-00",
+      "language": "ko",
+      "source": "本文へ",
+      "before": "본문으로",
+      "proposed": "본문으로",
+      "disposition": "retain-candidate",
+      "reason": "本文へのスキップリンク。既存訳は操作目的を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-00",
+      "language": "pt",
+      "source": "本文へ",
+      "before": "Ir para o conteúdo",
+      "proposed": "Ir para o conteúdo",
+      "disposition": "retain-candidate",
+      "reason": "本文へのスキップリンク。既存訳は操作目的を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-00",
+      "language": "fr",
+      "source": "本文へ",
+      "before": "Aller au contenu",
+      "proposed": "Aller au contenu",
+      "disposition": "retain-candidate",
+      "reason": "本文へのスキップリンク。既存訳は操作目的を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-00",
+      "language": "de",
+      "source": "本文へ",
+      "before": "Zum Inhalt",
+      "proposed": "Zum Inhalt",
+      "disposition": "retain-candidate",
+      "reason": "本文へのスキップリンク。既存訳は操作目的を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-01",
+      "language": "en",
+      "source": "非公開開発版 · 店主確認用 / 公開前",
+      "before": "PRIVATE DEVELOPMENT · OWNER REVIEW / NOT LIVE",
+      "proposed": "PRIVATE DEVELOPMENT · OWNER REVIEW / NOT LIVE",
+      "disposition": "retain-candidate",
+      "reason": "非公開・店主確認・未公開の状態を保持。公開版への流用前に原文の状態を再確認。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-01",
+      "language": "zh-Hans",
+      "source": "非公開開発版 · 店主確認用 / 公開前",
+      "before": "非公开开发版 · 店主审核用 / 尚未发布",
+      "proposed": "非公开开发版 · 店主审核用 / 尚未发布",
+      "disposition": "retain-candidate",
+      "reason": "非公開・店主確認・未公開の状態を保持。公開版への流用前に原文の状態を再確認。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-01",
+      "language": "ko",
+      "source": "非公開開発版 · 店主確認用 / 公開前",
+      "before": "비공개 개발판 · 점주 확인용 / 공개 전",
+      "proposed": "비공개 개발판 · 점주 확인용 / 공개 전",
+      "disposition": "retain-candidate",
+      "reason": "非公開・店主確認・未公開の状態を保持。公開版への流用前に原文の状態を再確認。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-01",
+      "language": "pt",
+      "source": "非公開開発版 · 店主確認用 / 公開前",
+      "before": "Versão privada · para revisão do proprietário / não publicada",
+      "proposed": "Versão privada · para revisão do proprietário / não publicada",
+      "disposition": "retain-candidate",
+      "reason": "非公開・店主確認・未公開の状態を保持。公開版への流用前に原文の状態を再確認。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-01",
+      "language": "fr",
+      "source": "非公開開発版 · 店主確認用 / 公開前",
+      "before": "Version privée · pour validation du propriétaire / non publiée",
+      "proposed": "Version privée · pour validation du propriétaire / non publiée",
+      "disposition": "retain-candidate",
+      "reason": "非公開・店主確認・未公開の状態を保持。公開版への流用前に原文の状態を再確認。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-01",
+      "language": "de",
+      "source": "非公開開発版 · 店主確認用 / 公開前",
+      "before": "Private Entwicklungsversion · zur Prüfung durch den Inhaber / nicht veröffentlicht",
+      "proposed": "Private Entwicklungsversion · zur Prüfung durch den Inhaber / nicht veröffentlicht",
+      "disposition": "retain-candidate",
+      "reason": "非公開・店主確認・未公開の状態を保持。公開版への流用前に原文の状態を再確認。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-12",
+      "language": "en",
+      "source": "営業時間",
+      "before": "OPENING HOURS",
+      "proposed": "OPENING HOURS",
+      "disposition": "retain-candidate",
+      "reason": "営業時間のラベル。時刻や営業日を追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-12",
+      "language": "zh-Hans",
+      "source": "営業時間",
+      "before": "营业时间",
+      "proposed": "营业时间",
+      "disposition": "retain-candidate",
+      "reason": "営業時間のラベル。時刻や営業日を追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-12",
+      "language": "ko",
+      "source": "営業時間",
+      "before": "영업시간",
+      "proposed": "영업시간",
+      "disposition": "retain-candidate",
+      "reason": "営業時間のラベル。時刻や営業日を追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-12",
+      "language": "pt",
+      "source": "営業時間",
+      "before": "Horário de funcionamento",
+      "proposed": "Horário de funcionamento",
+      "disposition": "retain-candidate",
+      "reason": "営業時間のラベル。時刻や営業日を追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-12",
+      "language": "fr",
+      "source": "営業時間",
+      "before": "Horaires d’ouverture",
+      "proposed": "Horaires d’ouverture",
+      "disposition": "retain-candidate",
+      "reason": "営業時間のラベル。時刻や営業日を追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-12",
+      "language": "de",
+      "source": "営業時間",
+      "before": "Öffnungszeiten",
+      "proposed": "Öffnungszeiten",
+      "disposition": "retain-candidate",
+      "reason": "営業時間のラベル。時刻や営業日を追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "en",
+      "source": "定休日・電話・地図",
+      "before": "Closing days, phone & map",
+      "proposed": "Regular closing days, phone & map",
+      "disposition": "revise-candidate",
+      "reason": "定休日を臨時休業・一般的な休業と混同しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "zh-Hans",
+      "source": "定休日・電話・地図",
+      "before": "休息日、电话与地图",
+      "proposed": "固定休息日、电话和地图",
+      "disposition": "revise-candidate",
+      "reason": "定休日を臨時休業・一般的な休業と混同しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "ko",
+      "source": "定休日・電話・地図",
+      "before": "정기휴무·전화·지도",
+      "proposed": "정기휴무·전화·지도",
+      "disposition": "retain-candidate",
+      "reason": "定休日・電話・地図の三要素。リンク先や電話番号は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "pt",
+      "source": "定休日・電話・地図",
+      "before": "Folgas, telefone e mapa",
+      "proposed": "Dias de fechamento habitual, telefone e mapa",
+      "disposition": "revise-candidate",
+      "reason": "定休日を臨時休業・一般的な休業と混同しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "fr",
+      "source": "定休日・電話・地図",
+      "before": "Fermetures, téléphone et plan",
+      "proposed": "Jours de fermeture habituels, téléphone et plan",
+      "disposition": "revise-candidate",
+      "reason": "定休日を臨時休業・一般的な休業と混同しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-14",
+      "language": "de",
+      "source": "定休日・電話・地図",
+      "before": "Ruhetage, Telefon und Karte",
+      "proposed": "Ruhetage, Telefon und Karte",
+      "disposition": "retain-candidate",
+      "reason": "定休日・電話・地図の三要素。リンク先や電話番号は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-16",
+      "language": "en",
+      "source": "移転先のご案内（確認用）",
+      "before": "New location · pending confirmation",
+      "proposed": "New location · pending confirmation",
+      "disposition": "retain-candidate",
+      "reason": "移転先が確認用であるという限定。実住所を保証しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-16",
+      "language": "zh-Hans",
+      "source": "移転先のご案内（確認用）",
+      "before": "新店地址（待确认）",
+      "proposed": "新店地址（待确认）",
+      "disposition": "retain-candidate",
+      "reason": "移転先が確認用であるという限定。実住所を保証しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-16",
+      "language": "ko",
+      "source": "移転先のご案内（確認用）",
+      "before": "이전 매장 안내(확인용)",
+      "proposed": "이전한 매장 위치 안내(확인용)",
+      "disposition": "revise-candidate",
+      "reason": "韓国語の 이전 매장 が旧店舗と解釈される余地を減らす。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-16",
+      "language": "pt",
+      "source": "移転先のご案内（確認用）",
+      "before": "Novo endereço (a confirmar)",
+      "proposed": "Novo endereço (a confirmar)",
+      "disposition": "retain-candidate",
+      "reason": "移転先が確認用であるという限定。実住所を保証しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-16",
+      "language": "fr",
+      "source": "移転先のご案内（確認用）",
+      "before": "Nouvelle adresse (à confirmer)",
+      "proposed": "Nouvelle adresse (à confirmer)",
+      "disposition": "retain-candidate",
+      "reason": "移転先が確認用であるという限定。実住所を保証しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-16",
+      "language": "de",
+      "source": "移転先のご案内（確認用）",
+      "before": "Neue Adresse (vorläufig)",
+      "proposed": "Neue Adresse (vorläufig)",
+      "disposition": "retain-candidate",
+      "reason": "移転先が確認用であるという限定。実住所を保証しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-22",
+      "language": "en",
+      "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+      "before": "All copy, photos and business details are subject to owner approval.",
+      "proposed": "All copy, photos and business details are subject to owner approval.",
+      "disposition": "retain-candidate",
+      "reason": "紹介文・写真・営業情報の確定は店主確認後。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-22",
+      "language": "zh-Hans",
+      "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+      "before": "介绍、照片和营业信息需经店主确认。",
+      "proposed": "介绍、照片和营业信息需经店主确认。",
+      "disposition": "retain-candidate",
+      "reason": "紹介文・写真・営業情報の確定は店主確認後。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-22",
+      "language": "ko",
+      "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+      "before": "소개 글, 사진 및 영업 정보는 점주 확인 후 확정됩니다.",
+      "proposed": "소개 글, 사진 및 영업 정보는 점주 확인 후 확정됩니다.",
+      "disposition": "retain-candidate",
+      "reason": "紹介文・写真・営業情報の確定は店主確認後。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-22",
+      "language": "pt",
+      "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+      "before": "Textos, fotos e informações sujeitos à confirmação do proprietário.",
+      "proposed": "Textos, fotos e informações sujeitos à confirmação do proprietário.",
+      "disposition": "retain-candidate",
+      "reason": "紹介文・写真・営業情報の確定は店主確認後。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-22",
+      "language": "fr",
+      "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+      "before": "Textes, photos et informations à valider par le propriétaire.",
+      "proposed": "Textes, photos et informations à valider par le propriétaire.",
+      "disposition": "retain-candidate",
+      "reason": "紹介文・写真・営業情報の確定は店主確認後。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-22",
+      "language": "de",
+      "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+      "before": "Texte, Fotos und Betriebsangaben vorbehaltlich der Bestätigung des Inhabers.",
+      "proposed": "Texte, Fotos und Betriebsangaben vorbehaltlich der Bestätigung des Inhabers.",
+      "disposition": "retain-candidate",
+      "reason": "紹介文・写真・営業情報の確定は店主確認後。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-31",
+      "language": "en",
+      "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "before": "The menu and prices will be added after receiving the owner’s materials.",
+      "proposed": "The menu and prices will be added after receiving the owner’s materials.",
+      "disposition": "retain-candidate",
+      "reason": "資料受領後という条件。価格や品揃えを確定しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-31",
+      "language": "zh-Hans",
+      "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "before": "收到店主资料后将公布菜单和价格。",
+      "proposed": "收到店主资料后将公布菜单和价格。",
+      "disposition": "retain-candidate",
+      "reason": "資料受領後という条件。価格や品揃えを確定しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-31",
+      "language": "ko",
+      "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "before": "점주 자료를 받은 후 메뉴와 가격을 게시합니다.",
+      "proposed": "점주 자료를 받은 후 메뉴와 가격을 게시합니다.",
+      "disposition": "retain-candidate",
+      "reason": "資料受領後という条件。価格や品揃えを確定しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-31",
+      "language": "pt",
+      "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "before": "Menu e preços serão publicados após o recebimento dos dados do proprietário.",
+      "proposed": "O cardápio e os preços serão publicados após o recebimento do material fornecido pelo proprietário.",
+      "disposition": "revise-candidate",
+      "reason": "ブラジル寄りのポルトガル語候補で cardápio の用語を統一し、資料を明示。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-31",
+      "language": "fr",
+      "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "before": "La carte et les prix seront publiés après réception des informations du propriétaire.",
+      "proposed": "La carte et les prix seront publiés après réception des informations du propriétaire.",
+      "disposition": "retain-candidate",
+      "reason": "資料受領後という条件。価格や品揃えを確定しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-31",
+      "language": "de",
+      "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "before": "Speisekarte und Preise folgen nach Erhalt der Angaben des Inhabers.",
+      "proposed": "Speisekarte und Preise folgen nach Erhalt der Angaben des Inhabers.",
+      "disposition": "retain-candidate",
+      "reason": "資料受領後という条件。価格や品揃えを確定しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-32",
+      "language": "en",
+      "source": "仮メニュー・移転前の税込価格",
+      "before": "Provisional menu · prices before relocation (tax included)",
+      "proposed": "Provisional menu · prices before relocation (tax included)",
+      "disposition": "retain-candidate",
+      "reason": "仮メニュー、移転前の価格、税込の三要素。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-32",
+      "language": "zh-Hans",
+      "source": "仮メニュー・移転前の税込価格",
+      "before": "参考菜单 · 搬迁前价格（含税）",
+      "proposed": "暂定菜单 · 搬迁前价格（含税）",
+      "disposition": "revise-candidate",
+      "reason": "参考ではなく未確定の仮メニューであることを明示。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-32",
+      "language": "ko",
+      "source": "仮メニュー・移転前の税込価格",
+      "before": "임시 메뉴 · 이전 전 가격(세금 포함)",
+      "proposed": "임시 메뉴 · 이전 전 가격(세금 포함)",
+      "disposition": "retain-candidate",
+      "reason": "仮メニュー、移転前の価格、税込の三要素。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-32",
+      "language": "pt",
+      "source": "仮メニュー・移転前の税込価格",
+      "before": "Cardápio provisório · preços anteriores à mudança (impostos incluídos)",
+      "proposed": "Cardápio provisório · preços anteriores à mudança (impostos incluídos)",
+      "disposition": "retain-candidate",
+      "reason": "仮メニュー、移転前の価格、税込の三要素。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-32",
+      "language": "fr",
+      "source": "仮メニュー・移転前の税込価格",
+      "before": "Carte provisoire · prix avant le déménagement (TTC)",
+      "proposed": "Carte provisoire · prix avant le déménagement (TTC)",
+      "disposition": "retain-candidate",
+      "reason": "仮メニュー、移転前の価格、税込の三要素。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-32",
+      "language": "de",
+      "source": "仮メニュー・移転前の税込価格",
+      "before": "Vorläufige Speisekarte · Preise vor dem Umzug (inkl. Steuern)",
+      "proposed": "Vorläufige Speisekarte · Preise vor dem Umzug (inkl. Steuern)",
+      "disposition": "retain-candidate",
+      "reason": "仮メニュー、移転前の価格、税込の三要素。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-33",
+      "language": "en",
+      "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+      "before": "Provisional listings based on the menu at the former location. Current items and prices have not been confirmed. They will be updated after owner confirmation.",
+      "proposed": "Provisional listings based on the menu at the former location. Current items and prices have not been confirmed. They will be updated after owner confirmation.",
+      "disposition": "retain-candidate",
+      "reason": "旧店舗ベース・現在未確認・店主確認後更新の三条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-33",
+      "language": "zh-Hans",
+      "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+      "before": "根据旧店菜单暂列。当前供应品项和价格尚未确认，将在店主确认后更新。",
+      "proposed": "根据旧店菜单暂列。当前供应品项和价格尚未确认，将在店主确认后更新。",
+      "disposition": "retain-candidate",
+      "reason": "旧店舗ベース・現在未確認・店主確認後更新の三条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-33",
+      "language": "ko",
+      "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+      "before": "이전 매장 메뉴를 바탕으로 임시 등록했습니다. 현재 판매 품목과 가격은 아직 확인되지 않았으며, 점주 확인 후 갱신합니다.",
+      "proposed": "이전 매장 메뉴를 바탕으로 임시 등록했습니다. 현재 판매 품목과 가격은 아직 확인되지 않았으며, 점주 확인 후 갱신합니다.",
+      "disposition": "retain-candidate",
+      "reason": "旧店舗ベース・現在未確認・店主確認後更新の三条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-33",
+      "language": "pt",
+      "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+      "before": "Lista provisória baseada no cardápio do endereço anterior. Os itens e preços atuais ainda não foram confirmados. Serão atualizados após confirmação pelo proprietário.",
+      "proposed": "Lista provisória baseada no cardápio do endereço anterior. Os itens e preços atuais ainda não foram confirmados. Serão atualizados após confirmação pelo proprietário.",
+      "disposition": "retain-candidate",
+      "reason": "旧店舗ベース・現在未確認・店主確認後更新の三条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-33",
+      "language": "fr",
+      "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+      "before": "Liste provisoire établie à partir de la carte de l’ancien établissement. Les produits et prix actuels ne sont pas encore confirmés. Ils seront mis à jour après validation du propriétaire.",
+      "proposed": "Liste provisoire établie à partir de la carte de l’ancien établissement. Les produits et prix actuels ne sont pas encore confirmés. Ils seront mis à jour après validation du propriétaire.",
+      "disposition": "retain-candidate",
+      "reason": "旧店舗ベース・現在未確認・店主確認後更新の三条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-33",
+      "language": "de",
+      "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+      "before": "Vorläufige Liste auf Grundlage der Karte am früheren Standort. Aktuelles Angebot und Preise sind noch nicht bestätigt. Die Aktualisierung erfolgt nach Bestätigung durch den Inhaber.",
+      "proposed": "Vorläufige Liste auf Grundlage der Karte am früheren Standort. Aktuelles Angebot und Preise sind noch nicht bestätigt. Die Aktualisierung erfolgt nach Bestätigung durch den Inhaber.",
+      "disposition": "retain-candidate",
+      "reason": "旧店舗ベース・現在未確認・店主確認後更新の三条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-47",
+      "language": "en",
+      "source": "所在地（確認用）",
+      "before": "Address · provisional",
+      "proposed": "Address · provisional",
+      "disposition": "retain-candidate",
+      "reason": "所在地は確認用。確定住所の追加なし。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-47",
+      "language": "zh-Hans",
+      "source": "所在地（確認用）",
+      "before": "地址（待确认）",
+      "proposed": "地址（待确认）",
+      "disposition": "retain-candidate",
+      "reason": "所在地は確認用。確定住所の追加なし。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-47",
+      "language": "ko",
+      "source": "所在地（確認用）",
+      "before": "주소(확인용)",
+      "proposed": "주소(확인용)",
+      "disposition": "retain-candidate",
+      "reason": "所在地は確認用。確定住所の追加なし。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-47",
+      "language": "pt",
+      "source": "所在地（確認用）",
+      "before": "Endereço (a confirmar)",
+      "proposed": "Endereço (a confirmar)",
+      "disposition": "retain-candidate",
+      "reason": "所在地は確認用。確定住所の追加なし。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-47",
+      "language": "fr",
+      "source": "所在地（確認用）",
+      "before": "Adresse (à confirmer)",
+      "proposed": "Adresse (à confirmer)",
+      "disposition": "retain-candidate",
+      "reason": "所在地は確認用。確定住所の追加なし。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-47",
+      "language": "de",
+      "source": "所在地（確認用）",
+      "before": "Adresse (vorläufig)",
+      "proposed": "Adresse (vorläufig)",
+      "disposition": "retain-candidate",
+      "reason": "所在地は確認用。確定住所の追加なし。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-49",
+      "language": "en",
+      "source": "営業時間",
+      "before": "Opening hours",
+      "proposed": "Opening hours",
+      "disposition": "retain-candidate",
+      "reason": "営業時間ラベル。ui-12と意味整合。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-49",
+      "language": "zh-Hans",
+      "source": "営業時間",
+      "before": "营业时间",
+      "proposed": "营业时间",
+      "disposition": "retain-candidate",
+      "reason": "営業時間ラベル。ui-12と意味整合。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-49",
+      "language": "ko",
+      "source": "営業時間",
+      "before": "영업시간",
+      "proposed": "영업시간",
+      "disposition": "retain-candidate",
+      "reason": "営業時間ラベル。ui-12と意味整合。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-49",
+      "language": "pt",
+      "source": "営業時間",
+      "before": "Horário de funcionamento",
+      "proposed": "Horário de funcionamento",
+      "disposition": "retain-candidate",
+      "reason": "営業時間ラベル。ui-12と意味整合。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-49",
+      "language": "fr",
+      "source": "営業時間",
+      "before": "Horaires d’ouverture",
+      "proposed": "Horaires d’ouverture",
+      "disposition": "retain-candidate",
+      "reason": "営業時間ラベル。ui-12と意味整合。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-49",
+      "language": "de",
+      "source": "営業時間",
+      "before": "Öffnungszeiten",
+      "proposed": "Öffnungszeiten",
+      "disposition": "retain-candidate",
+      "reason": "営業時間ラベル。ui-12と意味整合。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-51",
+      "language": "en",
+      "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
+      "before": "Opening hours on the current official website need to be confirmed following the relocation.",
+      "proposed": "Opening hours on the current official website need to be confirmed following the relocation.",
+      "disposition": "retain-candidate",
+      "reason": "現行公式サイトの時間を移転後に確認する条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-51",
+      "language": "zh-Hans",
+      "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
+      "before": "现行官方网站公布的营业时间需在搬迁后重新确认。",
+      "proposed": "现行官方网站公布的营业时间需在搬迁后重新确认。",
+      "disposition": "retain-candidate",
+      "reason": "現行公式サイトの時間を移転後に確認する条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-51",
+      "language": "ko",
+      "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
+      "before": "현행 공식 웹사이트의 영업시간은 이전 후 확인이 필요합니다.",
+      "proposed": "현행 공식 웹사이트의 영업시간은 이전 후 확인이 필요합니다.",
+      "disposition": "retain-candidate",
+      "reason": "現行公式サイトの時間を移転後に確認する条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-51",
+      "language": "pt",
+      "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
+      "before": "O horário de funcionamento informado no site oficial atual precisa ser confirmado após a mudança.",
+      "proposed": "O horário de funcionamento informado no site oficial atual precisa ser confirmado após a mudança.",
+      "disposition": "retain-candidate",
+      "reason": "現行公式サイトの時間を移転後に確認する条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-51",
+      "language": "fr",
+      "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
+      "before": "Les horaires du site officiel actuel doivent être confirmés après le déménagement.",
+      "proposed": "Les horaires du site officiel actuel doivent être confirmés après le déménagement.",
+      "disposition": "retain-candidate",
+      "reason": "現行公式サイトの時間を移転後に確認する条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-51",
+      "language": "de",
+      "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
+      "before": "Die Öffnungszeiten auf der aktuellen offiziellen Website müssen nach dem Umzug bestätigt werden.",
+      "proposed": "Die Öffnungszeiten auf der aktuellen offiziellen Website müssen nach dem Umzug bestätigt werden.",
+      "disposition": "retain-candidate",
+      "reason": "現行公式サイトの時間を移転後に確認する条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-52",
+      "language": "en",
+      "source": "定休日",
+      "before": "Regular closing days",
+      "proposed": "Regular closing days",
+      "disposition": "retain-candidate",
+      "reason": "店舗の定期休業日。個人の休日と区別。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-52",
+      "language": "zh-Hans",
+      "source": "定休日",
+      "before": "固定休息日",
+      "proposed": "固定休息日",
+      "disposition": "retain-candidate",
+      "reason": "店舗の定期休業日。個人の休日と区別。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-52",
+      "language": "ko",
+      "source": "定休日",
+      "before": "정기휴무",
+      "proposed": "정기휴무",
+      "disposition": "retain-candidate",
+      "reason": "店舗の定期休業日。個人の休日と区別。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-52",
+      "language": "pt",
+      "source": "定休日",
+      "before": "Dia de folga",
+      "proposed": "Dias de fechamento habitual",
+      "disposition": "revise-candidate",
+      "reason": "従業員の休日ではなく店舗の定期的な休業日を明示し、複数曜日にも対応。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-52",
+      "language": "fr",
+      "source": "定休日",
+      "before": "Jour de fermeture",
+      "proposed": "Jours de fermeture habituels",
+      "disposition": "revise-candidate",
+      "reason": "従業員の休日ではなく店舗の定期的な休業日を明示し、複数曜日にも対応。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-52",
+      "language": "de",
+      "source": "定休日",
+      "before": "Ruhetag",
+      "proposed": "Reguläre Ruhetage",
+      "disposition": "revise-candidate",
+      "reason": "従業員の休日ではなく店舗の定期的な休業日を明示し、複数曜日にも対応。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "en",
+      "source": "電話（掲載情報・確認用）",
+      "before": "Phone · provisional",
+      "proposed": "Phone (listed information · provisional)",
+      "disposition": "revise-candidate",
+      "reason": "掲載情報を確認用に提示しているという原文の限定を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "zh-Hans",
+      "source": "電話（掲載情報・確認用）",
+      "before": "电话（待确认）",
+      "proposed": "电话（公开信息，待确认）",
+      "disposition": "revise-candidate",
+      "reason": "掲載情報を確認用に提示しているという原文の限定を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "ko",
+      "source": "電話（掲載情報・確認用）",
+      "before": "전화(확인용)",
+      "proposed": "전화(게시 정보·확인용)",
+      "disposition": "revise-candidate",
+      "reason": "掲載情報を確認用に提示しているという原文の限定を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "pt",
+      "source": "電話（掲載情報・確認用）",
+      "before": "Telefone (a confirmar)",
+      "proposed": "Telefone (informação publicada, a confirmar)",
+      "disposition": "revise-candidate",
+      "reason": "掲載情報を確認用に提示しているという原文の限定を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "fr",
+      "source": "電話（掲載情報・確認用）",
+      "before": "Téléphone (à confirmer)",
+      "proposed": "Téléphone (information publiée, à confirmer)",
+      "disposition": "revise-candidate",
+      "reason": "掲載情報を確認用に提示しているという原文の限定を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-54",
+      "language": "de",
+      "source": "電話（掲載情報・確認用）",
+      "before": "Telefon (vorläufig)",
+      "proposed": "Telefon (veröffentlichte Angabe, vorläufig)",
+      "disposition": "revise-candidate",
+      "reason": "掲載情報を確認用に提示しているという原文の限定を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-55",
+      "language": "en",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "before": "The details below are provisional, based on listings for the new location.",
+      "proposed": "The details below are provisional, based on listings for the new location.",
+      "disposition": "retain-candidate",
+      "reason": "移転後の掲載情報を基にした仮情報。確定情報と区別。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-55",
+      "language": "zh-Hans",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "before": "以下为迁址后公开资料中的参考信息。",
+      "proposed": "以下为根据搬迁后公开信息整理的暂定资料，尚待确认。",
+      "disposition": "revise-candidate",
+      "reason": "仮情報であり確認が必要という原文の条件を明確化。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-55",
+      "language": "ko",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "before": "아래는 이전 후 공개 정보를 바탕으로 한 임시 정보입니다.",
+      "proposed": "아래는 이전 후 공개 정보를 바탕으로 한 임시 정보입니다.",
+      "disposition": "retain-candidate",
+      "reason": "移転後の掲載情報を基にした仮情報。確定情報と区別。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-55",
+      "language": "pt",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "before": "Informações provisórias baseadas nos dados publicados após a mudança.",
+      "proposed": "Informações provisórias baseadas nos dados publicados após a mudança.",
+      "disposition": "retain-candidate",
+      "reason": "移転後の掲載情報を基にした仮情報。確定情報と区別。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-55",
+      "language": "fr",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "before": "Informations provisoires issues des annonces du nouveau lieu.",
+      "proposed": "Les informations ci-dessous sont provisoires et restent à vérifier. Elles se fondent sur les informations publiées après le déménagement.",
+      "disposition": "revise-candidate",
+      "reason": "仮情報であり確認が必要という原文の条件を明確化。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-55",
+      "language": "de",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "before": "Vorläufige Angaben aus Veröffentlichungen zum neuen Standort.",
+      "proposed": "Vorläufige Angaben aus Veröffentlichungen zum neuen Standort.",
+      "disposition": "retain-candidate",
+      "reason": "移転後の掲載情報を基にした仮情報。確定情報と区別。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-60",
+      "language": "en",
+      "source": "お支払い",
+      "before": "Payment",
+      "proposed": "Payment",
+      "disposition": "retain-candidate",
+      "reason": "支払いラベル。利用可能な決済手段は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-60",
+      "language": "zh-Hans",
+      "source": "お支払い",
+      "before": "支付方式",
+      "proposed": "支付方式",
+      "disposition": "retain-candidate",
+      "reason": "支払いラベル。利用可能な決済手段は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-60",
+      "language": "ko",
+      "source": "お支払い",
+      "before": "결제 방법",
+      "proposed": "결제 방법",
+      "disposition": "retain-candidate",
+      "reason": "支払いラベル。利用可能な決済手段は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-60",
+      "language": "pt",
+      "source": "お支払い",
+      "before": "Pagamento",
+      "proposed": "Pagamento",
+      "disposition": "retain-candidate",
+      "reason": "支払いラベル。利用可能な決済手段は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-60",
+      "language": "fr",
+      "source": "お支払い",
+      "before": "Paiement",
+      "proposed": "Paiement",
+      "disposition": "retain-candidate",
+      "reason": "支払いラベル。利用可能な決済手段は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-60",
+      "language": "de",
+      "source": "お支払い",
+      "before": "Zahlung",
+      "proposed": "Zahlung",
+      "disposition": "retain-candidate",
+      "reason": "支払いラベル。利用可能な決済手段は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-62",
+      "language": "en",
+      "source": "入店条件・喫煙",
+      "before": "Admission & smoking",
+      "proposed": "Entry requirements & smoking",
+      "disposition": "revise-candidate",
+      "reason": "入店条件・喫煙に関する案内の見出しであることを明確化。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-62",
+      "language": "zh-Hans",
+      "source": "入店条件・喫煙",
+      "before": "入店条件与吸烟规定",
+      "proposed": "入店条件与吸烟规定",
+      "disposition": "retain-candidate",
+      "reason": "入店条件・喫煙ラベル。年齢や喫煙可否を追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-62",
+      "language": "ko",
+      "source": "入店条件・喫煙",
+      "before": "입장 조건·흡연",
+      "proposed": "입장 조건·흡연",
+      "disposition": "retain-candidate",
+      "reason": "入店条件・喫煙ラベル。年齢や喫煙可否を追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-62",
+      "language": "pt",
+      "source": "入店条件・喫煙",
+      "before": "Entrada e regras de fumo",
+      "proposed": "Condições de entrada e regras para fumar",
+      "disposition": "revise-candidate",
+      "reason": "入店条件・喫煙に関する案内の見出しであることを明確化。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-62",
+      "language": "fr",
+      "source": "入店条件・喫煙",
+      "before": "Conditions d’entrée et tabac",
+      "proposed": "Conditions d’entrée et règles relatives au tabac",
+      "disposition": "revise-candidate",
+      "reason": "入店条件・喫煙に関する案内の見出しであることを明確化。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-62",
+      "language": "de",
+      "source": "入店条件・喫煙",
+      "before": "Einlass und Rauchen",
+      "proposed": "Einlassbedingungen und Raucherregelung",
+      "disposition": "revise-candidate",
+      "reason": "入店条件・喫煙に関する案内の見出しであることを明確化。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "en",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "View the publicly listed address. The final directions require owner approval.",
+      "proposed": "View a map of the publicly listed address. It will be used for official visitor directions once approved by the pub.",
+      "disposition": "revise-candidate",
+      "reason": "地図閲覧と店舗承認後の正式な来店案内という二つの条件を維持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "zh-Hans",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "可查看公开地址的地图。经店主确认后作为正式指南。",
+      "proposed": "可查看公开发布地址的地图。经店方批准后，将用作正式到店指引。",
+      "disposition": "revise-candidate",
+      "reason": "地図閲覧と店舗承認後の正式な来店案内という二つの条件を維持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "ko",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "공개 주소의 지도를 확인할 수 있습니다. 점주 승인 후 정식 방문 안내에 사용합니다.",
+      "proposed": "공개 주소의 지도를 확인할 수 있습니다. 점주 승인 후 정식 방문 안내에 사용합니다.",
+      "disposition": "retain-candidate",
+      "reason": "地図を確認可能、店舗承認後に正式案内として使用。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "pt",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "Veja o mapa do endereço publicado. A orientação final depende da aprovação do proprietário.",
+      "proposed": "Consulte o mapa do endereço publicado. Ele será usado nas orientações oficiais de como chegar após a aprovação do estabelecimento.",
+      "disposition": "revise-candidate",
+      "reason": "地図閲覧と店舗承認後の正式な来店案内という二つの条件を維持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "fr",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "Consultez le plan de l’adresse publiée. L’itinéraire final reste à valider.",
+      "proposed": "Consultez le plan de l’adresse publiée. Il servira aux indications officielles d’accès après validation par l’établissement.",
+      "disposition": "revise-candidate",
+      "reason": "地図閲覧と店舗承認後の正式な来店案内という二つの条件を維持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-67",
+      "language": "de",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "before": "Karte der veröffentlichten Adresse. Die endgültige Anfahrtsbeschreibung ist noch zu bestätigen.",
+      "proposed": "Hier können Sie die Karte zur veröffentlichten Adresse ansehen. Nach Freigabe durch den Pub dient sie als offizielle Anfahrtsinformation.",
+      "disposition": "revise-candidate",
+      "reason": "地図閲覧と店舗承認後の正式な来店案内という二つの条件を維持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-69",
+      "language": "en",
+      "source": "非公開開発 · 公開前確認中",
+      "before": "Private development · publication pending",
+      "proposed": "Private development · pre-publication review",
+      "disposition": "revise-candidate",
+      "reason": "公開予定という意味より公開前の確認中という状態を正確に表す。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-69",
+      "language": "zh-Hans",
+      "source": "非公開開発 · 公開前確認中",
+      "before": "非公开开发 · 发布前审核",
+      "proposed": "非公开开发 · 发布前审核",
+      "disposition": "retain-candidate",
+      "reason": "非公開・公開前確認中。公開済みと混同しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-69",
+      "language": "ko",
+      "source": "非公開開発 · 公開前確認中",
+      "before": "비공개 개발 · 공개 전 검토",
+      "proposed": "비공개 개발 · 공개 전 검토",
+      "disposition": "retain-candidate",
+      "reason": "非公開・公開前確認中。公開済みと混同しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-69",
+      "language": "pt",
+      "source": "非公開開発 · 公開前確認中",
+      "before": "Desenvolvimento privado · revisão prévia",
+      "proposed": "Desenvolvimento privado · revisão antes da publicação",
+      "disposition": "revise-candidate",
+      "reason": "公開予定という意味より公開前の確認中という状態を正確に表す。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-69",
+      "language": "fr",
+      "source": "非公開開発 · 公開前確認中",
+      "before": "Développement privé · validation avant publication",
+      "proposed": "Développement privé · validation avant publication",
+      "disposition": "retain-candidate",
+      "reason": "非公開・公開前確認中。公開済みと混同しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-69",
+      "language": "de",
+      "source": "非公開開発 · 公開前確認中",
+      "before": "Private Entwicklung · Prüfung vor Veröffentlichung",
+      "proposed": "Private Entwicklung · Prüfung vor Veröffentlichung",
+      "disposition": "retain-candidate",
+      "reason": "非公開・公開前確認中。公開済みと混同しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "menu-active",
+      "language": "en",
+      "source": "掲載内容は店主確認用です。",
+      "before": "Menu for owner review.",
+      "proposed": "Content for owner review.",
+      "disposition": "revise-candidate",
+      "reason": "原文は掲載内容全体を指すためメニューに意味を限定しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "menu-active",
+      "language": "zh-Hans",
+      "source": "掲載内容は店主確認用です。",
+      "before": "内容供店主审核。",
+      "proposed": "内容供店主审核。",
+      "disposition": "retain-candidate",
+      "reason": "店主確認用であり正式公開用とは扱わない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "menu-active",
+      "language": "ko",
+      "source": "掲載内容は店主確認用です。",
+      "before": "게시 내용은 점주 확인용입니다.",
+      "proposed": "게시 내용은 점주 확인용입니다.",
+      "disposition": "retain-candidate",
+      "reason": "店主確認用であり正式公開用とは扱わない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "menu-active",
+      "language": "pt",
+      "source": "掲載内容は店主確認用です。",
+      "before": "Conteúdo para revisão do proprietário.",
+      "proposed": "Conteúdo para revisão do proprietário.",
+      "disposition": "retain-candidate",
+      "reason": "店主確認用であり正式公開用とは扱わない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "menu-active",
+      "language": "fr",
+      "source": "掲載内容は店主確認用です。",
+      "before": "Contenu à valider par le propriétaire.",
+      "proposed": "Contenu à valider par le propriétaire.",
+      "disposition": "retain-candidate",
+      "reason": "店主確認用であり正式公開用とは扱わない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "menu-active",
+      "language": "de",
+      "source": "掲載内容は店主確認用です。",
+      "before": "Inhalte zur Prüfung durch den Inhaber.",
+      "proposed": "Inhalte zur Prüfung durch den Inhaber.",
+      "disposition": "retain-candidate",
+      "reason": "店主確認用であり正式公開用とは扱わない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "photo-error",
+      "language": "en",
+      "source": "写真を表示できません",
+      "before": "Photo unavailable",
+      "proposed": "Unable to display photo",
+      "disposition": "revise-candidate",
+      "reason": "写真の不存在ではなく表示できない状態を表す。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "photo-error",
+      "language": "zh-Hans",
+      "source": "写真を表示できません",
+      "before": "无法显示照片",
+      "proposed": "无法显示照片",
+      "disposition": "retain-candidate",
+      "reason": "画像表示失敗。原因や不存在は断定しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "photo-error",
+      "language": "ko",
+      "source": "写真を表示できません",
+      "before": "사진을 표시할 수 없습니다",
+      "proposed": "사진을 표시할 수 없습니다",
+      "disposition": "retain-candidate",
+      "reason": "画像表示失敗。原因や不存在は断定しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "photo-error",
+      "language": "pt",
+      "source": "写真を表示できません",
+      "before": "Foto indisponível",
+      "proposed": "Não foi possível exibir a foto",
+      "disposition": "revise-candidate",
+      "reason": "写真の不存在ではなく表示できない状態を表す。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "photo-error",
+      "language": "fr",
+      "source": "写真を表示できません",
+      "before": "Photo indisponible",
+      "proposed": "Impossible d’afficher la photo",
+      "disposition": "revise-candidate",
+      "reason": "写真の不存在ではなく表示できない状態を表す。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "photo-error",
+      "language": "de",
+      "source": "写真を表示できません",
+      "before": "Foto nicht verfügbar",
+      "proposed": "Foto kann nicht angezeigt werden",
+      "disposition": "revise-candidate",
+      "reason": "写真の不存在ではなく表示できない状態を表す。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "en",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "Alcohol-free & soft drinks",
+      "proposed": "Alcohol-free & soft drinks",
+      "disposition": "retain-candidate",
+      "reason": "ノンアルコールとソフトドリンク。商品やアルコール度数を追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "zh-Hans",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "无酒精饮品与软饮",
+      "proposed": "无酒精饮品和软饮料",
+      "disposition": "revise-candidate",
+      "reason": "ノンアルコール・ソフトドリンク双方のカテゴリを維持し、略語や片方の欠落を解消。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "ko",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "무알코올·소프트드링크",
+      "proposed": "무알코올 음료·소프트드링크",
+      "disposition": "revise-candidate",
+      "reason": "ノンアルコール・ソフトドリンク双方のカテゴリを維持し、略語や片方の欠落を解消。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "pt",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "Bebidas sem álcool e refrigerantes",
+      "proposed": "Bebidas sem álcool e refrigerantes",
+      "disposition": "retain-candidate",
+      "reason": "ノンアルコールとソフトドリンク。商品やアルコール度数を追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "fr",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "Boissons sans alcool",
+      "proposed": "Boissons sans alcool et sodas",
+      "disposition": "revise-candidate",
+      "reason": "ノンアルコール・ソフトドリンク双方のカテゴリを維持し、略語や片方の欠落を解消。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-73",
+      "language": "de",
+      "source": "ノンアルコール・ソフトドリンク",
+      "before": "Alkoholfreie Getränke",
+      "proposed": "Alkoholfreie Getränke & Softdrinks",
+      "disposition": "revise-candidate",
+      "reason": "ノンアルコール・ソフトドリンク双方のカテゴリを維持し、略語や片方の欠落を解消。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-74",
+      "language": "en",
+      "source": "現在の品揃えは店舗確認後にご案内します。",
+      "before": "The current selection will be listed after confirmation by the pub.",
+      "proposed": "The current selection will be listed after confirmation by the pub.",
+      "disposition": "retain-candidate",
+      "reason": "現在の品揃えは店舗確認後に案内。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-74",
+      "language": "zh-Hans",
+      "source": "現在の品揃えは店舗確認後にご案内します。",
+      "before": "当前供应品项将在店方确认后公布。",
+      "proposed": "当前供应品项将在店方确认后公布。",
+      "disposition": "retain-candidate",
+      "reason": "現在の品揃えは店舗確認後に案内。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-74",
+      "language": "ko",
+      "source": "現在の品揃えは店舗確認後にご案内します。",
+      "before": "현재 판매 품목은 매장 확인 후 안내합니다.",
+      "proposed": "현재 판매 품목은 매장 확인 후 안내합니다.",
+      "disposition": "retain-candidate",
+      "reason": "現在の品揃えは店舗確認後に案内。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-74",
+      "language": "pt",
+      "source": "現在の品揃えは店舗確認後にご案内します。",
+      "before": "A seleção atual será divulgada após confirmação pelo pub.",
+      "proposed": "A seleção atual será divulgada após confirmação pelo pub.",
+      "disposition": "retain-candidate",
+      "reason": "現在の品揃えは店舗確認後に案内。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-74",
+      "language": "fr",
+      "source": "現在の品揃えは店舗確認後にご案内します。",
+      "before": "L’offre actuelle sera annoncée après confirmation par le pub.",
+      "proposed": "L’offre actuelle sera annoncée après confirmation par le pub.",
+      "disposition": "retain-candidate",
+      "reason": "現在の品揃えは店舗確認後に案内。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-74",
+      "language": "de",
+      "source": "現在の品揃えは店舗確認後にご案内します。",
+      "before": "Das aktuelle Angebot wird nach Bestätigung durch den Pub bekannt gegeben.",
+      "proposed": "Das aktuelle Angebot wird nach Bestätigung durch den Pub bekannt gegeben.",
+      "disposition": "retain-candidate",
+      "reason": "現在の品揃えは店舗確認後に案内。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "en",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "A next-day closing time means the day after opening. Please check with the pub about hours that extend into its regular closing day.",
+      "proposed": "A next-day closing time refers to the day after the business day begins. If the previous day’s opening hours extend into a regular closing day, please check with the pub.",
+      "disposition": "revise-candidate",
+      "reason": "日跨ぎの基準日と前日営業が定休日に及ぶ条件を明記。自動的な営業可否や営業時間は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "zh-Hans",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "次日打烊指开门日之后的次日。若前一天的营业延续至固定休息日，请向酒吧确认。",
+      "proposed": "次日打烊时间是指开始营业当天的次日。若前一天的营业时间延续至固定休息日，请向酒吧确认。",
+      "disposition": "revise-candidate",
+      "reason": "日跨ぎの基準日と前日営業が定休日に及ぶ条件を明記。自動的な営業可否や営業時間は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "ko",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "다음 날 마감은 영업 시작일 다음 날을 뜻합니다. 전날 영업이 정기 휴무일까지 이어지는 경우에는 매장에 확인해 주세요.",
+      "proposed": "익일 마감 시간은 영업을 시작한 날의 다음 날을 뜻합니다. 전날 영업이 정기 휴무일까지 이어지는 경우에는 매장에 확인해 주세요.",
+      "disposition": "revise-candidate",
+      "reason": "日跨ぎの基準日と前日営業が定休日に及ぶ条件を明記。自動的な営業可否や営業時間は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "pt",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "O fechamento no dia seguinte indica o dia após a abertura. Confirme com o pub quando o horário se estender ao dia de fechamento habitual.",
+      "proposed": "O horário de fechamento no dia seguinte refere-se ao dia posterior ao início do expediente. Se o expediente do dia anterior se estender até um dia de fechamento habitual, confirme com o pub.",
+      "disposition": "revise-candidate",
+      "reason": "日跨ぎの基準日と前日営業が定休日に及ぶ条件を明記。自動的な営業可否や営業時間は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "fr",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "Une fermeture le lendemain indique le jour suivant l’ouverture. Si le service se prolonge sur le jour de fermeture habituel, veuillez vérifier auprès du pub.",
+      "proposed": "Une heure de fermeture indiquée pour le lendemain correspond au jour suivant le début du service. Si le service de la veille se prolonge sur un jour de fermeture habituel, veuillez vous renseigner auprès du pub.",
+      "disposition": "revise-candidate",
+      "reason": "日跨ぎの基準日と前日営業が定休日に及ぶ条件を明記。自動的な営業可否や営業時間は追加しない。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-75",
+      "language": "de",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "before": "Eine Schließzeit am Folgetag bezeichnet den Tag nach der Öffnung. Bitte erkundigen Sie sich beim Pub, wenn die Öffnungszeit in den regulären Ruhetag hineinreicht.",
+      "proposed": "Eine Schließzeit am Folgetag bezieht sich auf den Tag nach dem jeweiligen Öffnungstag. Falls die Öffnungszeit des Vortags in einen regulären Ruhetag hineinreicht, erkundigen Sie sich bitte beim Pub.",
+      "disposition": "revise-candidate",
+      "reason": "日跨ぎの基準日と前日営業が定休日に及ぶ条件を明記。自動的な営業可否や営業時間は追加しない。",
+      "approval": "確認待ち"
+    }
+  ],
+  "limitations": [
+    "Retain means no change proposed in this AI pass, not native-speaker certification or approval.",
+    "No native reviewer, live visitor DOM, layout overflow, actual opening hours, menu prices or dynamic source inventory verified in this run.",
+    "Prior F04 confirms embedded approved UI catalog empty, not a current live D1 read. No runtime/publication/approval document modified.",
+    "Priority and proposed phrasing are reviewer decisions; source facts and locale variant remain owner decisions."
+  ],
+  "next": "F06: review remaining P1 marketing/brand 42 candidate rows, particularly ui-21 owner copy direction; carry P0 proposals forward without applying. Review P2 and dynamic/status messages separately; verify source version and owner approval before any catalog activation."
+}

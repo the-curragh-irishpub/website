@@ -1,0 +1,106 @@
+{
+  "version": "R80-ASSET-VAULT",
+  "date": "2026-12-13",
+  "sourceRevision": "c6837378e00aec448d53a136d8cf5d69e5645a9e",
+  "archive": {
+    "name": "CURRAGH-R80-originals-and-preview.zip",
+    "size": 17478242,
+    "sha256": "219a4b6e89213fa853124801004ea534ac2dcfa4cac406598fc3024814160093",
+    "storage": "personal ChatGPT Library",
+    "libraryFileId": "libfile_38505069830c8191b73e102824d1ccee",
+    "fileId": "file_000000005b5c82069525958eb47635cc",
+    "path": "/CURRAGH-R80-originals-and-preview.zip",
+    "verifiedRestore": "2026-12-13: raw-file materialization into separate directory; byte-identical cmp and SHA-256 match; ZIP CRC and nine member SHA-256 checks passed before upload"
+  },
+  "assets": [
+    {
+      "name": "11607.jpg",
+      "size": 85918,
+      "sha256": "9ab253553719b3ce35142b089d67984f7eb541b411de6be11766f82b4f792156",
+      "gitBlob": "06b5b3324086b707a4b2c2d073d37407fa507671",
+      "archivePath": "originals/11607.jpg",
+      "publicRights": "unapproved",
+      "githubExactBlobStatus": "404 on 2026-12-13"
+    },
+    {
+      "name": "11606.jpg",
+      "size": 113778,
+      "sha256": "61b9f89b2c4237ff2ac10afcf25ec8c55e7165be73513e67d36db65b4686f2e3",
+      "gitBlob": "f31330a81339289a8e2f1976fbb455cb7c72b863",
+      "archivePath": "originals/11606.jpg",
+      "publicRights": "unapproved",
+      "githubExactBlobStatus": "404 on 2026-12-13"
+    },
+    {
+      "name": "11605.jpg",
+      "size": 43042,
+      "sha256": "eb10bb40cba667bb4df8c9dea53e8d1fd409ab84c7190f7f5d83473336c44eb3",
+      "gitBlob": "042439d105dc08dda584653af760f2d18fede48f",
+      "archivePath": "originals/11605.jpg",
+      "publicRights": "unapproved",
+      "githubExactBlobStatus": "404 on 2026-12-13"
+    },
+    {
+      "name": "11604.jpg",
+      "size": 94380,
+      "sha256": "3087d4944b9cc6c03bd812da7e9dfa37e5a27b9a50cf72f3c9985e278b8f7dcf",
+      "gitBlob": "fe70e80c6d4f18b48cabcf3be40a3997684c4103",
+      "archivePath": "originals/11604.jpg",
+      "publicRights": "unapproved",
+      "githubExactBlobStatus": "404 on 2026-12-13"
+    },
+    {
+      "name": "カーラロゴ.ai",
+      "size": 1089251,
+      "sha256": "ef407babe653272e66a20f959e66f2ff9866e4db9da1671244e298a9df95201f",
+      "gitBlob": "5d607dc6505a3497e49cc0a114f4685fcf2ea8ee",
+      "archivePath": "originals/カーラロゴ.ai",
+      "publicRights": "unapproved",
+      "githubExactBlobStatus": "404 on 2026-12-13"
+    },
+    {
+      "name": "5847828-hd_1920_1080_30fps.mp4",
+      "size": 3389310,
+      "sha256": "33f62e87f973b9b7c3a42ac4c7b074f8f28e41c0951b691e61ab3bbd982baa4f",
+      "gitBlob": "cbf9d716077f1496bccdb43a82f5e95be8327e52",
+      "archivePath": "originals/5847828-hd_1920_1080_30fps.mp4",
+      "publicRights": "unapproved",
+      "githubExactBlobStatus": "404 on 2026-12-13"
+    },
+    {
+      "name": "5847833-hd_1920_1080_30fps.mp4",
+      "size": 5293248,
+      "sha256": "d7cde860648b1e7067b1f38648740dea915f61b83c327bac82eb0c64af7ecbaa",
+      "gitBlob": "62fb11c124e31c1bf79b50ea51c2c7310ce144d8",
+      "archivePath": "originals/5847833-hd_1920_1080_30fps.mp4",
+      "publicRights": "unapproved",
+      "githubExactBlobStatus": "404 on 2026-12-13"
+    },
+    {
+      "name": "17216327_1920_1080_30fps.mp4",
+      "size": 4468178,
+      "sha256": "55ca973f4cfa5092d5ab29ec31e01e491f9c14394802cc82a1263983b91f63c7",
+      "gitBlob": "d9c955f3cfa867e275a1d9b10ed8a8bd618f0424",
+      "archivePath": "originals/17216327_1920_1080_30fps.mp4",
+      "publicRights": "unapproved",
+      "githubExactBlobStatus": "404 on 2026-12-13"
+    },
+    {
+      "name": "CURRAGH-R79-visual-preview.html",
+      "size": 3917196,
+      "sha256": "7642f8e98b4a58f0808476a9f2d896837e2303b54e887892cf36f5e7f9d88886",
+      "gitBlob": "4d90e7d5a87db66e390526785ced9f53ec886a22",
+      "archivePath": "preview/CURRAGH-R79-visual-preview.html",
+      "publicRights": "unapproved",
+      "githubExactBlobStatus": "404 on 2026-12-13"
+    }
+  ],
+  "notes": [
+    "Prior R67 record confirms three video and AI original SHA-256 match; R67 explicitly reported binary bytes not registered in GitHub.",
+    "R78 tree 297 entries contains no JPG/PNG/WebP/MP4/WebM/AI/ZIP files. Exact Git blob retrieval for all nine returned 404.",
+    "Actual original bytes and R79 preview are in verified private Library ZIP; GitHub stores only this manifest and handoff, not binary assets. Do not claim GitHub-only recovery.",
+    "Recover by Library exact filename or file ID, materialize raw_file, verify archive SHA-256 and individual members. No need to request uploads again while this archive is accessible.",
+    "Keep this archive protected from cleanup until separate authorized binary backup is verified. No public upload, publication, main merge, rights approval, or source replacement.",
+    "R79 is a standalone visual preview, not R72 full CMS integrated site. R72/R73 complete package still missing."
+  ]
+}

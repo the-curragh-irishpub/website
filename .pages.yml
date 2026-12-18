@@ -1,0 +1,1696 @@
+{
+  "media": {
+    "input": "assets/photos",
+    "output": "/assets/photos",
+    "extensions": [
+      "jpg",
+      "jpeg",
+      "png",
+      "webp"
+    ],
+    "maxsize": "2MB",
+    "rename": "safe"
+  },
+  "content": [
+    {
+      "name": "news",
+      "label": "お知らせ・緊急案内",
+      "type": "file",
+      "path": "data/news.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "notice",
+          "type": "object",
+          "label": "お知らせ（空欄で非表示）",
+          "fields": [
+            {
+              "name": "ja",
+              "type": "text",
+              "label": "日本語（原文）",
+              "required": false,
+              "options": {
+                "maxlength": 1000
+              }
+            },
+            {
+              "name": "en",
+              "type": "text",
+              "label": "既存英語訳（保全用）",
+              "required": false,
+              "options": {
+                "maxlength": 1000
+              },
+              "readonly": true,
+              "hidden": true
+            }
+          ],
+          "description": "臨時休業やイベントのご案内。終了したお知らせは日本語を空欄にして保存してください。 日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+        }
+      ]
+    },
+    {
+      "name": "special-hours",
+      "label": "臨時休業・特別営業",
+      "type": "file",
+      "path": "data/special-hours.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "items",
+          "type": "object",
+          "label": "臨時営業カレンダー",
+          "description": "同じ日付に1件だけ登録。翌日までの特別営業と翌日の臨時休業・重なる特別営業は併記できません。矛盾した日付はサイトで非表示になり、店舗への確認を案内します。過去日付は自動非表示（翌日終了は翌日まで、0:00終了を除く）。",
+          "list": {
+            "max": 50,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{fields.date} / {fields.kind} / 非表示: {fields.hidden}"
+            }
+          },
+          "fields": [
+            {
+              "name": "date",
+              "type": "date",
+              "label": "対象日（日本時間）",
+              "required": true,
+              "default": "",
+              "options": {
+                "format": "yyyy-MM-dd"
+              }
+            },
+            {
+              "name": "kind",
+              "type": "select",
+              "label": "営業区分",
+              "required": true,
+              "options": {
+                "values": [
+                  "臨時休業",
+                  "特別営業"
+                ]
+              }
+            },
+            {
+              "name": "startTime",
+              "type": "string",
+              "label": "開店時刻（特別営業のみ）",
+              "required": false,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記にしてください。"
+              },
+              "options": {
+                "maxlength": 5
+              },
+              "description": "特別営業のときだけ HH:mm（例 18:00）。臨時休業の場合は空欄。"
+            },
+            {
+              "name": "endTime",
+              "type": "string",
+              "label": "閉店時刻（特別営業のみ）",
+              "required": false,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記にしてください。"
+              },
+              "options": {
+                "maxlength": 5
+              },
+              "description": "特別営業のときだけ HH:mm。翌日終了なら下の項目をON。"
+            },
+            {
+              "name": "nextDay",
+              "type": "boolean",
+              "label": "終了は翌日",
+              "default": false,
+              "description": "閉店が翌日の場合だけON。翌日の臨時休業・特別営業と重ならないことを確認してください。"
+            },
+            {
+              "name": "hidden",
+              "type": "boolean",
+              "label": "一時非表示",
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "menus",
+      "label": "メニュー・価格・品切れ",
+      "type": "group",
+      "items": [
+        {
+          "name": "beer",
+          "label": "樽生ビール・ゲストビール・サイダー",
+          "type": "file",
+          "path": "data/menu-beer.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "items",
+              "type": "object",
+              "label": "商品一覧",
+              "description": "通常ビールは従来どおり編集。日替わり銘柄は品名の先頭に「ゲストビール：」を付けて追加し、税込価格を入力。品切れ時は一時非表示をON、再開時はOFF。既存商品を削除しない。R83確認版で専用表示を試験済み、本番反映は別途確認。",
+              "list": {
+                "max": 80,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{fields.name.ja} / ¥{fields.price} / 非表示: {fields.hidden}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "object",
+                  "label": "品名",
+                  "fields": [
+                    {
+                      "name": "ja",
+                      "type": "string",
+                      "label": "日本語（原文）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    },
+                    {
+                      "name": "en",
+                      "type": "string",
+                      "label": "既存英語訳（保全用）",
+                      "required": false,
+                      "options": {
+                        "maxlength": 100
+                      },
+                      "readonly": true,
+                      "hidden": true
+                    }
+                  ],
+                  "description": "日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+                },
+                {
+                  "name": "price",
+                  "type": "number",
+                  "label": "税込価格（円）",
+                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
+                  "required": true,
+                  "options": {
+                    "min": 0,
+                    "max": 1000000
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": "boolean",
+                  "label": "一時非表示（品切れ・提供休止）",
+                  "description": "ON＝掲載しない（品切れ・提供休止）。OFF＝掲載する。原文・価格を残したまま切り替えます。",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "whiskey",
+          "label": "アイリッシュウイスキー",
+          "type": "file",
+          "path": "data/menu-whiskey.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "items",
+              "type": "object",
+              "label": "商品一覧",
+              "description": "価格変更・品切れの設定は該当する品名を開いて編集します。品切れは「一時非表示」をON、提供再開はOFF。行を削除しないでください。価格は店主確認が済むまでは参考値です。",
+              "list": {
+                "max": 80,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{fields.name.ja} / ¥{fields.price} / 非表示: {fields.hidden}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "object",
+                  "label": "品名",
+                  "fields": [
+                    {
+                      "name": "ja",
+                      "type": "string",
+                      "label": "日本語（原文）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    },
+                    {
+                      "name": "en",
+                      "type": "string",
+                      "label": "既存英語訳（保全用）",
+                      "required": false,
+                      "options": {
+                        "maxlength": 100
+                      },
+                      "readonly": true,
+                      "hidden": true
+                    }
+                  ],
+                  "description": "日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+                },
+                {
+                  "name": "price",
+                  "type": "number",
+                  "label": "税込価格（円）",
+                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
+                  "required": true,
+                  "options": {
+                    "min": 0,
+                    "max": 1000000
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": "boolean",
+                  "label": "一時非表示（品切れ・提供休止）",
+                  "description": "ON＝掲載しない（品切れ・提供休止）。OFF＝掲載する。原文・価格を残したまま切り替えます。",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cocktails",
+          "label": "カクテル",
+          "type": "file",
+          "path": "data/menu-cocktails.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "items",
+              "type": "object",
+              "label": "商品一覧",
+              "description": "価格変更・品切れの設定は該当する品名を開いて編集します。品切れは「一時非表示」をON、提供再開はOFF。行を削除しないでください。価格は店主確認が済むまでは参考値です。",
+              "list": {
+                "max": 80,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{fields.name.ja} / ¥{fields.price} / 非表示: {fields.hidden}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "object",
+                  "label": "品名",
+                  "fields": [
+                    {
+                      "name": "ja",
+                      "type": "string",
+                      "label": "日本語（原文）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    },
+                    {
+                      "name": "en",
+                      "type": "string",
+                      "label": "既存英語訳（保全用）",
+                      "required": false,
+                      "options": {
+                        "maxlength": 100
+                      },
+                      "readonly": true,
+                      "hidden": true
+                    }
+                  ],
+                  "description": "日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+                },
+                {
+                  "name": "price",
+                  "type": "number",
+                  "label": "税込価格（円）",
+                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
+                  "required": true,
+                  "options": {
+                    "min": 0,
+                    "max": 1000000
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": "boolean",
+                  "label": "一時非表示（品切れ・提供休止）",
+                  "description": "ON＝掲載しない（品切れ・提供休止）。OFF＝掲載する。原文・価格を残したまま切り替えます。",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "soft",
+          "label": "ソフトドリンク（ノンアルコール）",
+          "type": "file",
+          "path": "data/menu-soft.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "items",
+              "type": "object",
+              "label": "商品一覧",
+              "description": "価格変更・品切れの設定は該当する品名を開いて編集します。品切れは「一時非表示」をON、提供再開はOFF。行を削除しないでください。価格は店主確認が済むまでは参考値です。",
+              "list": {
+                "max": 80,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{fields.name.ja} / ¥{fields.price} / 非表示: {fields.hidden}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "object",
+                  "label": "品名",
+                  "fields": [
+                    {
+                      "name": "ja",
+                      "type": "string",
+                      "label": "日本語（原文）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    },
+                    {
+                      "name": "en",
+                      "type": "string",
+                      "label": "既存英語訳（保全用）",
+                      "required": false,
+                      "options": {
+                        "maxlength": 100
+                      },
+                      "readonly": true,
+                      "hidden": true
+                    }
+                  ],
+                  "description": "日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+                },
+                {
+                  "name": "price",
+                  "type": "number",
+                  "label": "税込価格（円）",
+                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
+                  "required": true,
+                  "options": {
+                    "min": 0,
+                    "max": 1000000
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": "boolean",
+                  "label": "一時非表示（品切れ・提供休止）",
+                  "description": "ON＝掲載しない（品切れ・提供休止）。OFF＝掲載する。原文・価格を残したまま切り替えます。",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "food",
+          "label": "フード",
+          "type": "file",
+          "path": "data/menu-food.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "items",
+              "type": "object",
+              "label": "商品一覧",
+              "description": "価格変更・品切れの設定は該当する品名を開いて編集します。品切れは「一時非表示」をON、提供再開はOFF。行を削除しないでください。価格は店主確認が済むまでは参考値です。",
+              "list": {
+                "max": 80,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{fields.name.ja} / ¥{fields.price} / 非表示: {fields.hidden}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "object",
+                  "label": "品名",
+                  "fields": [
+                    {
+                      "name": "ja",
+                      "type": "string",
+                      "label": "日本語（原文）",
+                      "required": true,
+                      "options": {
+                        "maxlength": 100
+                      }
+                    },
+                    {
+                      "name": "en",
+                      "type": "string",
+                      "label": "既存英語訳（保全用）",
+                      "required": false,
+                      "options": {
+                        "maxlength": 100
+                      },
+                      "readonly": true,
+                      "hidden": true
+                    }
+                  ],
+                  "description": "日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+                },
+                {
+                  "name": "price",
+                  "type": "number",
+                  "label": "税込価格（円）",
+                  "description": "半角数字・円単位の整数。旧価格は店主確認後に修正してください。",
+                  "required": true,
+                  "options": {
+                    "min": 0,
+                    "max": 1000000
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": "boolean",
+                  "label": "一時非表示（品切れ・提供休止）",
+                  "description": "ON＝掲載しない（品切れ・提供休止）。OFF＝掲載する。原文・価格を残したまま切り替えます。",
+                  "default": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "label": "イベント・ライブ・放映（カレンダー）",
+      "type": "file",
+      "path": "data/events.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "items",
+          "type": "object",
+          "label": "イベント一覧",
+          "list": {
+            "max": 50,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{fields.title} / {fields.date} / 非表示: {fields.hidden}"
+            }
+          },
+          "fields": [
+            {
+              "name": "title",
+              "type": "string",
+              "label": "イベント名（日本語）",
+              "required": true,
+              "options": {
+                "maxlength": 120
+              }
+            },
+            {
+              "name": "date",
+              "type": "date",
+              "label": "開催日（定例・未定は空欄）",
+              "default": "",
+              "options": {
+                "format": "yyyy-MM-dd"
+              }
+            },
+            {
+              "name": "startTime",
+              "type": "string",
+              "label": "開始時刻（日本時間）",
+              "required": false,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記にしてください。"
+              },
+              "options": {
+                "maxlength": 5
+              },
+              "description": "未定の場合は空欄にしてください。"
+            },
+            {
+              "name": "endTime",
+              "type": "string",
+              "label": "終了時刻（日本時間）",
+              "required": false,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記にしてください。"
+              },
+              "options": {
+                "maxlength": 5
+              },
+              "description": "未定の場合は空欄にしてください。"
+            },
+            {
+              "name": "nextDay",
+              "type": "boolean",
+              "label": "終了は翌日",
+              "default": false,
+              "description": "深夜0時を越える場合のみON。開始・終了時刻を両方入力してください。"
+            },
+            {
+              "name": "schedule",
+              "type": "string",
+              "label": "定例開催・補足（日本語）",
+              "required": false,
+              "options": {
+                "maxlength": 120
+              },
+              "description": "定例開催や補足だけ記入。時刻が決まっていれば上の専用欄に入力してください。"
+            },
+            {
+              "name": "description",
+              "type": "text",
+              "label": "詳細（日本語）",
+              "options": {
+                "maxlength": 1000
+              }
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "label": "外部URL（https://）",
+              "required": false,
+              "options": {
+                "maxlength": 1000
+              },
+              "description": "ブラウザのアドレスをコピーしてください。",
+              "pattern": {
+                "regex": "^https://[^\\s]+$",
+                "message": "https:// から始まるURLを入力してください。"
+              }
+            },
+            {
+              "name": "hidden",
+              "type": "boolean",
+              "label": "一時非表示",
+              "description": "掲載を終了する場合はON。情報は残ります。",
+              "default": false
+            }
+          ],
+          "description": "開催日を入力するとR83カレンダー確認版の日付に表示します。未定・定例は日付を空欄にし、定例開催・補足に入力。終了が翌日なら翌日終了をON。掲載終了・中止は一時非表示をONにし、既存行は削除しない。本番反映は別途確認。"
+        }
+      ]
+    },
+    {
+      "name": "store-fields",
+      "label": "通常の営業時間・入店条件",
+      "type": "file",
+      "path": "data/store-fields.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "schema",
+          "type": "number",
+          "hidden": true,
+          "readonly": true
+        },
+        {
+          "name": "hours",
+          "type": "object",
+          "label": "営業時間",
+          "description": "連続した曜日に同じ営業時間を適用します。変則的な営業時間は原文表示を選択してください。",
+          "fields": [
+            {
+              "name": "mode",
+              "type": "select",
+              "label": "表示方法",
+              "required": true,
+              "options": {
+                "values": [
+                  "定型表示",
+                  "原文表示",
+                  "非表示"
+                ]
+              },
+              "description": "定型表示：下の入力内容から7言語を表示。原文表示：従来の日本語欄を使用。非表示：案内を掲載しません。"
+            },
+            {
+              "name": "first",
+              "type": "select",
+              "label": "営業開始曜日",
+              "required": true,
+              "options": {
+                "values": [
+                  "月",
+                  "火",
+                  "水",
+                  "木",
+                  "金",
+                  "土",
+                  "日"
+                ]
+              }
+            },
+            {
+              "name": "last",
+              "type": "select",
+              "label": "営業終了曜日",
+              "required": true,
+              "options": {
+                "values": [
+                  "月",
+                  "火",
+                  "水",
+                  "木",
+                  "金",
+                  "土",
+                  "日"
+                ]
+              }
+            },
+            {
+              "name": "open",
+              "type": "string",
+              "label": "開店時刻",
+              "required": true,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記で入力してください。"
+              },
+              "options": {
+                "maxlength": 5
+              },
+              "description": "24時間表記 HH:mm（例 18:00）。"
+            },
+            {
+              "name": "close",
+              "type": "string",
+              "label": "閉店時刻",
+              "required": true,
+              "pattern": {
+                "regex": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "18:00 のような24時間表記で入力してください。"
+              },
+              "options": {
+                "maxlength": 5
+              },
+              "description": "24時間表記 HH:mm。深夜03:00の場合、翌日の閉店をON。"
+            },
+            {
+              "name": "nextDay",
+              "type": "boolean",
+              "label": "翌日の閉店（深夜営業）",
+              "required": false,
+              "description": "翌日閉店のみON（18:00〜翌03:00）。当日閉店はOFF。"
+            }
+          ]
+        },
+        {
+          "name": "holiday",
+          "type": "object",
+          "label": "定休日",
+          "description": "複数の定休日は原文表示を使用してください。",
+          "fields": [
+            {
+              "name": "mode",
+              "type": "select",
+              "label": "表示方法",
+              "required": true,
+              "options": {
+                "values": [
+                  "定型表示",
+                  "原文表示",
+                  "非表示"
+                ]
+              },
+              "description": "定型表示：下の入力内容から7言語を表示。原文表示：従来の日本語欄を使用。非表示：案内を掲載しません。"
+            },
+            {
+              "name": "day",
+              "type": "select",
+              "label": "休業曜日",
+              "required": true,
+              "options": {
+                "values": [
+                  "月",
+                  "火",
+                  "水",
+                  "木",
+                  "金",
+                  "土",
+                  "日"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "seating",
+          "type": "object",
+          "label": "席数・予算",
+          "description": "予算の下限は上限以下にしてください。",
+          "fields": [
+            {
+              "name": "mode",
+              "type": "select",
+              "label": "表示方法",
+              "required": true,
+              "options": {
+                "values": [
+                  "定型表示",
+                  "原文表示",
+                  "非表示"
+                ]
+              },
+              "description": "定型表示：下の入力内容から7言語を表示。原文表示：従来の日本語欄を使用。非表示：案内を掲載しません。"
+            },
+            {
+              "name": "seats",
+              "type": "number",
+              "label": "席数",
+              "required": true,
+              "options": {
+                "min": 1,
+                "max": 9999
+              }
+            },
+            {
+              "name": "budgetMin",
+              "type": "number",
+              "label": "予算の下限（円）",
+              "required": true,
+              "options": {
+                "min": 0,
+                "max": 1000000
+              }
+            },
+            {
+              "name": "budgetMax",
+              "type": "number",
+              "label": "予算の上限（円）",
+              "required": true,
+              "options": {
+                "min": 0,
+                "max": 1000000
+              }
+            }
+          ]
+        },
+        {
+          "name": "admission",
+          "type": "object",
+          "label": "入店条件・喫煙",
+          "description": "現在の店舗条件を確認してください。他の喫煙条件や複雑な制限は原文表示を使用してください。",
+          "fields": [
+            {
+              "name": "mode",
+              "type": "select",
+              "label": "表示方法",
+              "required": true,
+              "options": {
+                "values": [
+                  "定型表示",
+                  "原文表示",
+                  "非表示"
+                ]
+              },
+              "description": "定型表示：下の入力内容から7言語を表示。原文表示：従来の日本語欄を使用。非表示：案内を掲載しません。"
+            },
+            {
+              "name": "minimumAge",
+              "type": "number",
+              "label": "入店可能な最低年齢",
+              "required": true,
+              "options": {
+                "min": 1,
+                "max": 120
+              }
+            },
+            {
+              "name": "smoking",
+              "type": "select",
+              "label": "喫煙条件",
+              "required": true,
+              "options": {
+                "values": [
+                  "全席喫煙可",
+                  "喫煙条件を掲載しない"
+                ]
+              }
+            },
+            {
+              "name": "provisional",
+              "type": "boolean",
+              "label": "掲載情報・確認用の注記を表示",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "store",
+      "label": "住所・電話番号（店舗基本情報）",
+      "type": "file",
+      "path": "content.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "schema",
+          "type": "number",
+          "label": "形式バージョン",
+          "readonly": true,
+          "hidden": true
+        },
+        {
+          "name": "hours",
+          "type": "object",
+          "label": "営業時間",
+          "fields": [
+            {
+              "name": "ja",
+              "type": "string",
+              "label": "日本語（原文）",
+              "required": false,
+              "options": {
+                "maxlength": 160
+              }
+            },
+            {
+              "name": "en",
+              "type": "string",
+              "label": "既存英語訳（保全用）",
+              "required": false,
+              "options": {
+                "maxlength": 160
+              },
+              "readonly": true,
+              "hidden": true
+            }
+          ],
+          "description": "「営業時間・入店条件（定型入力）」で原文表示を選んだ場合のみ使用します。"
+        },
+        {
+          "name": "holiday",
+          "type": "object",
+          "label": "定休日",
+          "fields": [
+            {
+              "name": "ja",
+              "type": "string",
+              "label": "日本語（原文）",
+              "required": false,
+              "options": {
+                "maxlength": 100
+              }
+            },
+            {
+              "name": "en",
+              "type": "string",
+              "label": "既存英語訳（保全用）",
+              "required": false,
+              "options": {
+                "maxlength": 100
+              },
+              "readonly": true,
+              "hidden": true
+            }
+          ],
+          "description": "「営業時間・入店条件（定型入力）」で原文表示を選んだ場合のみ使用します。"
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "label": "電話番号",
+          "description": "半角数字とハイフンを使用してください。",
+          "options": {
+            "maxlength": 30
+          },
+          "pattern": {
+            "regex": "^(?:[-+0-9() ]*[0-9][-+0-9() ]*)?$",
+            "message": "電話番号は半角数字・ハイフン等で入力してください。"
+          }
+        },
+        {
+          "name": "address",
+          "type": "object",
+          "label": "所在地",
+          "fields": [
+            {
+              "name": "ja",
+              "type": "string",
+              "label": "日本語（原文）",
+              "required": true,
+              "options": {
+                "maxlength": 240
+              }
+            },
+            {
+              "name": "en",
+              "type": "string",
+              "label": "既存英語訳（保全用）",
+              "required": false,
+              "options": {
+                "maxlength": 240
+              },
+              "readonly": true,
+              "hidden": true
+            }
+          ],
+          "description": "日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+        }
+      ]
+    },
+    {
+      "name": "visit",
+      "label": "交通・決済・貸切案内",
+      "type": "file",
+      "path": "data/visit.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "station",
+          "type": "object",
+          "label": "最寄り駅・交通案内",
+          "description": "駅名・出口・徒歩時間など。 日本語を空欄にするとサイトで非表示になります。 日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。",
+          "fields": [
+            {
+              "name": "ja",
+              "type": "string",
+              "label": "日本語（原文）",
+              "options": {
+                "maxlength": 240
+              }
+            },
+            {
+              "name": "en",
+              "type": "string",
+              "label": "既存英語訳（保全用）",
+              "options": {
+                "maxlength": 240
+              },
+              "required": false,
+              "readonly": true,
+              "hidden": true
+            }
+          ]
+        },
+        {
+          "name": "seating",
+          "type": "object",
+          "label": "席数・予算の目安",
+          "description": "「営業時間・入店条件（定型入力）」で原文表示を選んだ場合のみ使用します。",
+          "fields": [
+            {
+              "name": "ja",
+              "type": "string",
+              "label": "日本語（原文）",
+              "options": {
+                "maxlength": 240
+              }
+            },
+            {
+              "name": "en",
+              "type": "string",
+              "label": "既存英語訳（保全用）",
+              "options": {
+                "maxlength": 240
+              },
+              "required": false,
+              "readonly": true,
+              "hidden": true
+            }
+          ]
+        },
+        {
+          "name": "payment",
+          "type": "object",
+          "label": "お支払い方法",
+          "description": "利用できるカード・QR決済など。 日本語を空欄にするとサイトで非表示になります。 日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。",
+          "fields": [
+            {
+              "name": "ja",
+              "type": "string",
+              "label": "日本語（原文）",
+              "options": {
+                "maxlength": 240
+              }
+            },
+            {
+              "name": "en",
+              "type": "string",
+              "label": "既存英語訳（保全用）",
+              "options": {
+                "maxlength": 240
+              },
+              "required": false,
+              "readonly": true,
+              "hidden": true
+            }
+          ]
+        },
+        {
+          "name": "admission",
+          "type": "object",
+          "label": "入店条件・喫煙",
+          "description": "「営業時間・入店条件（定型入力）」で原文表示を選んだ場合のみ使用します。",
+          "fields": [
+            {
+              "name": "ja",
+              "type": "string",
+              "label": "日本語（原文）",
+              "options": {
+                "maxlength": 240
+              }
+            },
+            {
+              "name": "en",
+              "type": "string",
+              "label": "既存英語訳（保全用）",
+              "options": {
+                "maxlength": 240
+              },
+              "required": false,
+              "readonly": true,
+              "hidden": true
+            }
+          ]
+        },
+        {
+          "name": "groups",
+          "type": "object",
+          "label": "団体利用・貸切",
+          "description": "貸切の可否、問い合わせ方法など。 日本語を空欄にするとサイトで非表示になります。 日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。",
+          "fields": [
+            {
+              "name": "ja",
+              "type": "string",
+              "label": "日本語（原文）",
+              "options": {
+                "maxlength": 240
+              }
+            },
+            {
+              "name": "en",
+              "type": "string",
+              "label": "既存英語訳（保全用）",
+              "options": {
+                "maxlength": 240
+              },
+              "required": false,
+              "readonly": true,
+              "hidden": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "links",
+      "label": "SNS・外部リンク",
+      "type": "file",
+      "path": "data/links.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "items",
+          "type": "object",
+          "label": "外部リンク一覧",
+          "list": {
+            "max": 50,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{fields.title} / 非表示: {fields.hidden}"
+            }
+          },
+          "fields": [
+            {
+              "name": "title",
+              "type": "string",
+              "label": "リンク名（日本語）",
+              "required": true,
+              "options": {
+                "maxlength": 100
+              }
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "label": "外部URL（https://）",
+              "required": true,
+              "options": {
+                "maxlength": 1000
+              },
+              "description": "ブラウザのアドレスをコピーしてください。",
+              "pattern": {
+                "regex": "^https://[^\\s]+$",
+                "message": "https:// から始まるURLを入力してください。"
+              }
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "label": "補足（日本語）",
+              "required": false,
+              "options": {
+                "maxlength": 240
+              }
+            },
+            {
+              "name": "hidden",
+              "type": "boolean",
+              "label": "一時非表示",
+              "description": "掲載を終了する場合はON。情報は残ります。",
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "photos",
+      "label": "店舗写真・掲載許可",
+      "type": "file",
+      "path": "data/photos.json",
+      "operations": {
+        "create": false,
+        "delete": false,
+        "rename": false
+      },
+      "fields": [
+        {
+          "name": "interior",
+          "type": "object",
+          "label": "店内・カウンター",
+          "fields": [
+            {
+              "name": "path",
+              "type": "image",
+              "label": "写真",
+              "description": "公開・加工許可済みの写真だけを登録してください。差替時は許可を再確認。"
+            },
+            {
+              "name": "alt",
+              "type": "object",
+              "label": "写真の説明",
+              "fields": [
+                {
+                  "name": "ja",
+                  "type": "string",
+                  "label": "日本語（原文）",
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  }
+                },
+                {
+                  "name": "en",
+                  "type": "string",
+                  "label": "既存英語訳（保全用）",
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  },
+                  "readonly": true,
+                  "hidden": true
+                }
+              ],
+              "description": "日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+            },
+            {
+              "name": "credit",
+              "type": "string",
+              "label": "撮影者・出典",
+              "options": {
+                "maxlength": 160
+              }
+            },
+            {
+              "name": "approved",
+              "type": "boolean",
+              "label": "公開・加工許可確認済み",
+              "default": false
+            }
+          ]
+        },
+        {
+          "name": "drinks",
+          "type": "object",
+          "label": "ドリンク",
+          "fields": [
+            {
+              "name": "path",
+              "type": "image",
+              "label": "写真",
+              "description": "公開・加工許可済みの写真だけを登録してください。差替時は許可を再確認。"
+            },
+            {
+              "name": "alt",
+              "type": "object",
+              "label": "写真の説明",
+              "fields": [
+                {
+                  "name": "ja",
+                  "type": "string",
+                  "label": "日本語（原文）",
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  }
+                },
+                {
+                  "name": "en",
+                  "type": "string",
+                  "label": "既存英語訳（保全用）",
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  },
+                  "readonly": true,
+                  "hidden": true
+                }
+              ],
+              "description": "日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+            },
+            {
+              "name": "credit",
+              "type": "string",
+              "label": "撮影者・出典",
+              "options": {
+                "maxlength": 160
+              }
+            },
+            {
+              "name": "approved",
+              "type": "boolean",
+              "label": "公開・加工許可確認済み",
+              "default": false
+            }
+          ]
+        },
+        {
+          "name": "entrance",
+          "type": "object",
+          "label": "入口・看板",
+          "fields": [
+            {
+              "name": "path",
+              "type": "image",
+              "label": "写真",
+              "description": "公開・加工許可済みの写真だけを登録してください。差替時は許可を再確認。"
+            },
+            {
+              "name": "alt",
+              "type": "object",
+              "label": "写真の説明",
+              "fields": [
+                {
+                  "name": "ja",
+                  "type": "string",
+                  "label": "日本語（原文）",
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  }
+                },
+                {
+                  "name": "en",
+                  "type": "string",
+                  "label": "既存英語訳（保全用）",
+                  "required": false,
+                  "options": {
+                    "maxlength": 160
+                  },
+                  "readonly": true,
+                  "hidden": true
+                }
+              ],
+              "description": "日本語のみ編集。新しい文章は翻訳が準備されるまで日本語で表示します。"
+            },
+            {
+              "name": "credit",
+              "type": "string",
+              "label": "撮影者・出典",
+              "options": {
+                "maxlength": 160
+              }
+            },
+            {
+              "name": "approved",
+              "type": "boolean",
+              "label": "公開・加工許可確認済み",
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "translations",
+      "label": "翻訳の確認・承認（担当者向け）",
+      "type": "group",
+      "items": [
+        {
+          "name": "translation-reviews",
+          "label": "1. 店舗翻訳候補・修正",
+          "type": "file",
+          "path": "data/translation-reviews.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "version",
+              "type": "number",
+              "hidden": true,
+              "readonly": true
+            },
+            {
+              "name": "items",
+              "label": "翻訳確認リスト",
+              "type": "object",
+              "description": "原文と対象言語の組ごとに1件。翻訳を修正・確認してから別画面「翻訳承認記録」に原文・言語・翻訳文を同じ内容で登録します。承認記録と完全一致した行だけ再ビルドで配信候補になります。",
+              "list": {
+                "max": 2000,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{fields.language} / {fields.status} / {fields.source}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "source",
+                  "label": "日本語原文（完全一致）",
+                  "type": "text",
+                  "required": true,
+                  "options": {
+                    "maxlength": 5000
+                  }
+                },
+                {
+                  "name": "language",
+                  "label": "対象言語",
+                  "type": "select",
+                  "required": true,
+                  "options": {
+                    "values": [
+                      "en",
+                      "zh-Hans",
+                      "ko",
+                      "pt",
+                      "fr",
+                      "de"
+                    ]
+                  },
+                  "description": "en=英語、zh-Hans=簡体字中国語、ko=韓国語、pt=ポルトガル語、fr=フランス語、de=ドイツ語"
+                },
+                {
+                  "name": "translation",
+                  "label": "翻訳文（確認・修正）",
+                  "type": "text",
+                  "required": false,
+                  "options": {
+                    "maxlength": 5000
+                  }
+                },
+                {
+                  "name": "status",
+                  "label": "確認状態",
+                  "type": "select",
+                  "required": true,
+                  "default": "確認待ち",
+                  "options": {
+                    "values": [
+                      "確認待ち",
+                      "承認済み",
+                      "差し戻し"
+                    ]
+                  },
+                  "description": "承認済みを選ぶだけでは配信されません。別画面の承認記録との完全一致が必要です。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "translation-approvals",
+          "label": "2. 店舗翻訳の承認記録",
+          "type": "file",
+          "path": "data/translation-approvals.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "version",
+              "type": "number",
+              "hidden": true,
+              "readonly": true
+            },
+            {
+              "name": "items",
+              "label": "確認した翻訳の記録",
+              "type": "object",
+              "description": "確認した候補の原文・言語・翻訳文をそのまま記録。候補と違う場合は配信されません。1組1件。取消は記録を残して無効にします。",
+              "list": {
+                "max": 2000,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{fields.language} / {fields.status} / {fields.source}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "source",
+                  "label": "日本語原文（完全一致）",
+                  "type": "text",
+                  "required": true,
+                  "options": {
+                    "maxlength": 5000
+                  }
+                },
+                {
+                  "name": "language",
+                  "label": "対象言語",
+                  "type": "select",
+                  "required": true,
+                  "options": {
+                    "values": [
+                      "en",
+                      "zh-Hans",
+                      "ko",
+                      "pt",
+                      "fr",
+                      "de"
+                    ]
+                  },
+                  "description": "en=英語、zh-Hans=簡体字中国語、ko=韓国語、pt=ポルトガル語、fr=フランス語、de=ドイツ語"
+                },
+                {
+                  "name": "translation",
+                  "label": "確認した翻訳文（確定文）",
+                  "type": "text",
+                  "required": true,
+                  "options": {
+                    "maxlength": 5000
+                  }
+                },
+                {
+                  "name": "status",
+                  "label": "確認状態",
+                  "type": "select",
+                  "required": true,
+                  "default": "確認待ち",
+                  "options": {
+                    "values": [
+                      "確認待ち",
+                      "承認済み",
+                      "取消"
+                    ]
+                  },
+                  "description": "内容を確認した場合だけ承認済み。無効にするには取消。変更反映には配信用データの再ビルドが必要。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ui-approvals",
+          "label": "3. 固定UI翻訳の承認",
+          "type": "file",
+          "path": "data/ui-approvals.json",
+          "operations": {
+            "create": false,
+            "delete": false,
+            "rename": false
+          },
+          "fields": [
+            {
+              "name": "version",
+              "type": "number",
+              "hidden": true,
+              "readonly": true
+            },
+            {
+              "name": "items",
+              "label": "固定UIの確認記録",
+              "type": "object",
+              "description": "レビュー一覧のキー・原文・言語・種類・翻訳文をそのまま記録。ヒーロー文のみ2行目が必要。承認後の原文/訳文変更は再承認が必要。",
+              "list": {
+                "max": 3000,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{fields.key} / {fields.language} / {fields.status}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "key",
+                  "label": "UIキー",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "kind",
+                  "label": "文の種類",
+                  "type": "select",
+                  "required": true,
+                  "options": {
+                    "values": [
+                      "text",
+                      "hero"
+                    ]
+                  }
+                },
+                {
+                  "name": "source",
+                  "label": "日本語原文（完全一致）",
+                  "type": "text",
+                  "required": true,
+                  "options": {
+                    "maxlength": 5000
+                  }
+                },
+                {
+                  "name": "language",
+                  "label": "対象言語",
+                  "type": "select",
+                  "required": true,
+                  "options": {
+                    "values": [
+                      "en",
+                      "zh-Hans",
+                      "ko",
+                      "pt",
+                      "fr",
+                      "de"
+                    ]
+                  },
+                  "description": "en=英語、zh-Hans=簡体字中国語、ko=韓国語、pt=ポルトガル語、fr=フランス語、de=ドイツ語"
+                },
+                {
+                  "name": "translation",
+                  "label": "確認した翻訳文（確定文）",
+                  "type": "text",
+                  "required": true,
+                  "options": {
+                    "maxlength": 5000
+                  }
+                },
+                {
+                  "name": "secondary",
+                  "label": "ヒーロー2行目（通常文は空欄）",
+                  "type": "text",
+                  "required": false,
+                  "options": {
+                    "maxlength": 500
+                  }
+                },
+                {
+                  "name": "status",
+                  "label": "確認状態",
+                  "type": "select",
+                  "required": true,
+                  "default": "確認待ち",
+                  "options": {
+                    "values": [
+                      "確認待ち",
+                      "承認済み",
+                      "取消"
+                    ]
+                  },
+                  "description": "内容を確認した場合だけ承認済み。無効にするには取消。変更反映には配信用データの再ビルドが必要。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "content": {
+      "merge": true
+    }
+  }
+}

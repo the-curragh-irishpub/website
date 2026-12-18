@@ -1,0 +1,27 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),cp=require('node:child_process');
+const root=__dirname, workspace=fs.mkdtempSync(path.join(path.dirname(root),'curragh-r51-fixture-'));
+const fixture=path.join(workspace,'source');fs.mkdirSync(fixture);fs.mkdirSync(path.join(fixture,'tools'));fs.mkdirSync(path.join(fixture,'data'));
+const expected={'build-approved-preview.cjs':'de94b60ea7d47be1d670dca7bae644beb560879f','sanitize-preview-data.cjs':'e909c470c537d5c701db0a6d1023dda20ae5e35d','translation-approval.cjs':'45faa9c0d7e9556d0bcb8db0c3b5749136ed5a6d','translation-review-report.cjs':'60f611b44f27c4b81a48b85e9a95a72894f0cd90'};
+const blob=b=>crypto.createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex');
+for(const [name,sha] of Object.entries(expected)){const b=fs.readFileSync(path.join(root,'tools',name));assert.equal(blob(b),sha);fs.writeFileSync(path.join(fixture,'tools',name),b,{flag:'wx'});}
+const put=(p,v)=>fs.writeFileSync(path.join(fixture,p),JSON.stringify(v,null,2)+'\n');
+const item={source:'試験商品',language:'en',translation:'Fixture item',status:'承認済み'},old={source:'非表示商品',language:'en',translation:'Hidden fixture item',status:'承認済み'};
+const catalog={version:1,entries:{'試験商品':{en:'Unreviewed candidate'}}};
+put('content.json',{schema:1,address:{ja:'架空住所',en:'SECRET OLD ENGLISH'},hours:{ja:'SECRET OLD HOURS'},holiday:{ja:'SECRET OLD HOLIDAY'},phone:'000-0000-0000',memo:'SECRET'});
+put('data/store-fields.json',{schema:1,hours:{mode:'定型表示',first:'月',last:'土',open:'18:00',close:'03:00',nextDay:true},holiday:{mode:'定型表示',day:'日'},seating:{mode:'非表示',privateMemo:'SECRET'},admission:{mode:'非表示'}});
+put('data/news.json',{notice:{ja:'',en:'SECRET'}});put('data/photos.json',{interior:{approved:false,path:'/assets/photos/secret.jpg',credit:'SECRET'}});put('data/visit.json',{seating:{ja:'SECRET'},admission:{ja:'SECRET'}});
+for(const name of ['beer','whiskey','cocktails','soft','food'])put(`data/menu-${name}.json`,{items:name==='beer'?[{name:{ja:'試験商品',en:'SECRET'},price:950},{name:{ja:'非表示商品',en:'SECRET'},price:300,hidden:true}]:[]});
+put('data/events.json',{items:[{title:'試験イベント',date:'2099-12-12',startTime:'18:00',endTime:'03:00',nextDay:true},{title:'SECRET HIDDEN',hidden:true}]});
+put('data/links.json',{items:[]});put('data/special-hours.json',{items:[]});put('data/i18n.json',catalog);put('data/i18n-reviewed.json',catalog);put('data/translation-reviews.json',{version:1,items:[item,old]});put('data/translation-approvals.json',{version:1,items:[item,old]});
+fs.writeFileSync(path.join(fixture,'.nojekyll'),'');fs.writeFileSync(path.join(fixture,'index.html'),'<meta name="robots" content="noindex">');fs.writeFileSync(path.join(fixture,'content.js'),'/* synthetic fixture only */');
+const all=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(x=>x.isDirectory()?all(path.join(dir,x.name)):[path.join(dir,x.name)]).sort();
+const hashes=()=>Object.fromEntries(all(fixture).map(p=>[path.relative(fixture,p),blob(fs.readFileSync(p))]));
+const before=hashes(),out=path.join(workspace,'preview');
+const run=(p)=>cp.spawnSync(process.execPath,[path.join(fixture,'tools/build-approved-preview.cjs'),p],{encoding:'utf8'});
+const first=run(out);assert.equal(first.status,0,first.stderr);const report=JSON.parse(first.stdout);const files=all(out);const actual=files.map(p=>path.relative(out,p));const merged=files.map(p=>fs.readFileSync(p,'utf8')).join('\n');
+const read=p=>JSON.parse(fs.readFileSync(path.join(out,p),'utf8'));
+const tests={sha4:true,cliSuccess:report.previewOnly===true,files17:files.length===17,approvedOne:report.approved===1,onlyApproved:JSON.stringify(read('data/i18n-public.json').entries)==='{"試験商品":{"en":"Fixture item"}}',noSecrets:!merged.includes('SECRET'),noHidden:!merged.includes('非表示商品'),noPrivateFiles:!actual.some(p=>/tools|approval|review|i18n\.json|\.pages\.yml/.test(p)),menu:read('data/menu-beer.json').items.length===1,price:read('data/menu-beer.json').items[0].price===950,overnight:read('data/events.json').items[0].nextDay===true,sourceUnchanged:JSON.stringify(before)===JSON.stringify(hashes()),refuseOverwrite:run(out).status!==0,refuseInside:run(path.join(fixture,'output')).status!==0};
+put('data/translation-reviews.json',{version:1,items:[{...item,translation:'Changed after approval'},old]});const second=path.join(workspace,'preview-changed');const changed=run(second);tests.changedRejected=changed.status===0&&JSON.parse(changed.stdout).approved===0;
+put('data/store-fields.json',{schema:1,hours:{mode:'定型表示',first:'月',last:'土',open:'25:00',close:'03:00',nextDay:true},holiday:{mode:'非表示'},seating:{mode:'非表示'},admission:{mode:'非表示'}});const invalid=path.join(workspace,'preview-invalid');tests.invalidRejected=run(invalid).status!==0&&!fs.existsSync(invalid);
+for(const [k,v] of Object.entries(tests))assert.equal(v,true,k);console.log(JSON.stringify({node:process.version,scope:'synthetic fixture; 4 exact GitHub blobs; native CLI',passed:Object.keys(tests).length,total:Object.keys(tests).length,tests,files:actual,firstOutput:report,workspace,blobShas:expected},null,2));

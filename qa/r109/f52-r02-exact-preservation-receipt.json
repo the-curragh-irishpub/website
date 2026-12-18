@@ -1,0 +1,68 @@
+{
+  "version": "R109-F52-R02-EXACT-PRESERVATION",
+  "date": "2026-12-15 JST",
+  "base": "9ef17b49431cb3dde577d1b80e6e73106f4f75a7",
+  "decision": "PASS exact archive preservation only; F52 implementation remains PARTIAL PASS, not independent QA",
+  "archive": {
+    "path": "qa/r109/f52-evidence.zip.b64",
+    "commit": "58fd3220a187b5ba355cb2e169946fd917d232ee",
+    "blob": "d067df8a60a2f66eaaa8e4d11287f31ef5b3bc21",
+    "encoding": "base64 text with final LF",
+    "encodedBytes": 29529,
+    "encodedSHA256": "dab4918ad13733a2cdb0170b972d74f095e6bdcb47c7570dfac5f2b0b6ee35fa",
+    "decodedBytes": 22145,
+    "decodedSHA256": "f9771ec2db2cc53d1b04edfb214e561c907e13cbec81badffc32ac441ede8b7d",
+    "readbackUtf8AndBase64Exact": true,
+    "decodedRawSHA256Match": true,
+    "rawHashSelfTest": "empty and abc known SHA-256 PASS",
+    "localZIPIntegrity": "PASS",
+    "manifestEntries": 19,
+    "manifestEntriesMatched": 19,
+    "totalZIPEntries": 20
+  },
+  "transfer": {
+    "method": "Existing Base64 evidence format, existing personal Library text upload/read as intermediate only; no new transport implementation. Recovered 29528 characters and restored final LF, exact local encoded hash verified before GitHub write.",
+    "temporaryLibrary": {
+      "path": "/F52-EVIDENCE-preservation-transfer.txt",
+      "fileId": "file_00000000c60882a79f93e7b9ef27a044",
+      "libraryFileId": "libfile_3e8f7d147c508191ae5635f210ed7176",
+      "bytes": 29529,
+      "retained": true,
+      "reason": "No deletion executed; intermediate duplicate only, not authoritative source."
+    }
+  },
+  "historicalF52": {
+    "static": {
+      "passed": 122,
+      "total": 122
+    },
+    "offlineDOM": {
+      "passed": 60,
+      "total": 60
+    },
+    "total": 182,
+    "originalArchiveManifest": "19/19 byte/hash checks rerun for preservation only",
+    "fileNavigation": "BLOCKED ERR_BLOCKED_BY_ADMINISTRATOR, zero checks",
+    "newFunctionalTests": "NOT_RUN by scope"
+  },
+  "reproduce": [
+    "Retrieve qa/r109/f52-evidence.zip.b64 from fixed archive commit; verify encoded size/hash.",
+    "base64 -d f52-evidence.zip.b64 > F52-EVIDENCE.zip",
+    "sha256sum F52-EVIDENCE.zip; wc -c F52-EVIDENCE.zip; unzip -t F52-EVIDENCE.zip",
+    "Verify 19 entries against manifest.json. F52 functional reproduction: extract archive, use fixed F30 portable original, run python f52-static-fact-permit.py CURRAGH-R109-F30-PORTABLE-QA.zip NEW_RUN then python f52-offline-browser-qa.py NEW_RUN. No new tests executed in R02."
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "bytes": 34,
+    "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "gates": "G01-G05 HOLD",
+  "limits": [
+    "F52 design/functional parity, actual F28 compiler, F50 composition, F51 native integrated gate, real HTTP/Worker/D1, independent QA, P01-P04, Notion sync, actual billing and auto CI NOT_RUN. Dual DB rollback and post-final-read withdrawal race unresolved. No implementation or production change, no manual Actions, no new PR, no original deletion."
+  ],
+  "next": "R109-F53-I1-STATIC-FACT-PERMIT-INDEPENDENT-QA: independent read-only reproduction and adversarial review of exact F52 archived reference implementation, including dependency and authority gaps; no production write."
+}

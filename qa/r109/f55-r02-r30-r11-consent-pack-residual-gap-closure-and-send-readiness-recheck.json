@@ -1,0 +1,84 @@
+{
+  "version": "R109-F55-R02-R30-R11-CONSENT-PACK-RESIDUAL-GAP-CLOSURE-AND-SEND-READINESS-RECHECK",
+  "date": "2026-12-16 JST",
+  "base": "16bd48aa9f5dda459bfd20f7ba1b8e153c221aac",
+  "sourceR10": {
+    "path": "qa/r109/f55-r02-r30-r10-independent-consent-pack-review.json",
+    "ref": "2891b9bf5acb8093e7f99ef3f0396483a3b56327",
+    "blob": "b44b79e8aabe6838f51a7c4325114482c9867650",
+    "bytes": 9584,
+    "sha256": "8ae81129b23eb1c716ba00b7ca411aeeb1cb0ff01eb59917a62a895e3d329118"
+  },
+  "sourceR09": {
+    "bytes": 7379,
+    "sha256": "da863c2bc6dd198f4dac5f3fc9964affeee478952ec7cc9103bfcadc07d4fc6c",
+    "crc": "PASS",
+    "twoDocumentsExact": true
+  },
+  "decision": "All seven textual residual areas addressed in candidate; independent acceptance NOT_RUN; eight decisions pending, send NO-GO; master consent NOT_RUN; I0 HOLD",
+  "archive": {
+    "path": "qa/r109/f55-r02-r30-r11-evidence.zip.b64",
+    "commit": "e376c63e6e4b8471be06a91d38beaf17bc6af2ae",
+    "blob": "252179bf4edcb1291765d8b0fc35c102a957c2b0",
+    "bytes": 7961,
+    "sha256": "dba37ced2031b2ba62c27ca6affa7f6ffcded099eb7c2cca15f51fa12d31f938",
+    "encodedBytes": 10617,
+    "encodedSHA256": "ef6e42088fe05f333d6775502f78a95df626b538550595f3c8893d057a63c1c0",
+    "manifestEntries": 5,
+    "crc": "PASS",
+    "readback": "PASS"
+  },
+  "files": {
+    "master-consent-r11.md": {
+      "bytes": 8116,
+      "sha256": "e02cc55db6c01de838a439b6c8648a3fc3a9eec176071d99c6023a5ac9b4c191"
+    },
+    "appendix-a-r11.md": {
+      "bytes": 2382,
+      "sha256": "09b4f22990d912ed693fcc6bf390f1ff95c14d8476ee11477d305faa81d6c3c4"
+    },
+    "decision-sheet.md": {
+      "bytes": 2142,
+      "sha256": "4bdcccef035b047c5b4072d4d6e74f64f3f7083f18db3251286a064ef5d05be1"
+    },
+    "pack-manifest.json": {
+      "bytes": 491,
+      "sha256": "2b2e74b3c4f155095f28f2ec79d9b4d2c4951fcbe4e5777c09955a772d866c6d"
+    },
+    "review.json": {
+      "bytes": 1625,
+      "sha256": "b9a7f7915ad3925812f97ee6c2e6aee2ffc14ad11287c469082c2fd8ff6e95fe"
+    }
+  },
+  "decisions": "D01-D07 factual/policy decisions pending Hirano/master; D08 independent same-byte review and separate Hirano send authorization. Final filled pack must be newly fixed and hashed; draft manifest not final sent version.",
+  "proposedDefaults": "12 calendar months max role duration and retention after end, monthly access review, minimum desktop/mobile display test viewports, no automatic deletion. All candidate only; not agreed.",
+  "assessment": {
+    "P01": "PASS carried forward",
+    "P02": "PARTIAL PASS",
+    "P03": "PARTIAL PASS",
+    "P04": "draft revision; send NO-GO; consent NOT_RUN",
+    "TB01": "HOLD",
+    "TB02": "HOLD",
+    "TB03": "HOLD",
+    "TB04": "HOLD",
+    "I0": "HOLD"
+  },
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-05 HOLD",
+  "notRun": [
+    "independent R11 QA",
+    "actual decisions and consent or delivery",
+    "operational TB01-TB04",
+    "new synthetic replay",
+    "P02/P03 residual evidence",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R109-F55-R02-R30-R12-DECISION-INTAKE-AND-FIXED-PACK-INDEPENDENT-SEND-READINESS-QA; no sending without Hirano decision"
+}

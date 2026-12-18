@@ -1,0 +1,62 @@
+{
+  "version": "R109-F55-R02-R07-R02-MEDIA-OFFLINE-DOM-AND-PRESERVATION",
+  "date": "2026-12-15 JST",
+  "base": "e2cb208c5897deae8e4956bf9e2844553106baef",
+  "decision": "PASS bounded synthetic offline media verification and preservation; production gates HOLD",
+  "archive": {
+    "path": "qa/r109/f55-r02-r07-r02-media-evidence.zip.b64",
+    "commit": "cb91ab272fa927e1922d855cedf576a0ae8a956d",
+    "blob": "698d52015e50f4253114b711a14e3fafa8acb4b4",
+    "encodedBytes": 188245,
+    "encodedSHA256": "5e0c4a454899bdf5575eb0a68d1b1b770dc7d66f88ce5cc229a6ca630be02f9f",
+    "decodedBytes": 141181,
+    "decodedSHA256": "0fc2c86ed2ffdc7a75535899358247ea5e1afb3530b629755ee37aed5e340ec9",
+    "readbackExact": true,
+    "manifestEntries": 25
+  },
+  "source": {
+    "mediaSHA256": "7bb90754997bbaaae372cd7f981d0229ce50e0c98829ea92785bac4b472cfb9d",
+    "offlineSHA256": "f9467f8f68fbab0686002ab566919df7d939ebd4bfd6d59e62c5e8ee5f235321",
+    "baseReadyJA": "ab3defe2ff69220cf3e653c42a42d8655a5de31dd492630526bf80ff43c0aba6",
+    "baseReadyEN": "93ee2f6e5294fc4327fe50c949bd1e7106d08ff796baebe8e6c11eac261f445e"
+  },
+  "tests": {
+    "projectionReplay": 93,
+    "exactOriginalFiles": 13,
+    "offline": 65,
+    "offlineBreakdown": {
+      "byteDecode": 7,
+      "distribution": 2,
+      "rawHTML": 12,
+      "DOM": 44
+    },
+    "screenshots": 4,
+    "failed": 0
+  },
+  "scope": "Synthetic only. Original relative references checked against exact distribution; offline inspection copy embeds verified bytes and uses offline Chromium set_content, no URL navigation/fetch. Image decode and video metadata, independent full FFmpeg decode, not playback test. Ready and expired JA/EN PC/mobile. Prior navigation blocked ERR_BLOCKED_BY_ADMINISTRATOR; no retry or policy bypass. Original HTML and media.py unchanged. Evidence contains private fixtures, not a public distribution directory. Rights evidence is synthetic and not authenticated. Layout positioning not separately refined.",
+  "reproduce": [
+    "python media.py BASE_READY NEW_PROJECTION",
+    "python offline.py NEW_PROJECTION NEW_OFFLINE",
+    "BASE_READY is R06-R02 run/baseline/ready; dependencies Pillow, bs4, Playwright, Chromium /usr/bin/chromium, ffmpeg/ffprobe."
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "real HTTP delivery, direct URL denial, Range requests",
+    "actual playback timing",
+    "actual store media rights",
+    "authenticated approval authority and F50 fresh issuance",
+    "updated full 371 regression",
+    "independent QA",
+    "Notion sync",
+    "live Worker D1 CDN",
+    "billing and automatic CI"
+  ],
+  "next": "R109-F55-R02-R08-EVENT-NEWS-FACT-BOUND-SLOT-PROJECTION: synthetic event and news slots with exact approved values, temporal status and URL constraints; isolated only."
+}

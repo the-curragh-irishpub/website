@@ -1,0 +1,576 @@
+{
+  "version": "R109-F06",
+  "date": "2026-12-14",
+  "parent": "f07e9498b4de5b82d12e0319cd256fe2bc96fcf6",
+  "scope": "P1 brand and marketing six-language AI linguistic first-pass; original-source review and independent Japanese copy concept. No approval or activation.",
+  "source": {
+    "candidateBlob": "8f292efacd1be7a5ef216ce13ac4462a3635f951",
+    "inventoryBlob": "c7fefc9d2827c2ed7b6260005d245226c012b7b0",
+    "p0ReviewBlob": "ebe403df20fe2ea2f547d6716f1163fa54dc3dac"
+  },
+  "counts": {
+    "reviewed": 42,
+    "keys": 7,
+    "retain": 11,
+    "revise": 31,
+    "approved": 0,
+    "cumulativeReviewed": 186,
+    "total": 390,
+    "perLanguage": {
+      "en": {
+        "reviewed": 7,
+        "revise": 7
+      },
+      "zh-Hans": {
+        "reviewed": 7,
+        "revise": 5
+      },
+      "ko": {
+        "reviewed": 7,
+        "revise": 5
+      },
+      "pt": {
+        "reviewed": 7,
+        "revise": 3
+      },
+      "fr": {
+        "reviewed": 7,
+        "revise": 5
+      },
+      "de": {
+        "reviewed": 7,
+        "revise": 6
+      }
+    }
+  },
+  "checks": {
+    "rowCount": true,
+    "keyCount": true,
+    "unique": true,
+    "allLanguages": true,
+    "exactOriginal": true,
+    "shape": true,
+    "yearsPreserved": true,
+    "noApproval": true,
+    "noP0Overlap": true,
+    "changeMapping": true
+  },
+  "rows": [
+    {
+      "key": "ui-08",
+      "language": "en",
+      "kind": "hero",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "A pint in Sakae.",
+        "A taste of Ireland, right here."
+      ],
+      "proposed": [
+        "Raise a glass in Sakae.",
+        "A taste of Ireland, right here."
+      ],
+      "disposition": "revise-candidate",
+      "reason": "栄で乾杯する誘いとアイルランドの一杯という二段構成を保持。単なる土地の味・一片という抽象表現を避け、短い見出しにする。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "zh-Hans",
+      "kind": "hero",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "在荣举杯。",
+        "在这里品味爱尔兰。"
+      ],
+      "proposed": [
+        "在荣干杯。",
+        "来这里，喝一杯爱尔兰风味。"
+      ],
+      "disposition": "revise-candidate",
+      "reason": "栄で乾杯する誘いとアイルランドの一杯という二段構成を保持。単なる土地の味・一片という抽象表現を避け、短い見出しにする。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "ko",
+      "kind": "hero",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "사카에에서 건배.",
+        "이곳에서 즐기는 아일랜드의 한 잔."
+      ],
+      "proposed": [
+        "사카에에서 건배.",
+        "여기서 즐기는 아일랜드의 한 잔."
+      ],
+      "disposition": "revise-candidate",
+      "reason": "栄で乾杯する誘いとアイルランドの一杯という二段構成を保持。単なる土地の味・一片という抽象表現を避け、短い見出しにする。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "pt",
+      "kind": "hero",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "Um brinde em Sakae.",
+        "Um gosto da Irlanda, aqui mesmo."
+      ],
+      "proposed": [
+        "Um brinde em Sakae.",
+        "Um brinde ao estilo irlandês, aqui mesmo."
+      ],
+      "disposition": "revise-candidate",
+      "reason": "栄で乾杯する誘いとアイルランドの一杯という二段構成を保持。単なる土地の味・一片という抽象表現を避け、短い見出しにする。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "fr",
+      "kind": "hero",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "Trinquons à Sakae.",
+        "Un goût d’Irlande, ici même."
+      ],
+      "proposed": [
+        "Trinquons à Sakae.",
+        "Un verre aux couleurs de l’Irlande, ici même."
+      ],
+      "disposition": "revise-candidate",
+      "reason": "栄で乾杯する誘いとアイルランドの一杯という二段構成を保持。単なる土地の味・一片という抽象表現を避け、短い見出しにする。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-08",
+      "language": "de",
+      "kind": "hero",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "before": [
+        "Ein Prost in Sakae.",
+        "Ein Stück Irland, direkt hier."
+      ],
+      "proposed": [
+        "Prost, Sakae!",
+        "Hier ein Glas auf Irland."
+      ],
+      "disposition": "revise-candidate",
+      "reason": "栄で乾杯する誘いとアイルランドの一杯という二段構成を保持。単なる土地の味・一片という抽象表現を避け、短い見出しにする。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-09",
+      "language": "en",
+      "kind": "text",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "Enjoy a pint or an Irish whiskey, and make yourself at home. An Irish pub in Sakae since 2013.",
+      "proposed": "Enjoy a draught beer or an Irish whiskey and make yourself at home. An Irish pub in Sakae since 2013.",
+      "disposition": "revise-candidate",
+      "reason": "樽生ビールの意味と気ままな時間、2013年から栄で続く歴史を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-09",
+      "language": "zh-Hans",
+      "kind": "text",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "品尝生啤和爱尔兰威士忌，享受自在时光。自2013年起在荣营业的爱尔兰酒吧。",
+      "proposed": "来杯生啤或爱尔兰威士忌，享受自在时光。自2013年起扎根名古屋荣地区的爱尔兰酒吧。",
+      "disposition": "revise-candidate",
+      "reason": "樽生ビールの意味と気ままな時間、2013年から栄で続く歴史を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-09",
+      "language": "ko",
+      "kind": "text",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "생맥주와 아이리시 위스키를 즐기며 편안한 시간을 보내세요. 2013년부터 사카에에 자리한 아이리시 펍입니다.",
+      "proposed": "생맥주나 아이리시 위스키 한 잔과 함께 여유로운 시간을 보내세요. 2013년부터 사카에에서 이어져 온 아이리시 펍입니다.",
+      "disposition": "revise-candidate",
+      "reason": "樽生ビールの意味と気ままな時間、2013年から栄で続く歴史を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-09",
+      "language": "pt",
+      "kind": "text",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "Relaxe com uma cerveja de pressão ou um uísque irlandês. Um pub irlandês em Sakae desde 2013.",
+      "proposed": "Relaxe com uma cerveja de pressão ou um uísque irlandês. Um pub irlandês em Sakae desde 2013.",
+      "disposition": "retain-candidate",
+      "reason": "樽生ビール・アイリッシュウイスキー・自由な時間・2013年から栄。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-09",
+      "language": "fr",
+      "kind": "text",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "Détendez-vous autour d’une bière pression ou d’un whiskey irlandais. Un pub irlandais à Sakae depuis 2013.",
+      "proposed": "Détendez-vous autour d’une bière pression ou d’un whiskey irlandais. Un pub irlandais à Sakae depuis 2013.",
+      "disposition": "retain-candidate",
+      "reason": "樽生ビール・アイリッシュウイスキー・自由な時間・2013年から栄。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-09",
+      "language": "de",
+      "kind": "text",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "before": "Genießen Sie ein Fassbier oder einen irischen Whiskey. Ein Irish Pub in Sakae seit 2013.",
+      "proposed": "Lassen Sie sich bei einem Bier vom Fass oder einem irischen Whiskey Zeit. Ein Irish Pub in Sakae seit 2013.",
+      "disposition": "revise-candidate",
+      "reason": "樽生ビールの意味と気ままな時間、2013年から栄で続く歴史を保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-20",
+      "language": "en",
+      "kind": "text",
+      "source": "街の中の、くつろぎの場所。",
+      "before": "A little corner of Ireland.",
+      "proposed": "A place to unwind in the heart of the city.",
+      "disposition": "revise-candidate",
+      "reason": "街中のくつろぎという原文の意味を回復。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-20",
+      "language": "zh-Hans",
+      "kind": "text",
+      "source": "街の中の、くつろぎの場所。",
+      "before": "城市中的一处休憩之所。",
+      "proposed": "城市中的一处自在角落。",
+      "disposition": "revise-candidate",
+      "reason": "街中のくつろぎという原文の意味を回復。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-20",
+      "language": "ko",
+      "kind": "text",
+      "source": "街の中の、くつろぎの場所。",
+      "before": "도심 속 편안한 쉼터.",
+      "proposed": "도심 속 편안한 쉼터.",
+      "disposition": "retain-candidate",
+      "reason": "街中のくつろぎの場。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-20",
+      "language": "pt",
+      "kind": "text",
+      "source": "街の中の、くつろぎの場所。",
+      "before": "Um refúgio no coração da cidade.",
+      "proposed": "Um refúgio no coração da cidade.",
+      "disposition": "retain-candidate",
+      "reason": "街中のくつろぎの場。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-20",
+      "language": "fr",
+      "kind": "text",
+      "source": "街の中の、くつろぎの場所。",
+      "before": "Un coin de détente en ville.",
+      "proposed": "Une pause au cœur de la ville.",
+      "disposition": "revise-candidate",
+      "reason": "街中のくつろぎという原文の意味を回復。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-20",
+      "language": "de",
+      "kind": "text",
+      "source": "街の中の、くつろぎの場所。",
+      "before": "Ein Ort zum Entspannen mitten in der Stadt.",
+      "proposed": "Ein Ort zum Entspannen mitten in der Stadt.",
+      "disposition": "retain-candidate",
+      "reason": "街中のくつろぎの場。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "en",
+      "kind": "text",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "Established in 2013 and relocated within Nishiki in 2026. A green frontage, a bar counter and a place to spend time together.",
+      "proposed": "Opened in 2013 and moved to a new location in Nishiki in 2026. Dark-green window surrounds, a bar counter and time spent with friends. Even after the move, being a place for people to come together remains at the heart of the pub.",
+      "disposition": "revise-candidate",
+      "reason": "開業年、移転年・移転先、深緑の窓辺、カウンター、仲間との時間、集いの場を大切にする姿勢を保持。within Nishiki は旧所在地まで錦と断定するため避ける。原文変更は別候補。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "zh-Hans",
+      "kind": "text",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "2013年开业，2026年迁至锦的新址。深绿色窗边、吧台与好友相聚的时光。迁址后仍珍视相聚的魅力。",
+      "proposed": "2013年开业，2026年迁至锦地区的新址。深绿色的窗边、吧台，还有与朋友相聚的时光。即使换了地点，我们依然珍视这里作为相聚之地的魅力。",
+      "disposition": "revise-candidate",
+      "reason": "開業年、移転年・移転先、深緑の窓辺、カウンター、仲間との時間、集いの場を大切にする姿勢を保持。within Nishiki は旧所在地まで錦と断定するため避ける。原文変更は別候補。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "ko",
+      "kind": "text",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "2013년 문을 열고 2026년 니시키의 새 장소로 이전했습니다. 짙은 초록색 창가와 바 카운터, 친구들과의 시간. 이전 후에도 만남의 공간을 소중히 여깁니다.",
+      "proposed": "2013년 문을 열고 2026년 니시키의 새 장소로 이전했습니다. 짙은 초록빛 창가, 바 카운터, 그리고 친구들과 함께하는 시간. 장소가 달라져도 사람들이 모이는 공간의 매력을 소중히 여깁니다.",
+      "disposition": "revise-candidate",
+      "reason": "開業年、移転年・移転先、深緑の窓辺、カウンター、仲間との時間、集いの場を大切にする姿勢を保持。within Nishiki は旧所在地まで錦と断定するため避ける。原文変更は別候補。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "pt",
+      "kind": "text",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "Aberto em 2013 e transferido para um novo endereço em Nishiki em 2026. Janelas verde-escuras, balcão e momentos entre amigos. O espírito de encontro permanece.",
+      "proposed": "Inaugurado em 2013, o pub mudou-se para um novo endereço em Nishiki em 2026. Janelas verde-escuras, um balcão e momentos entre amigos. Mesmo em um novo local, continua valorizando o prazer de reunir pessoas.",
+      "disposition": "revise-candidate",
+      "reason": "開業年、移転年・移転先、深緑の窓辺、カウンター、仲間との時間、集いの場を大切にする姿勢を保持。within Nishiki は旧所在地まで錦と断定するため避ける。原文変更は別候補。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "fr",
+      "kind": "text",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "Ouvert en 2013, installé à une nouvelle adresse à Nishiki en 2026. Des fenêtres vert foncé, un comptoir et des moments entre amis. L’esprit de convivialité demeure.",
+      "proposed": "Ouvert en 2013, le pub a déménagé à une nouvelle adresse à Nishiki en 2026. Des fenêtres vert foncé, un comptoir et du temps passé entre amis. Malgré le déménagement, il tient à rester un lieu de rencontre et de convivialité.",
+      "disposition": "revise-candidate",
+      "reason": "開業年、移転年・移転先、深緑の窓辺、カウンター、仲間との時間、集いの場を大切にする姿勢を保持。within Nishiki は旧所在地まで錦と断定するため避ける。原文変更は別候補。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-21",
+      "language": "de",
+      "kind": "text",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "before": "2013 eröffnet, 2026 an einen neuen Standort in Nishiki gezogen. Dunkelgrüne Fenster, eine Theke und Zeit mit Freunden. Der Treffpunktcharakter bleibt erhalten.",
+      "proposed": "2013 eröffnet, 2026 an einen neuen Standort in Nishiki gezogen. Dunkelgrüne Fenster, eine Theke und Zeit mit Freunden. Auch nach dem Umzug bleibt uns der Charakter als Ort der Begegnung wichtig.",
+      "disposition": "revise-candidate",
+      "reason": "開業年、移転年・移転先、深緑の窓辺、カウンター、仲間との時間、集いの場を大切にする姿勢を保持。within Nishiki は旧所在地まで錦と断定するため避ける。原文変更は別候補。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "en",
+      "kind": "text",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "Guinness on draft, Irish whiskey and craft beer. Current selection to be confirmed.",
+      "proposed": "Guinness on draught, Irish whiskey and craft beer. The selection is subject to confirmation by the pub.",
+      "disposition": "revise-candidate",
+      "reason": "品揃え未確定の条件を全言語で店舗確認と結びつけ、韓国語の 구색 を自然な商品構成の語に変更。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "zh-Hans",
+      "kind": "text",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "健力士生啤、爱尔兰威士忌与精酿啤酒。品种待店主确认。",
+      "proposed": "健力士生啤、爱尔兰威士忌与精酿啤酒。具体供应品种将在店方确认后确定。",
+      "disposition": "revise-candidate",
+      "reason": "品揃え未確定の条件を全言語で店舗確認と結びつけ、韓国語の 구색 を自然な商品構成の語に変更。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "ko",
+      "kind": "text",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "기네스 생맥주, 아이리시 위스키, 수제 맥주. 현재 구색은 매장 확인 후 확정됩니다.",
+      "proposed": "기네스 생맥주, 아이리시 위스키, 크래프트 맥주. 판매 품목은 매장 확인 후 확정됩니다.",
+      "disposition": "revise-candidate",
+      "reason": "品揃え未確定の条件を全言語で店舗確認と結びつけ、韓国語の 구색 を自然な商品構成の語に変更。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "pt",
+      "kind": "text",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "Guinness de pressão, uísque irlandês e cervejas artesanais. Seleção a confirmar.",
+      "proposed": "Guinness de pressão, uísque irlandês e cervejas artesanais. A seleção será definida após confirmação pelo pub.",
+      "disposition": "revise-candidate",
+      "reason": "品揃え未確定の条件を全言語で店舗確認と結びつけ、韓国語の 구색 を自然な商品構成の語に変更。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "fr",
+      "kind": "text",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "Guinness pression, whiskey irlandais et bières artisanales. Sélection à confirmer.",
+      "proposed": "Guinness à la pression, whiskey irlandais et bières artisanales. La sélection sera définie après confirmation par le pub.",
+      "disposition": "revise-candidate",
+      "reason": "品揃え未確定の条件を全言語で店舗確認と結びつけ、韓国語の 구색 を自然な商品構成の語に変更。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-25",
+      "language": "de",
+      "kind": "text",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "before": "Guinness vom Fass, irischer Whiskey und Craftbier. Sortiment noch zu bestätigen.",
+      "proposed": "Guinness vom Fass, irischer Whiskey und Craftbier. Das Sortiment wird nach Bestätigung durch den Pub festgelegt.",
+      "disposition": "revise-candidate",
+      "reason": "品揃え未確定の条件を全言語で店舗確認と結びつけ、韓国語の 구색 を自然な商品構成の語に変更。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-27",
+      "language": "en",
+      "kind": "text",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "before": "A drink at the bar, a chat with friends, or simply time to yourself.",
+      "proposed": "A drink at the bar, a chat with friends. Enjoy the pub at your own pace.",
+      "disposition": "revise-candidate",
+      "reason": "自分のペースで過ごすという原文を自然な接客コピーで保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-27",
+      "language": "zh-Hans",
+      "kind": "text",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "before": "在吧台喝一杯，与朋友聊天，按自己的节奏享受酒吧时光。",
+      "proposed": "在吧台喝一杯，与朋友聊天，按自己的节奏享受酒吧时光。",
+      "disposition": "retain-candidate",
+      "reason": "カウンター・仲間との会話・自分のペース。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-27",
+      "language": "ko",
+      "kind": "text",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "before": "바에서 한 잔, 친구들과의 대화. 나만의 속도로 즐기는 펍의 시간.",
+      "proposed": "바에서 한 잔, 친구들과 나누는 이야기. 각자의 방식으로 즐기는 여유로운 펍의 시간.",
+      "disposition": "revise-candidate",
+      "reason": "自分のペースで過ごすという原文を自然な接客コピーで保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-27",
+      "language": "pt",
+      "kind": "text",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "before": "Uma bebida no balcão, uma conversa entre amigos. Aproveite o pub ao seu ritmo.",
+      "proposed": "Uma bebida no balcão, uma conversa entre amigos. Aproveite o pub ao seu ritmo.",
+      "disposition": "retain-candidate",
+      "reason": "カウンター・仲間との会話・自分のペース。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-27",
+      "language": "fr",
+      "kind": "text",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "before": "Un verre au comptoir, une conversation entre amis. Profitez du pub à votre rythme.",
+      "proposed": "Un verre au comptoir, une conversation entre amis. Profitez du pub à votre rythme.",
+      "disposition": "retain-candidate",
+      "reason": "カウンター・仲間との会話・自分のペース。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-27",
+      "language": "de",
+      "kind": "text",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "before": "Ein Getränk an der Theke, ein Gespräch mit Freunden. Genießen Sie den Pub in Ihrem Tempo.",
+      "proposed": "Ein Glas an der Theke, ein Gespräch mit Freunden. Genießen Sie die Zeit im Pub ganz nach Ihrem eigenen Rhythmus.",
+      "disposition": "revise-candidate",
+      "reason": "自分のペースで過ごすという原文を自然な接客コピーで保持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-29",
+      "language": "en",
+      "kind": "text",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "before": "Enjoy rugby, football and other sports with friends. Screening schedules will be announced after confirmation by the pub.",
+      "proposed": "Watch rugby, football and other sports with friends. Screening schedules will be announced once confirmed by the pub.",
+      "disposition": "revise-candidate",
+      "reason": "スポーツ放映の文脈を明確にし、放映予定の店舗確認条件を維持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-29",
+      "language": "zh-Hans",
+      "kind": "text",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "before": "与朋友一起观看橄榄球、足球等赛事。转播安排将在店方确认后公布。",
+      "proposed": "与朋友一起观看橄榄球、足球等赛事。转播安排将在店方确认后公布。",
+      "disposition": "retain-candidate",
+      "reason": "ラグビー・サッカー・仲間・放映予定確認条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-29",
+      "language": "ko",
+      "kind": "text",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "before": "친구들과 럭비, 축구 등 스포츠를 즐기세요. 중계 일정은 매장 확인 후 안내합니다.",
+      "proposed": "친구들과 럭비, 축구 등 스포츠를 즐기세요. 중계 일정은 매장 확인 후 안내합니다.",
+      "disposition": "retain-candidate",
+      "reason": "ラグビー・サッカー・仲間・放映予定確認条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-29",
+      "language": "pt",
+      "kind": "text",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "before": "Desfrute de rúgbi, futebol e outros esportes com amigos. A programação das transmissões será divulgada após confirmação pelo pub.",
+      "proposed": "Desfrute de rúgbi, futebol e outros esportes com amigos. A programação das transmissões será divulgada após confirmação pelo pub.",
+      "disposition": "retain-candidate",
+      "reason": "ラグビー・サッカー・仲間・放映予定確認条件。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-29",
+      "language": "fr",
+      "kind": "text",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "before": "Retrouvez vos amis autour du rugby, du football et d’autres sports. Le programme des retransmissions sera annoncé après confirmation par le pub.",
+      "proposed": "Partagez entre amis des moments autour du rugby, du football et d’autres sports. Le programme des retransmissions sera annoncé après confirmation par le pub.",
+      "disposition": "revise-candidate",
+      "reason": "スポーツ放映の文脈を明確にし、放映予定の店舗確認条件を維持。",
+      "approval": "確認待ち"
+    },
+    {
+      "key": "ui-29",
+      "language": "de",
+      "kind": "text",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "before": "Rugby, Fußball und andere Sportarten mit Freunden genießen. Die Übertragungszeiten werden nach Bestätigung durch den Pub bekannt gegeben.",
+      "proposed": "Genießen Sie Rugby, Fußball und andere Sportarten gemeinsam mit Freunden. Die Übertragungstermine werden nach Bestätigung durch den Pub bekannt gegeben.",
+      "disposition": "revise-candidate",
+      "reason": "スポーツ放映の文脈を明確にし、放映予定の店舗確認条件を維持。",
+      "approval": "確認待ち"
+    }
+  ],
+  "alternativeJapaneseCopy": {
+    "status": "concept-only; source change not approved; not import payload",
+    "headline": "街の喧騒を離れ、アイルランドのひとときを。",
+    "body": "2013年、名古屋・栄に誕生したTHE CURRAGH。2026年には錦の新たな場所へ。\n\nカウンターで楽しむ一杯、仲間との語らい、思い思いに過ごす時間。\n\n場所が変わっても、人が集い、心地よい時間を分かち合うアイリッシュパブでありたい。その想いは変わりません。",
+    "targetConceptKeys": [
+      "ui-20",
+      "ui-21"
+    ],
+    "reason": "店主確認用原文を直接変更せず、以前の日本語紹介文改善要望に対応する別案。2013年・2026年・栄・錦は既存候補に基づく。店主による事実・ブランドトーン確認が必要。",
+    "next": "日本語確定後に6言語を新原文から翻訳し、既存の承認スナップショットとは分離する。"
+  },
+  "limitations": [
+    "AI-only linguistic review, no native reviewer or independent reviewer.",
+    "No live DOM, hero line wrapping or actual menu/hours verification. Store facts and proposed Japanese tone remain subject to owner confirmation.",
+    "Portuguese uses existing Brazilian-leaning vocabulary; no owner locale decision. English uses draught spelling in brand proposal; no formal terminology policy adopted.",
+    "No change to source, approvals, deployment, production, main, access or billing."
+  ],
+  "next": "R109-F07: P2 remaining 204 rows, then separate dynamic content and status messages. Prioritize navigation and accessibility; preserve P0/P1 review records and request owner source approval before retranslating changed Japanese copy."
+}

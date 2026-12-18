@@ -1,0 +1,60 @@
+{
+  "version": "R109-F55-R02-R17-SIGNED-FINAL-DISTRIBUTION-ISOLATED",
+  "date": "2026-12-15 JST",
+  "base": "617a5194245ca09d5835815009fa06fdc697f98e",
+  "decision": "PASS bounded synthetic offline signed distribution; actual authority/time and deployment HOLD",
+  "input": {
+    "name": "CURRAGH-R109-F55-R15-R02-FINAL-REGRESSION.zip",
+    "bytes": 134447,
+    "sha256": "ed8f723e19f7f14e714ba5e9902a35c77781fc28352db13a79097c2ba3dbe4c2",
+    "entries": 29,
+    "manifestMatched": 28,
+    "crc": "PASS"
+  },
+  "archive": {
+    "path": "qa/r109/f55-r02-r17-signed-distribution-evidence.zip.b64",
+    "commit": "2d6ce7724b1c271f462886f8e70187ee671d4d7b",
+    "blob": "df8482535b24fc4b8a1d24b56e48f62808126a55",
+    "encodedBytes": 59361,
+    "encodedSHA256": "1663961d729383e1b03a56e94525e545fbd04282377d32b23ad3e56e203bdc39",
+    "decodedBytes": 44518,
+    "decodedSHA256": "7074d5157e770414137a421feecc0f6ff278f755105fc9c012161e608ce3f953",
+    "readbackExact": true,
+    "manifestEntries": 18
+  },
+  "source": {
+    "path": "signed_distribution.py",
+    "bytes": 6066,
+    "sha256": "1bffafc5220ece7fc850e5acdf76e6b47315654a686c4c0b019fc1257e6dc821"
+  },
+  "tests": {
+    "passed": 66,
+    "total": 66,
+    "readyFiles": 7,
+    "expiredFiles": 4,
+    "algorithm": "Ed25519 via cryptography 46.0.4; deterministic public test seeds only",
+    "scope": "Per-file mutation and omission, extra/traversal path, invalid key or signer, key/manifest revocation, time boundary and clock rollback, epoch floor/latest digest, manifest tampering, ready replay and mixed distributions. Exact captured distribution bytes from input; no fresh composition."
+  },
+  "limits": "Caller-supplied synthetic authority/time, no persistent trusted floor, no concurrent final-read or dual rollback protection; verifier signs and verifies known captured distributions, not a live renderer or delivery handler. Test signing function can sign arbitrary manifests, not an authenticated issuance gate. Expired is new empty generation with synthetic validity window, not extension of expired content. No HTTP or production key registration.",
+  "reproduce": "python signed_distribution.py /path/CURRAGH-R109-F55-R15-R02-FINAL-REGRESSION.zip NEW_RUN",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "independent QA",
+    "fresh composed output signing",
+    "authenticated authority and clock",
+    "persistent generation floor and dual rollback",
+    "final-read race",
+    "real Worker/D1/HTTP/direct URL/Range",
+    "full composed 371 and remaining R14 fault replay",
+    "Notion sync",
+    "billing and automatic CI"
+  ],
+  "next": "R109-F55-R02-R18-SIGNED-DISTRIBUTION-INDEPENDENT-QA: exact evidence and input, independent tamper and authority-boundary checks before any integration."
+}

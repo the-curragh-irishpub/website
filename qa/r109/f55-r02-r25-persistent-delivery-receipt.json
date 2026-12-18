@@ -1,0 +1,63 @@
+{
+  "version": "R109-F55-R02-R25-ISOLATED-DELIVERY-AUTHORITY-PERSISTENCE-GATE",
+  "base": "f6df078f36f502f9efebd4c433a77d231190d786",
+  "date": "2026-12-15 JST",
+  "decision": "PARTIAL PASS: 37 safety/positive checks and one known dual-restore acceptance; integration HOLD",
+  "input": {
+    "R23": {
+      "bytes": 61881,
+      "sha256": "2204d7036ddc9f9876ecb167a5712fbd21c59e1b7bc1fe0193c8868c57047ef6",
+      "manifest": 29,
+      "crc": "PASS"
+    }
+  },
+  "archive": {
+    "path": "qa/r109/f55-r02-r25-persistent-delivery-evidence.zip.b64",
+    "commit": "ad910063a40a0eda6547d70bacc4b78504eb94e7",
+    "blob": "1cfa1de88b0f724c612c7ce1bc8f57cf31065a49",
+    "encodedBytes": 21585,
+    "encodedSHA256": "76483c28e7c8c3023e3c95de5df9653d37b19b1a016279e1ef5063167e75a563",
+    "bytes": 16186,
+    "sha256": "a3c6c3c387170b474850dbb8555a19696581a081360485ae24adb499b446e3bd",
+    "manifestEntries": 24,
+    "readback": "PASS"
+  },
+  "source": {
+    "bytes": 6762,
+    "sha256": "d1fd54e0d25d2241506dc5405b07524f8610441c5dddd6771ba33a25babee607"
+  },
+  "report": {
+    "bytes": 3072,
+    "sha256": "2454326243f08d282b57ec5dcff7e743ce1c04ddc68847cb3a79162c3fc27778"
+  },
+  "tests": {
+    "expectedMatches": 38,
+    "safetyAndPositive": 37,
+    "knownLimit": 1,
+    "sqlite": "3.46.1",
+    "scope": "R23 captured signed bytes 11/11; two separate local SQLite databases, compare complete state and sequence, monotonic updates, persistent revocation, reopen, single primary rollback, interrupted update, revoke between reads, exact delivery bytes, expiry and invalid path. Dual rollback restores both and accepts old data: known limitation not safety pass."
+  },
+  "limits": "Both stores same local trust domain; caller supplied time, writable DBs and helper parameters are synthetic. No authenticated update source. No atomic cross-DB commit or crash recovery; mismatches stop delivery. Clock floor not advanced on each read. Final-read-to-return race remains. Read uses SQLite default create-on-missing (empty file can be created); only synthetic scratch affected. No real HTTP, no fresh composition in R25.",
+  "reproduce": "Extract delivery.py and signed_distribution.py; python delivery.py EXACT_R23.zip NEW_RUN",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "independent QA",
+    "fresh composition 137",
+    "actual independent floor/authenticated authority/time",
+    "dual rollback prevention",
+    "post-final-read race",
+    "concurrent writers/crash durability/recovery",
+    "HTTP/Worker/D1/Range",
+    "full composed 371",
+    "Notion sync",
+    "billing/auto CI"
+  ],
+  "next": "R109-F55-R02-R26-INDEPENDENT-PERSISTENT-DELIVERY-BOUNDARY-QA: exact R25 replay and additional persistence, split-write, revocation and final read probes; distinguish trust limits."
+}

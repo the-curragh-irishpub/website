@@ -1,0 +1,216 @@
+{
+  "version": "R109-F23-FOCUS-SCROLL-CANDIDATE",
+  "date": "2026-12-15",
+  "parent": "594871b89bd9097f16540b7e4c31d80f8a69b2c6",
+  "decision": "PASS targeted offline candidate QA; candidate only, release HOLD",
+  "sourcePins": {
+    "qa/r109/f22-keyboard-qa-receipt.json": "99cff14c565236f0613f1a817b89f6a613ed7d82",
+    "qa/r109/f21-fullpage-qa-receipt.json": "96736776b821e1ce52c31e791ff76ef0196ad5da",
+    "qa/r109/f15-owner-review.md": "f0b6c40b757451c088d316834e18a54806a1524e",
+    "data/ui-approvals.json": "189020e18bc9acace96439ae7cb707449522be03"
+  },
+  "originalArchiveEvidence": {
+    "F21": {
+      "sha256": "8ee4a9c8253cea9e95735209886dceb1b65efe2faa059ea412996832ff301c74",
+      "entries": 40
+    },
+    "F22": {
+      "sha256": "9f542415778c4b2e0317e69e4d41841115d9b7c47e3f8dc89202197c0473245d",
+      "entries": 39
+    },
+    "all79VerifiedBeforeAndAfter": true,
+    "originalsUnchanged": true
+  },
+  "candidate": {
+    "scope": "CSS only, 170-byte insertion before unique closing style tag; preserve original reduced-motion rule. No JS/store/approval change.",
+    "css": "\n/* F23 candidate: immediate keyboard focus tracking. */\nhtml:has(:focus-visible){scroll-behavior:auto}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}\n",
+    "manifest": {
+      "index.html": {
+        "bytes": 44272,
+        "sha256": "f46b965feefa50fb28c90c003e2682f577b59cb8ea0f6d3bc59a11bafebf75b9"
+      },
+      "content.js": {
+        "bytes": 35142,
+        "sha256": "db6cf234f552976ca0003a2be69718eb43a7e61b63b9ed161d27f4eb46335487"
+      },
+      "data/ui-preview.json": {
+        "bytes": 52,
+        "sha256": "c92c8cb6b175904534928156459cc6dfb58542eb2f39dfd497d5baf843036d10"
+      },
+      "assets/photos/qa.jpg": {
+        "bytes": 869,
+        "sha256": "b4df169b9a5c53b2b40395a754cf48729d6e7ea374a365843396529f2a518826"
+      }
+    },
+    "baseHtml": {
+      "bytes": 44102,
+      "sha256": "04f47d11cbd268d7927542998119a6ab6be57f56716994ebf0bda1ae9b359141"
+    },
+    "exactInverseDiff": true
+  },
+  "measurements": {
+    "scope": "Real Chromium 144.0.7559.96 offline complete page with real Tab/Shift+Tab and mouse input; synthetic fixtures; same F22 clock starts after keypress returns. 50ms first-visibility and 300ms settle targets are internal, not WCAG thresholds.",
+    "pass": 16,
+    "fail": 0,
+    "notRun": 0,
+    "forward": {
+      "pass": 8,
+      "total": 8,
+      "rows": [
+        [
+          "normal-390",
+          "map",
+          643,
+          13,
+          1201,
+          183
+        ],
+        [
+          "extras-390",
+          "event",
+          509,
+          6,
+          1143,
+          189
+        ],
+        [
+          "extras-390",
+          "link",
+          6,
+          6,
+          170,
+          177
+        ],
+        [
+          "extras-390",
+          "map",
+          226,
+          6,
+          696,
+          179
+        ],
+        [
+          "normal-1440",
+          "map",
+          511,
+          12,
+          1070,
+          182
+        ],
+        [
+          "extras-1440",
+          "event",
+          453,
+          14,
+          1068,
+          187
+        ],
+        [
+          "extras-1440",
+          "link",
+          4,
+          12,
+          169,
+          186
+        ],
+        [
+          "extras-1440",
+          "map",
+          174,
+          11,
+          671,
+          209
+        ]
+      ],
+      "columns": [
+        "case",
+        "target",
+        "baselineVisibleMs",
+        "candidateVisibleMs",
+        "baselineSettledMs",
+        "candidateSettledMs"
+      ],
+      "maxVisible390": 13,
+      "maxVisible1440": 14,
+      "maxSettled": 209
+    },
+    "reverse": {
+      "pass": 4,
+      "total": 4,
+      "maxVisible": 7,
+      "maxSettled": 253
+    },
+    "pointer": {
+      "pass": 4,
+      "total": 4,
+      "noPreference": "smooth intermediate frames at both widths",
+      "reduced": "auto, no intermediate frames at both widths"
+    },
+    "policyBefore": "3b740260e337305aaef268e6c63af8fa2796057ce46f43df5ae5a3949e085e86",
+    "policyAfter": "3b740260e337305aaef268e6c63af8fa2796057ce46f43df5ae5a3949e085e86",
+    "pageErrors": 0,
+    "externalRequests": 0
+  },
+  "preservation": {
+    "libraryFileId": "libfile_d9e7ada509e081919f71ef7f6844a6d9",
+    "fileId": "file_00000000fb3082a784335472e1d639a4",
+    "path": "/CURRAGH-R109-F23-FOCUS-SCROLL-CANDIDATE.zip",
+    "bytes": 382098,
+    "sha256": "9445bd00d7d941542d93ada02e2825a8d4715859938bb56d764bf581e67ca4f2",
+    "manifestSHA256": "3c43ce103c93715a5c236bdddf945896f8e706f008b71ab2dc908ef240e530e1",
+    "manifestEntries": 19,
+    "screenshots": 8,
+    "retrievedAndCompared": true,
+    "report": {
+      "path": "evidence/report.json",
+      "bytes": 24458,
+      "sha256": "a350a050237c17328f505ffa13e4d50ed066651f410901dd1199b1403103d15e"
+    },
+    "runner": {
+      "path": "f23-focus-scroll.py",
+      "bytes": 8025,
+      "sha256": "4180de5ddc621e2b188cb0186ae7edf123f839bd23a04312815451445d44073d"
+    }
+  },
+  "owner": {
+    "unanswered": [
+      "O01",
+      "O02",
+      "O03",
+      "O04",
+      "O05",
+      "O06",
+      "O07",
+      "O08"
+    ],
+    "repositoryApproved": 0
+  },
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "limitations": [
+    "Only affected forward stops plus reverse and pointer/reduced motion sampled. Full F21/F22 suite not repeated. CSS uses :has(:focus-visible); older browser compatibility, mixed input edge cases, native mobile and screen reader NOT_RUN.",
+    "Actual HTTP candidate QA, independent QA and live Worker/D1 NOT_RUN; F21 Muse HTTP report applies to prior exact F20 bytes, not F23. No claim of WCAG conformance.",
+    "No main, deployment, permissions, policy change, charges, formal adoption, source replacement or additional PR."
+  ],
+  "next": "R109-F24-INDEPENDENT-FOCUS-QA: Muse independently verify exact F23 candidate and affected focus/pointer/reduced-motion behavior in existing authorized loopback environment; keep candidate only. Use F23 ZIP manifest, original F21/F22 ZIPs, F23 runner and README; no new permissions, no production, no duplicate full suite."
+}

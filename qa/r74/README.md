@@ -1,0 +1,6 @@
+# R74｜実HTTP部分資格検証（非公開・公開禁止）
+R73 05bf5ac2d1a26c5d498df6934b216644dc62f6f8 を親とする。R73受入ZIP SHA256 ca27699303472e51fee0f6a0eecf7875d65d0a26699c9cb5372d8198827b7da1 照合済み。既存R73再生成済み出力を再利用し、R72 manifest SHA256 e3d564952afbd0114fa673378c081979d7a1201d229d08f4d36b6e424d027096 に対して両サイト全60ファイルのSHAを試験前後に照合。ローカルのChromium管理ポリシー URLBlocklist '*' を確認したため、ブラウザHTTPは未実行、ポリシー変更・回避なし。
+Python標準HTTPクライアントと127.0.0.1限定のR73相当許可リスト付き検証サーバーで実HTTP試験168/168。GET 60、HEAD 60、許可対象外へのGET/HEAD拒否44、クエリ付取得と原本保護4。全60バイト一致・長さ/MIME（拡張子なし.nojekyllはMIME判定対象外）・HEAD本文なし。CMS/翻訳承認記録/内部資料/ディレクトリ一覧/親パス等を拒否。試験サーバー終了済み。外部配信・CMS書き込みなし。
+追加診断6件（合格数に含めない）: 両モード各3動画のRange bytes=0-1023に対し200全体応答、Content-Range/Accept-Rangesなし。R73のPython検証用サーバーはRange未対応。本番配信先の対応・動画再生性能は未検証。検証用サーバーを本番に使わない。
+再現: gzip展開後 python test_native_http.py R73_ACCEPT_OUTPUT NEW_REPORT.json。実行済みコードSHA256 164d63a3d018502a4ff44915346059baf84e321c119b6246e5e3d001587f3f69 / gzip blob 08a6ccbf30451f8e72b20e0ab5c4d0ecae05795d。報告SHA256 3b2e26344c4912c43bae765d2df60fc38cd616ff6a23679fd0bc4c898aaabb62 / gzip blob f0854e28ef44d3b8ece4fbc67aeb4aaf6940f6cb。
+公開保留。残: 許可されたブラウザ環境でR73の104項目（実HTTP表示/動画）、正式配信先でRange/性能・配信境界確認、実CMS保存復元、Android、独立QA、店舗事実/素材権利/母語/正式公開承認。全バイトのGitHub永続登録は未完了、R73 ZIPに保全。現在の環境で完了できる準備の反復を避け、許可された実環境/店主承認の入手を優先する。追加課金・公開・main統合・権限変更なし。

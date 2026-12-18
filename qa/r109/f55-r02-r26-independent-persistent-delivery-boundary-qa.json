@@ -1,0 +1,159 @@
+{
+  "version": "R109-F55-R02-R26-INDEPENDENT-PERSISTENT-DELIVERY-BOUNDARY-QA",
+  "date": "2026-12-15 JST",
+  "parent": "a99729f706964b2533e9d2365d2b442d34b94a7d",
+  "decision": "REVISE verified-to-returned byte identity under divergent input mapping; 37 safety/positive baseline + 14 additional pass; known limits separate; actual integration/publication HOLD",
+  "archive": {
+    "path": "qa/r109/f55-r02-r25-persistent-delivery-evidence.zip.b64",
+    "encodedBytes": 21585,
+    "encodedSHA256": "76483c28e7c8c3023e3c95de5df9653d37b19b1a016279e1ef5063167e75a563",
+    "bytes": 16186,
+    "sha256": "a3c6c3c387170b474850dbb8555a19696581a081360485ae24adb499b446e3bd",
+    "manifestMatched": 24,
+    "entries": 25,
+    "crc": "PASS",
+    "exactPathSet": true,
+    "transfer": "Existing single Library text chunk decoded; direct GitHub ZIP payload NOT_RUN"
+  },
+  "input": {
+    "name": "R23",
+    "bytes": 61881,
+    "sha256": "2204d7036ddc9f9876ecb167a5712fbd21c59e1b7bc1fe0193c8868c57047ef6",
+    "manifestMatched": 29,
+    "entries": 30,
+    "crc": "PASS",
+    "exactPathSet": true,
+    "verifierExact": true
+  },
+  "execution": {
+    "command": "python source/delivery.py /mnt/data/r24qa/r23.zip independent-run",
+    "sqlite": "3.46.1",
+    "matched": 38,
+    "total": 38,
+    "safetyAndPositive": 37,
+    "knownLimit": 1,
+    "reportBytes": 3072,
+    "reportSHA256": "2454326243f08d282b57ec5dcff7e743ce1c04ddc68847cb3a79162c3fc27778",
+    "producerByteExact": true
+  },
+  "additional": {
+    "total": 20,
+    "observationsMatched": 20,
+    "safetyAndPositive": 14,
+    "knownLimit": 5,
+    "newFinding": 1,
+    "codeBytes": 3772,
+    "codeSHA256": "ec41b6b2e9b9167d13ce28d2af72f0058ebfdd7bd767ea9acf5c4c38a283449e",
+    "reportBytes": 2682,
+    "reportSHA256": "56af8edebaf6d7d72a59ce1ac698fce57c2c863a9dffaea1c9dd8e94308c65f8",
+    "observations": [
+      [
+        "split primary",
+        "denied"
+      ],
+      [
+        "split advance blocked primary",
+        "denied"
+      ],
+      [
+        "single restore primary",
+        "denied"
+      ],
+      [
+        "split floor",
+        "denied"
+      ],
+      [
+        "split advance blocked floor",
+        "denied"
+      ],
+      [
+        "single restore floor",
+        "denied"
+      ],
+      [
+        "missing primary",
+        "denied"
+      ],
+      [
+        "missing file recreated primary",
+        "known limit"
+      ],
+      [
+        "missing floor",
+        "denied"
+      ],
+      [
+        "missing file recreated floor",
+        "known limit"
+      ],
+      [
+        "split revoke",
+        "denied"
+      ],
+      [
+        "manifest revoke between reads",
+        "denied"
+      ],
+      [
+        "late valid read",
+        "accepted"
+      ],
+      [
+        "earlier read after later read",
+        "accepted known limit"
+      ],
+      [
+        "revocation after final floor read",
+        "accepted known limit"
+      ],
+      [
+        "next read after revoke",
+        "denied"
+      ],
+      [
+        "dual restore after revocation",
+        "accepted known limit"
+      ],
+      [
+        "malformed floor",
+        "denied"
+      ],
+      [
+        "wrong approved digest",
+        "denied"
+      ],
+      [
+        "divergent mapping inventory versus retrieval",
+        "unsigned synthetic bytes returned REVISE"
+      ]
+    ]
+  },
+  "finding": "Gate.deliver verifies inventory(files) via sorted(files.items()), then separately reads bytes(files[path]). A deliberately divergent in-process dict subclass supplies exact signed inventory via items() but returns b'QA synthetic divergent bytes' from __getitem__('index.html'). Original fixed authority and signed bundle unchanged; returned bytes differ. This is a synthetic process-local input-contract failure, not a demonstrated HTTP or external exploit, and not evidence that ordinary immutable dict input fails. Require immutable normalized byte snapshot and use same verified bytes for return, or check copied returned bytes length and SHA against signed manifest before return; retain exact fixed authority checks. Existing clock, dual rollback, final-read race and create-on-missing limits remain integration HOLD.",
+  "reproduce": [
+    "Decode exact R25 transfer text, verify SHA and CRC plus every manifest entry/path set and uniqueness. Same for R23. Compare signed_distribution.py with r19/signed_distribution.py in R23.",
+    "python source/delivery.py /mnt/data/r24qa/r23.zip independent-run; cmp source/run/report.json independent-run/report.json.",
+    "Load R23 auth, ready/expired sets and bundles as in delivery.main. Create fresh two Store instances per case, initialize ready. Apply each side update(0,expired), check deliver and advance denied; separately save one DB bytes, advance expired, restore saved side and verify denied. Rename each DB to .saved, verify delivery denied and empty file recreated. Split floor revocation and revoke manifest via hook between reads. Read at 1999 then 1000; both accepted. For final-read race wrap floor.get to capture original value on second call, restore original method, advance key revocation, then return captured old value; in-flight read accepted, next denied. Restore both DBs after key revocation and observe old acceptance. Set floor body to b'{}' via SQLite, or alter approved[1] to zero digest, verify denied.",
+    "Divergent mapping reproduction: class Divergent(dict): __getitem__ returns b'QA synthetic divergent bytes' for index.html, otherwise super().__getitem__. Pass Divergent(ready_files) to unmodified Gate.deliver with original ready signed bundle, original fixed stores/approved and now=1000. Observe returned bytes equal synthetic marker; no real production inputs or keys."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01–O08 unanswered carried forward"
+  },
+  "gates": "G01–G05 HOLD; IQ01–03 PARTIAL; IG01–05 HOLD",
+  "notRun": [
+    "fresh composition 137",
+    "actual independent floor/authenticated authority/time",
+    "dual rollback prevention and final-read race resolution",
+    "concurrent writers/crash durability/recovery",
+    "real HTTP/Worker/D1/Range",
+    "full composed 371",
+    "direct GitHub archive payload",
+    "individual raw probe artifacts permanent GitHub preservation",
+    "Notion sync",
+    "billing/auto CI"
+  ],
+  "next": "R109-F55-R02-R27-VERIFIED-BYTE-IDENTITY-DELIVERY-GATE: normalize immutable bytes and enforce verification-to-return identity; rerun 38+20 with known limits separate; isolated only."
+}

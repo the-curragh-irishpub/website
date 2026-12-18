@@ -1,0 +1,755 @@
+{
+  "version": "F54-R02",
+  "f28": {
+    "bytes": 89378,
+    "sha256": "6c0ad718cd4a36f5c7b56358ed340a5d81891dfdb4ddd41b12ad395438b3d17c"
+  },
+  "rows": [
+    {
+      "key": "ui-00",
+      "source": "本文へ",
+      "sourceSha": "26f5110fe91d83fc1c985d20d384d9bc2ee9cb757b1351b0e28960c3c886b8e7",
+      "section": "main",
+      "deps": [],
+      "review": "Structural copy approval; no factual value inferred."
+    },
+    {
+      "key": "ui-01",
+      "source": "非公開開発版 · 店主確認用 / 公開前",
+      "sourceSha": "33ffb5c9d2aadecc2baf331ecfa4ef3cde7419fbdf9f29159116f181493862e1",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-02",
+      "source": "お店について",
+      "sourceSha": "f57533bcdc1c31d7bc3bb182208979eca2ff8fda4ec1576446a4d50ee6239dd0",
+      "section": "about",
+      "deps": [
+        "identity"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-03",
+      "source": "楽しみ方",
+      "sourceSha": "61b31b9077a2904f4878ae4806e4e5e6aa64f1559aea2e16a911e329bfcfbeb5",
+      "section": "about",
+      "deps": [
+        "identity"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-04",
+      "source": "メニュー",
+      "sourceSha": "6f3443ca32a16492ca004f31a9b9534dc5ec9e9cf07633b9aa0be2086f8907c7",
+      "section": "menu",
+      "deps": [
+        "menu"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-05",
+      "source": "イベント",
+      "sourceSha": "8092ea181101f1490818cf0373a616acb312537ac8b1774ffc0862c5b55b149d",
+      "section": "events",
+      "deps": [
+        "event"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-06",
+      "source": "店内",
+      "sourceSha": "c70197100b1ba0c498f0a9313b743a83be80d5c9358f3a1185552981e137dffb",
+      "section": "deny",
+      "deps": [
+        "media"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-07",
+      "source": "アクセス",
+      "sourceSha": "86ea98bf4baaccd322c6d4540b3b16f9df143f1165c19222e05a54026c7769d8",
+      "section": "access",
+      "deps": [
+        "address"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-08",
+      "source": "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "sourceSha": "10fc470ba9dcf5ee544dde96f773c764d886c55e3decdb513c94e2a60f492d41",
+      "section": "about",
+      "deps": [
+        "identity",
+        "address",
+        "product"
+      ],
+      "review": "Location, identity and product; hero atomic."
+    },
+    {
+      "key": "ui-09",
+      "source": "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "sourceSha": "c68c31422c04e2fb041275e11ced736877f496d64e6793f7591d3f49cd3eaf40",
+      "section": "about",
+      "deps": [
+        "identity",
+        "address",
+        "history",
+        "product"
+      ],
+      "review": "History/location/product/identity; all required."
+    },
+    {
+      "key": "ui-10",
+      "source": "お店へのアクセス",
+      "sourceSha": "90ddde4cecafae14bcaf5be0d4e7b6170a47af174653d85b2e00427374a9687a",
+      "section": "access",
+      "deps": [
+        "address"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-11",
+      "source": "メニューを見る",
+      "sourceSha": "16a729adc06ac8c2c84e8a894615a53a58ecceeff7c0018723baf6efb5e6051e",
+      "section": "menu",
+      "deps": [
+        "menu"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-12",
+      "source": "営業時間",
+      "sourceSha": "ddf559906e4e019822bed43bad462962f55b5deccc308969869a73478967c41c",
+      "section": "access",
+      "deps": [
+        "hours",
+        "holiday",
+        "special"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-14",
+      "source": "定休日・電話・地図",
+      "sourceSha": "2bb74b779cbd05c3338839af9193cbf9a5e5c50e0e2c58f4c0b017152bb49299",
+      "section": "access",
+      "deps": [
+        "hours",
+        "holiday",
+        "special",
+        "phone",
+        "address"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-15",
+      "source": "栄のアイリッシュパブ",
+      "sourceSha": "4b42b5f921b4e7344d36176cd556df8fe089dde523c32bf82571ceaa8c32f593",
+      "section": "about",
+      "deps": [
+        "identity",
+        "address"
+      ],
+      "review": "Explicit Sakae location plus pub identity."
+    },
+    {
+      "key": "ui-16",
+      "source": "移転先のご案内（確認用）",
+      "sourceSha": "1cd67c6f9e9f4ca52c76f7d3bbec1a425000f9838e122e57dd3c446779018b34",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-18",
+      "source": "お知らせ",
+      "sourceSha": "897af7996788d57640f5cf4270cbfbbc115ea8fd6bef3bd4d3de348a7abe9cef",
+      "section": "notices",
+      "deps": [
+        "notice"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-20",
+      "source": "街の中の、くつろぎの場所。",
+      "sourceSha": "dae78a8771ae3cb48d837565ecbe159f7f24bc4c8e7be0a5f1cf402ff79a7951",
+      "section": "about",
+      "deps": [
+        "identity"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-21",
+      "source": "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "sourceSha": "b74044781f6cf5e14a65d4d317c99bf95a97b249ef3da61c31b0f3292436f5d2",
+      "section": "about",
+      "deps": [
+        "identity",
+        "address",
+        "history",
+        "facilities"
+      ],
+      "review": "Opening and move history, location and facilities; all required."
+    },
+    {
+      "key": "ui-22",
+      "source": "※紹介文・写真・営業内容は店主確認後に確定します。",
+      "sourceSha": "beb4251a7de18c59aca3833bf0b7d30a621d45a81f80b61e3520714a1f19ee1e",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-23",
+      "source": "カーラで過ごす夜",
+      "sourceSha": "25b30437d7ed020e1d0250ecd531df14f5b0e9e1ef5b9da49edf781a6005cbba",
+      "section": "about",
+      "deps": [
+        "identity"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-24",
+      "source": "アイリッシュパブの一杯",
+      "sourceSha": "bc88633a7a4efae3eaa94f186a01048306a6cc82c38b60bb1d827df6d891d444",
+      "section": "about",
+      "deps": [
+        "identity",
+        "product"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-25",
+      "source": "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "sourceSha": "5fbba341f4887885496a5ef9fab0390a0a04cae24ae77256934dee609a8b0aa7",
+      "section": "about",
+      "deps": [
+        "identity",
+        "product"
+      ],
+      "review": "Specific drinks require product evidence covering each named category; aggregate synthetic token not sufficient."
+    },
+    {
+      "key": "ui-26",
+      "source": "気ままに過ごすひととき",
+      "sourceSha": "6f9db8627e56f08da0f9c16f9954b4c7d0958bdbf0c10bdb3b528c6676922ad3",
+      "section": "about",
+      "deps": [
+        "identity"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-27",
+      "source": "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "sourceSha": "98674ab52b858c63363b7c6b1d9fed9c16d3427735e18eee37fc053bbf8dd883",
+      "section": "about",
+      "deps": [
+        "identity",
+        "facilities"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-28",
+      "source": "仲間と楽しむ時間",
+      "sourceSha": "7016834f5602b5dbcaa366d9db3fb7a0015c38f5df0b33aafcba27402fd168f6",
+      "section": "about",
+      "deps": [
+        "identity"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-29",
+      "source": "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "sourceSha": "41a697009be8c15a6476477c9567e43277a5d65b6d3e60fcea2e382258a48641",
+      "section": "deny",
+      "deps": [
+        "sports"
+      ],
+      "review": "Sports rights/availability; denied."
+    },
+    {
+      "key": "ui-30",
+      "source": "お品書き",
+      "sourceSha": "50a14b3aed4904ab34f44fd2d5ebd02519acf69dbf6eb8887aa207b8eeb474fb",
+      "section": "menu",
+      "deps": [
+        "menu"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-31",
+      "source": "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "sourceSha": "24257116d709836b3251de89dcd9d664b495ee500918ba85729b23ddb6923914",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-32",
+      "source": "仮メニュー・移転前の税込価格",
+      "sourceSha": "85c39314f4b24a810e74a9f69ecae2d1919b6f20d1a96a55373f9b4ce35f074e",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-33",
+      "source": "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+      "sourceSha": "9325f813eb886c6e49f3812ea386539331e3af4f4ed924e2dbd46113e7a7d009",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-36",
+      "source": "フード",
+      "sourceSha": "2aeb3d9c5920930904020f677d3d42940c037f39b80339c7dcd7835961d6b54f",
+      "section": "menu",
+      "deps": [
+        "menu"
+      ],
+      "review": "Food category requires category-level evidence."
+    },
+    {
+      "key": "ui-37",
+      "source": "現行のお食事メニュー・提供条件を確認予定。",
+      "sourceSha": "1f33a5125ad33ae5bcbf39f6a18c5e07762323f596893572ba9191b75276cc28",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-38",
+      "source": "カーラの空間",
+      "sourceSha": "c878c6c73fb70b2f5d97ca3a0804c64314c55aaaeb969b4ef68d82988224b8b9",
+      "section": "deny",
+      "deps": [
+        "media"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-39",
+      "source": "深緑の窓辺と、バーカウンター。",
+      "sourceSha": "911713675cf93a60a1381c3e5757d4fb7efad5e58408545eae2e156b64e49959",
+      "section": "deny",
+      "deps": [
+        "media"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-40",
+      "source": "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+      "sourceSha": "05397249bccaa3d504163f27a7c1f7c84d437e0d773110a063d363332539f352",
+      "section": "deny",
+      "deps": [
+        "media"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-41",
+      "source": "店内・カウンター",
+      "sourceSha": "5913c63d8acbb4209628c0df6c7541e5bec7b4f699ed5f99a3ac2c9d7527f353",
+      "section": "deny",
+      "deps": [
+        "media"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-42",
+      "source": "ドリンク",
+      "sourceSha": "b18f25165d44c13cb557e8bac4e70836baa2717a80ee3f9ea3028f27983c7270",
+      "section": "deny",
+      "deps": [
+        "media"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-43",
+      "source": "入口・看板",
+      "sourceSha": "07ce7e981b45567bd3e4ae37c8bd65ad9643561111eb85cb39bac2a7f7be8003",
+      "section": "deny",
+      "deps": [
+        "media"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-44",
+      "source": "イベント・スポーツ放映",
+      "sourceSha": "2f646c54205aac1c404ee20a7f2cbc4dc573ce95d6b550463f694f29fcdc16bd",
+      "section": "deny",
+      "deps": [
+        "sports"
+      ],
+      "review": "Sports wording; denied."
+    },
+    {
+      "key": "ui-45",
+      "source": "関連リンク",
+      "sourceSha": "7def5fbe5b412a3296da1749879682876f3312428f898f4bb304d50408061c3b",
+      "section": "external-links",
+      "deps": [
+        "link"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-46",
+      "source": "お店へのアクセス",
+      "sourceSha": "90ddde4cecafae14bcaf5be0d4e7b6170a47af174653d85b2e00427374a9687a",
+      "section": "access",
+      "deps": [
+        "address"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-47",
+      "source": "所在地（確認用）",
+      "sourceSha": "b4c1d8b8bbd49566728d24e9c14e91c729cd5b0a9d86c1286fd9c206041cad41",
+      "section": "access",
+      "deps": [
+        "address"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-49",
+      "source": "営業時間",
+      "sourceSha": "ddf559906e4e019822bed43bad462962f55b5deccc308969869a73478967c41c",
+      "section": "access",
+      "deps": [
+        "hours",
+        "holiday",
+        "special"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-51",
+      "source": "現行公式サイトの営業時間は移転後の確認が必要です。",
+      "sourceSha": "169d988b08396e26a8b217c907ac7506d170e126a4d04a8051e30370ae6c21ba",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-52",
+      "source": "定休日",
+      "sourceSha": "1cce894700a19ed48c07fa965354c8ca2d4f36fe54996d1d45b756240da111f2",
+      "section": "access",
+      "deps": [
+        "hours",
+        "holiday",
+        "special"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-54",
+      "source": "電話（掲載情報・確認用）",
+      "sourceSha": "f19c60e47289cf71a9bf3ba2708ab858ce7ee12d26f11701788c2f5c92360f48",
+      "section": "access",
+      "deps": [
+        "phone"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-55",
+      "source": "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "sourceSha": "af9ef2c3b16964a53e32e39691d54a0a657a9dba99009c80800bba79b549cd72",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-56",
+      "source": "最寄り駅",
+      "sourceSha": "8697ed6867b07241500b529f7b5f344e94e320af6bcda920560e8dd8698fcc3f",
+      "section": "access",
+      "deps": [
+        "station"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-58",
+      "source": "席数・予算の目安",
+      "sourceSha": "948a173f4e4bbcd0434dbf3938b1ef76024738e694d2711ab7ede4da636e57c4",
+      "section": "access",
+      "deps": [
+        "seating",
+        "budget"
+      ],
+      "review": "Compound seating and budget; independent permits required."
+    },
+    {
+      "key": "ui-60",
+      "source": "お支払い",
+      "sourceSha": "a9a77790e289e012f29d12631298f1e363aef1dc19e3081938fb2602c5ffe4b6",
+      "section": "access",
+      "deps": [
+        "payment"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-62",
+      "source": "入店条件・喫煙",
+      "sourceSha": "94ea9d4107b52412952a233c99f80c61beca307b0be0a8a9e38d6852d16b05d6",
+      "section": "access",
+      "deps": [
+        "admission",
+        "smoking"
+      ],
+      "review": "Compound admission and smoking; independent permits required."
+    },
+    {
+      "key": "ui-64",
+      "source": "団体利用・貸切",
+      "sourceSha": "f29863a619707de047a5c079b020fea605ba929cc6fb0dc71390cda1aa4e6814",
+      "section": "access",
+      "deps": [
+        "groups"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-66",
+      "source": "栄・錦エリア",
+      "sourceSha": "c51a6769a3534d4b84878a20ff8dc3185bd33d78d8654807d2b8b37d99ca1583",
+      "section": "access",
+      "deps": [
+        "address"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-67",
+      "source": "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "sourceSha": "434f177878f7ac1c6a02a8591a28efbae8be73fe544cc743232e57cf2fd31f64",
+      "section": "deny",
+      "deps": [
+        "address"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-68",
+      "source": "地図で確認する",
+      "sourceSha": "c08014536ae2237fe8c2b42f4ebed444fecf18d816ddd9a09d6b4db409770672",
+      "section": "deny",
+      "deps": [
+        "address"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-69",
+      "source": "非公開開発 · 公開前確認中",
+      "sourceSha": "855ca16ca6915f01471656049eade1633a871b053723ec1a60c6d8d74145baa2",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "menu-active",
+      "source": "掲載内容は店主確認用です。",
+      "sourceSha": "c33a20bbbbd6a2b53b19b871b047a8cfadc0f580b68a29e83cfd672401beabd3",
+      "section": "deny",
+      "deps": [
+        "menu"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "photo-error",
+      "source": "写真を表示できません",
+      "sourceSha": "3d046017f5409dd13fc3a7eb622ff221553a257055bb1f835504c7637ab216f3",
+      "section": "deny",
+      "deps": [
+        "media"
+      ],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-70",
+      "source": "樽生ビール・サイダー",
+      "sourceSha": "7b3282d452be41d5e94cb43ea9dc038b7d7733e61fbea3462aaa412f132ba908",
+      "section": "menu",
+      "deps": [
+        "menu"
+      ],
+      "review": "Specific menu category requires category-level evidence, aggregate menu fixture not enough."
+    },
+    {
+      "key": "ui-71",
+      "source": "アイリッシュウイスキー",
+      "sourceSha": "04a7f0fcff685cc2190ccfcb19abea6e6b15a96fd386352d461fe6d48848238e",
+      "section": "menu",
+      "deps": [
+        "menu"
+      ],
+      "review": "Specific menu category requires category-level evidence, aggregate menu fixture not enough."
+    },
+    {
+      "key": "ui-72",
+      "source": "カクテル",
+      "sourceSha": "b527bac6f78cd6a114fb7c8f99d7b5e7aa30419b2c93c156f227f81a618e0509",
+      "section": "menu",
+      "deps": [
+        "menu"
+      ],
+      "review": "Specific menu category requires category-level evidence, aggregate menu fixture not enough."
+    },
+    {
+      "key": "ui-73",
+      "source": "ノンアルコール・ソフトドリンク",
+      "sourceSha": "6c587764e80ef3d33538b2f6227e296f19caba92e0488a93729c073675eb9fba",
+      "section": "menu",
+      "deps": [
+        "menu"
+      ],
+      "review": "Specific menu category requires category-level evidence, aggregate menu fixture not enough."
+    },
+    {
+      "key": "ui-74",
+      "source": "現在の品揃えは店舗確認後にご案内します。",
+      "sourceSha": "ce48a4e83dda81645a8acdc5718d4c70d4442f8cf61bbf01abff849f69d76bcd",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-75",
+      "source": "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "sourceSha": "5e86e762b16d3ef2fee848688d7071818106fb5ab20d8bc1310899a38fd2634c",
+      "section": "access",
+      "deps": [
+        "hours",
+        "holiday",
+        "special",
+        "overnight"
+      ],
+      "review": "Hours/holiday/special/overnight rule and exact approved wording."
+    },
+    {
+      "key": "ui-76",
+      "source": "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "sourceSha": "84561680ba266d1a7e910d7908b9d6a7245b238e6fcbc60d9882026a845407f4",
+      "section": "main",
+      "deps": [],
+      "review": "Failure notice requires actual failure context; current candidate does not bind context."
+    },
+    {
+      "key": "ui-77",
+      "source": "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "sourceSha": "f7d03abda4c282c0ba55e8c3c12fafdd796f78eb4c79e898fd7baea7d26dc962",
+      "section": "main",
+      "deps": [],
+      "review": "Failure notice requires actual failure context; current candidate does not bind context."
+    },
+    {
+      "key": "ui-78",
+      "source": "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "sourceSha": "060fbb5c2dae183a9c57d083bf9fe0e964c2eca330388c0dcf44585d17a3bc26",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-79",
+      "source": "所在地は店舗にご確認ください",
+      "sourceSha": "8bb5cfc975d66f9c76c630fa305b9076f452c7e3c8d71f8cf8c6bc667e6d91ef",
+      "section": "main",
+      "deps": [],
+      "review": "Address fallback label not an address; actual publication policy pending."
+    },
+    {
+      "key": "ui-80",
+      "source": "店舗にご確認ください",
+      "sourceSha": "4b3fba6fe3427bb5a9e40a73bf7fcd7868bf57564a8340ba84c8decbd9f41cbe",
+      "section": "main",
+      "deps": [],
+      "review": "Contact fallback label; actual publication policy pending."
+    },
+    {
+      "key": "ui-81",
+      "source": "イベント詳細",
+      "sourceSha": "e172c2e5b6e7183dd1d26dc70fabf4e7350e670a6989e9aef6543bd7b6ae493f",
+      "section": "events",
+      "deps": [
+        "event"
+      ],
+      "review": "Context-dependent exact copy and listed fact permits; actual field/value coverage not proven."
+    },
+    {
+      "key": "ui-82",
+      "source": "店舗確認後に掲載",
+      "sourceSha": "d62794a91ecbbac127112856d0c7f66624649feac58277dd1f144793a21579da",
+      "section": "main",
+      "deps": [],
+      "review": "Pending publication label must reflect actual state; current candidate does not bind context."
+    },
+    {
+      "key": "ui-83",
+      "source": "アイリッシュパブ",
+      "sourceSha": "933f774c08e4e848491d565ddabec41760bc88864fb99f00243d5df2893a7dfd",
+      "section": "about",
+      "deps": [
+        "identity"
+      ],
+      "review": "Identity claim; exact identity permit."
+    },
+    {
+      "key": "ui-84",
+      "source": "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+      "sourceSha": "60dc39cb49d5bcf8463876a0032948b0f9a28c1cee724fefe3004f32e79f3d25",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-85",
+      "source": "THE CURRAGH | 非公開開発・店舗確認用",
+      "sourceSha": "e6b36fdb2af5075e3033da7f0c6125d82ab73de03c57f0ce2fb0b3360c57a12a",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    },
+    {
+      "key": "ui-86",
+      "source": "カーラの非公開開発版。公開前の店舗確認用です。",
+      "sourceSha": "8549cddb02d8083ece80a5e9d021e812094f7eb55869253a544832feb1bff9b3",
+      "section": "deny",
+      "deps": [],
+      "review": "Conservative deny; no output."
+    }
+  ],
+  "limits": "All 76 actual Japanese sources mapped; no linguistic approval or actual compiler connection. Category and product aggregate coverage, state-dependent failure labels and marketing copy remain integration review. Synthetic dependency tests are not actual evidence."
+}

@@ -1,0 +1,305 @@
+{
+  "version": "R109-F21-FULLPAGE-QA",
+  "date": "2026-12-15",
+  "parent": "2e6e90cf91a904f8ec3a41b34bd0edaf2ed44cac",
+  "decision": "PARTIAL PASS: exact local six-file restore and complete offline Chromium 16/16 PASS; actual HTTP browser navigation blocked; release HOLD.",
+  "sourcePins": {
+    "qa/r109/f20-portable-qa.py": "e4eb983f248fdd0eb02338208700a48894fec2f5",
+    "qa/r109/f15-owner-review.md": "f0b6c40b757451c088d316834e18a54806a1524e",
+    "data/ui-approvals.json": "189020e18bc9acace96439ae7cb707449522be03"
+  },
+  "restore": {
+    "pass": 6,
+    "total": 6,
+    "bytes": 91313,
+    "method": "Physically restored six files by lossless transfer/reconstruction, each independently checked against F20 SHA256 and size; original F20 Python unpacker not executed. Initial photo transfer mismatch retained; corrected compressed transfer verified."
+  },
+  "environment": {
+    "chromium": "144.0.7559.96",
+    "widths": [
+      390,
+      1440
+    ],
+    "height": 900,
+    "githubDNS": "getent hosts github.com returned no addresses",
+    "connectedBrowser": "originating browser context required, access unavailable",
+    "policyHashBefore": "3b740260e337305aaef268e6c63af8fa2796057ce46f43df5ae5a3949e085e86",
+    "policyHashAfter": "3b740260e337305aaef268e6c63af8fa2796057ce46f43df5ae5a3949e085e86"
+  },
+  "http": {
+    "staticReadback": {
+      "pass": 4,
+      "total": 4
+    },
+    "navigation": {
+      "status": "BLOCKED",
+      "url": "http://127.0.0.1:44843/",
+      "error": "net::ERR_BLOCKED_BY_ADMINISTRATOR",
+      "browserRequests": 0,
+      "screenshot": "NOT_CAPTURED: Protocol error (Page.captureScreenshot): Unable to capture screenshot"
+    },
+    "cases": {
+      "pass": 0,
+      "fail": 0,
+      "notRun": 16
+    }
+  },
+  "offline": {
+    "scope": "Actual full HTML/CSS and byte-exact JS in Chromium offline about:blank, in-memory Response fixtures from F19 runner. Not browser HTTP QA; no navigation to disallowed URL. No policy changes.",
+    "pass": 16,
+    "fail": 0,
+    "notRun": 0,
+    "checks": 876,
+    "locales": [
+      "ja",
+      "en",
+      "zh-Hans",
+      "ko",
+      "pt",
+      "fr",
+      "de"
+    ],
+    "cases": [
+      {
+        "scenario": "normal",
+        "width": 390,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "loaded",
+        "elapsedSeconds": 0.079,
+        "fullScreenshot": "evidence/normal-390-full.png"
+      },
+      {
+        "scenario": "normal",
+        "width": 1440,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "loaded",
+        "elapsedSeconds": 0.054,
+        "fullScreenshot": "evidence/normal-1440-full.png"
+      },
+      {
+        "scenario": "partial",
+        "width": 390,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "partial",
+        "elapsedSeconds": 0.092,
+        "fullScreenshot": "evidence/partial-390-full.png"
+      },
+      {
+        "scenario": "partial",
+        "width": 1440,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "partial",
+        "elapsedSeconds": 0.063,
+        "fullScreenshot": "evidence/partial-1440-full.png"
+      },
+      {
+        "scenario": "failure",
+        "width": 390,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "fallback",
+        "elapsedSeconds": 0.034,
+        "fullScreenshot": "evidence/failure-390-full.png"
+      },
+      {
+        "scenario": "failure",
+        "width": 1440,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "fallback",
+        "elapsedSeconds": 0.04,
+        "fullScreenshot": "evidence/failure-1440-full.png"
+      },
+      {
+        "scenario": "missing",
+        "width": 390,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "partial",
+        "elapsedSeconds": 0.062,
+        "fullScreenshot": "evidence/missing-390-full.png"
+      },
+      {
+        "scenario": "missing",
+        "width": 1440,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "partial",
+        "elapsedSeconds": 0.071,
+        "fullScreenshot": "evidence/missing-1440-full.png"
+      },
+      {
+        "scenario": "invalid",
+        "width": 390,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "fallback",
+        "elapsedSeconds": 0.054,
+        "fullScreenshot": "evidence/invalid-390-full.png"
+      },
+      {
+        "scenario": "invalid",
+        "width": 1440,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "fallback",
+        "elapsedSeconds": 0.044,
+        "fullScreenshot": "evidence/invalid-1440-full.png"
+      },
+      {
+        "scenario": "oversize",
+        "width": 390,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "fallback",
+        "elapsedSeconds": 0.042,
+        "fullScreenshot": "evidence/oversize-390-full.png"
+      },
+      {
+        "scenario": "oversize",
+        "width": 1440,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "fallback",
+        "elapsedSeconds": 0.042,
+        "fullScreenshot": "evidence/oversize-1440-full.png"
+      },
+      {
+        "scenario": "timeout",
+        "width": 390,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "fallback",
+        "elapsedSeconds": 10.031,
+        "fullScreenshot": "evidence/timeout-390-full.png"
+      },
+      {
+        "scenario": "timeout",
+        "width": 1440,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": "fallback",
+        "elapsedSeconds": 10.049,
+        "fullScreenshot": "evidence/timeout-1440-full.png"
+      },
+      {
+        "scenario": "no-JS",
+        "width": 390,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": null,
+        "elapsedSeconds": null,
+        "fullScreenshot": "evidence/no-JS-390-full.png"
+      },
+      {
+        "scenario": "no-JS",
+        "width": 1440,
+        "offlineStatus": "PASS",
+        "actualHTTPBrowserStatus": "NOT_RUN",
+        "runtimeStatus": null,
+        "elapsedSeconds": null,
+        "fullScreenshot": "evidence/no-JS-1440-full.png"
+      }
+    ],
+    "pageErrors": 0,
+    "networkRequests": 0,
+    "screenshots": 22,
+    "ariaSnapshots": 4,
+    "visualReview": "Normal/failure full-page overview and Japanese viewport at both widths inspected; no independent design or screen-reader QA.",
+    "timeout": "Actual JS timer with simulated delayed fetch response: 10.031s (390), 10.049s (1440); AbortSignal received; fallback; actual HTTP timeout not run."
+  },
+  "preservation": {
+    "libraryFileId": "libfile_a8d925e1044c8191ae3a1d884067fc67",
+    "fileId": "file_00000000e7dc81fdac68e08ef49ac14c",
+    "libraryPath": "/CURRAGH-R109-F21-FULLPAGE-QA.zip",
+    "bytes": 5676394,
+    "sha256": "8ee4a9c8253cea9e95735209886dceb1b65efe2faa059ea412996832ff301c74",
+    "manifestSHA256": "1f597e369849c7e2e175e9d6059a01318378c33c469607cc72e78a73271ac025",
+    "manifestEntries": 40,
+    "archiveEntries": 41,
+    "retrievedAndCompared": true,
+    "evidence": [
+      {
+        "path": "evidence/restore-report.json",
+        "bytes": 1583,
+        "sha256": "60e4c74425e5b1a6082ce51c1f52f6b316ce069dd7f195cbab692ed0ca6cfeb8"
+      },
+      {
+        "path": "evidence/offline-fullpage-report.json",
+        "bytes": 124891,
+        "sha256": "3c113c8b8093de01400044884bde68a832a62d5bcccd2a01010f238c43b3837e"
+      },
+      {
+        "path": "evidence/http-readback-and-navigation.json",
+        "bytes": 1405,
+        "sha256": "27f267033a3bbc69c196113aaaa7c4cf22f6d49d3f48a07a180e2b6f3132b3b0"
+      },
+      {
+        "path": "evidence/f21-run.log",
+        "bytes": 515,
+        "sha256": "5577e4d9068842fdc14c29421cce3f55dc36ad07b053ec57d446abd7fbd0d39c"
+      },
+      {
+        "path": "evidence/visual-overview.png",
+        "bytes": 236116,
+        "sha256": "afeac5242f6a0a82fc3c715ba6e9f0c8ce18a93ec6670e4fbef8c89401fb9f25"
+      },
+      {
+        "path": "evidence/failed-photo-transport.jpg",
+        "bytes": 791,
+        "sha256": "7a640e779d3855503a3dcf24a11f5bc1334da8d0ff4f23498c1a635ff872b5b3"
+      }
+    ]
+  },
+  "owner": {
+    "unanswered": [
+      "O01",
+      "O02",
+      "O03",
+      "O04",
+      "O05",
+      "O06",
+      "O07",
+      "O08"
+    ],
+    "repositoryApproved": 0,
+    "liveApprovalState": "NOT_RUN"
+  },
+  "releaseGates": [
+    {
+      "id": "G01",
+      "state": "HOLD"
+    },
+    {
+      "id": "G02",
+      "state": "HOLD"
+    },
+    {
+      "id": "G03",
+      "state": "HOLD"
+    },
+    {
+      "id": "G04",
+      "state": "HOLD"
+    },
+    {
+      "id": "G05",
+      "state": "HOLD"
+    }
+  ],
+  "handoff": {
+    "artifact": "Library ZIP with exact F20 six files, F19 runner, F21 offline script, README-F21.md, evidence and per-file SHA manifest",
+    "command": "python F20-exact/f19-http-browser-qa.py --root F20-exact --out NEW_HTTP_RESULTS --chromium /path/to/authorized/chromium",
+    "url": "http://127.0.0.1:<ephemeral-port>/ in the same authorized host/network namespace as runner",
+    "browserOnly": "Muse cloud browser alone cannot execute the local Python server or access another host's loopback. Existing private authorized QA URL with exact bytes and controllable synthetic fixtures needed; none verified. Do not publish or change policy. If authorized cloud environment has Python/Playwright/Chromium and permitted loopback, run directly. Return real per-case reports, logs and screenshots; if blocked stop.",
+    "next": "Complete actual 16 HTTP browser scenarios in authorized environment, independent native and accessibility QA, Worker/D1 verification and owner approvals. Reuse F21 offline evidence."
+  },
+  "limitations": [
+    "Original F20 unpacker NOT_RUN, but all six byte-exact local files verified. Failed photo transfer and browser denial retained; denied-page screenshot could not be captured.",
+    "Offline browser only, real HTTP browser cases remain NOT_RUN. All user-approved conditions maintained. No main merge, publication, formal adoption, owner response, permission changes, or additional billing. No Muse execution or external send performed."
+  ]
+}

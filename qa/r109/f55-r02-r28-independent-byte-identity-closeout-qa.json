@@ -1,0 +1,106 @@
+{
+  "version": "R109-F55-R02-R28-INDEPENDENT-BYTE-IDENTITY-CLOSEOUT",
+  "date": "2026-12-15 JST",
+  "parent": "e7aa2a8288d0b6d66fdef8a07b93ea720b3b23eb",
+  "decision": "PASS bounded byte identity closeout; actual integration/publication HOLD",
+  "archive": {
+    "bytes": 11943,
+    "sha256": "1ac719fc0b462f0c324096675832d3368b07a0d1fa5841e46861ab6560dc172b",
+    "encodedBytes": 15925,
+    "encodedSHA256": "7e4a30c1774873db8334ecb517789fe9c7936506957226c3470b659b7f137a1a",
+    "manifestMatched": 7,
+    "crc": "PASS",
+    "transfer": "existing Library transfer text; direct GitHub archive payload NOT_RUN"
+  },
+  "inputs": [
+    {
+      "name": "R25",
+      "bytes": 16186,
+      "sha256": "a3c6c3c387170b474850dbb8555a19696581a081360485ae24adb499b446e3bd",
+      "manifest": 24
+    },
+    {
+      "name": "R23",
+      "bytes": 61881,
+      "sha256": "2204d7036ddc9f9876ecb167a5712fbd21c59e1b7bc1fe0193c8868c57047ef6",
+      "manifest": 29
+    }
+  ],
+  "integrity": "All three ZIP CRC, exact unique path sets, all 60 manifest entries pass; original delivery equals R25 source, verifier equals R23/R25; no substitute.",
+  "execution": {
+    "baseline": {
+      "matched": 38,
+      "safety": 37,
+      "knownLimit": 1,
+      "bytes": 3072,
+      "sha256": "2454326243f08d282b57ec5dcff7e743ce1c04ddc68847cb3a79162c3fc27778",
+      "producerExact": true
+    },
+    "probe": {
+      "matched": 23,
+      "safety": 18,
+      "knownLimit": 5,
+      "bytes": 2382,
+      "sha256": "c896bfb797b7fdca83da7a6e277b15d6a2f27630d30ee83798dffe0212cc5592",
+      "producerExact": true
+    },
+    "originalR26": {
+      "originalBytes": 3772,
+      "originalSHA256": "ec41b6b2e9b9167d13ce28d2af72f0058ebfdd7bd767ea9acf5c4c38a283449e",
+      "adaptedBytes": 3730,
+      "adaptedSHA256": "dc6b82d45edbaf208a49a3c7ea78d8a4e598bb002adc60cee67588738e853d9d",
+      "change": "Only final divergent mapping expectation changed to actual is None and kind safety; exact unchanged original replay NOT_RUN",
+      "matched": 20,
+      "total": 20,
+      "reportBytes": 2665,
+      "reportSHA256": "e9ac8c4582813ff63dab6e9542bab9f2840713372eb191e9289f050ad5e26d19",
+      "notDoubleCounted": true
+    }
+  },
+  "additional": {
+    "passed": 10,
+    "total": 10,
+    "codeBytes": 1614,
+    "codeSHA256": "f6694e4be5371c68a0ba6b519414b1d8727da6d905d508db8e30e3c331781635",
+    "reportBytes": 1597,
+    "reportSHA256": "69656cde643205ef9ae0cd2466628bdc772eae1177c768a71f3b489c2327b30a",
+    "cases": [
+      "bytes subclass rejected",
+      "str subclass path rejected",
+      "str subclass keys rejected",
+      "UserDict rejected",
+      "mutated bytes rejected",
+      "omitted path rejected",
+      "extra unsigned file rejected",
+      "clear original mapping after verification JA exact SHA",
+      "clear original mapping after verification EN exact SHA",
+      "clear original mapping after verification MP4 exact SHA"
+    ]
+  },
+  "finding": "R26 divergent mapping issue resolved in tested exact builtin dict/str/bytes input contract; same copied immutable bytes verified and returned. No new material issue observed. Known limits remain dual restore (including after revocation), caller clock rewind, post-final-read race, create-on-missing DB (two cases). No real HTTP attack or prevention claim.",
+  "reproduce": [
+    "Decode R27 transfer text; verify encoded and ZIP hashes; verify all manifest entries/path sets and CRC for R27/R25/R23.",
+    "Extract R27 into source; cd source; python delivery.py EXACT_R23.zip ../independent-run; python probe.py EXACT_R23.zip ../independent-probe; cmp reports to run/report.json and probe-run/report.json.",
+    "Copy original R26 extra.py with verified SHA; replace actual==b'QA synthetic divergent bytes',True,'integration_input_limit' with actual is None,True,'safety'; run from R28 directory with source and exact R23 at original path. 20/20 expected.",
+    "Load exact R23 ready files, authority and signed bundle; per case initialize two fresh Store objects and Gate with original approved digest. Supply each of the first seven additional invalid input variants; expect None. For each of index.html, en/index.html and MP4, copy mapping, pass fs.clear as hook, expect original exact bytes; compare SHA."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "G01-G05 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD",
+  "notRun": [
+    "actual authenticated independent authority/time",
+    "dual rollback prevention/final-read race resolution",
+    "concurrent writers/crash recovery",
+    "fresh composition 137/full composed 371",
+    "real HTTP/Worker/D1/Range",
+    "direct GitHub archive payload",
+    "raw artifact individual GitHub preservation",
+    "Notion sync",
+    "billing/auto CI"
+  ],
+  "next": "R109-F55-R02-R29-INDEPENDENT-AUTHORITY-TRUST-BOUNDARY-PLAN: consolidate existing independent authority, persistent floor, trusted time and revocation boundary conditions into a read-only integration feasibility gate under existing authorization; no further byte identity refinement."
+}

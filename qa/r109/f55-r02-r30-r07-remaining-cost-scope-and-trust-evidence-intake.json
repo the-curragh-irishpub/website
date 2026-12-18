@@ -1,0 +1,124 @@
+{
+  "version": "R109-F55-R02-R30-R07-REMAINING-COST-SCOPE-AND-TRUST-EVIDENCE-INTAKE",
+  "date": "2026-12-16 JST",
+  "base": "8543fcda0c2650d5bbd60039b2db13da53b657e0",
+  "sourceR30R06": {
+    "path": "qa/r109/f55-r02-r30-r06-target-scope-and-authority-evidence-intake.json",
+    "blob": "d8c1e04a4da38cc4941ed866e61f6651692dd3a9",
+    "bytes": 4212,
+    "sha256": "bbad9d5a468081d05aa012669ca076140e34546084b245c5b76a48addd2e6fba"
+  },
+  "decision": "I0 HOLD; P03 target organization budget scope PASS on owner report, P03 overall PARTIAL PASS; A retained, no automatic B",
+  "evidence": {
+    "source": "User message relayed by Muse reporting owner organization dashboard screenshot observations; original screenshots not supplied; raw locator/hash/size/readback NOT_RUN",
+    "observedJST": "2026-12-16 08:43–08:44",
+    "observedUTC": "2026-12-15 23:43–23:44",
+    "organization": "the-curragh-irishpub",
+    "targetRepository": "the-curragh-irishpub/website",
+    "plan": "GitHub Free",
+    "includedActionsMinutesPerMonth": 2000,
+    "includedPackageStorageMB": 500,
+    "usageAlerts": "ON",
+    "budgets": [
+      {
+        "product": "Codespaces",
+        "capUSD": "0.00",
+        "spentUSD": "0.00",
+        "reportedStatus": "Usage blocked",
+        "displayPercent": "100%"
+      },
+      {
+        "product": "Actions",
+        "capUSD": "0.00",
+        "spentUSD": "0.00",
+        "reportedStatus": "Usage blocked",
+        "displayPercent": "100%"
+      },
+      {
+        "product": "Git LFS",
+        "capUSD": "0.00",
+        "spentUSD": "0.00",
+        "reportedStatus": "Usage blocked",
+        "displayPercent": "100%"
+      },
+      {
+        "product": "Packages",
+        "capUSD": "0.00",
+        "spentUSD": "0.00",
+        "reportedStatus": "Usage blocked",
+        "displayPercent": "100%"
+      }
+    ],
+    "qualification": "Reported organization matches target repository owner; target scope evidence gap addressed. Usage blocked is reported configuration/UI status, not an actual exhaustion test. Actions detail stop checkbox not photographed; actual remaining minutes not supplied. Zero cap/zero spent 100% display does not establish included quota exhaustion. No All AI Credit SKUs budget reported for this organization; exclude from integration scope unless separately verified. Earlier celticmusic-nagoya account hard stop does not substitute for target organization evidence."
+  },
+  "assessment": {
+    "P01": "PASS contract identity carried forward",
+    "P02": "PARTIAL PASS; R06 route topology and reported Free plan product limits retained; complete paid feature inventory, CPU and cost scope remain unverified",
+    "P03": "PARTIAL PASS; target organization scope PASS on owner report, zero caps and Usage blocked 4/4 reported; detailed Actions stop setting, actual remaining minutes and enforcement test NOT_RUN; no new Actions launch",
+    "P04": "Master approver and private GitHub audit destination policy decided; consent and actual trust implementation HOLD",
+    "TB01": "HOLD",
+    "TB02": "HOLD",
+    "TB03": "HOLD",
+    "TB04": "HOLD",
+    "P05": "WAITING",
+    "I0": "HOLD"
+  },
+  "remaining": [
+    {
+      "id": "P02",
+      "owner": "Existing Cloudflare administrator",
+      "request": "Complete paid feature inventory, CPU allowance and effective cost scope for planned integration; no quota exhaustion or settings changes."
+    },
+    {
+      "id": "P03",
+      "owner": "Existing target organization billing administrator",
+      "request": "When Actions use becomes necessary, confirm actual remaining allowance, effective detailed stop setting and applicable exceptions without editing or intentionally consuming quota. Do not repeat confirmed plan, organization or budget list; exclude All AI Credit SKUs unless separately verified."
+    },
+    {
+      "id": "P04",
+      "owner": "Master, coordinated by owner/Muse",
+      "request": "Obtain personal consent for factual publication and withdrawal approval; no technical administration or credentials required."
+    },
+    {
+      "id": "TB01",
+      "owner": "Existing authorized approval and runtime operators (existence unverified)",
+      "request": "Existing independently authenticated current authority locator, role separation and freshness/replay evidence."
+    },
+    {
+      "id": "TB02",
+      "owner": "Existing recovery and approval operators",
+      "request": "Independent durable current epoch/digest/tombstone checkpoint outside joint restore scope."
+    },
+    {
+      "id": "TB03",
+      "owner": "Existing runtime administrator",
+      "request": "Trusted time source and durable monotonic time floor across restart/restore."
+    },
+    {
+      "id": "TB04",
+      "owner": "Existing publisher/runtime operator and owner",
+      "request": "Revocation commit versus response commit ordering, durable tombstones, direct asset/HEAD/Range/cache denial, explicit in-flight boundary; no arbitrary grace."
+    }
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-05 HOLD",
+  "notRun": [
+    "original screenshot acquisition and byte verification",
+    "new dashboard/API reads",
+    "Actions detailed stop checkbox and actual remaining minutes verification",
+    "actual overage enforcement test",
+    "complete Cloudflare paid feature/CPU verification",
+    "master consent",
+    "TB01-TB04 operational evidence",
+    "actual Worker/D1/HTTP integration",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R109-F55-R02-R30-R08-TRUST-BOUNDARY-AND-REMAINING-COST-EVIDENCE-INTAKE: prioritize master consent and TB01-TB04 existing operational evidence, collect residual P02/P03 cost evidence only as needed; reassess I0 without live changes or redundant confirmed-item research"
+}

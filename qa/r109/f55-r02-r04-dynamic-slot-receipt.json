@@ -1,0 +1,124 @@
+{
+  "version": "R109-F55-R02-R04-F50-DYNAMIC-FACT-SLOT-PROJECTION",
+  "date": "2026-12-15 JST",
+  "base": "36b5b2d4fd7a8f55f7b9cf4215e020300ac45195",
+  "decision": "PARTIAL PASS captured F50 output consumption in actual F55 layout with F54 static boundary; 83/83 isolated checks; not dynamic recomputation, not same-value authenticated authority, not deployment",
+  "archive": {
+    "path": "qa/r109/f55-r02-r04-dynamic-evidence.zip.b64",
+    "commit": "dc94920de6b9a20a4411a6d9bc169d08bc79d74f",
+    "blob": "c7eaf5216b6b6c617a83173ab22ff50e1b2640cf",
+    "encoded": {
+      "bytes": 457605,
+      "sha256": "81858c6f11c1af480a9ab3cb33d6e55d8eb724abd482dbe28211e9ca9d0ac8f5"
+    },
+    "decoded": {
+      "bytes": 343201,
+      "sha256": "c86e8dad7ba8fe96e7002b0784f2b1b8a9652c037375b9eec06b1b24eb48efd7"
+    },
+    "base64ReadbackExact": true,
+    "manifestEntries": 18,
+    "zipEntries": 19
+  },
+  "sources": {
+    "bridge": {
+      "path": "qa/r109/f51-r02-projection-bridge.json",
+      "bytes": 17955,
+      "sha256": "2948df0cbd96a42ad89f5c9c05cb7b48fea9500d02378759ed1d3d18dffcac18"
+    },
+    "layout": {
+      "sha256": "66365b0787098b2bf1a9954273c1c2365613bede01f24ab8234165212efdaef5"
+    },
+    "F54": "0cf9e3dc9a0af3b07112598f9da2573e3cd1de156e98c07fd7cf3ea4ddb71795",
+    "F30": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+    "rows": "b5ec41f2f59372a425a94f9ebad4208b4ea32b50aa801cf240a1f628abcc4f11",
+    "dynamic": {
+      "bytes": 4984,
+      "sha256": "1683005c70d9c8a7b724d3409da1b54d1558504c522c1be2ea9457220b059bee"
+    },
+    "browser": {
+      "bytes": 2223,
+      "sha256": "af860f73803cb83712d68f0a55226c2a90dd0a8a61b480efcc9d789ebe07c706"
+    }
+  },
+  "tests": {
+    "projection": 19,
+    "DOM": "2 variants x 2 languages x 2 viewports x 8 checks offline actual Chromium set_content, JS default enabled; not HTTP, no navigation. Tests cover dynamic exact values, catalog key set, hidden markers, unsafe elements, no requests, overflow, anchors, text coverage. No full regression of prior static layout.",
+    "total": 83,
+    "passed": 83,
+    "prior288": "not rerun or counted",
+    "initialFailure": "KeyError revision, F54 uses module constant not top-level field. Initial failed source retained; corrected. Intermediate counts excluded."
+  },
+  "results": {
+    "jaSlots": 8,
+    "enSlots": 2,
+    "ja": [
+      "address",
+      "hours",
+      "holiday",
+      "phone",
+      "station",
+      "payment",
+      "groups",
+      "beer item price"
+    ],
+    "en": [
+      "phone",
+      "approved beer item translation price"
+    ],
+    "missingTranslation": "No EN address/hours/holiday/station/payment/groups fallback. Phone exact language-neutral synthetic value. Compound seat/budget and admission/smoking withheld, events/news/links/media not connected. Single row beer fixture only. UI labels from exact F54 build; captured dynamic data exact pinned manifest. F54 synthetic dependency values not bound to actual F50 values; same revision string alone not production authority. No signed delivery or actual state detector."
+  },
+  "reports": [
+    [
+      "final/report.json",
+      2652,
+      "e90b30a4a1159d08caf2a522b8819e3231a3c65c93dbbb893822052e26bd9ef0"
+    ],
+    [
+      "final/browser-report.json",
+      5042,
+      "e1e3c0efc704bb47269e81f66dd1d92290ea6e772788cb2da1c7e44e93b6e6a9"
+    ]
+  ],
+  "screenshots": [
+    [
+      "final/pc-ja.jpg",
+      127856,
+      "c954b44248048956c50b8bf788b67d9db715c9efcfc0f51169be0bb3041773a5"
+    ],
+    [
+      "final/pc-en.jpg",
+      129097,
+      "c56f92253ba35c215db6aef7c823ee77ecb8fbd36f1a777491d1384313276d96"
+    ],
+    [
+      "final/mobile-ja.jpg",
+      79941,
+      "206fbd0a3eafe8b4609d84915dd25902fe423d214811ecb9d29d26ee05b27db7"
+    ],
+    [
+      "final/mobile-en.jpg",
+      79533,
+      "2e22997465a7c99578e4365a41532d902ea5059d66da6e7ccf952ac356057514"
+    ]
+  ],
+  "reproduce": [
+    "Verify and extract this archive and fixed F55 layout, F54 R06 and F30 archives; retrieve exact bridge.",
+    "python dynamic.py /path/project.py /path/bridge.json /path/rows.json /path/f54-static-fact-permit.py /path/F30.zip NEW_RUN",
+    "python browser.py NEW_RUN"
+  ],
+  "transfer": "Existing Library Base64 text intermediate 17 chunks retained; no new transport or original deletion.",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "bytes": 34,
+    "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "Fresh F50 computation, F51 native full recomputation, same-value authenticated binding, full prior 288 rerun, multirow and full F30 functional/design parity, real state/authority/clock, signed final HTML, live Worker/D1/CDN/HTTP, actual owner permits, independent QA, Notion sync, actual billing/auto CI."
+  ],
+  "next": "R109-F55-R02-R05-DYNAMIC-SLOT-VALUE-BINDING-AND-REGRESSION: bind actual captured dynamic values to F54 dependency evidence, add multirow/compound/calendar/state coverage and rerun prior layout regressions in isolation; no F51 transfer-development or live deployment."
+}

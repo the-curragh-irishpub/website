@@ -1,0 +1,43 @@
+{
+  "sourceHead": "917e92015fc4b99ce7075b7bdf30b5b4b85c878a",
+  "preflight": {
+    "passed": 13,
+    "total": 13,
+    "scope": "V8 stubs"
+  },
+  "actualData": {
+    "passed": 17,
+    "total": 17,
+    "scope": "real sanitized data, mocked fetch/timers"
+  },
+  "chromium": {
+    "passed": 22,
+    "total": 22,
+    "scope": "exact extracted components, synthetic fetch, real browser timers and DOM",
+    "testBlob": "5eb9833be13e34ac62dcdd8b738bed7b9507ca4d",
+    "reportBlob": "a5b3771b2a340854a751a25b04e3903bbaa05f71",
+    "testSHA256": "61a829beb77aa5d5bc0f0782f12cef870b436c00a118a81a5943de22db6c088b",
+    "reportSHA256": "b29ba946d11daa02e0f1a1999a51611c36fe84550f8e60bb96e12d3c8fbe0141"
+  },
+  "failedAttempts": [
+    {
+      "stage": "V8 preflight",
+      "error": "AbortController is not defined",
+      "resolution": "use explicit stub; real timer tested separately in Chromium"
+    },
+    {
+      "stage": "HTTP navigation",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://curragh.test/",
+      "failedTestBlobLocal": "350685ea32b688e967f45eee62f12c3c022ec3ba",
+      "resolution": "no attempt to override policy; synthetic fetch and set_content for component tests only"
+    }
+  ],
+  "limits": [
+    "actual full site and real HTTP not executed",
+    "no authenticated checkout or ZIP",
+    "failure notes Japanese only",
+    "timeout 10000 ms chosen as candidate, actual test uses shortened deadlines",
+    "not a network security boundary",
+    "no CMS or deployment"
+  ]
+}

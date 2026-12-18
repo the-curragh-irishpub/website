@@ -1,0 +1,109 @@
+{
+  "version": "R109-F55-R02-R29-INDEPENDENT-AUTHORITY-TRUST-BOUNDARY-PLAN",
+  "date": "2026-12-15 JST",
+  "base": "f971aff148026a74f7b2424979a1e9aed5d33e45",
+  "decision": "HOLD actual feasibility unproven; bounded R28 closeout accepted; no new isolated implementation",
+  "sources": [
+    {
+      "path": "qa/r109/f40-persistent-epoch-authority-receipt.json",
+      "blob": "acdf049508bf76767d7af9cc1c185cefd21b5e49",
+      "bytes": 13476,
+      "sha256": "abf0d8dfe13f65be0b8eac38f85a9e2dacf9985cb35639db9060fec370fc34b5"
+    },
+    {
+      "path": "qa/r109/f41-persistent-epoch-independent-qa.json",
+      "blob": "f02cd80d3bbb69df2f9e8d66d74bde023dd93720",
+      "bytes": 6269,
+      "sha256": "c8fa1a7f57965d9cb6b2aa99263c2671f341cf5727428feeb479b8bd22405d9c"
+    },
+    {
+      "path": "qa/r109/f42-minimum-independent-anchor-feasibility.md",
+      "blob": "107d5c248498d32cfa456efcfcff161762004aea",
+      "bytes": 27567,
+      "sha256": "fb5514902c4b881257a75d59e78c332b886d2ecbb594105e74a2f5d802c71fed"
+    },
+    {
+      "path": "qa/r109/f43-minimum-release-boundary-decision.md",
+      "blob": "05fa99a3da9908182263c6d8bcb1ee13e7c76104",
+      "bytes": 34533,
+      "sha256": "3a30739050f7c1fec7f3973ce3513c49eb93fade5b17c7bc438c95739dc8d2ef"
+    },
+    {
+      "path": "qa/r109/f55-r02-r16-pre-integration-gate-inventory.json",
+      "blob": "bb8c03055b6ccb99c854eb445825a9f3b41b6999",
+      "bytes": 2077,
+      "sha256": "39df680116068b95a21530139bebcb53fb62273bf9607eed1bc653faba09a27a"
+    },
+    {
+      "path": "qa/r109/f55-r02-r25-persistent-delivery-receipt.json",
+      "blob": "030811ae5d178c0aee9bf522ed03d173360833aa",
+      "bytes": 3007,
+      "sha256": "7d184ce18dc7dff3b54126f53df09e4fe28ad1df06a9fbb31bee25b112cc67ae"
+    },
+    {
+      "path": "qa/r109/f55-r02-r28-independent-byte-identity-closeout-qa.json",
+      "blob": "947e603b154e45a9aab17defc6869f8db7c513ba",
+      "bytes": 5122,
+      "sha256": "9798769480a01e8f34d2c0ee6bf9bc8e5dbee35728041f942eee288a04f16997"
+    }
+  ],
+  "observations": {
+    "R28": "61 expected matches (55 safety/positive, six known limits); additional 10/10; prior independent results, not newly executed",
+    "reuse": "F42 same-day observed account configuration and denied reads reused; no new Cloudflare API reads; no assumption current permissions or quota unchanged",
+    "existing": "Same-account R109/R96 D1; no demonstrated independent recovery boundary. Worker version floor detects only DB rollback. GitHub fixed SHA for audit not latestness; F42 unprotected mutable refs, protection/rulesets 403. Access email allow not role separation. Independent authority operator and existing authenticated runtime read unverified.",
+    "cost": "P01 subscriptions 403; P02 D1 daily empty; P03 GitHub billing unavailable in prior evidence. User opinion not measured quota or hard stop."
+  },
+  "boundary": [
+    {
+      "id": "TB01",
+      "name": "independent current authority",
+      "status": "HOLD",
+      "required": "Existing separately authorized principal and current epoch/digest/tombstone source beyond both DB/Worker restoration scope; authenticated fresh read, nonce/replay and issuance authority; locator and role/restore matrix. Old SHA or signature alone insufficient."
+    },
+    {
+      "id": "TB02",
+      "name": "persistent generation floor",
+      "status": "HOLD",
+      "required": "Independent current checkpoint, monotonic CAS, same-generation different digest rejection, missing state no auto-init, recovery only after external current comparison. Dual restore and split-write/crash tests after separately authorized integration."
+    },
+    {
+      "id": "TB03",
+      "name": "trusted time",
+      "status": "HOLD",
+      "required": "Existing authenticated or independently trusted current time source, uncertainty and freshness bound, durable monotonic lower bound surviving reboot/restore, reject caller rewind and unavailable time; actual source and cost unverified."
+    },
+    {
+      "id": "TB04",
+      "name": "revocation and delivery boundary",
+      "status": "HOLD",
+      "required": "Monotonic tombstones and final fresh check, verified immutable bytes, define linearization/commit point for cancellation versus response, reject new delivery after confirmed revocation including direct URL/HEAD/Range/cache; in-flight already sent bytes cannot be recalled. No stale fallback; no arbitrary tolerated seconds."
+    }
+  ],
+  "ownerIntake": {
+    "existing": "F43 P01-P05 reused; no new schema or permission",
+    "P04": "Existing Cloudflare administrator and existing independent approval operator (existence unverified) provide sanitized role/resource/restore matrix, exact existing source locator, authenticated read and currentness evidence, trusted clock and revocation/response ordering contract. No credentials or keys shared.",
+    "P01to03": "Existing billing/usage administrators supply actual plan, remaining quota, reset and hard stop; no charge or Actions launch.",
+    "P05": "Yuki Vael/Muse final decision on evidence and revocation boundary, separate authorization for actual integration; no automatic B fallback."
+  },
+  "acceptance": "All four TB conditions plus F43 I0/P01-P05 proven before actual integration; no further synthetic loop to substitute for operational evidence. If no authorized independent source or cost stop exists, A remains HOLD; no automatic B.",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "new live configuration or role read",
+    "actual authenticated source/time",
+    "actual persistent independent floor/dual rollback prevention",
+    "final-read race resolution",
+    "concurrent crash/recovery",
+    "real HTTP/Worker/D1/Range/cache",
+    "full composed 371",
+    "billing/auto CI",
+    "Notion sync"
+  ],
+  "next": "R109-F55-R02-R30-EXISTING-AUTHORITY-EVIDENCE-INTAKE: authorized existing administrators provide F43 P01-P04 and TB01-TB04 evidence, verify and apply I0/P05 decision; no live changes or new services."
+}

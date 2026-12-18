@@ -1,0 +1,51 @@
+{
+  "version": "R99",
+  "date": "2026-12-14",
+  "parent": "77d62bbc4040475a9b99fee5812b4cec985e2277",
+  "sourceCommit": "d3d0da3a9b617fe2b9b6ce095857ecc7f946b772",
+  "baseline": "R98-MUSE-R04 seq6 cfa3c6d2c76324bd05ca893143146b95024ada2ddf95759c21252781480dfb5d (prior evidence; no new live operations)",
+  "scope": "Isolated six-document candidate, all five menu categories plus guest and events. Existing name/translations protected; add new or hide old. ISO date text/calendar validation, event-specific hide label, collapsible categories. New schema only in local SQLite; no migration or publication.",
+  "sourceBlobs": {
+    "tools/r99/plan-r99.cjs": "5a7891c1733f636512759a833cd7bad21a583e72",
+    "tools/r99/build-r99.py": "80c1ff9e1c5785dfe8a0ee5ee71768c4952e5d5c"
+  },
+  "generatedBlobs": {
+    "schema-r99.sql": "f981f7611e1a2fc16779f58a5cb2f92378f7dad6",
+    "store-r99.cjs": "5b0a7d57537e9d2fef6c93d702a6c90e439d4dcd",
+    "api-r99.cjs": "a54213e7174dea8d886610595e66e0fc3815a232",
+    "admin.html": "24c0faf2da551f4774cae25932fd1410c2057831",
+    "admin.js": "d11b86c0ba543e50ea375500c1097cea50c39c18",
+    "admin.css": "d8166a4f8fb9261f04f63feee67ba3523dcbdbd4"
+  },
+  "qa": {
+    "http": {
+      "pass": 23,
+      "total": 23,
+      "scope": "real loopback HTTP, synthetic signed JWT, D1-shaped SQLite fictional data",
+      "testSHA256": "482b84ce5d38fb5a0da2b8edbae0063b05203a51d2666e9380962343e74e4145",
+      "reportSHA256": "e976799f4a92b7d62feade7293f35ecde2ed0e46d48f28fe7f275bef32ac0727"
+    },
+    "ui": {
+      "pass": 43,
+      "total": 43,
+      "scope": "Chromium mock fetch/sessionStorage; 320/390/768/1440 viewport",
+      "testSHA256": "00c2de7ea88221d3f8cf8a670cf37cd702367d702c35b01e557d5c6c9f9d26a8",
+      "reportSHA256": "aa538864e8b9480db2c3d163caecc6c5b22dd999c78194f53e5c2c563426de18"
+    },
+    "failure": "Initial extended HTTP reopening assertion failed: test's tampered hash was written into its own expected snapshot by shared reference. Corrected harness using structuredClone; no product code change. Failed run JSON retained in ZIP, SHA256 50583638f37635aeb3b662b68b57ea9b8b21d4ff98a6a66319b2e9f02837f892. Rerun 23/23."
+  },
+  "package": {
+    "name": "CURRAGH-R99-menu-candidate.zip",
+    "bytes": 341283,
+    "sha256": "c0ff8b2f302fb4afece8a79e954c1a41f78444cb4e2de75ccc0ccc956c118712",
+    "library": "libfile_e553d21695e481919c9cdb790d04f38a",
+    "file": "file_0000000094148206a7337081cc9a9c98",
+    "restore": "initial materialize by file id failed visibility twice; exact Library listing citation succeeded; cmp SHA and ZIP CRC PASS"
+  },
+  "limitations": [
+    "Not browser-to-real-API E2E, no actual source import or live Cloudflare R99. Existing D1 schema incompatible: migration rehearsal preserving full R96 history required before authorization.",
+    "No store hours, special hours, news, links, visit/store details or public reflection implemented. Existing menu rename and translation editing intentionally protected; only new name/English, price and hidden supported.",
+    "R98 Muse next-day login check remains external pending; no new automations."
+  ],
+  "next": "R100: browser-to-real-local-API test, isolated additive migration rehearsal preserving history, then extend hours/news/links and public projection. Do not change live R96 or grant master access without approval."
+}

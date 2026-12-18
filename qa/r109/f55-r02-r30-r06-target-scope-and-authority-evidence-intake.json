@@ -1,0 +1,79 @@
+{
+  "version": "R109-F55-R02-R30-R06-TARGET-SCOPE-AND-AUTHORITY-EVIDENCE-INTAKE",
+  "date": "2026-12-16 JST",
+  "base": "62b99d4c788ce44dd944863547e0d15799ce53d7",
+  "sourceR30R05": {
+    "path": "qa/r109/f55-r02-r30-r05-remaining-i0-evidence-intake.json",
+    "blob": "4b87df37f0e40d5c71375a59df13c7f3068ab3a6",
+    "bytes": 6016,
+    "sha256": "e43372e268ba33dbd9bdf1e3df9b2a3faba7283f0d7e886007c1b58037ec34b7"
+  },
+  "decision": "I0 HOLD; P02 target QA route configuration PASS on owner report; P02 overall PARTIAL PASS; A retained, no automatic B",
+  "evidence": {
+    "source": "User message relayed by Muse, owner's Cloudflare dashboard observations; original screenshots not supplied; raw locator/hash/size/readback NOT_RUN",
+    "observedJST": "2026-12-16 09:06–09:07",
+    "observedUTC": "2026-12-16 00:06–00:07",
+    "worker": "the-curragh-r109-qa",
+    "environmentLabel": "production (QA Worker environment label, not release approval)",
+    "settings": "Variables/secrets and bindings displayed; D1 the-curragh-r109-qa; limits/routes sections not displayed; no paid add-on enabled indication",
+    "domains": {
+      "workersDev": "enabled",
+      "preview": "disabled",
+      "customDomains": "none",
+      "zoneRoutes": "none"
+    },
+    "interpretation": "Reported workers.dev direct endpoint only, no zone route with fail-open configuration observed. This is configuration evidence, not measured Error 1027, proof of all external paths, or verification of all paid services. No new official documentation or live dashboard fetch in this execution.",
+    "unknown": [
+      "actual exhaustion stop test",
+      "complete paid feature inventory",
+      "CPU allowance and effective cost scope"
+    ]
+  },
+  "assessment": {
+    "P01": "PASS contract identity carried forward",
+    "P02": "PARTIAL PASS: reported Free plan/headroom, prior reported daily limit/reset specification, and target QA route topology confirmation; paid features and actual enforcement not fully verified",
+    "P03": "PARTIAL PASS; Actions zero cap/hard stop reported for celticmusic-nagoya scope; target repo the-curragh-irishpub/website billing applicability unverified",
+    "P04": "Master approver/private GitHub audit destination policy decided; consent and trust implementation unverified",
+    "TB01": "HOLD",
+    "TB02": "HOLD",
+    "TB03": "HOLD",
+    "TB04": "HOLD",
+    "P05": "WAITING",
+    "I0": "HOLD"
+  },
+  "remaining": [
+    {
+      "owner": "Existing Cloudflare administrator",
+      "request": "Read applicable paid feature inventory and CPU limit/cost scope; verify no additional billing exposure for target integration. Do not intentionally exhaust free quotas; actual Error 1027 remains NOT_RUN unless separately authorized safe evidence becomes available."
+    },
+    {
+      "owner": "Existing GitHub billing administrator",
+      "request": "Confirm target organization repository billing coverage and applicable zero budget hard stop; other SKUs only if used."
+    },
+    {
+      "owner": "Master and existing authorized operator, coordinated by owner/Muse",
+      "request": "Master consent and TB01-TB04 evidence: authenticated current independent source, restore separation and durable floor, trusted time, revocation/response commit ordering. Private GitHub alone is not a proven current authority."
+    }
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-05 HOLD",
+  "notRun": [
+    "original screenshot acquisition and byte verification",
+    "new dashboard/API/documentation reads",
+    "actual Error 1027 exhaustion test",
+    "complete paid feature and CPU verification",
+    "target GitHub billing scope",
+    "master consent",
+    "TB01-TB04 operational evidence",
+    "actual Worker/D1/HTTP integration",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R109-F55-R02-R30-R07-REMAINING-COST-SCOPE-AND-TRUST-EVIDENCE-INTAKE: receive only outstanding target billing/cost and independent trust evidence; reassess I0 without live changes or exhaustion tests"
+}

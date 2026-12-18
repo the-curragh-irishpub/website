@@ -1,0 +1,44 @@
+{
+  "version": "R96-F02",
+  "date": "2026-12-14",
+  "parent": "d0242ec147329f5642b9e56a380b7db422f9b56a",
+  "reported": "Browser screenshot returned {\"error\":\"Invalid URL\"} after F01 cookie correction; full address/query not visible.",
+  "diagnosis": "R95 gateway rejects any query before identity. ORIGIN binding matches expected URL. Query rejection is plausible, not proven from screenshot. Same-origin GET / only accepts and ignores query; all authentication, other routes, write restrictions unchanged.",
+  "patch": {
+    "baseRef": "5b6e72efaf34d96a084f256a3c6ff9cd516daa30",
+    "file": "tools/gateway-r95.mjs",
+    "before": "if(u.origin!==cfg.origin||u.search)return reply(400,'Invalid URL');const p=await identity(req,cfg,fetchKeys,now);",
+    "after": "if(u.origin!==cfg.origin||(u.search&&!(req.method==='GET'&&u.pathname==='/')))return reply(400,'Invalid URL');const p=await identity(req,cfg,fetchKeys,now);",
+    "registeredFile": "tools/gateway-r96-f02.mjs",
+    "blob": "65d49cd8618f37a0b42f19e11075a3502ca28be3",
+    "readback": true
+  },
+  "qa": {
+    "pass": 35,
+    "total": 35,
+    "previous": 31,
+    "new": 4,
+    "engine": "Node v22.16.0; synthetic JWKS and SQLite; actual browser not tested",
+    "newChecks": [
+      "authenticated root query exact UI/no external redirect",
+      "query cannot substitute for authentication",
+      "non-root/write query rejected",
+      "wrong origin rejected"
+    ],
+    "bundleSHA256": "6acc98004935e5491bb98c8d9ece0312d4fb69741bf5d40505713fe108700dda",
+    "testSHA256": "fcaaa05ab1b61b97a58564c3c1c9c4212ee4da1eb8612300448bcf29bf442e4b",
+    "reportSHA256": "c3a5e72200a7bd3e4d05afc311b81916c1612ba1b2dea9103bfff08ceef7f0a3"
+  },
+  "deployment": {
+    "worker": "the-curragh-r96-qa",
+    "previousVersion": "27f4b682-a1ee-4a8b-b2d6-185c87b60917",
+    "version": "3d29b61d-369c-498f-980b-391a534cfffa",
+    "deployment": "1e69e706-5300-46eb-997a-14ecd8e7b09a",
+    "percentage": 100,
+    "bindingsUnchanged": true,
+    "secretPresent": true,
+    "routeUnchanged": true,
+    "accessPolicyVerifiedBeforeUpload": true
+  },
+  "limitations": "No direct browser confirmation or exact query evidence; no DB/Access policy/other resource changes. Retry clean URL. If failure persists inspect actual path and specific error without sharing tokens."
+}

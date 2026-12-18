@@ -1,0 +1,51 @@
+{
+  "version": "R92",
+  "date": "2026-12-13",
+  "parent": "69390bfda96f69259bf9161a03f35494a38b458a",
+  "implementation": "5ba5b57fe9ed493c1e0345e228175ccc1a49eefe",
+  "sourceBlobs": {
+    "tools/schema-r92.sql": "1d1e73ea1cb7a9c38c24bf1dbfd75c0c3fb94d89",
+    "tools/store-r92.cjs": "8c72995104344f7700f0d101ddc0635e7a96c3e4",
+    "tools/plan-r85.cjs": "97be4e737989e1dcf7e82c053d8893c9180d4227"
+  },
+  "decision": "Workers + D1 candidate only; append complete snapshots as one revision, optimistic CAS, idempotency, restore via new revision, preserve Git originals. Do not switch canonical store without approval.",
+  "accountCheck": {
+    "databaseCount": 0,
+    "matching": [],
+    "subscriptions": "403 authentication error",
+    "teamsUsersAllowed": 50,
+    "accessUsersAllowed": 0,
+    "actualPlanConfirmed": false,
+    "writes": 0
+  },
+  "references": [
+    "https://developers.cloudflare.com/workers/platform/pricing/",
+    "https://developers.cloudflare.com/d1/platform/pricing/",
+    "https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/",
+    "https://developers.cloudflare.com/workers/configuration/cloudflare-access/"
+  ],
+  "qa": {
+    "pass": 26,
+    "total": 26,
+    "engine": "Node 22.16.0 node:sqlite, D1-shaped adapter, temporary local SQLite only",
+    "testSHA256": "5383fa0343b8422c3d11483e46b28b74292f786824ae2e3123014ea3d6705248",
+    "reportSHA256": "43c4c7003301847b08e67c5e873d5ce769519b4227b86c71d3562736c2ac35aa",
+    "restoreRevision": "c4bfbbe95c794e4e8b4f788bbc7b849108b076cbb30b3a39c5ad333c954e5e77",
+    "initialFailure": "Test syntax error (await in non-async callback), fixed test only, initial failure and original test retained."
+  },
+  "package": {
+    "name": "CURRAGH-R92-persistent-store.zip",
+    "bytes": 14987,
+    "sha256": "12c781cd9d211eae906e5ae2cf23719124fa96c7eabfe06c02100eb3efc3281d",
+    "library": "libfile_a43f1ddb15108191b74c273c6ac1b3e8",
+    "file": "file_0000000080008206a47d421c868f2b56",
+    "restore": "byte-identical cmp, SHA and ZIP CRC pass; per-member manifest verified on original."
+  },
+  "limitations": [
+    "Not actual D1 or Workers runtime QA; node compatibility, SQL features, CPU, binding and quotas need real isolated validation.",
+    "Storage adapter expects authenticated principal supplied by trusted caller; no production auth or durable draft layer yet.",
+    "No Git backup synchronization, migration, canonical switch, live site reflection, or actual AI onboarding.",
+    "No cloud writes, main merge, permission changes, public deployment or additional spend."
+  ],
+  "next": "R93: integrate authenticated HTTP adapter and persistent drafts; enforce verified principal, CSRF and owner confirmation; test role boundaries. Actual new cloud resources/permission or canonical migration only in approved scope; verify free plan before deployment."
+}

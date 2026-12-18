@@ -1,0 +1,102 @@
+{
+  "version": "R87",
+  "date": "2026-12-13",
+  "scope": "Live GitHub connector integration QA on isolated private branch; synthetic data only, never deploy",
+  "source": {
+    "revision": "a1d3b11a672247b4a73114ff718c385260906ee7",
+    "tree": "fd37e3eb477785f35db0f6f1b4426fb8d85428c8",
+    "planner": "tools/plan-r85.cjs",
+    "plannerBlob": "97be4e737989e1dcf7e82c053d8893c9180d4227",
+    "archiveSHA256": "9f018d71913ae8ae86200e7596bdff6da3f08b06fa5eb46f1b26c70048f19503",
+    "nativeNodeVersion": "v22.16.0",
+    "nativeOutputMatched": true
+  },
+  "review": {
+    "kind": "CURRAGH-R85-review",
+    "sourceHashes": {
+      "data/menu-beer.json": "3b362373a481b7edb3c85c482e84750cf3e99d24c0ec262c360bb0fabe12ba39",
+      "data/events.json": "609f3c60e201378805147e6fd076cc816cad6aea1485bdda2a57ed7616fe9f30"
+    },
+    "operations": [
+      {
+        "action": "add",
+        "type": "guest",
+        "value": {
+          "name": "ゲストビール：R87 QA ONLY（架空）",
+          "price": 900,
+          "hidden": false
+        }
+      },
+      {
+        "action": "add",
+        "type": "event",
+        "value": {
+          "title": "R87 QA ONLY（架空イベント）",
+          "date": "2027-01-15",
+          "startTime": "21:00",
+          "endTime": "01:00",
+          "nextDay": true,
+          "schedule": "試験用・掲載不可",
+          "description": "架空の保存試験用データ",
+          "url": "",
+          "hidden": false
+        }
+      }
+    ]
+  },
+  "reviewInputSHA256": "ef4a32b619393628f6ad923ed411cd90f2c85dd9fa6527ac1da7a42aa69b28e5",
+  "beforeBlobs": {
+    "data/menu-beer.json": "b72a60875caeed2cee4141ba150e4c63d26e6d43",
+    "data/events.json": "be7d8d5c21d9f4d09160abbaf9aaf3abd4b1ba2d"
+  },
+  "afterBlobs": {
+    "data/menu-beer.json": "6d4a1ca709ce5735ef00525aea574aea593900d7",
+    "data/events.json": "ed14988a00ff35d94e2597f7266249d4651db81d"
+  },
+  "afterSHA256": {
+    "data/menu-beer.json": "93c59e25e693e6a0341113d0473ff630c18d7f110f45117229e4425baa6bb31c",
+    "data/events.json": "4cfd9831e94f32adb8e873ed48b6e8a58da74cc46a204338ed4616f15f65d838"
+  },
+  "test": {
+    "branch": "curragh-r87-atomic-save-qa",
+    "repositoryPrivate": true,
+    "workflowFiles": 0,
+    "saveCommit": "70cdd55f998c4f14f39c8564b7dd8a8cc8334f2b",
+    "saveTree": "39a4ea5b79b45ac0464f443b1fb3a44fc9b1b664",
+    "changedPaths": [
+      "data/events.json",
+      "data/menu-beer.json"
+    ],
+    "readbackBoth": true,
+    "staleLease": {
+      "expected": "a1d3b11a672247b4a73114ff718c385260906ee7",
+      "actual": "70cdd55f998c4f14f39c8564b7dd8a8cc8334f2b",
+      "attempted": "02136a318a34c4b2f75c821d35a1f5a20812c8cd",
+      "force": false,
+      "error": "UNKNOWN: Error code: UNKNOWN; Error: Action failed",
+      "headUnchanged": true,
+      "validLeaseSameTargetSucceeded": true
+    },
+    "restoreCommit": "02136a318a34c4b2f75c821d35a1f5a20812c8cd",
+    "restoreTree": "fd37e3eb477785f35db0f6f1b4426fb8d85428c8",
+    "restoreTreeExact": true,
+    "restoreHistoryPreserved": true,
+    "mainUnchanged": "568d8942006165192c5bb3c77ebcb04f13b743e8",
+    "r85Unchanged": "c79c3daa8fe7d853e848de238c1b05e4da20a235",
+    "r86Unchanged": "a1d3b11a672247b4a73114ff718c385260906ee7"
+  },
+  "procedure": [
+    "Read branch head and both data blobs; derive R85 snapshot from exact bytes.",
+    "Validate approval and run R85 planner against same source hashes; refuse stale input or out-of-scope paths.",
+    "Create blobs, check against exact approved candidate hashes, create one tree from current base tree and one commit with the expected parent.",
+    "Update only intended branch using expected_sha, force=false; verify new head and both file bytes. On error inspect actual head, never blindly retry.",
+    "For authorized restore, create new commit with verified original tree and current expected parent; verify restored tree, retain history."
+  ],
+  "limitations": [
+    "No browser-to-CMS authenticated save endpoint, no owner account or permission changes.",
+    "Live GitHub connector test is not actual Pages CMS save or end-user save; no production data changed.",
+    "Generic stale error does not prove exact HTTP status; same descendant target with valid lease succeeded and head stayed unchanged on stale request.",
+    "Preview Worker and SEO not changed; no public upload, no main merge, no additional paid service."
+  ],
+  "next": "Connect the owner editor to an authorized authenticated CMS save path with a review/approval boundary; validate native CMS snapshot/export and test owner save on dedicated branch. Do not expose GitHub token in browser or use shared preview password as write authorization."
+}

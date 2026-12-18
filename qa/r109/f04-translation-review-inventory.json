@@ -1,0 +1,2408 @@
+{
+  "version": "R109-F04",
+  "date": "2026-12-14",
+  "parent": "1758822693cd5bf43d7d7e984692deb75e588af6",
+  "scope": "Read-only audit of pinned candidate UI and embedded QA HTML/JS; new review inventory only. Not linguistic approval or live HTTP.",
+  "source": {
+    "candidateBlob": "8f292efacd1be7a5ef216ce13ac4462a3635f951",
+    "workerBlob": "bf98e5860b37367d6f235acacc5bebf8759f4cc8",
+    "sourceRef": "c2b78899f3baf0ad1dd830e37afa1c4564071603",
+    "approvalBlob": "189020e18bc9acace96439ae7cb707449522be03",
+    "dynamicReviewBlob": "189020e18bc9acace96439ae7cb707449522be03",
+    "dynamicApprovalBlob": "189020e18bc9acace96439ae7cb707449522be03",
+    "htmlAsset": "/__r107_static/5664e30bfd5138a849040c2cad97b2e172f8652ef326e8b8479816b0057faaeb/index.html"
+  },
+  "counts": {
+    "keys": 65,
+    "candidateRows": 390,
+    "perLanguage": {
+      "en": 65,
+      "zh-Hans": 65,
+      "ko": 65,
+      "pt": 65,
+      "fr": 65,
+      "de": 65
+    },
+    "priority": {
+      "P0": 144,
+      "P1": 42,
+      "P2": 204
+    },
+    "htmlNodes": 66,
+    "htmlUniqueKeys": 63,
+    "uiApprovals": 0,
+    "dynamicReviews": 0,
+    "dynamicApprovals": 0,
+    "embeddedApprovedEntries": 0,
+    "flaggedRows": 0
+  },
+  "checks": {
+    "sourceMismatch": [],
+    "unmapped": [],
+    "unknownHtml": [],
+    "issues": [],
+    "generatedKeys": [
+      "menu-active",
+      "photo-error"
+    ],
+    "statusMessages": [
+      "content-partial",
+      "content-failure",
+      "content-noscript"
+    ],
+    "note": "Status messages outside static data-ui-key inventory need separate locale coverage review; script-generated labels and dynamic QA text not measured here."
+  },
+  "reviewOrder": {
+    "P0": "Operational facts, provisional status, accessibility, next-day closing; owner fact check and native language review",
+    "P1": "Brand tone and marketing, especially ui-21 copy revision requested; keep existing Japanese unchanged until approved",
+    "P2": "Remaining labels and descriptive text"
+  },
+  "rows": [
+    {
+      "key": "ui-00",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-00",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-00",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-00",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-00",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-00",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-01",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-01",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-01",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-01",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-01",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-01",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-02",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-02",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-02",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-02",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-02",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-02",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-03",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-03",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-03",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-03",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-03",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-03",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-04",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-04",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-04",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-04",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-04",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-04",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-05",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-05",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-05",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-05",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-05",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-05",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-06",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-06",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-06",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-06",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-06",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-06",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-07",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-07",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-07",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-07",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-07",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-07",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-08",
+      "language": "en",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-08",
+      "language": "zh-Hans",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-08",
+      "language": "ko",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-08",
+      "language": "pt",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-08",
+      "language": "fr",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-08",
+      "language": "de",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-09",
+      "language": "en",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-09",
+      "language": "zh-Hans",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-09",
+      "language": "ko",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-09",
+      "language": "pt",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-09",
+      "language": "fr",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-09",
+      "language": "de",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-10",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-10",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-10",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-10",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-10",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-10",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-11",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-11",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-11",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-11",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-11",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-11",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-12",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-12",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-12",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-12",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-12",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-12",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-14",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-14",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-14",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-14",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-14",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-14",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-15",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-15",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-15",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-15",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-15",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-15",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-16",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-16",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-16",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-16",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-16",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-16",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-18",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-18",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-18",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-18",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-18",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-18",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-20",
+      "language": "en",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-20",
+      "language": "zh-Hans",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-20",
+      "language": "ko",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-20",
+      "language": "pt",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-20",
+      "language": "fr",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-20",
+      "language": "de",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-21",
+      "language": "en",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-21",
+      "language": "zh-Hans",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-21",
+      "language": "ko",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-21",
+      "language": "pt",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-21",
+      "language": "fr",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-21",
+      "language": "de",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-22",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-22",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-22",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-22",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-22",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-22",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-23",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-23",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-23",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-23",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-23",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-23",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-24",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-24",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-24",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-24",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-24",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-24",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-25",
+      "language": "en",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-25",
+      "language": "zh-Hans",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-25",
+      "language": "ko",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-25",
+      "language": "pt",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-25",
+      "language": "fr",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-25",
+      "language": "de",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-26",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-26",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-26",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-26",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-26",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-26",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-27",
+      "language": "en",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-27",
+      "language": "zh-Hans",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-27",
+      "language": "ko",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-27",
+      "language": "pt",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-27",
+      "language": "fr",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-27",
+      "language": "de",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-28",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-28",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-28",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-28",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-28",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-28",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-29",
+      "language": "en",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-29",
+      "language": "zh-Hans",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-29",
+      "language": "ko",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-29",
+      "language": "pt",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-29",
+      "language": "fr",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-29",
+      "language": "de",
+      "priority": "P1",
+      "flags": []
+    },
+    {
+      "key": "ui-30",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-30",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-30",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-30",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-30",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-30",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-31",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-31",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-31",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-31",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-31",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-31",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-32",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-32",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-32",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-32",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-32",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-32",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-33",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-33",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-33",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-33",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-33",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-33",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-36",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-36",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-36",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-36",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-36",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-36",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-37",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-37",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-37",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-37",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-37",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-37",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-38",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-38",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-38",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-38",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-38",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-38",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-39",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-39",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-39",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-39",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-39",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-39",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-40",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-40",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-40",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-40",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-40",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-40",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-41",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-41",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-41",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-41",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-41",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-41",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-42",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-42",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-42",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-42",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-42",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-42",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-43",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-43",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-43",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-43",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-43",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-43",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-44",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-44",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-44",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-44",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-44",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-44",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-45",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-45",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-45",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-45",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-45",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-45",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-46",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-46",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-46",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-46",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-46",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-46",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-47",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-47",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-47",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-47",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-47",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-47",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-49",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-49",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-49",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-49",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-49",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-49",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-51",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-51",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-51",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-51",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-51",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-51",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-52",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-52",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-52",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-52",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-52",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-52",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-54",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-54",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-54",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-54",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-54",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-54",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-55",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-55",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-55",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-55",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-55",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-55",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-56",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-56",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-56",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-56",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-56",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-56",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-58",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-58",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-58",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-58",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-58",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-58",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-60",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-60",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-60",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-60",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-60",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-60",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-62",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-62",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-62",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-62",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-62",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-62",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-64",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-64",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-64",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-64",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-64",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-64",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-66",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-66",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-66",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-66",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-66",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-66",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-67",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-67",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-67",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-67",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-67",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-67",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-68",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-68",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-68",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-68",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-68",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-68",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-69",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-69",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-69",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-69",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-69",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-69",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "menu-active",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "menu-active",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "menu-active",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "menu-active",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "menu-active",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "menu-active",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "photo-error",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "photo-error",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "photo-error",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "photo-error",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "photo-error",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "photo-error",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-70",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-70",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-70",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-70",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-70",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-70",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-71",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-71",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-71",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-71",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-71",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-71",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-72",
+      "language": "en",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-72",
+      "language": "zh-Hans",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-72",
+      "language": "ko",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-72",
+      "language": "pt",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-72",
+      "language": "fr",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-72",
+      "language": "de",
+      "priority": "P2",
+      "flags": []
+    },
+    {
+      "key": "ui-73",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-73",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-73",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-73",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-73",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-73",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-74",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-74",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-74",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-74",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-74",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-74",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-75",
+      "language": "en",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-75",
+      "language": "zh-Hans",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-75",
+      "language": "ko",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-75",
+      "language": "pt",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-75",
+      "language": "fr",
+      "priority": "P0",
+      "flags": []
+    },
+    {
+      "key": "ui-75",
+      "language": "de",
+      "priority": "P0",
+      "flags": []
+    }
+  ],
+  "limitations": [
+    "Structural scan only; no browser or native-speaker linguistic review performed.",
+    "Repository candidate/approval documents are not live D1 documents; dynamic coverage denominator unknown; do not infer full site coverage.",
+    "No approvals, production/main changes, deployment, billing or permissions changed. Notion skills call rejects required instructions_version; no new shared filing."
+  ],
+  "next": "F05: review P0 six-language candidates in small key-grouped batches; inventory live synthetic dynamic sources only with authorized read access; explicit approval before activation."
+}

@@ -1,0 +1,216 @@
+{
+  "version": "R109-F55-R02-R12-FIXED-APPROVAL-COMPOSITION-INDEPENDENT-QA",
+  "date": "2026-12-15",
+  "parent": "64b0ca06c60154985c7b9021c813847922919773",
+  "decision": "PASS narrow fixed normal-event approval path; REVISE composition candidate; publication HOLD",
+  "archive": {
+    "name": "CURRAGH-R109-F55-R12-FIXED-APPROVAL.zip",
+    "bytes": 174070,
+    "sha256": "f8cb2bc9e76f954fe4d38330eb949a7b4596467bcb5eb18826f5d12c60d204ad",
+    "entries": 23,
+    "manifestMatched": 22,
+    "crc": "PASS"
+  },
+  "inputs": [
+    [
+      "r06.zip",
+      561242,
+      "10d24235a7c59aef1a78eba99f3e288e52c7ae537e605546dd2db0b3c0f8970a"
+    ],
+    [
+      "r07.zip",
+      141181,
+      "0fc2c86ed2ffdc7a75535899358247ea5e1afb3530b629755ee37aed5e340ec9"
+    ],
+    [
+      "r08.zip",
+      132302,
+      "a97a13474c535d930e9ed0f2e0547108cee7b4d05e2772282f1c181389cadfe4"
+    ]
+  ],
+  "execution": {
+    "logic": {
+      "passed": 60,
+      "total": 60,
+      "bytes": 3084,
+      "sha256": "f50db872f98cb5b6814a8ec0911f58dfe546b96a5775e651b719fcae7d7bf9c1",
+      "recursiveDiff": "empty"
+    },
+    "dom": {
+      "passed": 8,
+      "total": 8,
+      "bytes": 1147,
+      "sha256": "a2b937c0933310a28a21fcd07cf65908f467a6c3595eb45f6c0baa9b322591fa",
+      "reportExact": true,
+      "mode": "system Chromium via Playwright set_content; candidate DOM runner copied with executable and navigation replacement; original file navigation NOT_RUN"
+    }
+  },
+  "additional": {
+    "passed": 12,
+    "total": 15,
+    "codeBytes": 2355,
+    "codeSHA256": "36ef53a9b267c35b4be9fc8b048146a06df95d7f9069284acbbdef206ff41dc3",
+    "reportBytes": 3510,
+    "reportSHA256": "4dbfaf39f24ce811c68658d850e5f75d2a54b48b164ce4b7873461ad07117d60",
+    "observations": [
+      [
+        "fixed baseline",
+        [
+          "qa-event",
+          "qa-news"
+        ],
+        [
+          "qa-event",
+          "qa-news"
+        ]
+      ],
+      [
+        "fixed body",
+        [
+          "qa-news"
+        ],
+        [
+          "qa-news"
+        ]
+      ],
+      [
+        "omitted snapshot body mutation",
+        [
+          "qa-news"
+        ],
+        [
+          "qa-event",
+          "qa-news"
+        ]
+      ],
+      [
+        "fixed title",
+        [
+          "qa-news"
+        ],
+        [
+          "qa-news"
+        ]
+      ],
+      [
+        "fixed url",
+        [
+          "qa-news"
+        ],
+        [
+          "qa-news"
+        ]
+      ],
+      [
+        "fixed start",
+        [
+          "qa-news"
+        ],
+        [
+          "qa-news"
+        ]
+      ],
+      [
+        "fixed calendar carryAllowed",
+        [
+          "qa-news"
+        ],
+        [
+          "qa-news"
+        ]
+      ],
+      [
+        "fixed calendar closeMinute",
+        [
+          "qa-news"
+        ],
+        [
+          "qa-news"
+        ]
+      ],
+      [
+        "fixed calendar closedDays",
+        [
+          "qa-news"
+        ],
+        [
+          "qa-news"
+        ]
+      ],
+      [
+        "fixed revoked",
+        [
+          "qa-news"
+        ],
+        [
+          "qa-news"
+        ]
+      ],
+      [
+        "fixed allow",
+        [
+          "qa-news"
+        ],
+        [
+          "qa-news"
+        ]
+      ],
+      [
+        "special missing in fixed snapshot",
+        [],
+        [
+          "qa-special"
+        ]
+      ],
+      [
+        "special revoked in fixed snapshot",
+        [],
+        [
+          "qa-special"
+        ]
+      ],
+      [
+        "special approved",
+        [
+          "qa-special"
+        ],
+        [
+          "qa-special"
+        ]
+      ],
+      [
+        "special old hash mutation",
+        [],
+        []
+      ]
+    ],
+    "bothLanguageDOMExact": true
+  },
+  "findings": [
+    "compose permits esnapshot=None and then issues fresh normal snapshot. Mandatory fixed mode must reject missing snapshot, or isolate fixture issuance from delivery entrypoint.",
+    "Even with esnapshot supplied, special branch calls events.issue([r],cal2) and ignores fixed event permit absence/revocation. This is a concrete fixed-input bypass, not merely caller rehash/authenticity limitation. Special-opening authorization must be additional to fixed event authorization, never replace it.",
+    "Known synthetic hash authenticity limitation remains integration HOLD. Base fact selection is precomputed ready/empty, and ready DOM oracle still self-compares; source inspection only. 371 regression NOT_RUN."
+  ],
+  "reproduce": [
+    "Extract exact R12 archive and exact three previously restored input archives into r06/r07/r08; python composition.py independent-run; diff -qr run3 independent-run.",
+    "Copy dom.py, replace executable with /usr/bin/chromium and pg.goto with pg.set_content((root/state/rel).read_text(),wait_until='load'); run independent-run independent-dom and cmp dom-run3/report.json.",
+    "Import composition as c. fixed=c.events.issue(c.fx['rows'],c.CAL). Modify normal event body/title/url/start separately; compare compose with fixed and omitted snapshot at c.events.NOW. Modify calendar carryAllowed/closeMinute/closedDays and normal permit revoked/allow. Construct qa-special exactly as composition.main at 2030-01-06T12:00:00+09:00; special_issue date 2030-01-06,1080,1320,row. Supply fixed excluding special; then include special but revoke its permit; both emit qa-special in both languages. Compare approved case and changed body with unchanged special eventSha."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01–O08 unanswered carried forward"
+  },
+  "gates": "G01–G05 HOLD",
+  "notRun": [
+    "371 complete same-candidate regression",
+    "original file navigation and live HTTP/Range/Worker/D1/CDN",
+    "actual independent authority/clock",
+    "compound recomputation",
+    "raw archive and extra report individual GitHub preservation",
+    "Notion sync",
+    "billing/auto CI"
+  ],
+  "next": "R109-F55-R02-R13-MANDATORY-FIXED-APPROVAL-GATE: mandatory fixed snapshot in delivery path, remove special branch remint and enforce fixed permit plus special authorization, preserve prior regressions and test missing/revoked cases; isolated only."
+}

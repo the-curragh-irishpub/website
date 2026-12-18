@@ -1,0 +1,835 @@
+{
+  "version": "F55-R02-R02",
+  "base": "ba4702f9a9aab547a07e88f6a439b92d3f139b04",
+  "f28": {
+    "bytes": 89378,
+    "sha256": "6c0ad718cd4a36f5c7b56358ed340a5d81891dfdb4ddd41b12ad395438b3d17c"
+  },
+  "worker": {
+    "bytes": 202787,
+    "sha256": "3e6825acab6c9fa5e829990f7d6735831c217112bf8d4d637529c9961765d362"
+  },
+  "rowEncoding": "JSON.stringify array [key,source,kind,EN value]; hero EN remains two-element array",
+  "rowsPin": {
+    "bytes": 8638,
+    "sha256": "b5ec41f2f59372a425a94f9ebad4208b4ea32b50aa801cf240a1f628abcc4f11"
+  },
+  "scope": "Exact pinned Worker compiler, actual F28 corpus, synthetic approval fixture only; no actual owner evidence. JA handled separately by F54 fact/copy boundary.",
+  "rows": [
+    [
+      "ui-00",
+      "本文へ",
+      "text",
+      "Skip to content"
+    ],
+    [
+      "ui-01",
+      "非公開開発版 · 店主確認用 / 公開前",
+      "text",
+      "PRIVATE DEVELOPMENT VERSION · FOR OWNER REVIEW / PRE-PUBLICATION"
+    ],
+    [
+      "ui-02",
+      "お店について",
+      "text",
+      "About"
+    ],
+    [
+      "ui-03",
+      "楽しみ方",
+      "text",
+      "Experience"
+    ],
+    [
+      "ui-04",
+      "メニュー",
+      "text",
+      "Menu"
+    ],
+    [
+      "ui-05",
+      "イベント",
+      "text",
+      "Events"
+    ],
+    [
+      "ui-06",
+      "店内",
+      "text",
+      "The interior"
+    ],
+    [
+      "ui-07",
+      "アクセス",
+      "text",
+      "Find us"
+    ],
+    [
+      "ui-08",
+      "栄で、乾杯。アイルランドの一杯を、ここで。",
+      "hero",
+      [
+        "Raise a glass in Sakae.",
+        "A taste of Ireland, right here."
+      ]
+    ],
+    [
+      "ui-09",
+      "樽生ビールやアイリッシュウイスキーを片手に、気ままなひとときを。2013年から栄で続くアイリッシュパブ。",
+      "text",
+      "Enjoy a draught beer or an Irish whiskey and make yourself at home. An Irish pub in Sakae since 2013."
+    ],
+    [
+      "ui-10",
+      "お店へのアクセス",
+      "text",
+      "Find us"
+    ],
+    [
+      "ui-11",
+      "メニューを見る",
+      "text",
+      "View menu"
+    ],
+    [
+      "ui-12",
+      "営業時間",
+      "text",
+      "OPENING HOURS"
+    ],
+    [
+      "ui-14",
+      "定休日・電話・地図",
+      "text",
+      "Days closed, phone & map"
+    ],
+    [
+      "ui-15",
+      "栄のアイリッシュパブ",
+      "text",
+      "An Irish pub in Sakae"
+    ],
+    [
+      "ui-16",
+      "移転先のご案内（確認用）",
+      "text",
+      "New location · pending confirmation"
+    ],
+    [
+      "ui-18",
+      "お知らせ",
+      "text",
+      "News"
+    ],
+    [
+      "ui-20",
+      "街の中の、くつろぎの場所。",
+      "text",
+      "A place to unwind in the heart of the city."
+    ],
+    [
+      "ui-21",
+      "2013年に開業し、2026年に錦の新しい場所へ。深緑の窓辺、カウンター、仲間と過ごす時間。移転しても、集いの場という魅力を大切に。",
+      "text",
+      "The pub opened in 2013 and moved to a new location in Nishiki in 2026. Deep-green windows, a bar counter and time with friends. Even after the move, bringing people together remains at the heart of the pub."
+    ],
+    [
+      "ui-22",
+      "※紹介文・写真・営業内容は店主確認後に確定します。",
+      "text",
+      "The introductory text, photos and business details will be finalised once the owner has confirmed them."
+    ],
+    [
+      "ui-23",
+      "カーラで過ごす夜",
+      "text",
+      "A night at THE CURRAGH"
+    ],
+    [
+      "ui-24",
+      "アイリッシュパブの一杯",
+      "text",
+      "A drink at an Irish pub"
+    ],
+    [
+      "ui-25",
+      "樽生ギネスやアイリッシュウイスキー、クラフトビール。品揃えは店舗確認後に確定します。",
+      "text",
+      "The proposed selection includes Guinness on draught, Irish whiskey and craft beer, subject to confirmation by the pub."
+    ],
+    [
+      "ui-26",
+      "気ままに過ごすひととき",
+      "text",
+      "Time to unwind"
+    ],
+    [
+      "ui-27",
+      "カウンターで一杯、仲間との会話。自分のペースで楽しむパブの時間。",
+      "text",
+      "A drink at the bar, a chat with friends. Enjoy the pub at your own pace."
+    ],
+    [
+      "ui-28",
+      "仲間と楽しむ時間",
+      "text",
+      "Good times with friends"
+    ],
+    [
+      "ui-29",
+      "ラグビーやサッカーなど、スポーツを仲間と楽しむ時間。放映予定は店舗確認後にご案内します。",
+      "text",
+      "Watch rugby, football and other sports with friends. Screening schedules will be announced once confirmed by the pub."
+    ],
+    [
+      "ui-30",
+      "お品書き",
+      "text",
+      "Food & drink"
+    ],
+    [
+      "ui-31",
+      "メニュー・価格は店主からの資料を受領後に掲載します。",
+      "text",
+      "The menu and prices will be published once the relevant information has been received from the owner."
+    ],
+    [
+      "ui-32",
+      "仮メニュー・移転前の税込価格",
+      "text",
+      "Provisional menu · pre-relocation prices (tax included)"
+    ],
+    [
+      "ui-33",
+      "旧店舗の掲載メニューを基に仮配置しています。現在の取扱商品・価格は未確認です。店主確認後に更新します。",
+      "text",
+      "This provisional menu is based on listings from the former location. Current items and prices are unconfirmed and will be updated after confirmation by the owner."
+    ],
+    [
+      "ui-36",
+      "フード",
+      "text",
+      "Food"
+    ],
+    [
+      "ui-37",
+      "現行のお食事メニュー・提供条件を確認予定。",
+      "text",
+      "The current food menu and any conditions of service are yet to be confirmed."
+    ],
+    [
+      "ui-38",
+      "カーラの空間",
+      "text",
+      "Inside THE CURRAGH"
+    ],
+    [
+      "ui-39",
+      "深緑の窓辺と、バーカウンター。",
+      "text",
+      "Deep-green windows and a bar counter."
+    ],
+    [
+      "ui-40",
+      "店内・カウンター・ドリンク・2階入口の実写真を、店舗の許可を得て掲載予定です。",
+      "text",
+      "Photos of the actual interior, bar counter, drinks and entrance one floor above ground level will be added with the pub’s permission."
+    ],
+    [
+      "ui-41",
+      "店内・カウンター",
+      "text",
+      "Interior / bar"
+    ],
+    [
+      "ui-42",
+      "ドリンク",
+      "text",
+      "Drinks"
+    ],
+    [
+      "ui-43",
+      "入口・看板",
+      "text",
+      "Entrance / signage"
+    ],
+    [
+      "ui-44",
+      "イベント・スポーツ放映",
+      "text",
+      "Events & sports screenings"
+    ],
+    [
+      "ui-45",
+      "関連リンク",
+      "text",
+      "Related links"
+    ],
+    [
+      "ui-46",
+      "お店へのアクセス",
+      "text",
+      "Find us"
+    ],
+    [
+      "ui-47",
+      "所在地（確認用）",
+      "text",
+      "Address · provisional"
+    ],
+    [
+      "ui-49",
+      "営業時間",
+      "text",
+      "Opening hours"
+    ],
+    [
+      "ui-51",
+      "現行公式サイトの営業時間は移転後の確認が必要です。",
+      "text",
+      "Opening hours on the current official website need to be confirmed following the relocation."
+    ],
+    [
+      "ui-52",
+      "定休日",
+      "text",
+      "Days closed"
+    ],
+    [
+      "ui-54",
+      "電話（掲載情報・確認用）",
+      "text",
+      "Listed phone number (provisional)"
+    ],
+    [
+      "ui-55",
+      "以下は移転後の掲載情報を基にした確認用の仮情報です。",
+      "text",
+      "The details below are provisional, based on listings for the new location."
+    ],
+    [
+      "ui-56",
+      "最寄り駅",
+      "text",
+      "Nearest station"
+    ],
+    [
+      "ui-58",
+      "席数・予算の目安",
+      "text",
+      "Number of seats & estimated budget"
+    ],
+    [
+      "ui-60",
+      "お支払い",
+      "text",
+      "Payment"
+    ],
+    [
+      "ui-62",
+      "入店条件・喫煙",
+      "text",
+      "Entry requirements & smoking"
+    ],
+    [
+      "ui-64",
+      "団体利用・貸切",
+      "text",
+      "Groups & private hire"
+    ],
+    [
+      "ui-66",
+      "栄・錦エリア",
+      "text",
+      "Sakae / Nishiki"
+    ],
+    [
+      "ui-67",
+      "公開掲載住所の地図を確認できます。店舗承認後に正式な来店案内として使用します。",
+      "text",
+      "View a map of the publicly listed address for reference only. Official directions will be provided once the address is approved by the pub."
+    ],
+    [
+      "ui-68",
+      "地図で確認する",
+      "text",
+      "View map"
+    ],
+    [
+      "ui-69",
+      "非公開開発 · 公開前確認中",
+      "text",
+      "Private development · pre-publication review"
+    ],
+    [
+      "menu-active",
+      "掲載内容は店主確認用です。",
+      "text",
+      "Content for owner review."
+    ],
+    [
+      "photo-error",
+      "写真を表示できません",
+      "text",
+      "Unable to display photo"
+    ],
+    [
+      "ui-70",
+      "樽生ビール・サイダー",
+      "text",
+      "Draught beer & cider"
+    ],
+    [
+      "ui-71",
+      "アイリッシュウイスキー",
+      "text",
+      "Irish whiskey"
+    ],
+    [
+      "ui-72",
+      "カクテル",
+      "text",
+      "Cocktails"
+    ],
+    [
+      "ui-73",
+      "ノンアルコール・ソフトドリンク",
+      "text",
+      "Alcohol-free & soft drinks"
+    ],
+    [
+      "ui-74",
+      "現在の品揃えは店舗確認後にご案内します。",
+      "text",
+      "The current selection will be listed after confirmation by the pub."
+    ],
+    [
+      "ui-75",
+      "翌日閉店の時刻は営業開始日の翌日を指します。定休日に前日の営業が及ぶ場合の扱いは店舗にご確認ください。",
+      "text",
+      "A closing time marked “next day” means the calendar day after the date on which the pub opens. If opening hours extend into a regular closing day, please check the arrangements with the pub."
+    ],
+    [
+      "ui-76",
+      "一部の店舗情報を読み込めませんでした。表示されない情報は店舗へご確認ください。",
+      "text",
+      "Some pub information could not be loaded. Please contact the pub for any missing details."
+    ],
+    [
+      "ui-77",
+      "店舗情報を読み込めませんでした。再読み込みするか、店舗へご確認ください。",
+      "text",
+      "Pub information could not be loaded. Please reload the page or contact the pub."
+    ],
+    [
+      "ui-78",
+      "店舗情報の表示にはJavaScriptが必要です。有効にして再読み込みしてください。",
+      "text",
+      "JavaScript is required to display pub information. Please enable it and reload the page."
+    ],
+    [
+      "ui-79",
+      "所在地は店舗にご確認ください",
+      "text",
+      "Please contact the pub for its address."
+    ],
+    [
+      "ui-80",
+      "店舗にご確認ください",
+      "text",
+      "Please contact the pub."
+    ],
+    [
+      "ui-81",
+      "イベント詳細",
+      "text",
+      "Event details"
+    ],
+    [
+      "ui-82",
+      "店舗確認後に掲載",
+      "text",
+      "To be listed after confirmation by the pub"
+    ],
+    [
+      "ui-83",
+      "アイリッシュパブ",
+      "text",
+      "Irish pub"
+    ],
+    [
+      "ui-84",
+      "一部の内容は翻訳が利用できないため、日本語で表示しています。",
+      "text",
+      "Some content is displayed in Japanese because translations are not available."
+    ],
+    [
+      "ui-85",
+      "THE CURRAGH | 非公開開発・店舗確認用",
+      "text",
+      "THE CURRAGH | Private development · owner review"
+    ],
+    [
+      "ui-86",
+      "カーラの非公開開発版。公開前の店舗確認用です。",
+      "text",
+      "Private development version of THE CURRAGH’s website, for owner review before publication."
+    ]
+  ],
+  "tests": [
+    {
+      "name": "fixed 76 keys and 456 exact candidates",
+      "pass": true
+    },
+    {
+      "name": "actual ledger empty exports zero",
+      "pass": true
+    },
+    {
+      "name": "synthetic English 76, no other locale",
+      "pass": true
+    },
+    {
+      "name": "six locale compiler inventory, not release scope",
+      "pass": true
+    },
+    {
+      "name": "exact source kind and EN including atomic hero",
+      "pass": true
+    },
+    {
+      "name": "missing ui-00",
+      "pass": true
+    },
+    {
+      "name": "missing ui-01",
+      "pass": true
+    },
+    {
+      "name": "missing ui-02",
+      "pass": true
+    },
+    {
+      "name": "missing ui-03",
+      "pass": true
+    },
+    {
+      "name": "missing ui-04",
+      "pass": true
+    },
+    {
+      "name": "missing ui-05",
+      "pass": true
+    },
+    {
+      "name": "missing ui-06",
+      "pass": true
+    },
+    {
+      "name": "missing ui-07",
+      "pass": true
+    },
+    {
+      "name": "missing ui-08",
+      "pass": true
+    },
+    {
+      "name": "missing ui-09",
+      "pass": true
+    },
+    {
+      "name": "missing ui-10",
+      "pass": true
+    },
+    {
+      "name": "missing ui-11",
+      "pass": true
+    },
+    {
+      "name": "missing ui-12",
+      "pass": true
+    },
+    {
+      "name": "missing ui-14",
+      "pass": true
+    },
+    {
+      "name": "missing ui-15",
+      "pass": true
+    },
+    {
+      "name": "missing ui-16",
+      "pass": true
+    },
+    {
+      "name": "missing ui-18",
+      "pass": true
+    },
+    {
+      "name": "missing ui-20",
+      "pass": true
+    },
+    {
+      "name": "missing ui-21",
+      "pass": true
+    },
+    {
+      "name": "missing ui-22",
+      "pass": true
+    },
+    {
+      "name": "missing ui-23",
+      "pass": true
+    },
+    {
+      "name": "missing ui-24",
+      "pass": true
+    },
+    {
+      "name": "missing ui-25",
+      "pass": true
+    },
+    {
+      "name": "missing ui-26",
+      "pass": true
+    },
+    {
+      "name": "missing ui-27",
+      "pass": true
+    },
+    {
+      "name": "missing ui-28",
+      "pass": true
+    },
+    {
+      "name": "missing ui-29",
+      "pass": true
+    },
+    {
+      "name": "missing ui-30",
+      "pass": true
+    },
+    {
+      "name": "missing ui-31",
+      "pass": true
+    },
+    {
+      "name": "missing ui-32",
+      "pass": true
+    },
+    {
+      "name": "missing ui-33",
+      "pass": true
+    },
+    {
+      "name": "missing ui-36",
+      "pass": true
+    },
+    {
+      "name": "missing ui-37",
+      "pass": true
+    },
+    {
+      "name": "missing ui-38",
+      "pass": true
+    },
+    {
+      "name": "missing ui-39",
+      "pass": true
+    },
+    {
+      "name": "missing ui-40",
+      "pass": true
+    },
+    {
+      "name": "missing ui-41",
+      "pass": true
+    },
+    {
+      "name": "missing ui-42",
+      "pass": true
+    },
+    {
+      "name": "missing ui-43",
+      "pass": true
+    },
+    {
+      "name": "missing ui-44",
+      "pass": true
+    },
+    {
+      "name": "missing ui-45",
+      "pass": true
+    },
+    {
+      "name": "missing ui-46",
+      "pass": true
+    },
+    {
+      "name": "missing ui-47",
+      "pass": true
+    },
+    {
+      "name": "missing ui-49",
+      "pass": true
+    },
+    {
+      "name": "missing ui-51",
+      "pass": true
+    },
+    {
+      "name": "missing ui-52",
+      "pass": true
+    },
+    {
+      "name": "missing ui-54",
+      "pass": true
+    },
+    {
+      "name": "missing ui-55",
+      "pass": true
+    },
+    {
+      "name": "missing ui-56",
+      "pass": true
+    },
+    {
+      "name": "missing ui-58",
+      "pass": true
+    },
+    {
+      "name": "missing ui-60",
+      "pass": true
+    },
+    {
+      "name": "missing ui-62",
+      "pass": true
+    },
+    {
+      "name": "missing ui-64",
+      "pass": true
+    },
+    {
+      "name": "missing ui-66",
+      "pass": true
+    },
+    {
+      "name": "missing ui-67",
+      "pass": true
+    },
+    {
+      "name": "missing ui-68",
+      "pass": true
+    },
+    {
+      "name": "missing ui-69",
+      "pass": true
+    },
+    {
+      "name": "missing menu-active",
+      "pass": true
+    },
+    {
+      "name": "missing photo-error",
+      "pass": true
+    },
+    {
+      "name": "missing ui-70",
+      "pass": true
+    },
+    {
+      "name": "missing ui-71",
+      "pass": true
+    },
+    {
+      "name": "missing ui-72",
+      "pass": true
+    },
+    {
+      "name": "missing ui-73",
+      "pass": true
+    },
+    {
+      "name": "missing ui-74",
+      "pass": true
+    },
+    {
+      "name": "missing ui-75",
+      "pass": true
+    },
+    {
+      "name": "missing ui-76",
+      "pass": true
+    },
+    {
+      "name": "missing ui-77",
+      "pass": true
+    },
+    {
+      "name": "missing ui-78",
+      "pass": true
+    },
+    {
+      "name": "missing ui-79",
+      "pass": true
+    },
+    {
+      "name": "missing ui-80",
+      "pass": true
+    },
+    {
+      "name": "missing ui-81",
+      "pass": true
+    },
+    {
+      "name": "missing ui-82",
+      "pass": true
+    },
+    {
+      "name": "missing ui-83",
+      "pass": true
+    },
+    {
+      "name": "missing ui-84",
+      "pass": true
+    },
+    {
+      "name": "missing ui-85",
+      "pass": true
+    },
+    {
+      "name": "missing ui-86",
+      "pass": true
+    },
+    {
+      "name": "reject source",
+      "pass": true
+    },
+    {
+      "name": "reject text",
+      "pass": true
+    },
+    {
+      "name": "reject revoke",
+      "pass": true
+    },
+    {
+      "name": "reject kind",
+      "pass": true
+    },
+    {
+      "name": "reject duplicate",
+      "pass": true
+    },
+    {
+      "name": "reject hero half change",
+      "pass": true
+    },
+    {
+      "name": "reject invalid locale",
+      "pass": true
+    }
+  ],
+  "total": 88,
+  "passed": 88
+}

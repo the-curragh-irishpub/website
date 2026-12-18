@@ -1,0 +1,117 @@
+{
+  "version": "R109-F55-R02-R30-R02-AUTHORITY-EVIDENCE-REASSESSMENT",
+  "date": "2026-12-15 JST",
+  "base": "965ed41f35dcc2958afcfefd6dea4f5c20231ee6",
+  "sourceR30": {
+    "path": "qa/r109/f55-r02-r30-existing-authority-evidence-intake.json",
+    "blob": "49d8f4d0a0243e748dbfe6dadfe1790c61dfe925",
+    "bytes": 7043,
+    "sha256": "89301778c989b38a160d850c92ab74eaf1c32fec2bb31f5462e776988ad51cc6"
+  },
+  "decision": "I0 HOLD; P01 contract identity PASS, P02 PARTIAL PASS; zero additional cost assurance unverified; A retained, no automatic B",
+  "evidence": {
+    "source": "User message relayed by Muse, reporting owner's dashboard screenshot observations; original screenshots not provided to producer, raw locator/hash/size/readback NOT_RUN",
+    "observedJST": "2026-12-15 20:06–20:08",
+    "observedUTC": "2026-12-15 11:06–11:08",
+    "P01": {
+      "workers": "Free active",
+      "zeroTrust": "Teams Free Base",
+      "renewal": "2027-01-07",
+      "paymentMethodRegistered": true
+    },
+    "P02": {
+      "workers": {
+        "requests": {
+          "used": 0,
+          "limit": 100000
+        },
+        "observabilityEvents": {
+          "used": 0,
+          "limit": 200000
+        }
+      },
+      "d1": {
+        "databaseCount": {
+          "used": 2,
+          "limit": 10
+        },
+        "dailyReadRows": {
+          "used": 0,
+          "limit": 5000000
+        },
+        "dailyWriteRows": {
+          "used": 0,
+          "limit": 100000
+        },
+        "storage": {
+          "used": "159.74 kB",
+          "limit": "5 GB"
+        },
+        "monthly": {
+          "period": "2026-12-01 through 2026-12-15",
+          "readRows": 829,
+          "writeRows": 114,
+          "meteredStorage": "8.06 kB-mo"
+        }
+      },
+      "workerAndDBNames": [
+        "the-curragh-r109-qa",
+        "the-curragh-r96-qa"
+      ]
+    },
+    "unknown": [
+      "explicit overage charge/stop behavior and setting",
+      "reset time and CPU usage",
+      "P03 GitHub quota",
+      "P04/TB01-TB04"
+    ]
+  },
+  "assessment": {
+    "P01": "PASS contract identity on owner reported evidence; original screenshots and actual invoice unverified; payment registration does not prove charge or no charge",
+    "P02": "PARTIAL PASS reported observed headroom; reset and overage stop unverified; do not treat snapshot as current measurement",
+    "P03": "UNVERIFIED",
+    "P04": "HOLD",
+    "TB01": "HOLD independent authenticated latest authority",
+    "TB02": "HOLD independent persistent epoch floor",
+    "TB03": "HOLD trusted clock and persistent lower bound",
+    "TB04": "HOLD revocation/response ordering",
+    "P05": "WAITING I0 evidence and user decision"
+  },
+  "remaining": [
+    {
+      "owner": "Existing Cloudflare administrator",
+      "request": "Read applicable Free plan overage behavior for Workers/D1/observability, any paid add-ons or upgrade/automatic charge settings, actual reset time and CPU allowance, scope and evidence of enforced hard stop. No changes."
+    },
+    {
+      "owner": "Existing GitHub organization owner/billing manager",
+      "request": "Read actual Actions and storage allowance, used/remaining, billing period/reset, actual charges and enforced overage stop scope."
+    },
+    {
+      "owner": "Existing Cloudflare administrator and independently authorized approval operator (existence unverified)",
+      "request": "Provide TB01-TB04 evidence as specified in R30: existing source locator, roles/restore matrix, authenticated freshness, independent checkpoint, trusted clock, durable tombstones and response commit ordering."
+    },
+    {
+      "owner": "User/使い魔",
+      "request": "Confirm existing administrators, supply redacted original screenshots or fixed evidence locators if available, decide P05 only after evidence; no B fallback."
+    }
+  ],
+  "master": "No new O01-O08 response required for this financial evidence intake; master factual publication/withdrawal intent and contact path remain separate.",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "original screenshots acquisition and byte verification",
+    "new dashboard/API reads",
+    "actual invoice and overage stop confirmation",
+    "P03 and P04/TB01-TB04 evidence",
+    "actual Worker/D1/HTTP integration",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R109-F55-R02-R30-R03-REMAINING-I0-EVIDENCE-INTAKE: receive remaining P01/P02 cost-stop evidence, P03 and P04/TB01-TB04, then reassess I0; no new implementation or live changes"
+}

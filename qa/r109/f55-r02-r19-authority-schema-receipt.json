@@ -1,0 +1,62 @@
+{
+  "version": "R109-F55-R02-R19-SIGNED-AUTHORITY-SCHEMA-AND-EXACT-INPUT-REPLAY",
+  "date": "2026-12-15 JST",
+  "base": "0dd618f5b80f22058ca7add3a348886dea90cd33",
+  "decision": "PASS bounded schema correction; independent QA and integration HOLD",
+  "input": {
+    "bytes": 134447,
+    "sha256": "ed8f723e19f7f14e714ba5e9902a35c77781fc28352db13a79097c2ba3dbe4c2",
+    "manifest": 28,
+    "crc": "PASS",
+    "exact": true
+  },
+  "archive": {
+    "path": "qa/r109/f55-r02-r19-authority-schema-evidence.zip.b64",
+    "commit": "4322223d753d6f9387b8af060c2ef234e68b989f",
+    "blob": "50907ce522572fed2088d0c384beb4df5c398796",
+    "encodedBytes": 62765,
+    "encodedSHA256": "f42bcd92e7db184b354ee2051e622ca8404f0e52757dff261fdb6d65a152391f",
+    "decodedBytes": 47073,
+    "decodedSHA256": "9948f02d967637bb85eda91b3471af7ec99e38740adee50401ccf479f47f2f7e",
+    "manifestEntries": 20,
+    "readbackExact": true
+  },
+  "source": {
+    "bytes": 6844,
+    "sha256": "0f46e23dd8f7fa3267571c32a69bf498efbc4c60fe1417c7326b7d6834e8cfaa"
+  },
+  "probe": {
+    "bytes": 3532,
+    "sha256": "ae2435ea5d94ab2e48f16db4f82b56bd630f86e53c4c763cc30dff6cbce6faee"
+  },
+  "tests": {
+    "baseline": "66/66; recursive diff against R17 run empty",
+    "R18Reconstructed": "28/28 expected outcomes; original 4128-byte R18 probe code not received; reconstructed from exact GitHub QA reproduction and observations, not byte-identical replay",
+    "extra": "10/10",
+    "totalExpectedMatches": 104,
+    "knownSyntheticLimitAcceptances": 5,
+    "remainingSecurityChecks": 99,
+    "findingsResolved": 4
+  },
+  "schema": "Exact authority keys, nonboolean nonnegative integer floor/epoch/nowFloor, lowercase 64-hex digest and unique lists of valid digest strings. Floor greater than signed epoch rejected by existing rollback check. No production authentication. Signed state/issuance semantics still not independently enforced with reminted authority.",
+  "reproduce": "python signed_distribution.py EXACT_R15.zip NEW_RUN; python probe.py NEW_RUN",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "original byte-identical R18 probe replay",
+    "independent QA",
+    "authenticated authority/time",
+    "persistent floor/dual rollback/final-read race",
+    "fresh composition signing",
+    "real HTTP/Worker/D1/Range",
+    "Notion sync",
+    "billing/auto CI"
+  ],
+  "next": "R109-F55-R02-R20-SIGNED-SCHEMA-INDEPENDENT-CLOSEOUT: independent exact 66 + original 28 + new malformed schema probes, no further feature expansion."
+}

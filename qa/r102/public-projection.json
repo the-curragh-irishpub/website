@@ -1,0 +1,44 @@
+{
+  "version": "R102",
+  "date": "2026-12-14",
+  "parent": "453f7dfae39da0cefefd5e4c269ef4b55b03ab64",
+  "sourceCommit": "dffde69e152d36c9cf9e81a953c9e07ea238de64",
+  "scope": "Local candidate only. Trusted committed R101 head (10 documents) plus five pinned fixed inputs, public allowlist of 14 JSON files. No draft, private receipt, unknown fields, hidden rows or unapproved photos. Dynamic translations require exact visible Japanese source and existing matching approval. Preserve source bytes.",
+  "sourceBlobs": {
+    "tools/r99/project-r102.cjs": "4536b4d70c846931a9a6f0a4d1a384ae2d1a0411",
+    "tools/r99/renderer-reference.cjs": "c6677f50450ae722243ddbe6dfb762a089502e92",
+    "tools/r99/sanitize-preview-data.cjs": "e909c470c537d5c701db0a6d1023dda20ae5e35d",
+    "tools/r99/translation-approval.cjs": "45faa9c0d7e9556d0bcb8db0c3b5749136ed5a6d"
+  },
+  "referenceRenderer": "content.js blob 1e70770650606d9cebbd45d3513155fa9f578549; exact extracted pure functions independently generated from repo, blob matched",
+  "qa": {
+    "pass": 39,
+    "total": 39,
+    "scope": "Node v22.16.0 synthetic fixtures, actual committed R101 SQLite store, exact renderer pure-function excerpts; not full browser or deployment",
+    "sourceSHA256": "8922a48d034d15a713cf3859d2bea5a02d9d8a01ebdd253af6cc61b6491684d7",
+    "testSHA256": "fc580b6903a4a49d73f012e62d9de6100bb8fb9760f9fa56c47f2d768045108d",
+    "reportSHA256": "e69041e7088fc2367fa498662644bc631bee18f078b4009c43c8ad8687734b50",
+    "referenceSHA256": "150c148b7ca1b5e28aa44f080abbee1adea60f87173b40b1dc7d2e80d838a17a",
+    "failure": "Initial fixture .map(structuredClone) passed index as options, stopped before tests. Corrected test only, 39/39, then changed output location to avoid overwrite, reran 39/39 and compared public data and receipt exact.",
+    "failureSHA256": "a8dc703864778e35390119ac5ee01dc2294b2d5268d3047f1cc37a83a9b1be58"
+  },
+  "package": {
+    "name": "CURRAGH-R102-public-projection.zip",
+    "bytes": 53391,
+    "sha256": "84e052a20b9a7f51322ee3dbcd25684add420d209d590297663035a4e16cced5",
+    "manifestSHA256": "8fbd459d74e1b19b68b10fdbc30cb71d0bf86064b844fcaee5271c93e60423af",
+    "library": "libfile_3ae6e8b86d988191a0ca72b3ee1502ba",
+    "file": "file_000000002f44820680ef41bc4f22690e",
+    "restore": "cmp SHA exact, CRC and manifest 46 files PASS"
+  },
+  "decisions": [
+    "Conservative hold if ordinary overnight carryover conflicts with next civil date's exception, or unstructured regular hours prevent comparison. No assumption about store policy. All visible exception dates including past checked.",
+    "Output receipts remain private. Trusted caller must pin authoritative revision and hashes; head recheck guards candidate generation only, future publish transaction must revalidate under lock.",
+    "Current approved-only translation policy retained; untranslated text falls back to Japanese in existing renderer."
+  ],
+  "limitations": [
+    "No native browser rendering, live R96 database operation, production deployment, auto-translation generation or publication. No static UI/asset serving route yet; photo metadata only.",
+    "10-document migration, legacy history UI, address/phone and visit fields editing remain pending. No rights, main, billing or existing environment changes."
+  ],
+  "next": "R103: integrated local public rendering and same-revision delivery/cache switching rehearsal, static assets and approved UI handling. Keep public candidate and private receipt separate. Independently extend 10-document migration/legacy history; live staging requires approval."
+}

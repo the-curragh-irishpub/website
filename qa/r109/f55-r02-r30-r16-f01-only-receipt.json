@@ -1,0 +1,75 @@
+{
+  "version": "R109-F55-R02-R30-R16-F01-ONLY",
+  "date": "2026-12-16 JST",
+  "base": "c0025068f0a88439aec08071c5ba387ff05a88ac",
+  "sourceR14": {
+    "path": "qa/r109/f55-r02-r30-r14-consent-and-delivery-boundary-closeout.json",
+    "blob": "ad6f86edf61f0fe303115eb8b82031758a608671",
+    "bytes": 4140,
+    "sha256": "9e805ff9ee4a3b5fee0a53b3424964d1f5dd8d6ad68a1465bb6b54e441d8f630",
+    "archiveBytes": 10548,
+    "archiveSHA256": "6f527fbf213e4d836a64e8339362115592323abbabde449a100b3c2e472ae59c",
+    "archiveRef": "c0025068f0a88439aec08071c5ba387ff05a88ac",
+    "localAndRemoteMatch": true
+  },
+  "scope": "Explicit user F01-only instruction; R15 original not obtained from known QA branch; no independent acceptance",
+  "decision": "F01 candidate fields added; self-check and preservation PASS; HOLD STOP; no next proposal",
+  "archive": {
+    "path": "qa/r109/f55-r02-r30-r16-f01-only-evidence.zip.b64",
+    "commit": "c704c0c33c3ee19074d5f941d49f82cce7da13b5",
+    "blob": "7e7f3d2ef3223f587534c6fc7372e0e602e778bf",
+    "bytes": 11763,
+    "sha256": "049f3bd3c4b5e28b1828ee199d70e3a5eb028200a562f4c4632228b5d76c19f3",
+    "encodedBytes": 15685,
+    "encodedSHA256": "94a92f8a3c624673f7eb30fd449b5fdd03aeefb7598052e7a79f88f8fdf3ff33",
+    "readback": "PASS",
+    "crc": "PASS"
+  },
+  "outward": {
+    "entry": "R16-MASTER-PACK.zip",
+    "bytes": 8511,
+    "sha256": "b1a59605189c3df1db0544c29f868a39b50041f1565c152a6d79d907d0e84297",
+    "status": "NO_SEND",
+    "files": {
+      "master-consent-r16.md": {
+        "bytes": 10548,
+        "sha256": "a9e5f97bd609121d3c18a5a0f77d3f94d747077074dafd8d4da14c17a37a458d"
+      },
+      "response-form-r16.md": {
+        "bytes": 1996,
+        "sha256": "64858130af945445ddae5e8afa04dd67ccb16a78657cc71e11ff7ed00f2b6a8b"
+      },
+      "appendix-a-r16.md": {
+        "bytes": 2981,
+        "sha256": "4c78f6e83f9359e284d5e908ad341a3679eb2b04da94e4880c12db133393b9f3"
+      },
+      "plain-guide-r16.md": {
+        "bytes": 1064,
+        "sha256": "288d88c5ab7284014f55100e705b7c9ae36af4ac4ddf126d5a7fc822c06a5823"
+      },
+      "send-manifest.json": {
+        "bytes": 714,
+        "sha256": "1c5c337dcfd774767ca9c3db2b0bd5c14155e8531c2744ee069f7585c3da3d7b"
+      }
+    }
+  },
+  "delta": "Exact reversal of field block and version replacement yields R14 originals 4/4; R14 internal decision sheet and route evidence unchanged; no F03/F04 work",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; TB01-04 HOLD; G01-05 HOLD; D08 NO-GO",
+  "notRun": [
+    "R15 full original retrieval",
+    "independent R16 QA",
+    "F03/F04",
+    "sending/consent/OTP",
+    "live changes",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": null
+}

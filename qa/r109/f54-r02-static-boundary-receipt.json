@@ -1,0 +1,79 @@
+{
+  "version": "R109-F54-R02-STATIC-BOUNDARY-IMPLEMENTATION",
+  "date": "2026-12-15 JST",
+  "base": "5aca4daae78e63cb53a589fd27fcf5e7b21494c0",
+  "decision": "PARTIAL PASS isolated revision; 211 corresponding regressions plus 15 added checks all match revised safe expectations; no actual owner approval or independent QA",
+  "artifacts": [
+    {
+      "path": "qa/r109/f54-r02-evidence.zip.b64",
+      "commit": "b733d0e97d47e30a57747bd02be30898f2746b5d",
+      "blob": "e7191e84ef9d2935132e90a1671abaf9f50eb696",
+      "encodedBytes": 81617,
+      "encodedSHA256": "a1f785d2ff994e849483acbd730e68ccce052ffeb36d5e5405a971877e37f4ad",
+      "decodedBytes": 61212,
+      "decodedSHA256": "c01b5f2c0cae261137a7203468001772e087f7e6bc7d85288e49ccbf4c235e0d",
+      "manifestMatched": 23,
+      "readbackExact": true
+    },
+    {
+      "path": "qa/r109/f30-portable-original.zip.b64",
+      "commit": "a850a780ad5fca0af824db9a7c796abab7837ea9",
+      "blob": "a96638b7f4698f1d4e050ef2ccc02cef37d4cc3d",
+      "encodedBytes": 257877,
+      "encodedSHA256": "783a91df0975079884e069909a0239687174caba00df993524e118d8850c2fc0",
+      "decodedBytes": 193407,
+      "decodedSHA256": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+      "manifestMatched": 19,
+      "readbackExact": true
+    },
+    {
+      "path": "qa/r109/f54-r02-f28-source-dependency-review.json",
+      "commit": "79f41e4751b9db32cf8f942c5dce0f993f72f2e1",
+      "blob": "03ea245e3c4cd5f11d1443df384ba687681ed2e1",
+      "bytes": 26189,
+      "sha256": "cc76ad33eae08d456f35533bc6d9d3cf97aeb7727655c1608054a205b58bb455",
+      "readbackExact": true
+    }
+  ],
+  "tests": {
+    "static": "122/122 exact F30 ZIP and four source pins; prior missing original check now executed",
+    "offlineDOM": "60/60 original offline browser runner",
+    "localProbes": "35/35",
+    "nativeAuthority": "9/9",
+    "total": "226/226",
+    "original": "182/182",
+    "F53Corresponding": "29/29 behavioral equivalent, not verbatim original probe source. 21 prior dependency checks + 5 local + 3 native; changed safe expectation for missing/unknown sections is HOLD rather than accepting inconsistent rendering.",
+    "additional": "15/15: 2 new compound dependency checks, 3 semantic checks, 4 invisible-only, 6 authority checks"
+  },
+  "gaps": {
+    "GAP01": "All 76 exact Japanese source rows reviewed. ui-15 address, ui-58 budget, ui-62 smoking added; compound permits tested. Actual F28 compiler, per-category and per-product evidence, context-specific status labels, full semantic coverage remain HOLD.",
+    "GAP02": "Whitespace/control/invisible-only text excluded; JA and EN checked, strict no fallback.",
+    "GAP03": "Exact F30 section list required, omitted/unknown rejected; wrapper obtains list only from verified F30; HTML/catalog per-language key, duplicate and decoded value equality enforced. Original private compiler still accepts exact section argument; no live entrypoint.",
+    "GAP04": "Exact F40 13429 bytes SHA256 43ac259180e836ee815b71a911ef433bacb1259cf39e1f04f7fda7ee8c2ffeaf; native Node 22.16 Ed25519/SQLite with Python recomputation between two signed reads. Fixed synthetic expiry 2000 (all fixture permits same end); real trusted clock, varying expiry issuance, independent operator and latest source remain HOLD. Both DB rollback and post-final-read withdrawal race unchanged."
+  },
+  "reproduce": [
+    "Decode both archived Base64 files; verify decoded SHA and size; unzip F54 evidence into isolated writable directory; verify manifest 23 entries and F30 manifest 19 entries.",
+    "python f54-static-fact-permit.py F30.zip NEW_RUN",
+    "python f52-offline-browser-qa.py NEW_RUN",
+    "python f54-probes.py F30.zip",
+    "node --experimental-sqlite f54-authority.mjs f40-persistent-epoch-authority.mjs F30.zip NEW_AUTH_DIR"
+  ],
+  "transfer": "Existing Library Base64 text intermediate, F54 3 chunks F30 10 chunks, no new transport implementation. Intermediate copies retained, no deletion. Exact GitHub readback after decoding. Original F30 ZIP preserved as portable original, not full F30 archive.",
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "bytes": 34,
+    "sha256": "da6fa0fb6dc64a3faf1f81f830b8696ccf02b9c654135111429090fa240870f8",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered; O08 unselected"
+  },
+  "gates": "5/5 HOLD",
+  "notRun": [
+    "Actual F28 approved compiler and full visual/functional parity",
+    "F50/F52 integration and F51 native integrated gate (deferred)",
+    "Real authority/time, P01-P04, actual Worker/D1/HTTP, file navigation, independent QA, Notion sync",
+    "Actual billing and auto CI; no manual Actions"
+  ],
+  "next": "R109-F54-R03-INDEPENDENT-STATIC-BOUNDARY-QA: new QA chat with exact F30 and F54 preserved archives; reproduce 211 corresponding and 15 additional checks and challenge authority and semantic mapping; keep F54 open, do not advance F55."
+}

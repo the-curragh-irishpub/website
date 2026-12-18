@@ -1,0 +1,119 @@
+{
+  "version": "R109-F55-R02-R30-R05-REMAINING-I0-EVIDENCE-INTAKE",
+  "date": "2026-12-16 JST",
+  "base": "40581849ca350881d4c61738a1122ddafb6e43b6",
+  "sourceR30R04": {
+    "path": "qa/r109/f55-r02-r30-r04-remaining-i0-evidence-intake.json",
+    "blob": "61dbf7e3bee3f2731ce8ffe8df2e7eeb578726a5",
+    "bytes": 4977,
+    "sha256": "18bd139fa4ee3187a11c5cd425a59ee531a36391cb9e708f6f136c903dfb1386"
+  },
+  "decision": "I0 HOLD; Actions hard-stop reported PASS within reported account scope, P03 overall PARTIAL PASS; P04 operating policy decided, actual trust boundary HOLD; A retained, no automatic B",
+  "evidence": {
+    "source": "User message relayed by Muse reporting owner screenshot observations; original screenshot not supplied; screenshot locator/hash/size/readback NOT_RUN",
+    "observedJST": "2026-12-16 07:26",
+    "observedUTC": "2026-12-15 22:26",
+    "actions": {
+      "product": "Actions",
+      "scope": "account; all repositories owned by celticmusic-nagoya",
+      "capUSD": "0",
+      "stopUsageAtLimit": true,
+      "displayReported": "Spending will not exceed the configured budget",
+      "alertsEnabled": true,
+      "alertPercentages": [
+        75,
+        90,
+        100
+      ],
+      "paymentMethod": "none, warning displayed"
+    },
+    "scopeMismatch": "Current evidence repository is the-curragh-irishpub/website; reported account scope is celticmusic-nagoya. Billing applicability to target repository is unverified; do not infer coverage from account ownership or lack of payment method.",
+    "otherProducts": [
+      {
+        "product": "Packages",
+        "capUSD": "0.00 carried from R04",
+        "hardStop": "UNVERIFIED"
+      },
+      {
+        "product": "Git LFS",
+        "capUSD": "0.00 carried from R04",
+        "hardStop": "UNVERIFIED"
+      },
+      {
+        "product": "All AI Credit SKUs",
+        "capUSD": "0.00 carried from R04",
+        "hardStop": "UNVERIFIED"
+      },
+      {
+        "product": "Codespaces",
+        "capUSD": "0.00 carried from R04",
+        "hardStop": "UNVERIFIED"
+      }
+    ],
+    "P04Decision": {
+      "source": "Explicit user report of owner's decision",
+      "approver": "Master",
+      "recordDestination": "private GitHub",
+      "architecture": "A",
+      "masterConsent": "NOT_RUN",
+      "actualIntegration": "NOT_RUN",
+      "meaning": "Operating policy only; private repository audit records are not independently authenticated latest nonrollback authority. F42/F43 negative evidence and R29 TB requirements remain."
+    },
+    "P02CarryForward": {
+      "source": "Prior conversation user official-document evidence memo; not newly retrieved in this execution",
+      "reported": "Workers Free daily limit Error 1027 and midnight UTC reset; D1 daily limit query failure and midnight UTC reset",
+      "qualification": "Prior response distinguished route fail open versus fail closed; actual route fail-closed mode, applicable plan/add-ons/CPU limits still unverified. No new official-document fetch in R05."
+    }
+  },
+  "assessment": {
+    "P01": "PASS contract identity carried forward; not cost guarantee",
+    "P02": "PARTIAL PASS; reported product stop/reset behavior, actual fail-closed configuration unverified",
+    "P03": "PARTIAL PASS overall; reported Actions zero cap and enforced stop confirmed for named account, target billing scope unverified, other four products unverified",
+    "P04": "Policy decision recorded; actual authorized master consent, independent current authority and runtime trust HOLD",
+    "TB01": "HOLD",
+    "TB02": "HOLD",
+    "TB03": "HOLD",
+    "TB04": "HOLD",
+    "P05": "WAITING",
+    "I0": "HOLD"
+  },
+  "remaining": [
+    {
+      "owner": "Existing GitHub account/organization billing administrator",
+      "request": "Verify whether the-curragh-irishpub/website is billed under the reported celticmusic-nagoya budget; if not, read target organization's existing Actions cap and enforced stop. Check applicable exceptions, period and included execution allowance; other four products only if used, otherwise document exclusion. No new Actions runs or changes."
+    },
+    {
+      "owner": "Existing Cloudflare administrator",
+      "request": "Read target routes and actual fail-closed behavior/configuration, including direct origin bypass and applicable free plan/add-ons/CPU limits. Do not trigger exhaustion or edit settings."
+    },
+    {
+      "owner": "Master and existing authorized operator, coordinated by owner/Muse",
+      "request": "Obtain master consent to factual approval/withdrawal responsibility without key or administration burden; confirm existing independent authority role, authenticated fresh read, restore domain and nonrollback checkpoint, trusted clock and revocation/response commitment boundary per R29/R30. Private GitHub is audit destination only until independent currentness demonstrated."
+    },
+    {
+      "owner": "Owner/使い魔",
+      "request": "Confirm target billing scope and supply redacted original screenshots or fixed evidence locators if available; P05 only after evidence sufficient. No automatic B."
+    }
+  ],
+  "ledger": {
+    "blob": "189020e18bc9acace96439ae7cb707449522be03",
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "I0 HOLD; IQ01-03 PARTIAL; IG01-05 HOLD; G01-G05 HOLD",
+  "notRun": [
+    "original screenshot acquisition and byte verification",
+    "new dashboard/API reads",
+    "target repo billing scope and actual stop test",
+    "other four product stop settings",
+    "Cloudflare route fail closed verification",
+    "master consent",
+    "TB01-TB04 operational evidence",
+    "actual Worker/D1/HTTP integration",
+    "Notion sync",
+    "automatic CI/billing"
+  ],
+  "next": "R109-F55-R02-R30-R06-TARGET-SCOPE-AND-AUTHORITY-EVIDENCE-INTAKE: verify target repository billing coverage, existing Cloudflare fail-closed route and master consent/independent trust evidence; reassess I0 without live change"
+}

@@ -1,0 +1,204 @@
+{
+  "version": "R109-F55-R02-R10-INDEPENDENT-COMPOSITION-QA-GATE",
+  "date": "2026-12-15",
+  "parent": "430faf1eed9d4dcd61e017e0183865d5a62a7242",
+  "decision": "REVISE composition authorization binding; scoped logic PASS 56/56, offline DOM PASS 8/8, direct navigation BLOCKED; release HOLD",
+  "archive": {
+    "name": "CURRAGH-R109-F55-R09-COMPOSITION.zip",
+    "bytes": 173766,
+    "sha256": "d8fa0f3c04b1c6887d4c23e3a56d29c70527b5b4fa167986b66e4082b655f51a",
+    "entries": 23,
+    "manifestMatched": 22,
+    "crc": "PASS"
+  },
+  "inputs": [
+    [
+      "F55-R06-R02-EVIDENCE.zip",
+      561242,
+      "10d24235a7c59aef1a78eba99f3e288e52c7ae537e605546dd2db0b3c0f8970a",
+      27
+    ],
+    [
+      "F55-R07-R02-EVIDENCE.zip",
+      141181,
+      "0fc2c86ed2ffdc7a75535899358247ea5e1afb3530b629755ee37aed5e340ec9",
+      7
+    ],
+    [
+      "F55-R08-EVIDENCE.zip",
+      132302,
+      "a97a13474c535d930e9ed0f2e0547108cee7b4d05e2772282f1c181389cadfe4",
+      7
+    ]
+  ],
+  "transfer": "Direct project ZIP materialization denied; 41 existing text chunks retrieved, base64 decoded, all input hashes and CRC exact. No substitute.",
+  "execution": {
+    "logic": {
+      "passed": 56,
+      "total": 56,
+      "reportBytes": 2853,
+      "sha256": "14b8104349653ec04258ad4394fc150896d3b34497ca5f442b6b4149ac7c1676",
+      "reportExact": true,
+      "allGeneratedFilesExact": true
+    },
+    "dom": {
+      "passed": 8,
+      "total": 8,
+      "mode": "system Chromium 144.0.7559.96, Playwright set_content on independent generated HTML; no URL navigation/media retrieval",
+      "reportBytes": 1147,
+      "sha256": "a2b937c0933310a28a21fcd07cf65908f467a6c3595eb45f6c0baa9b322591fa",
+      "reportExact": true,
+      "counts": {
+        "readyJA": [
+          12,
+          3,
+          2,
+          true
+        ],
+        "readyEN": [
+          6,
+          3,
+          2,
+          true
+        ],
+        "expired": [
+          0,
+          0,
+          0,
+          true
+        ]
+      },
+      "testWeakness": "Original ready expectation derives first three booleans from observed counts, then compares to same values; cannot fail on wrong ready counts. Actual counts inspected separately and correct. Offline not direct navigation."
+    }
+  },
+  "failures": [
+    {
+      "stage": "native DOM original",
+      "error": "BrowserType.launch: Failed to launch chromium because executable doesn't exist at /home/oai/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",
+      "bytes": 1379,
+      "sha256": "208f3d588c53294e02e2c6bc5511875ed43c78d33d1c1cc3feef052eb6593e1c"
+    },
+    {
+      "stage": "system Chromium file navigation",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/r10qa/independent-run/ready/index.html",
+      "bytes": 1799,
+      "sha256": "b8fa4a22292e55aa940303a99f4393e6ad358dbd263aed111c8b9ad97b119950"
+    }
+  ],
+  "additional": {
+    "count": 17,
+    "observations": [
+      [
+        "start-1us",
+        999.999999998071,
+        0,
+        0,
+        0
+      ],
+      [
+        "start",
+        1000,
+        12,
+        3,
+        1
+      ],
+      [
+        "end-1us",
+        1999.999999998071,
+        12,
+        3,
+        0
+      ],
+      [
+        "end",
+        2000,
+        0,
+        0,
+        0
+      ],
+      [
+        "special valid",
+        "qa-special allowed"
+      ],
+      [
+        "special revoked",
+        "excluded"
+      ],
+      [
+        "special tampered",
+        "excluded"
+      ],
+      [
+        "special expired",
+        "excluded"
+      ],
+      [
+        "special narrow",
+        "excluded"
+      ],
+      [
+        "special future",
+        "excluded"
+      ],
+      [
+        "special reissued",
+        "allowed synthetic"
+      ],
+      [
+        "special event body changed with unchanged special permit",
+        "qa-special allowed"
+      ],
+      [
+        "media revoke isolation",
+        "photo/video, both event/news and facts retained"
+      ],
+      [
+        "calendar carry false",
+        "news only, facts/media retained"
+      ],
+      [
+        "non-JST equivalent UTC instant",
+        "same as start"
+      ],
+      [
+        "duplicate event ID",
+        "HOLD invalid/duplicate ID"
+      ],
+      [
+        "news beyond shared deadline",
+        "before: facts12 media3 news1; at: all zero"
+      ]
+    ],
+    "reportBytes": 11748,
+    "reportSHA256": "26b47b7ff69351800f1b4e441eeeb1fcbb5bd80ecf7b97d26014a52428220dc4",
+    "codeBytes": 2539,
+    "codeSHA256": "9e5fab976a703e1dc67e70eb32093f8b9721ad921d80344971b7c5ef95a46589"
+  },
+  "findings": [
+    "Q05 special permit valueSha covers only date/startMinute/endMinute. compose() locally calls events.issue on supplied rows and calendar, including modified special event, and computes local anchor; no external approved event record or fixed calendar anchor. Changed body accepted with unchanged special permission. This is synthetic trust-boundary limitation, not a bypass of real authenticated authority.",
+    "Q06 media revocation isolated; calendar carry false excludes overnight event while base facts remain unchanged. Base is selection of precomputed ready/empty, not live compound recompilation. Cross-slot calendar consistency with modified calendar not proved.",
+    "Q02 original DOM ready assertion self-comparison; replace with fixed expected counts/IDs. Offline DOM actual counts correct, direct URL/Range/media delivery NOT_RUN."
+  ],
+  "reproduce": [
+    "Extract attached archive and exact three input archives into r06/r07/r08 respectively. python composition.py independent-run; compare run recursively with independent-run.",
+    "Copy dom.py to dom-offline.py, replace exe path with /usr/bin/chromium and pg.goto((root/state/rel).as_uri()) with pg.set_content((root/state/rel).read_text(), wait_until=\"load\"); python dom-offline.py independent-run independent-dom-offline; compare report. Do not claim file navigation.",
+    "Import composition; compose at T0-1us,T0,T1-1us,T1; inspect allowed IDs, both HTML DOM markers and media files. Create closed Sunday synthetic event qa-special 2030-01-06 19:00-21:00 JST, special_issue('2030-01-06',1080,1320); modify revoked, allow, date/window/hash/expiry/start, and mutate row body while keeping permit. Test duplicate ID, media revoke, carryAllowed false, equivalent UTC instant. Extend existing synthetic news end to 2030-01-08; compare T1-1us and T1."
+  ],
+  "ledger": {
+    "items": 0,
+    "formal": "0/456",
+    "sports": "0/6 carried forward",
+    "owner": "O01-O08 unanswered carried forward"
+  },
+  "gates": "G01-G05 HOLD",
+  "notRun": [
+    "full 371 same-candidate regression (additional project/rows/bridge inputs and single runner not reconstructed or executed; do not infer pass)",
+    "exact original browser navigation and live HTTP/direct URL/Range",
+    "actual compound regeneration and authenticated independent authority/clock",
+    "real Worker/D1/CDN, P01-P04, deployment",
+    "Notion sync",
+    "billing/auto CI",
+    "individual raw evidence GitHub preservation (hashes and reproduction recorded)"
+  ],
+  "next": "R109-F55-R02-R11-COMPOSITION-APPROVAL-BINDING-AND-REGRESSION: bind fixed event/calendar approvals and actual compound composition, fix ready DOM oracle, run same-candidate 371 and R09/R10 regressions in isolation; no publication."
+}

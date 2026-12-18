@@ -1,0 +1,121 @@
+{
+  "version": "R109-F54-R03-INDEPENDENT-STATIC-BOUNDARY-QA",
+  "date": "2026-12-15",
+  "parent": "ca191dcb60751ba00475fc53191c432403b4af28",
+  "decision": "REVISE isolated candidate (226/226 reproduced); GAP01 semantic scope and GAP04 actual authority HOLD; publication HOLD",
+  "archives": [
+    {
+      "path": "qa/r109/f54-r02-evidence.zip.b64",
+      "encodedBytes": 81617,
+      "encodedSHA256": "a1f785d2ff994e849483acbd730e68ccce052ffeb36d5e5405a971877e37f4ad",
+      "bytes": 61212,
+      "sha256": "c01b5f2c0cae261137a7203468001772e087f7e6bc7d85288e49ccbf4c235e0d",
+      "manifest": 23
+    },
+    {
+      "path": "qa/r109/f30-portable-original.zip.b64",
+      "encodedBytes": 257877,
+      "encodedSHA256": "783a91df0975079884e069909a0239687174caba00df993524e118d8850c2fc0",
+      "bytes": 193407,
+      "sha256": "8b6c8babe81468f585c949b2536b5fd9fa6ffd24757e8ad58dac5ec230341a88",
+      "manifest": 19
+    }
+  ],
+  "transfer": "Fixed HEAD listing and receipt retrieved; exact existing Library text chunks (3+10) materialized, concatenated and decoded; encoded and decoded hashes match fixed receipt; GitHub archive payloads not directly downloaded. CRC and all 42 manifest entries checked.",
+  "execution": {
+    "runtime": "Python, Playwright/system Chromium, Node v22.16.0 native SQLite/Ed25519",
+    "static": 122,
+    "dom": 60,
+    "local": 35,
+    "authority": 9,
+    "total": 226,
+    "passed": 226,
+    "reportExact": true,
+    "reports": [
+      {
+        "path": "run/report.json",
+        "bytes": 11761,
+        "sha256": "efd6f65c29c1d9439de688fc12b6c74b79204077630f8852cf01c27491a1deaa"
+      },
+      {
+        "path": "run/browser-report.json",
+        "bytes": 4069,
+        "sha256": "7dc27934fa05b56428b6a83775940ee0b95cd0ca45c19163b4e4d6652d4786e3"
+      },
+      {
+        "path": "probes.json",
+        "bytes": 2087,
+        "sha256": "1a7693431e3029f093a5fe75bc8dcafec607f1ba3fcdf762db166216efe7f8c8"
+      },
+      {
+        "path": "auth/report.json",
+        "bytes": 932,
+        "sha256": "27b9f55d1f1059b133f7d9072cc11bd42e449694b959f4f76c445e82ad2421ae"
+      }
+    ],
+    "fixturesExact": true
+  },
+  "regression": "29 corresponding checks: 21 old dependency + 5 local + 3 native; not verbatim F53 source; sections omission/unknown now expected HOLD. 15 added checks. 226 counts distinct from additional F54-R03 probes.",
+  "semantic": {
+    "actualF28RowsMatched": 76,
+    "issues": [
+      "ui-70–73 depend on aggregate menu only; category-level evidence absent.",
+      "ui-76/77/82 lack actual failure/pending state binding. ui-79/80 are neutral guidance, not factual address or phone; context policy required, not a proven leak.",
+      "Synthetic copy approvals do not validate actual linguistic or factual coverage."
+    ]
+  },
+  "additional": [
+    {
+      "id": "P01",
+      "key": "ui-70",
+      "removed": "menu",
+      "emitted": false,
+      "verdict": "PASS"
+    },
+    {
+      "id": "P02",
+      "key": "ui-76",
+      "removed": "identity",
+      "emitted": true,
+      "verdict": "REVISE context; synthetic marker, not actual store fact leak"
+    },
+    {
+      "id": "P03",
+      "key": "ui-79",
+      "removed": "address",
+      "emitted": true,
+      "verdict": "PASS neutral guidance allowed; context policy pending"
+    },
+    {
+      "id": "P04",
+      "mixedBidiControlEmitted": "QA‮XYZ",
+      "verdict": "REVISE mixed directional control not rejected; not HTML execution"
+    },
+    {
+      "id": "P05",
+      "varyingExpiryBefore": true,
+      "at": false,
+      "verdict": "PASS private compiler only; signed release expiry derivation NOT_RUN"
+    }
+  ],
+  "probeCode": "import importlib.util,copy,json,pathlib\np=pathlib.Path('f54/f54-static-fact-permit.py');s=importlib.util.spec_from_file_location('f',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n_,h=m.load('f30.zip'); base=m.fixture(); rows=[]\ndef build(x,t=1000):return json.loads(m.build(x,m.SHA(m.J(x)),t,h.sections)['data/ui-preview.json'])['entries']\ndef put(x,k,l,v):\n x['corpus'][k][l]=v\n for q in x['permits']:\n  if q['key']==k:\n   if l=='ja':q['sourceSha']=m.SHA(v.encode())\n   if q['lang']==l:q['copySha']=m.SHA(v.encode())\nfor k,d,v in [('ui-70','menu','QA beer category'),('ui-76','identity','QA failure message'),('ui-79','address','QA address guidance')]:\n x=copy.deepcopy(base);put(x,k,'ja',v);x['factPermits']=[q for q in x['factPermits'] if q['id']!=d];rows.append({'key':k,'removed':d,'emitted':k in build(x)})\nx=copy.deepcopy(base);put(x,'ui-00','en','QA\\u202eXYZ');rows.append({'mixed_bidi_control_emitted':build(x)['ui-00']['en']})\nx=copy.deepcopy(base);next(q for q in x['permits'] if q['key']=='ui-08' and q['lang']=='en')['end']=1001;rows.append({'varying_expiry_before':'en' in build(x,1000)['ui-08'],'at':'en' in build(x,1001)['ui-08']})\nprint(json.dumps(rows,ensure_ascii=False))",
+  "authority": "Fixed synthetic signed record rejects local remint; no real authority or operator authentication. Dual DB rollback and final-read race carried forward, not rerun here. General expiry must bind earliest relevant permit expiry to signed release; fixture fixed 2000 only.",
+  "ledger": {
+    "items": 0,
+    "approved": 0,
+    "total": 456
+  },
+  "owner": "O01–O08 unanswered carried forward",
+  "gates": "G01–G05 HOLD",
+  "notRun": [
+    "direct GitHub archive payload download",
+    "actual F28 compiler and semantic evidence",
+    "real authority/time and general signed expiry issuance",
+    "dual rollback/final-read race rerun",
+    "live HTTP/Worker/D1, F50/F51 composition, design parity",
+    "billing/auto CI",
+    "Notion sync",
+    "raw reports permanent individual preservation"
+  ],
+  "next": "R109-F54-R04-SEMANTIC-STATE-AND-AUTHORITY-BOUNDARY: category/context binding, mixed bidi controls, signed minimum expiry, preserve 226 regressions; remain F54 candidate only."
+}

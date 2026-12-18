@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "sourceHead": "a22940fe1067a81b2f17a543f24ee2be3615fc24",
+  "siteFiles": {
+    "approved-only": {
+      ".nojekyll": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content.js": "35e3cc3fe62f8cae3ac81268b024f837d56a81b2",
+      "content.json": "c68b3078bdbe4364d99858a89da1fd20078d98f2",
+      "data/events.json": "9617fae62451db33aa458d6425f7920c4155af68",
+      "data/i18n-public.json": "54c91ef8485eb3b848e3dd11fb4b0fb94aa48a5b",
+      "data/links.json": "914b3cdf08d18ae7879dec161e412fdfa502da33",
+      "data/menu-beer.json": "93740f28323f01afbeb7fa7f7098ad7419726022",
+      "data/menu-cocktails.json": "42131a2a73019f3725aa73a228703c72e7c615d7",
+      "data/menu-food.json": "a4d4b10f5581ba9fea0e7fdb22d4670968173754",
+      "data/menu-soft.json": "3ffbc41544bf502bcea8bb963588d569cf08184d",
+      "data/menu-whiskey.json": "91c84524ae2e9f01bbfe18619d1aae0c697f4ff4",
+      "data/news.json": "80ffc6ca44d3a0b27b3f9f8a551127f559d88f86",
+      "data/photos.json": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "data/special-hours.json": "2feb21015d1cf419bfcead749b36612d224fac02",
+      "data/store-fields.json": "404974f7cd249835a6edae1142237f872ac830e5",
+      "data/ui-preview.json": "4daed1c97617fc5ed382015db453c1d57e5e4c46",
+      "data/visit.json": "da8161fcaf116c468328b5756e6c4453c6c47c03",
+      "index.html": "2cf2ebaa4ae876da674748545af1a6aa8fa1295e"
+    },
+    "preview-candidate": {
+      ".nojekyll": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content.js": "35e3cc3fe62f8cae3ac81268b024f837d56a81b2",
+      "content.json": "c68b3078bdbe4364d99858a89da1fd20078d98f2",
+      "data/events.json": "9617fae62451db33aa458d6425f7920c4155af68",
+      "data/i18n-public.json": "54c91ef8485eb3b848e3dd11fb4b0fb94aa48a5b",
+      "data/links.json": "914b3cdf08d18ae7879dec161e412fdfa502da33",
+      "data/menu-beer.json": "93740f28323f01afbeb7fa7f7098ad7419726022",
+      "data/menu-cocktails.json": "42131a2a73019f3725aa73a228703c72e7c615d7",
+      "data/menu-food.json": "a4d4b10f5581ba9fea0e7fdb22d4670968173754",
+      "data/menu-soft.json": "3ffbc41544bf502bcea8bb963588d569cf08184d",
+      "data/menu-whiskey.json": "91c84524ae2e9f01bbfe18619d1aae0c697f4ff4",
+      "data/news.json": "80ffc6ca44d3a0b27b3f9f8a551127f559d88f86",
+      "data/photos.json": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "data/special-hours.json": "2feb21015d1cf419bfcead749b36612d224fac02",
+      "data/store-fields.json": "404974f7cd249835a6edae1142237f872ac830e5",
+      "data/ui-preview.json": "8f292efacd1be7a5ef216ce13ac4462a3635f951",
+      "data/visit.json": "da8161fcaf116c468328b5756e6c4453c6c47c03",
+      "index.html": "2cf2ebaa4ae876da674748545af1a6aa8fa1295e"
+    }
+  },
+  "reviewSourceHead": "f5dbb17e94d16d3b7f97483d4628e20b487e4652",
+  "reviewFilesUnchanged": true,
+  "counts": {
+    "store": 396,
+    "ui": 390,
+    "total": 786,
+    "approved": 0
+  },
+  "privateOnly": true,
+  "siteRunnerExecuted": false,
+  "scope": "R61 exact HTML/JS, unchanged R59 sanitized data and UI; Git tree materialization, not native stage"
+}

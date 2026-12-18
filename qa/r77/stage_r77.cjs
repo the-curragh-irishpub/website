@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const {prepare}=require('../r72/stage_r72.cjs');
+const {apply:applyAbout}=require('../../tools/apply-about-copy.cjs');
+const css="/* R77 editorial menu and visit polish; intentionally no content or visibility overrides. */\n#food-drink .menu-preview{gap:clamp(18px,3vw,36px);align-items:start}\n#food-drink .menu-preview article{border-top:2px solid var(--accentdark);padding:clamp(18px,2vw,30px) 0 0;min-width:0}\n#food-drink .menu-preview h3{font-size:clamp(20px,2vw,26px);line-height:1.4;margin-bottom:14px}\n#food-drink .menu-list li{padding:12px 0;gap:12px;line-height:1.55;align-items:baseline}\n#food-drink .menu-price{font-weight:650;font-variant-numeric:tabular-nums;max-width:45%;text-align:end;overflow-wrap:anywhere}\n#food-drink .menu-review-note{margin-block:20px 28px;max-width:72ch}\n#access .info dd{overflow-wrap:anywhere;line-height:1.55}\n#access .mapbox{min-width:0}\n#access .mapbox .btn{min-height:48px;max-width:100%;white-space:normal;text-align:center}\n@media(max-width:760px){#food-drink .menu-preview{gap:24px}#food-drink .menu-list li{padding:11px 0;gap:8px}#food-drink .menu-price{font-size:14px}#access .mapbox .btn{width:100%}}\n";
+function transform(markup,style){if(!markup.includes("noindex")||!markup.includes('id="food-drink"')||!markup.includes('id="access"')||!markup.includes('class="menu-preview"'))throw Error("missing private layout anchors");if(markup.includes("/* R77 editorial"))throw Error("already transformed");if(markup.split("</style>").length!==2)throw Error("unexpected stylesheet boundary");return markup.replace("</style>","\n"+style+"</style>");}
+function stage(cms,design,target,strict=false){
+ const p=prepare(cms,design,strict);target=path.join(fs.realpathSync(path.dirname(path.resolve(target))),path.basename(target));
+ for(const root of [p.cms,p.design]){const rel=path.relative(root,target);if(rel===''||(!rel.startsWith('..'+path.sep)&&rel!=='..'&&!path.isAbsolute(rel)))throw Error('target must be outside inputs');}
+ if(fs.existsSync(target))throw Error('target exists');
+ const before=p.payload.get('index.html').toString('utf8');const updated=applyAbout(transform(before,css),JSON.parse(p.payload.get('data/ui-preview.json').toString('utf8')));p.builder.assertPreviewHTML(updated.html);p.payload.set('index.html',Buffer.from(updated.html));p.payload.set('data/ui-preview.json',Buffer.from(JSON.stringify(updated.catalog,null,2)+'\n'));
+ fs.mkdirSync(target);for(const [name,b] of p.payload){const f=path.join(target,name);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b,{flag:'wx'});}
+ const verified=p.builder.verifyTree(target,p.payload);p.unchanged();return {...verified,privateOnly:true,mode:strict?'approved-only':'preview-candidate',mediaRightsApproved:false,storeApproved:p.result.approved,uiApproved:p.result.uiApproved,changed:['index.html','data/ui-preview.json']};
+}
+module.exports={transform,css,stage};
+if(require.main===module){const [cms,design,target,...flags]=process.argv.slice(2);if(!cms||!design||!target||flags.some(x=>x!=='--strict'))throw Error('Usage: node stage_r77.cjs CMS_ROOT R70_ROOT NEW_TARGET [--strict]');console.log(JSON.stringify(stage(cms,design,target,flags.includes('--strict')),null,2));}

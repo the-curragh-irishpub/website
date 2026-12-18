@@ -1,0 +1,123 @@
+{
+  "items": [
+    {
+      "name": {
+        "ja": "フィッシュ＆チップス",
+        "en": "Fish & chips"
+      },
+      "price": 950
+    },
+    {
+      "name": {
+        "ja": "コテージパイ",
+        "en": "Cottage pie"
+      },
+      "price": 850
+    },
+    {
+      "name": {
+        "ja": "チキン＆チップス",
+        "en": "Chicken & chips"
+      },
+      "price": 650
+    },
+    {
+      "name": {
+        "ja": "ソーセージ盛り合わせ",
+        "en": "Sausage platter"
+      },
+      "price": 1000
+    },
+    {
+      "name": {
+        "ja": "3種チーズピザ",
+        "en": "Three-cheese pizza"
+      },
+      "price": 1000
+    },
+    {
+      "name": {
+        "ja": "アンチョビグリルキャベツ",
+        "en": "Grilled cabbage with anchovies"
+      },
+      "price": 550
+    },
+    {
+      "name": {
+        "ja": "オニオンリング",
+        "en": "Onion rings"
+      },
+      "price": 550
+    },
+    {
+      "name": {
+        "ja": "フライドポテト",
+        "en": "French fries"
+      },
+      "price": 450
+    },
+    {
+      "name": {
+        "ja": "枝豆",
+        "en": "Edamame"
+      },
+      "price": 450
+    },
+    {
+      "name": {
+        "ja": "ポテトサラダ",
+        "en": "Potato salad"
+      },
+      "price": 450
+    },
+    {
+      "name": {
+        "ja": "手作りピクルス",
+        "en": "Homemade pickles"
+      },
+      "price": 550
+    },
+    {
+      "name": {
+        "ja": "チーズ盛り合わせ",
+        "en": "Cheese platter"
+      },
+      "price": 950
+    },
+    {
+      "name": {
+        "ja": "ビーフジャーキー",
+        "en": "Beef jerky"
+      },
+      "price": 600
+    },
+    {
+      "name": {
+        "ja": "ポークジャーキー",
+        "en": "Pork jerky"
+      },
+      "price": 800
+    },
+    {
+      "name": {
+        "ja": "ミックスナッツ",
+        "en": "Mixed nuts"
+      },
+      "price": 400
+    },
+    {
+      "name": {
+        "ja": "キスチョコレート",
+        "en": "Kiss chocolates"
+      },
+      "price": 450
+    },
+    {
+      "name": {
+        "ja": "フルーツフレーバーチョコレート",
+        "en": "Fruit-flavoured chocolate"
+      },
+      "price": 550
+    }
+  ]
+}
